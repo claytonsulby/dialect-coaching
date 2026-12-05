@@ -45,6 +45,8 @@ class Word:
     actual: str
     slots: list[Slot] = field(default_factory=list)
     speaker: str | None = None   # "S1", "S2", ... once speakers.label_speakers has run
+    display: str | None = None   # the word as Whisper wrote it, with casing and punctuation ("Well,")
+    sentence: int | None = None  # sentence number within the clip (0, 1, ...), from punctuation
 
 
 @dataclass
@@ -250,5 +252,34 @@ def analyze_clip(path: str | Path, clip_id: str, label: str, whisper_size: str =
         out.append(Word(word=c, start=round(w["start"], 3), end=round(w["end"], 3), prob=round(w["prob"], 3),
                         ref_us=rus, ref_gb=rgb, actual="".join(units), slots=slots))
 
-    return ClipAnalysis(clip_id=clip_id, audio_path=str(path), label=label, duration=duration,
-                        text=" ".join(w["word"] for w in words), words=out, source=source or {})
+    return punctuate(ClipAnalysis(clip_id=clip_id, audio_path=str(path), label=label, duration=duration,
+                                  text=" ".join(w["word"] for w in words), words=out, source=source or {}))
+
+
+def punctuate(clip: ClipAnalysis) -> ClipAnalysis:
+    """Give each word its punctuated form and a sentence number.
+
+    Whisper's own text (clip.text) keeps casing and punctuation; the words we
+    analyse were stripped of both. Walk the two together, so cached analyses
+    can be backfilled too. A sentence ends at . ? ! (or … ), and also at a
+    change of speaker or a pause over 1.5 s."""
+    toks = [t for t in clip.text.split() if _clean(t)]
+    ti = 0
+    for w in clip.words:
+        while ti < len(toks) and _clean(toks[ti]) != w.word:
+            ti += 1
+        if ti < len(toks):
+            w.display = toks[ti]
+            ti += 1
+        else:
+            w.display = w.word
+            ti = len(toks)
+    sent, prev = 0, None
+    for w in clip.words:
+        if prev is not None:
+            ended = prev.display and prev.display.rstrip('"\'”’)').endswith((".", "?", "!", "…"))
+            if ended or (w.speaker and prev.speaker and w.speaker != prev.speaker) or w.start - prev.end > 1.5:
+                sent += 1
+        w.sentence = sent
+        prev = w
+    return clip

@@ -77,6 +77,10 @@ def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: p
                     fetch_window(c.audio_url, wav, start, dur)
             if aj.exists():
                 a = ClipAnalysis.load(aj)
+                if a.words and a.words[0].display is None:
+                    from dialect_coaching.analyze import punctuate
+                    a = punctuate(a)
+                    aj.write_text(a.to_json())
             else:
                 a = analyze_clip(wav, cid, cfg["label"], whisper_size=whisper,
                                  source={"title": c.title, "url": c.url, "license": c.license,
@@ -95,6 +99,8 @@ def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: p
             try:
                 from dialect_coaching.speakers import label_speakers
                 a = label_speakers(a, profile=profile)
+                from dialect_coaching.analyze import punctuate
+                a = punctuate(a)  # sentences also break at a change of speaker
                 aj.write_text(a.to_json())
             except ImportError as e:
                 log(f"[{side}] speaker separation unavailable ({e}); judging whole clip")
