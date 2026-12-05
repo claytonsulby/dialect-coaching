@@ -396,12 +396,6 @@
 "kind": "word"
 },
 {
-"key": "99a4a0f34fe7",
-"accent": "Posh British (RP)",
-"text": "horrible",
-"kind": "word"
-},
-{
 "key": "09932d50dd64",
 "accent": "Posh British (RP)",
 "text": "i'm",
@@ -732,6 +726,12 @@
 "kind": "word"
 },
 {
+"key": "096feb8235d6",
+"accent": "Posh British (RP)",
+"text": "she",
+"kind": "word"
+},
+{
 "key": "d746ab7ac8e8",
 "accent": "Posh British (RP)",
 "text": "sit",
@@ -741,12 +741,6 @@
 "key": "ed47623786ef",
 "accent": "Posh British (RP)",
 "text": "so",
-"kind": "word"
-},
-{
-"key": "1b5e060c9de5",
-"accent": "Posh British (RP)",
-"text": "sort",
 "kind": "word"
 },
 {
@@ -798,6 +792,12 @@
 "kind": "word"
 },
 {
+"key": "4e42eb21db76",
+"accent": "Posh British (RP)",
+"text": "talked",
+"kind": "word"
+},
+{
 "key": "b5f8f0d8b991",
 "accent": "Posh British (RP)",
 "text": "that",
@@ -831,12 +831,6 @@
 "key": "24ca397234ce",
 "accent": "Posh British (RP)",
 "text": "they",
-"kind": "word"
-},
-{
-"key": "d3f0ab65651e",
-"accent": "Posh British (RP)",
-"text": "this",
 "kind": "word"
 },
 {
@@ -1404,12 +1398,6 @@
 "kind": "word"
 },
 {
-"key": "e586b1ac691b",
-"accent": "Philadelphian",
-"text": "horrible",
-"kind": "word"
-},
-{
 "key": "6466fbff338b",
 "accent": "Philadelphian",
 "text": "i'm",
@@ -1740,6 +1728,12 @@
 "kind": "word"
 },
 {
+"key": "ada54343c47c",
+"accent": "Philadelphian",
+"text": "she",
+"kind": "word"
+},
+{
 "key": "d52db4da8422",
 "accent": "Philadelphian",
 "text": "sit",
@@ -1749,12 +1743,6 @@
 "key": "c7e1406b6c0a",
 "accent": "Philadelphian",
 "text": "so",
-"kind": "word"
-},
-{
-"key": "63af7d2e0894",
-"accent": "Philadelphian",
-"text": "sort",
 "kind": "word"
 },
 {
@@ -1806,6 +1794,12 @@
 "kind": "word"
 },
 {
+"key": "18ce381de658",
+"accent": "Philadelphian",
+"text": "talked",
+"kind": "word"
+},
+{
 "key": "75b87d97ab39",
 "accent": "Philadelphian",
 "text": "that",
@@ -1839,12 +1833,6 @@
 "key": "d0e86ffb8355",
 "accent": "Philadelphian",
 "text": "they",
-"kind": "word"
-},
-{
-"key": "bc6d7b0f5126",
-"accent": "Philadelphian",
-"text": "this",
 "kind": "word"
 },
 {
@@ -2412,12 +2400,6 @@
 "kind": "word"
 },
 {
-"key": "ef70445d13f4",
-"accent": "Scottish English",
-"text": "horrible",
-"kind": "word"
-},
-{
 "key": "00255a518b6f",
 "accent": "Scottish English",
 "text": "i'm",
@@ -2748,6 +2730,12 @@
 "kind": "word"
 },
 {
+"key": "a2a75011d423",
+"accent": "Scottish English",
+"text": "she",
+"kind": "word"
+},
+{
 "key": "efb0b54bc97b",
 "accent": "Scottish English",
 "text": "sit",
@@ -2757,12 +2745,6 @@
 "key": "deda03184bea",
 "accent": "Scottish English",
 "text": "so",
-"kind": "word"
-},
-{
-"key": "31a8c29f4911",
-"accent": "Scottish English",
-"text": "sort",
 "kind": "word"
 },
 {
@@ -2814,6 +2796,12 @@
 "kind": "word"
 },
 {
+"key": "65326efc63ec",
+"accent": "Scottish English",
+"text": "talked",
+"kind": "word"
+},
+{
 "key": "cb693275b305",
 "accent": "Scottish English",
 "text": "that",
@@ -2847,12 +2835,6 @@
 "key": "39bd8a563289",
 "accent": "Scottish English",
 "text": "they",
-"kind": "word"
-},
-{
-"key": "4c0f83e81570",
-"accent": "Scottish English",
-"text": "this",
 "kind": "word"
 },
 {
@@ -3420,12 +3402,6 @@
 "kind": "word"
 },
 {
-"key": "b71fb1b42054",
-"accent": "Pacific Northwest",
-"text": "horrible",
-"kind": "word"
-},
-{
 "key": "0e19f3bf6ab2",
 "accent": "Pacific Northwest",
 "text": "i'm",
@@ -3756,6 +3732,12 @@
 "kind": "word"
 },
 {
+"key": "c69c900bbd2d",
+"accent": "Pacific Northwest",
+"text": "she",
+"kind": "word"
+},
+{
 "key": "a292b9980564",
 "accent": "Pacific Northwest",
 "text": "sit",
@@ -3765,12 +3747,6 @@
 "key": "7aeb813fac53",
 "accent": "Pacific Northwest",
 "text": "so",
-"kind": "word"
-},
-{
-"key": "dbca9f7bcb56",
-"accent": "Pacific Northwest",
-"text": "sort",
 "kind": "word"
 },
 {
@@ -3822,6 +3798,12 @@
 "kind": "word"
 },
 {
+"key": "c40212df3b70",
+"accent": "Pacific Northwest",
+"text": "talked",
+"kind": "word"
+},
+{
 "key": "dd445b8cdbc4",
 "accent": "Pacific Northwest",
 "text": "that",
@@ -3855,12 +3837,6 @@
 "key": "43995bbbb0e7",
 "accent": "Pacific Northwest",
 "text": "they",
-"kind": "word"
-},
-{
-"key": "d9f0771b6b4d",
-"accent": "Pacific Northwest",
-"text": "this",
 "kind": "word"
 },
 {
@@ -4428,12 +4404,6 @@
 "kind": "word"
 },
 {
-"key": "4a507ad79949",
-"accent": "General American",
-"text": "horrible",
-"kind": "word"
-},
-{
 "key": "8be8bccad7d6",
 "accent": "General American",
 "text": "i'm",
@@ -4764,6 +4734,12 @@
 "kind": "word"
 },
 {
+"key": "2084c1a1b216",
+"accent": "General American",
+"text": "she",
+"kind": "word"
+},
+{
 "key": "a938166020f3",
 "accent": "General American",
 "text": "sit",
@@ -4773,12 +4749,6 @@
 "key": "aadd83107f7b",
 "accent": "General American",
 "text": "so",
-"kind": "word"
-},
-{
-"key": "fd6295565496",
-"accent": "General American",
-"text": "sort",
 "kind": "word"
 },
 {
@@ -4830,6 +4800,12 @@
 "kind": "word"
 },
 {
+"key": "070920e8b048",
+"accent": "General American",
+"text": "talked",
+"kind": "word"
+},
+{
 "key": "f7390eca3f43",
 "accent": "General American",
 "text": "that",
@@ -4863,12 +4839,6 @@
 "key": "9330695d25df",
 "accent": "General American",
 "text": "they",
-"kind": "word"
-},
-{
-"key": "1246944f949b",
-"accent": "General American",
-"text": "this",
 "kind": "word"
 },
 {
@@ -5436,12 +5406,6 @@
 "kind": "word"
 },
 {
-"key": "9f4751cd4c43",
-"accent": "Scouse (Liverpool)",
-"text": "horrible",
-"kind": "word"
-},
-{
 "key": "d24a5e824197",
 "accent": "Scouse (Liverpool)",
 "text": "i'm",
@@ -5772,6 +5736,12 @@
 "kind": "word"
 },
 {
+"key": "143eca916464",
+"accent": "Scouse (Liverpool)",
+"text": "she",
+"kind": "word"
+},
+{
 "key": "f8b48307bdf5",
 "accent": "Scouse (Liverpool)",
 "text": "sit",
@@ -5781,12 +5751,6 @@
 "key": "15938669a385",
 "accent": "Scouse (Liverpool)",
 "text": "so",
-"kind": "word"
-},
-{
-"key": "8630a9fce7eb",
-"accent": "Scouse (Liverpool)",
-"text": "sort",
 "kind": "word"
 },
 {
@@ -5838,6 +5802,12 @@
 "kind": "word"
 },
 {
+"key": "b356d4b6f1ce",
+"accent": "Scouse (Liverpool)",
+"text": "talked",
+"kind": "word"
+},
+{
 "key": "e70f71f71a0c",
 "accent": "Scouse (Liverpool)",
 "text": "that",
@@ -5871,12 +5841,6 @@
 "key": "0e91552a77a4",
 "accent": "Scouse (Liverpool)",
 "text": "they",
-"kind": "word"
-},
-{
-"key": "30213067201b",
-"accent": "Scouse (Liverpool)",
-"text": "this",
 "kind": "word"
 },
 {
