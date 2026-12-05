@@ -12,6 +12,7 @@ each stage inspected:
 from __future__ import annotations
 
 import hashlib
+from collections import Counter
 import json
 from dataclasses import asdict
 from pathlib import Path
@@ -83,17 +84,39 @@ def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: p
         if len(a.words) < 40:
             log(f"[{side}] skip {c.title[:60]}: only {len(a.words)} words of speech")
             continue
-        m = accent_match(a, profile) if profile else {"score": None}
-        scores[cid] = m["score"]
-        log(f"[{side}] {c.title[:60]} words={len(a.words)} match={m['score']}")
-        analyses.append(a)
+        # one clip often holds several voices (interviewer, host, caller, ads):
+        # label speakers, then judge and compare each speaker on their own
+        if cfg.get("diarize", True) and not a.speakers:
+            try:
+                from dialect_coaching.speakers import label_speakers
+                a = label_speakers(a, profile=profile)
+                aj.write_text(a.to_json())
+            except ImportError as e:
+                log(f"[{side}] speaker separation unavailable ({e}); judging whole clip")
+        from dialect_coaching.speakers import split_by_speaker
+        parts = split_by_speaker(a, cfg.get("min_speaker_words", 30)) if a.speakers else [a]
+        if a.speakers:
+            log(f"[{side}] {c.title[:60]}: {len(a.speakers)} speaker(s): " +
+                ", ".join(f"{sp['id']} {sp['seconds']:.0f}s" for sp in a.speakers))
+        for part in parts:
+            m = accent_match(part, profile) if profile else {"score": None}
+            scores[part.clip_id] = m["score"]
+            log(f"[{side}]   {part.clip_id} words={len(part.words)} match={m['score']}")
+            analyses.append(part)
 
     keep = cfg.get("keep", 3)
+    per_clip = cfg.get("speakers_per_clip", 1)  # one voice per recording unless told otherwise
     if profile:
         analyses.sort(key=lambda a: -(scores.get(a.clip_id) or 0))
         min_score = cfg.get("min_match", 0)
         analyses = [a for a in analyses if (scores.get(a.clip_id) or 0) >= min_score] or analyses
-    return analyses[:keep], scores
+    chosen, used = [], Counter()
+    for a in analyses:
+        base = a.clip_id.split(":")[0]
+        if used[base] < per_clip:
+            chosen.append(a)
+            used[base] += 1
+    return chosen[:keep], scores
 
 
 def run(config: dict, work: str | Path, whisper: str = "small", log=lambda *a: print(*a, flush=True)) -> Path:

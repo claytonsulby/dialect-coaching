@@ -204,6 +204,7 @@ document.getElementById('sources').innerHTML = D.clips.map(c => `<div style="bor
   <p class="small">${esc(c.side === 'a' ? D.label_a : D.label_b)} · ${esc(c.duration)} s · ${esc(c.words)} words${c.match != null ? ' · accent match ' + pct(c.match) : ''}</p>
   ${c.url ? `<p class="small"><a href="${esc(c.url)}">${esc(c.url)}</a></p>` : ''}
   ${c.license ? `<p class="small">${esc(c.license)}</p>` : ''}
+  ${c.speaker ? `<p class="small"><b>${esc(c.speaker)}</b>. Only this speaker's words are counted.</p>` : ''}
   ${c.why ? `<p class="small">${esc(c.why)}</p>` : ''}
 </div>`).join('');
 document.getElementById('notes').innerHTML = (D.notes || []).map(n => `<p>${esc(n)}</p>`).join('');

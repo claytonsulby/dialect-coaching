@@ -120,7 +120,8 @@ def compare(clips_a: list[ClipAnalysis], clips_b: list[ClipAnalysis], label_a: s
         else:
             label, kw = FEATURE_LABELS[key]
         rows.append(MapRow(kind, key, label, kw, ref, sa, sb, differs, conf))
-    meta = lambda cs: [{"clip_id": c.clip_id, "label": c.label, "duration": round(c.duration, 1),
+    secs = lambda c: c.speakers[0]["seconds"] if (":" in c.clip_id and getattr(c, "speakers", None)) else c.duration
+    meta = lambda cs: [{"clip_id": c.clip_id, "label": c.label, "duration": round(secs(c), 1),
                         "source": c.source, "words": len(c.words)} for c in cs]
     return Comparison(label_a, label_b, meta(clips_a), meta(clips_b), rows)
 

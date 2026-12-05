@@ -44,6 +44,7 @@ class Word:
     ref_gb: str
     actual: str
     slots: list[Slot] = field(default_factory=list)
+    speaker: str | None = None   # "S1", "S2", ... once speakers.label_speakers has run
 
 
 @dataclass
@@ -55,6 +56,7 @@ class ClipAnalysis:
     text: str
     words: list[Word] = field(default_factory=list)
     source: dict = field(default_factory=dict)
+    speakers: list[dict] = field(default_factory=list)  # see speakers.label_speakers
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False, indent=1)

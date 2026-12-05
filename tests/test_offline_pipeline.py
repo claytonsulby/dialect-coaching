@@ -83,3 +83,26 @@ if __name__ == "__main__":
     for k, v in moves.items():
         print(f"{k:<18} {v[0]:>6} -> {v[1]}")
     print(out)
+
+
+def test_speaker_split_and_cluster():
+    """Speaker clustering and per-speaker split, with made-up embeddings."""
+    import numpy as np
+    from dialect_coaching.speakers import _cluster, chunks, split_by_speaker
+    rng = np.random.default_rng(0)
+    a, b = rng.normal(size=192), rng.normal(size=192)
+    emb = np.stack([a + rng.normal(scale=.2, size=192) for _ in range(6)] +
+                   [b + rng.normal(scale=.2, size=192) for _ in range(4)] + [a + rng.normal(scale=.2, size=192)])
+    labels = _cluster(emb, np.ones(len(emb)) * 2.5, threshold=0.6, min_share=0.08)
+    assert list(labels) == [0] * 6 + [1] * 4 + [0], labels
+
+    clip = make_clip("RP", "en-gb-x-rp", None, tempfile.mkdtemp())
+    assert chunks(clip.words) and all(len(g) >= 1 for g in chunks(clip.words))
+    half = len(clip.words) // 2
+    for i, w in enumerate(clip.words):
+        w.speaker = "S1" if i < half else "S2"
+    clip.speakers = [{"id": "S1", "seconds": 20.0}, {"id": "S2", "seconds": 18.0}]
+    parts = split_by_speaker(clip, min_words=10)
+    assert [p.clip_id for p in parts] == ["RP:S1", "RP:S2"]
+    assert all(w.speaker == "S2" for w in parts[1].words)
+    assert "Speaker 2 of 2" in parts[1].source["speaker_note"]

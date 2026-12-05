@@ -61,6 +61,30 @@ def analyze_clip(path: str, label: str, title: str = "", url: str = "", license:
 
 
 @mcp.tool()
+def label_speakers(analysis_path: str, profile: str = "") -> dict:
+    """Separate the speakers in an analysed clip (interviewer, host, guest...). Labels every word
+    S1, S2... in place and returns each speaker's seconds, words, accent match and a sample span.
+    Compare per speaker with split_speakers, not whole clips."""
+    from dialect_coaching.speakers import label_speakers as _label
+    a = _label(ClipAnalysis.load(analysis_path), profile=load_profile(profile) if profile else None)
+    Path(analysis_path).write_text(a.to_json())
+    return {"analysis_path": analysis_path, "speakers": a.speakers}
+
+
+@mcp.tool()
+def split_speakers(analysis_path: str, min_words: int = 30) -> list[str]:
+    """Write one analysis per speaker (clip_id '<id>:S1') and return their paths, for compare_accents."""
+    from dialect_coaching.speakers import split_by_speaker
+    out = []
+    for part in split_by_speaker(ClipAnalysis.load(analysis_path), min_words):
+        p = WORK / "analysis" / f"{part.clip_id.replace(':', '_')}.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(part.to_json())
+        out.append(str(p))
+    return out
+
+
+@mcp.tool()
 def compare_accents(analyses_a: list[str], analyses_b: list[str], label_a: str, label_b: str,
                     report_title: str = "", report_path: str = "") -> dict:
     """Build the IPA translation map between two sets of analysed clips (or two single clips),

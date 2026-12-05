@@ -136,6 +136,7 @@ def build_report_data(comp: Comparison, clips: dict[str, ClipAnalysis], title: s
             src = m.get("source") or {}
             clip_meta.append({"side": side, "label": m["label"], "title": src.get("title"),
                               "url": src.get("url"), "license": src.get("license"), "why": src.get("why"),
+                              "speaker": src.get("speaker_note"),
                               "duration": m["duration"], "words": m["words"],
                               "match": (match_scores or {}).get(m["clip_id"])})
 
