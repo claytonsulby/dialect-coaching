@@ -50,6 +50,11 @@ def sentence_bounds(clip: ClipAnalysis, start: float, end: float, max_gap: float
     """The stretch of speech around a word: extend left and right while the
     pause between words is under max_gap, up to max_len seconds."""
     ws = clip.words
+    k0 = next((k for k, w in enumerate(ws) if w.start <= start + 0.01 and w.end >= end - 0.01), None)
+    if k0 is not None and ws[k0].sentence is not None:
+        same = [w for w in ws if w.sentence == ws[k0].sentence]
+        if same and same[-1].end - same[0].start <= max_len * 1.5:
+            return same[0].start, same[-1].end, " ".join((w.display or w.word) for w in same)
     i = next((k for k, w in enumerate(ws) if w.start <= start + 0.01 and w.end >= end - 0.01),
              min(range(len(ws)), key=lambda k: abs(ws[k].start - start)) if ws else 0)
     lo = hi = i
@@ -57,7 +62,7 @@ def sentence_bounds(clip: ClipAnalysis, start: float, end: float, max_gap: float
         lo -= 1
     while hi + 1 < len(ws) and ws[hi + 1].start - ws[hi].end < max_gap and ws[hi + 1].end - ws[lo].start < max_len:
         hi += 1
-    return ws[lo].start, ws[hi].end, " ".join(w.word for w in ws[lo:hi + 1])
+    return ws[lo].start, ws[hi].end, " ".join((w.display or w.word) for w in ws[lo:hi + 1])
 
 
 def build_report_data(comp: Comparison, clips: dict[str, ClipAnalysis], title: str | None = None,
