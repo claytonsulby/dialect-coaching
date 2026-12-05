@@ -386,11 +386,16 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
         """A textbook accent name under the coach's own label, when it is one she searched for."""
         if not label:
             return label
+        if isinstance(label, dict):
+            return {**label, "label": ali(label.get("label")), "name": ali(label.get("name") or label.get("label"))}
         for lab, prof in searched_profile.items():
             if prof and (prof.lower() in label.lower() or label.lower() in prof.lower()):
                 return lab
         return alias.get(label, label)
     for c in clips:
+        for sp in c["speakers"]:
+            if sp.get("best_guess"):
+                sp["best_guess"] = ali(sp["best_guess"])
         if c.get("reference"):   # labelled samples from accent sites (Speech Accent Archive)
             c["label"] = ali(c["label"])
             c["reference"] = {**c["reference"], "accent": ali(c["reference"].get("accent"))}
@@ -434,6 +439,7 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
         rc["accents"] = {ali(k): {**v, "confused_with": {ali(a): n for a, n in (v.get("confused_with") or {}).items()}}
                          for k, v in (rc.get("accents") or {}).items()}
         data["reference_check"] = rc
+    data["baselines"] = [{**b, "label": ali(b.get("label"))} for b in data.get("baselines") or []]
     data["synth"] = synth_files(work, out, synth_requests(work, data, searched_profile))
     if data["synth"]:
         data["synth_accents"] = json.loads((work / "synth" / "index.json").read_text()).get("_accents") or {}

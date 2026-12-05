@@ -267,11 +267,12 @@ const applyAll = () => {
 };
 const accentList = () => {
   const m = new Map();
-  const add = l => { if (!l || accGone(l)) return null; if (!m.has(l)) m.set(l, {label: l, speakers: 0, seconds: 0, samples: new Set(), tagged: new Set(), searched: L.accents.includes(l), custom: false}); return m.get(l); };
+  const add = l => { if (!l || accGone(l)) return null; if (!m.has(l)) m.set(l, {label: l, speakers: 0, seconds: 0, samples: new Set(), tagged: new Set(), searched: (L.accent_list || []).some(x => x.searched && accName(x.label) === l) || (!L.accent_list && L.accents.includes(l)), refs: 0, custom: false}); return m.get(l); };
   L.accents.forEach(add);
   Object.values(acc).forEach(a => { if (a.custom && !a.deleted) { const r = add(a.name || a.label); if (r) r.custom = true; } });
-  L.clips.filter(c => !isDel(c)).forEach(c => { if (c.label) add(c.label).tagged.add(c.id);
-    (c.speakers || []).forEach(x => { const r = x.accent && add(x.accent.label); if (r) { r.speakers++; r.seconds += x.seconds || 0; r.samples.add(c.id); } }); });
+  L.clips.filter(c => !isDel(c)).forEach(c => { if (c.label) { const r0 = add(c.label); r0.tagged.add(c.id); if (c.reference) r0.refs++; }
+    (c.speakers || []).forEach(x => { const r = x.accent && add(x.accent.label); if (r) { r.speakers++; r.seconds += x.seconds || 0; r.samples.add(c.id); }
+      else if (!x.accent && x.best_guess && !x.excluded) { const g = add(accName(x.best_guess)); if (g) g.maybe = (g.maybe || 0) + 1; } }); });
   return [...m.values()];
 };
 // ---------- data helpers
@@ -513,12 +514,13 @@ const refCheck = label => { const A = L.reference_check?.accents || {}; const k 
 const refLine = label => { const r = refCheck(label); if (!r || !r.n) return '';
   const miss = Object.entries(r.confused_with || {}).sort((a, b) => b[1] - a[1]).map(([l, n]) => `${n} went to ${accName(l)}`);
   if (r.unclassified) miss.push(`${r.unclassified} too close to call`);
-  return `<span class="chip ${r.correct === r.n ? 'st-right' : r.correct / r.n >= .6 ? 'st-unsure' : 'st-wrong'}" title="Labelled recordings of this accent, each judged against the others"><span class="dot"></span>References: ${r.correct} of ${r.n} put back here</span>${miss.length ? `<span>${esc(miss.join(', '))}</span>` : ''}`; };
+  const wrong = Object.values(r.confused_with || {}).reduce((a, b) => a + b, 0);
+  return `<span class="chip ${r.correct === r.n ? 'st-right' : wrong ? 'st-unsure' : 'st-new'}" title="Labelled recordings of this accent, each judged against the others"><span class="dot"></span>References: ${r.correct} of ${r.n} recognised</span>${miss.length ? `<span>${esc(miss.join(', '))}</span>` : ''}`; };
 const refChip = c => c.reference ? `<span class="badge" title="A labelled recording${c.reference.birthplace ? ' of a speaker from ' + esc(c.reference.birthplace) : ''}">Reference · ${esc(c.reference.site || 'labelled')}</span>` : '';
 const accRow = a => `<div class="cl" data-open="accent/${accSlug(a.label)}" data-ctx="accent" data-id="${esc(accSlug(a.label))}" tabindex="0"><div>
     ${editMode ? `<input class="ttl" data-accname="${esc(a.label)}" value="${esc(a.label)}" aria-label="Accent name">` : `<div class="t">${esc(a.label)}</div>`}
-    <div class="m"><span class="chip ${accClsL(a.label)}"><span class="dot"></span>${a.searched ? 'Searched for' : a.custom ? 'Added by you' : 'Found along the way'}</span>
-    ${refLine(a.label)}<span>${a.speakers ? `${a.speakers} speaker${a.speakers > 1 ? 's' : ''} in ${a.samples.size} sample${a.samples.size > 1 ? 's' : ''}` : 'No speakers yet'}</span>${a.tagged.size ? `<span>${a.tagged.size} sample${a.tagged.size > 1 ? 's' : ''} tagged</span>` : ''}${a.seconds ? `<span class="mono">${fmt(a.seconds)}</span>` : ''}${acc[accSlug(a.label)]?.note ? `<span>${esc(acc[accSlug(a.label)].note.slice(0, 80))}</span>` : ''}</div></div>
+    <div class="m"><span class="chip ${accClsL(a.label)}"><span class="dot"></span>${a.searched ? 'Searched for' : a.custom ? 'Added by you' : a.refs && a.refs === a.tagged.size ? 'Reference recordings' : 'Found along the way'}</span>
+    ${refLine(a.label)}<span>${a.speakers ? `${a.speakers} speaker${a.speakers > 1 ? 's' : ''} in ${a.samples.size} sample${a.samples.size > 1 ? 's' : ''}` : 'No speakers yet'}</span>${a.maybe ? `<span title="Speakers the computer leans towards ${esc(a.label)} but is not sure about">${a.maybe} more might be</span>` : ''}${a.tagged.size ? `<span>${a.tagged.size} sample${a.tagged.size > 1 ? 's' : ''} tagged</span>` : ''}${a.seconds ? `<span class="mono">${fmt(a.seconds)}</span>` : ''}${acc[accSlug(a.label)]?.note ? `<span>${esc(acc[accSlug(a.label)].note.slice(0, 80))}</span>` : ''}</div></div>
     <div class="r">${editMode ? `<button class="btn ghost sm icon" type="button" data-ctxbtn="accent" data-id="${esc(accSlug(a.label))}" aria-label="Actions">${I('more')}</button>` : ''}</div></div>`;
 const pageAccents = () => {
   const list = accentList();
@@ -578,7 +580,7 @@ const pageAccent = r => {
   const tabs = `<nav class="subnav">${ATABS.map(([k, t]) => `<a href="#accent/${slug}${k === 'transcripts' ? '' : '/' + k}" ${tab === k ? 'aria-current="page"' : ''}>${t} <span class="ct">${{transcripts: '', speakers: all.length, samples: samples.length, clips: clipsHere.length, sources: refs.length}[k]}</span></a>`).join('')}</nav>`;
   const head = `${crumbs([['Accents', 'accents'], [a.label]])}
   <div class="hdr"><div class="spread">${editMode ? `<input class="title" data-accname="${esc(a.label)}" value="${esc(a.label)}" aria-label="Accent name">` : `<h1 class="title">${esc(a.label)}</h1>`}<div class="row">${editMode ? `<button class="btn" type="button" data-accdel="${esc(slug)}">${I('trash')}Delete accent</button>` : ''}${editBtn()}</div></div>
-  <div class="row"><span class="chip ${accClsL(a.label)}"><span class="dot"></span>${a.searched ? 'Searched for' : a.custom ? 'Added by you' : 'Found along the way'}</span><span class="badge">${all.length} speaker${all.length === 1 ? '' : 's'}</span><span class="badge">${samples.length} sample${samples.length === 1 ? '' : 's'}</span><span class="badge mono">${fmt(a.seconds)}</span></div>
+  <div class="row"><span class="chip ${accClsL(a.label)}"><span class="dot"></span>${a.searched ? 'Searched for' : a.custom ? 'Added by you' : a.refs && a.refs === a.tagged.size ? 'Reference recordings' : 'Found along the way'}</span><span class="badge">${all.length} speaker${all.length === 1 ? '' : 's'}</span><span class="badge">${samples.length} sample${samples.length === 1 ? '' : 's'}</span><span class="badge mono">${fmt(a.seconds)}</span></div>
   ${editMode ? `<textarea class="note-in" data-accnote="${esc(slug)}" placeholder="Notes on this accent: what to listen for">${esc(note)}</textarea>` : note ? `<p class="note">${esc(note)}</p>` : ''}</div>${tabs}`;
   if (tab === 'speakers') return head + `<div class="panel">${all.sort((p, q) => (q.x.accent.score || 0) - (p.x.accent.score || 0)).map(({c, x}) => `<div class="li" data-cid="${esc(c.id)}"><div><div class="t">${esc(spName(c, x.id) || 'Speaker')} <span class="small">in <a href="#sample-${esc(c.id)}">${esc(titleOf(c))}</a>${ref(c)}</span></div>
       <div class="m">${spAccChip(x, c)}${confChip(x)}${statusChip(c.id + ':' + x.id)}<span>${x.words} words, <span class="mono">${fmt(x.seconds)}</span></span>${(x.evidence || []).length ? `<span>${esc(evText(x.evidence[0]))}</span>` : ''}</div></div>
