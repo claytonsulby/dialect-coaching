@@ -898,7 +898,34 @@ const readSel = () => {
   if (R.page === 'accent') { const cid = els[0].closest('[data-cid]')?.dataset.cid; cc = clipById(cid); if (!cc) return null; els = els.filter(el => el.closest('[data-cid]')?.dataset.cid === cid); }
   const hit = els.map(el => +el.dataset.wi).sort((a, b) => a - b);
   const a = hit[0], b = hit[hit.length - 1];
-  return {cid: cc.id, a, b, s: cc.words[a].s, e: cc.words[b].e, sp: cc.words[a].sp, text: wordsText(cc, a, b), rect: r.getBoundingClientRect()};
+  // part of a word: the letters (or IPA symbols) selected map to the sounds they spell
+  const elA = els.find(el => +el.dataset.wi === a), elB = els.find(el => +el.dataset.wi === b);
+  const st = partAt(cc.words[a], elA, r.startContainer, r.startOffset, 'start'), en = partAt(cc.words[b], elB, r.endContainer, r.endOffset, 'end');
+  let text = wordsText(cc, a, b);
+  if (a === b && (st.c != null || en.c != null)) { const raw = (st.ipa || en.ipa) ? cc.words[a].ipa : cc.words[a].w; text = raw.slice(st.c ?? 0, en.c ?? raw.length); }
+  return {cid: cc.id, a, b, s: st.t ?? cc.words[a].s, e: en.t ?? cc.words[b].e, sub: st.t != null || en.t != null, sp: cc.words[a].sp, text, rect: r.getBoundingClientRect()};
+};
+// where in a word a selection edge falls: {c: character offset, t: time}, or {} when it covers the whole word
+const partAt = (w, el, node, off, edge) => {
+  if (!el || !el.contains(node)) return {};
+  const small = el.querySelector('small'), inIpa = small && small.contains(node);
+  if (node.nodeType !== 3 || (!inIpa && node !== el.firstChild)) return {};
+  let raw = inIpa ? w.ipa || '' : w.w, c = off;
+  if (inIpa) { c = Math.max(0, off - 1); }                        // the IPA is shown as [ipa]
+  c = Math.min(Math.max(0, c), raw.length);
+  if ((edge === 'start' && c === 0) || (edge === 'end' && c >= raw.length)) return {};
+  return {c, ipa: inIpa, t: subTime(w, c, raw.length, edge, inIpa)};
+};
+const subTime = (w, c, n, edge, inIpa) => {
+  const ph = w.ph;
+  if (ph && ph.length) {
+    let k;
+    if (inIpa) { let acc = 0; k = ph.findIndex(p => (acc += p[0].length) > c - (edge === 'end' ? 1 : 0)); if (k < 0) k = ph.length - 1; }
+    else if (w.lm) { const lm = w.lm, step = edge === 'start' ? 1 : -1; let i = edge === 'start' ? c : c - 1;
+      while (i >= 0 && i < lm.length && lm[i] == null) i += step; k = lm[i] ?? (edge === 'start' ? ph.length - 1 : 0); }
+    if (k != null) return edge === 'start' ? ph[k][1] : ph[k][2];
+  }
+  return w.s + (w.e - w.s) * c / Math.max(1, n);                  // no sound timings yet: share the word's time evenly
 };
 let selT = 0;
 document.addEventListener('selectionchange', () => { clearTimeout(selT); selT = setTimeout(() => {
@@ -921,17 +948,17 @@ const openSave = (s, rect, fromPlayer) => {
   $('popSpBtn').innerHTML = `<span class="dot"></span>${esc(sps.length > 1 ? 'Several speakers' : sps.length ? spName(c, sps[0]) || 'Speaker' : 'No speaker')}${I('down', 'caret')}`;
   const ws = s.text.split(' ').filter(Boolean);
   $('popName').value = ws.length ? ws.slice(0, 7).join(' ') + (ws.length > 7 ? '…' : '') : 'Clip at ' + fmt(s.s);
-  $('popLen').textContent = (s.e - s.s).toFixed(1) + ' s';
+  $('popLen').textContent = (s.e - s.s).toFixed(s.e - s.s < 1 ? 2 : 1) + ' s';
   const w = p.offsetWidth, h = p.offsetHeight;
   p.style.left = Math.min(Math.max(12, rect.left), innerWidth - w - 12) + 'px';
   let y = fromPlayer ? rect.top - h - 10 : rect.bottom + 10; if (!fromPlayer && y + h > innerHeight - 100) y = Math.max(12, rect.top - h - 10);
   p.style.top = y + 'px';
   if (fromPlayer) $('popName').select();
 };
-$('popPlay').addEventListener('click', () => { if (pending) { queue = []; play(pending.s - 0.04, pending.e + 0.08); } });
+$('popPlay').addEventListener('click', () => { if (pending) { queue = []; pending.sub ? play(pending.s, pending.e) : play(pending.s - 0.04, pending.e + 0.08); } });
 $('popSave').addEventListener('click', () => {
   const c = ctxClip(); if (!pending || !c) return;
-  const x = {id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), clip: c.id, s: +pending.s.toFixed(2), e: +pending.e.toFixed(2), text: (pending.text || '').slice(0, 2000),
+  const x = {id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), clip: c.id, s: +pending.s.toFixed(3), e: +pending.e.toFixed(3), text: (pending.text || '').slice(0, 2000),
     name: $('popName').value.trim().slice(0, 120) || 'Clip at ' + fmt(pending.s), color: colour, note: '', speaker: pending.sp || null, at: Date.now()};
   $('pop').hidden = true; pending = null; document.getSelection().removeAllRanges(); sel = null; updateClipBtn(); drawWave(); showTime();
   putSaved(x); toast(`Saved “${x.name}”`, null, 'clip-' + x.id);
