@@ -61,6 +61,7 @@ class ClipAnalysis:
     speakers: list[dict] = field(default_factory=list)  # see speakers.label_speakers
     speaker_turns: list[list] = field(default_factory=list)  # [[start, end, "S1"], ...] at word precision
     diarizer: str | None = None  # "pyannote" or "ecapa"
+    searched_as: str | None = None  # the accent the sample was searched for; speakers carry their own accent
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False, indent=1)

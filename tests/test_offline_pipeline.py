@@ -116,3 +116,16 @@ def test_words_from_turns():
           [("we", 0.0, 0.3), ("were", 0.3, 0.6), ("here", 0.65, 0.95), ("yes", 1.0, 1.3), ("and", 1.4, 1.6)]]
     words_from_turns(ws, [(0.0, 0.62, "SPEAKER_01"), (0.63, 0.97, "SPEAKER_00"), (0.98, 1.7, "SPEAKER_01")])
     assert [w.speaker for w in ws] == ["S1", "S1", "S2", "S1", "S1"]
+
+
+def test_accent_classifier_separates_synthetic_accents():
+    """Measured baselines from synthetic RP and Philly speech classify a held-out clip."""
+    from dialect_coaching.accents import Classifier, measured_baseline
+    d = tempfile.mkdtemp()
+    rp, ph = make_clip("RP", "en-gb-x-rp", None, d), make_clip("Philly", "en-us", philly, d)
+    bl = [measured_baseline("Received Pronunciation", [(rp, None)], "test"),
+          measured_baseline("Philadelphia", [(ph, None)], "test")]
+    clf = Classifier(bl, [rp, ph])
+    assert clf.classify(rp.words)["accent"]["label"] == "Received Pronunciation"
+    r = clf.classify(ph.words)
+    assert r["accent"]["label"] == "Philadelphia" and r["accent_evidence"]

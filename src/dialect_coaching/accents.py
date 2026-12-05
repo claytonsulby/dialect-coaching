@@ -1,0 +1,265 @@
+"""Self-classify each speaker's accent against baselines.
+
+A sample is *searched as* one accent, but each speaker in it is judged on their
+own: we compare how they realise every vowel group and consonant habit with
+how trusted reference speakers of each accent do, and give the speaker the
+accent that explains their sounds best.
+
+Baselines, most trusted first:
+1. measured, from speakers a person has tagged (the clip library's "right"
+   verdicts, or any [{"sample_id","speaker","accent"}] list);
+2. measured, from Speech Accent Archive speakers chosen by birthplace
+   (read speech, but tagged by the archive);
+3. textbook, from web/seed_data/accent_profiles.json patterns (marked so).
+
+Model: for each speaker sound (lexical set or consonant habit, and the
+reference phone it stands for) a baseline gives P(heard | sound), smoothed
+towards the pooled average of everyone analysed. A speaker's score per
+accent is the average log-likelihood of what they said, turned into shares
+that add to 1 (a soft, deliberately cautious naive Bayes).
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from dialect_coaching.analyze import ClipAnalysis
+
+SEED = Path(__file__).resolve().parents[2] / "web" / "seed_data" / "accent_profiles.json"
+ALPHA = 2.0        # smoothing weight toward the pooled average
+SHARPNESS = 12.0   # scales the per-token log-likelihood before softmax
+
+
+def _norm(h: str) -> str:
+    return h.replace("ː", "") if h != "∅" else h
+
+
+def _keys(slot) -> list[str]:
+    return [f"{slot.kind}:{slot.key}", f"ref:{slot.ref.replace('ː', '')}"]
+
+
+@dataclass
+class Baseline:
+    name: str
+    kind: str                       # "measured" or "textbook"
+    source: str                     # where it came from, for the report
+    speakers: int = 0
+    tokens: int = 0
+    dist: dict[str, dict[str, float]] = field(default_factory=dict)   # key -> heard -> count or prob
+    mass: dict[str, float] = field(default_factory=dict)              # textbook: share the patterns cover
+
+    def to_json(self) -> dict:
+        return self.__dict__
+
+    @classmethod
+    def from_json(cls, d: dict) -> "Baseline":
+        return cls(**d)
+
+
+# ---------------------------------------------------------------- building baselines
+
+def speaker_words(clip: ClipAnalysis, speaker: str | None):
+    return [w for w in clip.words if speaker is None or w.speaker == speaker]
+
+
+def measured_baseline(name: str, members: list[tuple[ClipAnalysis, str | None]], source: str) -> Baseline:
+    dist: dict[str, Counter] = defaultdict(Counter)
+    tokens = 0
+    for clip, sp in members:
+        for w in speaker_words(clip, sp):
+            for s in w.slots:
+                h = _norm(s.actual)
+                for k in _keys(s):
+                    dist[k][h] += 1
+                tokens += 1
+    return Baseline(name, "measured", source, len(members), tokens, {k: dict(v) for k, v in dist.items()})
+
+
+def textbook_baselines(path: Path = SEED) -> list[Baseline]:
+    out = []
+    for p in json.loads(path.read_text()):
+        dist, mass = {}, {}
+        for pat in p.get("patterns", []):
+            k = "ref:" + pat["expected_phone"].replace("ː", "")
+            act = pat["actual_phone"].replace("ː", "").replace("Ø", "∅")
+            f = float(pat.get("frequency", 0.7))
+            dist.setdefault(k, {})[act] = dist.get(k, {}).get(act, 0) + f
+            mass[k] = min(1.0, mass.get(k, 0) + f)
+        out.append(Baseline(p["name"], "textbook", "seed accent profile (textbook values, not measured)",
+                            0, 0, dist, mass))
+    return out
+
+
+def baselines_from_tags(tags: list[dict], analyses: dict[str, ClipAnalysis], source: str) -> list[Baseline]:
+    """tags: [{"sample_id", "speaker", "accent"}] for speakers a person confirmed."""
+    by: dict[str, list] = defaultdict(list)
+    for t in tags:
+        a = analyses.get(t["sample_id"])
+        if a:
+            by[t["accent"]].append((a, t.get("speaker")))
+    return [measured_baseline(name, m, source) for name, m in by.items()]
+
+
+def baseline_from_speech_accent_archive(name: str, birthplace: str, work: Path, limit: int = 8,
+                                        whisper: str = "small", log=print) -> Baseline:
+    """Analyse Speech Accent Archive English speakers whose birthplace matches
+    (e.g. 'philadelphia', 'england'). Each recording is one tagged speaker."""
+    from dialect_coaching.analyze import analyze_clip
+    from dialect_coaching.clips import fetch_window
+    from web.services import speech_accent_archive as saa
+
+    langs = [u for u, n in saa._get_language_list() if n.strip().lower() == "english"]
+    members = []
+    for detail in saa._get_speakers_for_language(langs[0]) if langs else []:
+        if len(members) >= limit:
+            break
+        try:
+            d = saa._get_speaker_detail(detail)
+        except Exception:
+            continue
+        if not re.search(birthplace, d.get("birthplace", ""), re.I) or not d.get("audio_url"):
+            continue
+        sid = f"saa{d['speaker_id']}"
+        aj = work / "baselines" / "saa" / f"{sid}.json"
+        if aj.exists():
+            a = ClipAnalysis.load(aj)
+        else:
+            wav = fetch_window(d["audio_url"], work / "baselines" / "saa" / f"{sid}.wav", 0, 60)
+            a = analyze_clip(wav, sid, name, whisper_size=whisper,
+                             source={"title": f"Speech Accent Archive {sid}", "url": f"https://accent.gmu.edu/{detail}",
+                                     "license": "Speech Accent Archive, for research use", "why": d.get("birthplace", "")})
+            aj.parent.mkdir(parents=True, exist_ok=True)
+            aj.write_text(a.to_json())
+        log(f"[baseline {name}] {sid} {d.get('birthplace')}: {len(a.words)} words")
+        members.append((a, None))
+    return measured_baseline(name, members, f"Speech Accent Archive, {len(members)} speakers born in {birthplace}")
+
+
+def save_baselines(bs: list[Baseline], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps([b.to_json() for b in bs], ensure_ascii=False, indent=1))
+
+
+def load_baselines(path: Path) -> list[Baseline]:
+    return [Baseline.from_json(d) for d in json.loads(path.read_text())] if path.exists() else []
+
+
+def merge(measured: list[Baseline], textbook: list[Baseline]) -> list[Baseline]:
+    """Use measured baselines only, once there are at least two: textbook
+    profiles are too coarse to compete fairly with measured ones (in a test,
+    17 textbook profiles labelled nearly everyone Boston or General American).
+    Textbook profiles are the fallback when fewer than two are measured."""
+    if len(measured) >= 2:
+        return measured
+    names = {b.name for b in measured}
+    return measured + [b for b in textbook if b.name not in names]
+
+
+# ---------------------------------------------------------------- classifying
+
+class Classifier:
+    def __init__(self, baselines: list[Baseline], pool: list[ClipAnalysis]):
+        self.baselines = baselines
+        bg: dict[str, Counter] = defaultdict(Counter)
+        for c in pool:
+            for w in c.words:
+                for s in w.slots:
+                    for k in _keys(s):
+                        bg[k][_norm(s.actual)] += 1
+        self.bg = {k: (v, sum(v.values())) for k, v in bg.items()}
+
+    def _p_bg(self, k: str, h: str) -> float:
+        c, n = self.bg.get(k, (Counter(), 0))
+        return (c[h] + 0.5) / (n + 0.5 * (len(c) + 1))
+
+    def _p(self, b: Baseline, k: str, h: str) -> float:
+        pb = self._p_bg(k, h)
+        d = b.dist.get(k)
+        if not d:
+            return pb
+        if b.kind == "textbook":  # pattern probabilities, the rest of the mass follows the average
+            covered = b.mass.get(k, 0.0)
+            return d.get(h, 0.0) + (1 - covered) * pb if h in d else max((1 - covered) * pb, 1e-4)
+        n = sum(d.values())
+        return (d.get(h, 0) + ALPHA * pb) / (n + ALPHA)
+
+    def classify(self, words, min_tokens: int = 15) -> dict:
+        obs = [(k, _norm(s.actual), s) for w in words for s in w.slots for k in [f"{s.kind}:{s.key}", f"ref:{s.ref.replace('ː', '')}"]]
+        n_tok = sum(len(w.slots) for w in words)
+        if n_tok < min_tokens or not self.baselines:
+            return {"accent": None, "accent_scores": [], "accent_evidence": [], "tokens": n_tok}
+        ll = {b.name: 0.0 for b in self.baselines}
+        per_key: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+        for k, h, s in obs:
+            for b in self.baselines:
+                # each sound counts once per baseline: measured ones read lexical-set keys,
+                # textbook ones read reference-phone keys
+                if (b.kind == "textbook") != k.startswith("ref:"):
+                    continue
+                v = math.log(self._p(b, k, h)) - math.log(self._p_bg(k, h))
+                ll[b.name] += v
+                per_key[f"{s.kind}:{s.key}"][b.name] += v
+        z = {n: SHARPNESS * v / max(n_tok, 1) for n, v in ll.items()}
+        m = max(z.values())
+        tot = sum(math.exp(v - m) for v in z.values())
+        scores = sorted(({"label": n, "name": n, "score": round(math.exp(v - m) / tot, 3)} for n, v in z.items()),
+                        key=lambda d: -d["score"])
+        top, second = scores[0], scores[1] if len(scores) > 1 else None
+        b_top = next(b for b in self.baselines if b.name == top["label"])
+        k = len(self.baselines)
+        conf = ("solid" if n_tok >= 80 and top["score"] >= max(0.75, 2 / k) and b_top.kind == "measured" else
+                "fair" if n_tok >= 30 and top["score"] >= min(0.6, 1.5 / k) else "thin")
+        heard: dict[str, Counter] = defaultdict(Counter)
+        for w in words:
+            for s in w.slots:
+                heard[f"{s.kind}:{s.key}"][_norm(s.actual)] += 1
+        ev = []
+        if second:
+            for k, d in per_key.items():
+                gap = d[top["label"]] - d[second["label"]]
+                if gap > 0:
+                    h, n = heard[k].most_common(1)[0]
+                    ev.append({"key": k.split(":", 1)[1], "heard": h, "n": sum(heard[k].values()),
+                               "favours": top["label"], "weight": round(gap, 2)})
+            ev = sorted(ev, key=lambda e: -e["weight"])[:5]
+        accent = {"label": top["label"], "name": top["label"], "score": top["score"], "confidence": conf,
+                  "tokens": n_tok, "runner_up": second, "method": "baseline likelihood (lexical sets + consonant habits)",
+                  "baseline": b_top.source}
+        return {"accent": accent, "accent_scores": scores[:6], "accent_evidence": ev, "tokens": n_tok}
+
+
+def classify_sample(clip: ClipAnalysis, clf: Classifier, min_seconds: float = 30, min_words: int = 100) -> ClipAnalysis:
+    """Write accent fields into each of clip.speakers (null accent when too short)."""
+    if not getattr(clip, "searched_as", None):
+        clip.searched_as = clip.label
+    sps = clip.speakers or [{"id": None, "seconds": clip.duration, "words": len(clip.words)}]
+    for sp in sps:
+        words = speaker_words(clip, sp["id"])
+        r = clf.classify(words)
+        enough = sp.get("seconds", 0) >= min_seconds or sp.get("words", 0) >= min_words
+        sp["accent"] = r["accent"] if enough else None
+        sp["accent_scores"] = sp["accents"] = r["accent_scores"]
+        sp["accent_evidence"] = r["accent_evidence"]
+    if not clip.speakers:
+        clip.speakers = sps
+    return clip
+
+
+def accents_index(samples: list[ClipAnalysis], baselines: list[Baseline]) -> dict:
+    idx: dict[str, list] = defaultdict(list)
+    for c in samples:
+        for sp in c.speakers or []:
+            a = sp.get("accent")
+            if a:
+                idx[a["label"]].append({"sample_id": c.clip_id, "speaker": sp["id"], "score": a["score"],
+                                        "confidence": a["confidence"], "seconds": sp.get("seconds"),
+                                        "searched_as": getattr(c, "searched_as", c.label)})
+    for v in idx.values():
+        v.sort(key=lambda d: -d["score"])
+    return {"baselines": [{"label": b.name, "kind": b.kind, "source": b.source, "speakers": b.speakers,
+                           "tokens": b.tokens} for b in baselines],
+            "accents": dict(sorted(idx.items(), key=lambda kv: -len(kv[1])))}

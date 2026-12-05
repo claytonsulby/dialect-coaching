@@ -38,7 +38,8 @@ def clip_id_for(url: str) -> str:
     return hashlib.sha1(url.encode()).hexdigest()[:10]
 
 
-def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: print(*a, flush=True)) -> tuple[list[ClipAnalysis], dict]:
+def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: print(*a, flush=True),
+                samples: list | None = None) -> tuple[list[ClipAnalysis], dict]:
     """cfg keys: label, place, extra_terms, sources, profile, clips (manual list of
     {audio_url|path, title, url, license, start, duration}), max_candidates, keep."""
     work.mkdir(parents=True, exist_ok=True)
@@ -107,6 +108,9 @@ def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: p
                 aj.write_text(a.to_json())
             except ImportError as e:
                 log(f"[{side}] speaker separation unavailable ({e}); judging whole clip")
+        if samples is not None:
+            a.searched_as = a.searched_as or cfg["label"]
+            samples.append((a, aj))
         from dialect_coaching.speakers import split_by_speaker
         parts = split_by_speaker(a, cfg.get("min_speaker_words", 30)) if a.speakers else [a]
         if a.speakers:
@@ -151,8 +155,10 @@ def run(config: dict, work: str | Path, whisper: str = "small", log=lambda *a: p
     work = Path(work)
     if cached:
         config = {**config, "a": {**config["a"], "_cached": True}, "b": {**config["b"], "_cached": True}}
-    a, sa = gather_side("a", config["a"], work, whisper, log)
-    b, sb = gather_side("b", config["b"], work, whisper, log)
+    samples: list = []
+    a, sa = gather_side("a", config["a"], work, whisper, log, samples)
+    b, sb = gather_side("b", config["b"], work, whisper, log, samples)
+    classify_all(samples, work, log)
     if not a or not b:
         raise RuntimeError("Not enough usable clips on one side; see the log above.")
     comp = compare(a, b, config["a"]["label"], config["b"]["label"])
@@ -162,3 +168,23 @@ def run(config: dict, work: str | Path, whisper: str = "small", log=lambda *a: p
                              match_scores={**sa, **sb})
     (work / "report_data.json").write_text(json.dumps({**data, "audio": f"<{len(data['audio'])} clips>"}, ensure_ascii=False, indent=1))
     return render(data, work / "report.html")
+
+
+def classify_all(samples: list, work: Path, log=print) -> dict:
+    """Give every speaker in every sample their own accent label (see accents.py)
+    and write work/accents.json for the library's Accents page."""
+    from dialect_coaching.accents import Classifier, accents_index, classify_sample, load_baselines, merge, textbook_baselines
+    measured = load_baselines(work / "baselines.json")
+    bls = merge(measured, textbook_baselines())
+    clf = Classifier(bls, [a for a, _ in samples])
+    for a, aj in samples:
+        classify_sample(a, clf)
+        aj.write_text(a.to_json())
+        for sp in a.speakers:
+            acc = sp.get("accent")
+            log(f"[accent] {a.clip_id}:{sp['id']} searched as {a.searched_as} -> "
+                f"{acc['label'] + ' ' + str(acc['score']) + ' ' + acc['confidence'] if acc else 'too short'}")
+    idx = accents_index([a for a, _ in samples], bls)
+    (work / "accents.json").write_text(json.dumps(idx, ensure_ascii=False, indent=1))
+    log(f"[accent] baselines: {len(measured)} measured, {len(bls) - len(measured)} textbook")
+    return idx
