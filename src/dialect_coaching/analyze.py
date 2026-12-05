@@ -62,6 +62,8 @@ class ClipAnalysis:
     speaker_turns: list[list] = field(default_factory=list)  # [[start, end, "S1"], ...] at word precision
     diarizer: str | None = None  # "pyannote" or "ecapa"
     searched_as: str | None = None  # the accent the sample was searched for; speakers carry their own accent
+    language: str | None = None     # spoken language Whisper detected for the clip ("en", "es", ...)
+    language_prob: float | None = None
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False, indent=1)
@@ -120,9 +122,19 @@ def _get_w2v():
     return _w2v
 
 
-def transcribe_words(path: Path, whisper_size: str = "small") -> tuple[list[dict], float]:
+def detect_language(audio: np.ndarray, whisper_size: str = "small") -> tuple[str, float]:
+    """Whisper's built-in language ID on (up to) the first 30 s of speech."""
     model = _get_whisper(whisper_size)
-    segs, info = model.transcribe(str(path), word_timestamps=True, language="en", vad_filter=True)
+    _, info = model.transcribe(audio[: 30 * SR], language=None, vad_filter=True)  # lazy: no decoding happens
+    return info.language, float(info.language_probability)
+
+
+def transcribe_words(path: Path, whisper_size: str = "small", language: str | None = None) -> tuple[list[dict], float]:
+    """language None = detect it. Never force English onto other languages:
+    Whisper then produces an English-looking pseudo-translation."""
+    model = _get_whisper(whisper_size)
+    segs, info = model.transcribe(str(path), word_timestamps=True, language=language, vad_filter=True)
+    transcribe_words.last_language = (info.language, float(info.language_probability))
     words = []
     for s in segs:
         for w in s.words or []:
@@ -157,7 +169,9 @@ def phone_frames(audio: np.ndarray, offset: float = 0.0, chunk_s: float = 20.0) 
 
 # ---------------------------------------------------------------- per-word slots
 
-def _clean(w: str) -> str:
+def _clean(w: str, lang: str = "en") -> str:
+    if lang != "en":  # keep accented letters (á, ñ, ç) in other languages
+        return re.sub(r"[^\w']", "", w.lower()).strip("'_")
     return re.sub(r"[^a-z']", "", w.lower()).strip("'")
 
 
@@ -226,8 +240,18 @@ def word_slots(ref_us: str, ref_gb: str, actual_units: list[str], word: str) -> 
 def analyze_clip(path: str | Path, clip_id: str, label: str, whisper_size: str = "small",
                  source: dict | None = None, min_prob: float = 0.5) -> ClipAnalysis:
     path = Path(path)
-    words, duration = transcribe_words(path, whisper_size)
     audio = load_audio(path)
+    lang, lang_p = detect_language(audio, whisper_size)
+    english = lang == "en" or lang_p < 0.5
+    words, duration = transcribe_words(path, whisper_size, "en" if english else lang)
+    if not english:
+        # transcribe in its own language, but no accent analysis: our references are English
+        out = [Word(word=_clean(w["word"], lang), start=round(w["start"], 3), end=round(w["end"], 3),
+                    prob=round(w["prob"], 3), ref_us="", ref_gb="", actual="", slots=[])
+               for w in words if _clean(w["word"], lang)]
+        return punctuate(ClipAnalysis(clip_id=clip_id, audio_path=str(path), label=label, duration=duration,
+                                      text=" ".join(w["word"] for w in words), words=out, source=source or {},
+                                      language=lang, language_prob=round(lang_p, 3)))
 
     # phone frames per whisper segment (keeps chunks aligned to speech)
     frames: list[tuple[float, str]] = []
@@ -256,7 +280,8 @@ def analyze_clip(path: str | Path, clip_id: str, label: str, whisper_size: str =
                         ref_us=rus, ref_gb=rgb, actual="".join(units), slots=slots))
 
     return punctuate(ClipAnalysis(clip_id=clip_id, audio_path=str(path), label=label, duration=duration,
-                                  text=" ".join(w["word"] for w in words), words=out, source=source or {}))
+                                  text=" ".join(w["word"] for w in words), words=out, source=source or {},
+                                  language="en", language_prob=round(lang_p, 3)))
 
 
 def punctuate(clip: ClipAnalysis) -> ClipAnalysis:
@@ -266,10 +291,11 @@ def punctuate(clip: ClipAnalysis) -> ClipAnalysis:
     analyse were stripped of both. Walk the two together, so cached analyses
     can be backfilled too. A sentence ends at . ? ! (or … ), and also at a
     change of speaker or a pause over 1.5 s."""
-    toks = [t for t in clip.text.split() if _clean(t)]
+    lang = clip.language or "en"
+    toks = [t for t in clip.text.split() if _clean(t, lang)]
     ti = 0
     for w in clip.words:
-        while ti < len(toks) and _clean(toks[ti]) != w.word:
+        while ti < len(toks) and _clean(toks[ti], lang) != w.word:
             ti += 1
         if ti < len(toks):
             w.display = toks[ti]
