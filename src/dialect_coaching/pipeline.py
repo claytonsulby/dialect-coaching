@@ -95,10 +95,13 @@ def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: p
             continue
         # one clip often holds several voices (interviewer, host, caller, ads):
         # label speakers, then judge and compare each speaker on their own
-        if cfg.get("diarize", True) and not a.speakers:
+        from dialect_coaching.speakers import hf_token
+        stale = (not a.speakers or a.diarizer is None
+                 or (a.diarizer == "ecapa" and hf_token() and cfg.get("diarizer", "auto") != "ecapa"))
+        if cfg.get("diarize", True) and stale:
             try:
                 from dialect_coaching.speakers import label_speakers
-                a = label_speakers(a, profile=profile)
+                a = label_speakers(a, profile=profile, backend=cfg.get("diarizer", "auto"))
                 from dialect_coaching.analyze import punctuate
                 a = punctuate(a)  # sentences also break at a change of speaker
                 aj.write_text(a.to_json())

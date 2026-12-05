@@ -59,6 +59,8 @@ class ClipAnalysis:
     words: list[Word] = field(default_factory=list)
     source: dict = field(default_factory=dict)
     speakers: list[dict] = field(default_factory=list)  # see speakers.label_speakers
+    speaker_turns: list[list] = field(default_factory=list)  # [[start, end, "S1"], ...] at word precision
+    diarizer: str | None = None  # "pyannote" or "ecapa"
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False, indent=1)

@@ -106,3 +106,13 @@ def test_speaker_split_and_cluster():
     assert [p.clip_id for p in parts] == ["RP:S1", "RP:S2"]
     assert all(w.speaker == "S2" for w in parts[1].words)
     assert "Speaker 2 of 2" in parts[1].source["speaker_note"]
+
+
+def test_words_from_turns():
+    """A one-word interjection inside another speaker's stretch gets its own label."""
+    from dialect_coaching.analyze import Word
+    from dialect_coaching.speakers import words_from_turns
+    ws = [Word(t, s, e, 1.0, "", "", "") for t, s, e in
+          [("we", 0.0, 0.3), ("were", 0.3, 0.6), ("here", 0.65, 0.95), ("yes", 1.0, 1.3), ("and", 1.4, 1.6)]]
+    words_from_turns(ws, [(0.0, 0.62, "SPEAKER_01"), (0.63, 0.97, "SPEAKER_00"), (0.98, 1.7, "SPEAKER_01")])
+    assert [w.speaker for w in ws] == ["S1", "S1", "S2", "S1", "S1"]
