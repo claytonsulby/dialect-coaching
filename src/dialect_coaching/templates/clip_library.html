@@ -917,13 +917,16 @@ const partAt = (w, el, node, off, edge) => {
   return {c, ipa: inIpa, t: subTime(w, c, raw.length, edge, inIpa)};
 };
 const subTime = (w, c, n, edge, inIpa) => {
-  const ph = w.ph;
-  if (ph && ph.length) {
-    let k;
-    if (inIpa) { let acc = 0; k = ph.findIndex(p => (acc += p[0].length) > c - (edge === 'end' ? 1 : 0)); if (k < 0) k = ph.length - 1; }
-    else if (w.lm) { const lm = w.lm, step = edge === 'start' ? 1 : -1; let i = edge === 'start' ? c : c - 1;
-      while (i >= 0 && i < lm.length && lm[i] == null) i += step; k = lm[i] ?? (edge === 'start' ? ph.length - 1 : 0); }
-    if (k != null) return edge === 'start' ? ph[k][1] : ph[k][2];
+  // letters: each letter's own time from the aligner (w.lt, one per letter or apostrophe of the word)
+  if (!inIpa && w.lt && w.lt.length) {
+    const k = [...w.w.slice(0, c)].filter(ch => /[\p{L}']/u.test(ch)).length;
+    const j = edge === 'start' ? Math.min(k, w.lt.length - 1) : Math.max(0, Math.min(k, w.lt.length) - 1);
+    return edge === 'start' ? w.lt[j][0] : w.lt[j][1];
+  }
+  // IPA: the sounds heard, each with its own time (w.ph)
+  if (inIpa && w.ph && w.ph.length) {
+    let acc = 0; let k = w.ph.findIndex(p => (acc += p[0].length) > c - (edge === 'end' ? 1 : 0)); if (k < 0) k = w.ph.length - 1;
+    return edge === 'start' ? w.ph[k][1] : w.ph[k][2];
   }
   return w.s + (w.e - w.s) * c / Math.max(1, n);                  // no sound timings yet: share the word's time evenly
 };

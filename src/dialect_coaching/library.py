@@ -90,8 +90,8 @@ def transcript(text: str, words: list[dict]) -> tuple[list[dict], list[dict], li
                     "sp": w.get("speaker"), "_sn": w.get("sentence"),
                     **({"v": [[x["key"], x["actual"]] for x in w["slots"]]} if w["slots"] else {}),
                     # sub-word timing: each sound heard with its times, and which sound each letter spells
-                    **({"ph": [[x["p"], round(x["s"], 3), round(x["e"], 3)] for x in w["phones"]]} if w.get("phones") else {}),
-                    **({"lm": w["letters"]} if w.get("letters") else {})})
+                    **({"ph": [[x[0], round(x[1], 3), round(x[2], 3)] for x in w["phones"]]} if w.get("phones") else {}),
+                    **({"lt": [[round(a, 3), round(b, 3)] for a, b in w["letters"]]} if w.get("letters") else {})})
     has_given = any(x["_sn"] is not None for x in out)
     punct = sum(x["w"].endswith(SENT_END) for x in out)
     sparse = punct < len(out) / 30

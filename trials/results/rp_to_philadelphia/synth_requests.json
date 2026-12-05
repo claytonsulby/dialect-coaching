@@ -18,6 +18,12 @@
 "kind": "word"
 },
 {
+"key": "ca056a7cde95",
+"accent": "Posh British (RP)",
+"text": "air",
+"kind": "word"
+},
+{
 "key": "d52e9dd867bd",
 "accent": "Posh British (RP)",
 "text": "all",
@@ -384,9 +390,21 @@
 "kind": "word"
 },
 {
+"key": "5c6c2cf6a429",
+"accent": "Posh British (RP)",
+"text": "hertz",
+"kind": "word"
+},
+{
 "key": "ecccbe85ad02",
 "accent": "Posh British (RP)",
 "text": "home",
+"kind": "word"
+},
+{
+"key": "99a4a0f34fe7",
+"accent": "Posh British (RP)",
+"text": "horrible",
 "kind": "word"
 },
 {
@@ -792,6 +810,12 @@
 "kind": "word"
 },
 {
+"key": "4e42eb21db76",
+"accent": "Posh British (RP)",
+"text": "talked",
+"kind": "word"
+},
+{
 "key": "b5f8f0d8b991",
 "accent": "Posh British (RP)",
 "text": "that",
@@ -1017,6 +1041,12 @@
 "key": "fd393afd1d1c",
 "accent": "Philadelphian",
 "text": "after",
+"kind": "word"
+},
+{
+"key": "9dc5e8c8dc07",
+"accent": "Philadelphian",
+"text": "air",
 "kind": "word"
 },
 {
@@ -1386,9 +1416,21 @@
 "kind": "word"
 },
 {
+"key": "c74afcab70b1",
+"accent": "Philadelphian",
+"text": "hertz",
+"kind": "word"
+},
+{
 "key": "0e3cfb5b4d46",
 "accent": "Philadelphian",
 "text": "home",
+"kind": "word"
+},
+{
+"key": "e586b1ac691b",
+"accent": "Philadelphian",
+"text": "horrible",
 "kind": "word"
 },
 {
@@ -1794,6 +1836,12 @@
 "kind": "word"
 },
 {
+"key": "18ce381de658",
+"accent": "Philadelphian",
+"text": "talked",
+"kind": "word"
+},
+{
 "key": "75b87d97ab39",
 "accent": "Philadelphian",
 "text": "that",
@@ -2019,6 +2067,12 @@
 "key": "b4b1b1587f36",
 "accent": "Scottish English",
 "text": "after",
+"kind": "word"
+},
+{
+"key": "74cf28c35c22",
+"accent": "Scottish English",
+"text": "air",
 "kind": "word"
 },
 {
@@ -2388,9 +2442,21 @@
 "kind": "word"
 },
 {
+"key": "52129b8520f1",
+"accent": "Scottish English",
+"text": "hertz",
+"kind": "word"
+},
+{
 "key": "d86b6668ea19",
 "accent": "Scottish English",
 "text": "home",
+"kind": "word"
+},
+{
+"key": "ef70445d13f4",
+"accent": "Scottish English",
+"text": "horrible",
 "kind": "word"
 },
 {
@@ -2796,6 +2862,12 @@
 "kind": "word"
 },
 {
+"key": "65326efc63ec",
+"accent": "Scottish English",
+"text": "talked",
+"kind": "word"
+},
+{
 "key": "cb693275b305",
 "accent": "Scottish English",
 "text": "that",
@@ -3021,6 +3093,12 @@
 "key": "d6524e117913",
 "accent": "Pacific Northwest",
 "text": "after",
+"kind": "word"
+},
+{
+"key": "7858d5a318b4",
+"accent": "Pacific Northwest",
+"text": "air",
 "kind": "word"
 },
 {
@@ -3390,9 +3468,21 @@
 "kind": "word"
 },
 {
+"key": "1f3c9779a067",
+"accent": "Pacific Northwest",
+"text": "hertz",
+"kind": "word"
+},
+{
 "key": "70ef98bb3e40",
 "accent": "Pacific Northwest",
 "text": "home",
+"kind": "word"
+},
+{
+"key": "b71fb1b42054",
+"accent": "Pacific Northwest",
+"text": "horrible",
 "kind": "word"
 },
 {
@@ -3798,6 +3888,12 @@
 "kind": "word"
 },
 {
+"key": "c40212df3b70",
+"accent": "Pacific Northwest",
+"text": "talked",
+"kind": "word"
+},
+{
 "key": "dd445b8cdbc4",
 "accent": "Pacific Northwest",
 "text": "that",
@@ -4023,6 +4119,12 @@
 "key": "9fef782b4354",
 "accent": "General American",
 "text": "after",
+"kind": "word"
+},
+{
+"key": "8f8c4f433a8f",
+"accent": "General American",
+"text": "air",
 "kind": "word"
 },
 {
@@ -4392,9 +4494,21 @@
 "kind": "word"
 },
 {
+"key": "434640d10150",
+"accent": "General American",
+"text": "hertz",
+"kind": "word"
+},
+{
 "key": "856ad3fccc3a",
 "accent": "General American",
 "text": "home",
+"kind": "word"
+},
+{
+"key": "4a507ad79949",
+"accent": "General American",
+"text": "horrible",
 "kind": "word"
 },
 {
@@ -4800,6 +4914,12 @@
 "kind": "word"
 },
 {
+"key": "070920e8b048",
+"accent": "General American",
+"text": "talked",
+"kind": "word"
+},
+{
 "key": "f7390eca3f43",
 "accent": "General American",
 "text": "that",
@@ -5025,6 +5145,12 @@
 "key": "51108c1ca2f9",
 "accent": "Scouse (Liverpool)",
 "text": "after",
+"kind": "word"
+},
+{
+"key": "d1c487bf9760",
+"accent": "Scouse (Liverpool)",
+"text": "air",
 "kind": "word"
 },
 {
@@ -5394,9 +5520,21 @@
 "kind": "word"
 },
 {
+"key": "0b8f9ce06f2a",
+"accent": "Scouse (Liverpool)",
+"text": "hertz",
+"kind": "word"
+},
+{
 "key": "f7dfe88d2ea6",
 "accent": "Scouse (Liverpool)",
 "text": "home",
+"kind": "word"
+},
+{
+"key": "9f4751cd4c43",
+"accent": "Scouse (Liverpool)",
+"text": "horrible",
 "kind": "word"
 },
 {
@@ -5799,6 +5937,12 @@
 "key": "b0a4d224e7e7",
 "accent": "Scouse (Liverpool)",
 "text": "talk",
+"kind": "word"
+},
+{
+"key": "b356d4b6f1ce",
+"accent": "Scouse (Liverpool)",
+"text": "talked",
 "kind": "word"
 },
 {
