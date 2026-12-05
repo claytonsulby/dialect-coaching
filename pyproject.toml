@@ -24,6 +24,9 @@ dependencies = [
     "mcp>=1.2.0",
 ]
 
+[project.optional-dependencies]
+voice = ["kokoro>=0.9.4"]
+
 [project.scripts]
 dialect-coaching = "dialect_coaching.cli:app"
 dialect-coaching-mcp = "dialect_coaching.mcp_server:main"

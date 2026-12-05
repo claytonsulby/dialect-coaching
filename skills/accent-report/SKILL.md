@@ -33,8 +33,10 @@ summary: {sets_compared, sets_changed, features_compared, features_changed, minu
 clips: [{side: "a"|"b", label, title, url, license, why, duration, words, match (0..1|null)}]
 rows: [{kind: "vowel"|"feature", key, label, keywords, reference, differs, confidence: "high"|"medium"|"low",
         a|b: {dominant, share (0..1), n, variants: [[ipa, count]],
-              examples: [{word, heard, word_ipa, audio (index into audio|null), clip_id, start, end}]},
-        synth: {word, a_ipa, b_ipa, a_audio, b_audio} | null}]
+              examples: [{word, heard, word_ipa, audio (padded word), clip_id, start, end,
+                          sentence, sentence_audio, voice_audio (computer voice of the heard word)}]},
+        synth: {word, a_ipa, b_ipa, a_audio, b_audio, a_phrase, b_phrase} | null}]   // all *_audio are indexes into audio, or null
+voice_engine: "kokoro" | "azure" | "espeak"
 audio: ["data:audio/mpeg;base64,...", ...]   // shared by index
 notes: ["method and caveat paragraphs"]
 ```
@@ -42,6 +44,17 @@ notes: ["method and caveat paragraphs"]
 Vowel rows use Wells lexical set names (FLEECE ... CURE) as `key` and `label`.
 Feature keys: R_AFTER_VOWEL, T_BETWEEN_VOWELS, FINAL_T, ING, L_AFTER_VOWEL, TH.
 `∅` means the sound was dropped.
+
+## Voices and wording
+
+- Computer voice: Kokoro (free, local, `pip install -e ".[voice]"`), British
+  voice for British accents and American otherwise; espeak-ng fallback; Azure
+  only if AZURE_SPEECH_KEY/REGION are set (ask before creating an account).
+- Low-confidence rows get no card, chart arrow or computer voice; they are
+  listed under "Listen for".
+- Labels are plain language for a coach: "Times heard", "How sure"
+  (Solid / Fair / Thin: listen before trusting), "changes to" / "same in both",
+  "Words in this group: ...". Keep that wording.
 
 ## Limits to respect
 
