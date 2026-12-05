@@ -45,6 +45,22 @@ accent-report skill. `speak_ipa(ipa)` says any IPA string with espeak-ng
 (free, robotic). For natural voices, Azure or Google TTS accept IPA via SSML
 `<phoneme alphabet="ipa">`, but they cost money: ask first.
 
+## Known limits (from the RP to Philadelphian trial, Dec 2026)
+
+- Trust: rhoticity, BATH (ɑː vs æ), LOT (ɒ vs ɑ), T-flapping counts.
+- Do not trust vowel quality in GOAT, MOUTH and raised THOUGHT: the wav2vec2
+  phoneme model folds them into American-style symbols (both sides came out
+  oʊ and aʊ), so fronted Philly [ɛʊ] and [ɛɔ] are invisible. Say so in the
+  report; a formant check is the planned fix.
+- Search noise is real: generic "<city> oral history" hits often are not
+  local speakers, and podcast feeds can insert ads in another accent. Use
+  show-specific terms (local radio, neighbourhood podcasts), the config's
+  `exclude` list, and the match score as a ranking, not a percentage.
+- About 2.5 minutes per 90 s clip on an Intel Mac. Whisper and PyTorch
+  deadlock there unless wav2vec2 runs single-threaded (already in the code).
+- Keep reports with BBC or commercial podcast excerpts out of the public
+  repo; publish them as private artifacts instead.
+
 ## Full run in one call
 
 `run_trial("trials/rp_to_philadelphia.json")` does all of it from a config
