@@ -8,100 +8,62 @@
    "tokens": 865
   },
   {
-   "label": "Philadelphia / Delaware County (Delco)",
-   "kind": "measured",
-   "source": "Speech Accent Archive, 4 speakers born in philadelphia|delaware county|chester, pennsylvania|upper darby|media, pennsylvania",
-   "speakers": 4,
-   "tokens": 352
-  },
-  {
    "label": "General American",
    "kind": "measured",
-   "source": "Speech Accent Archive, 10 speakers born in ohio|indiana|illinois|iowa|nebraska|kansas|minnesota|wisconsin|michigan",
-   "speakers": 10,
-   "tokens": 872
+   "source": "reference recordings from accent sites",
+   "speakers": 6,
+   "tokens": 523
+  },
+  {
+   "label": "Received Pronunciation (RP)",
+   "kind": "measured",
+   "source": "reference recordings from accent sites",
+   "speakers": 6,
+   "tokens": 534
+  },
+  {
+   "label": "Southern US",
+   "kind": "measured",
+   "source": "reference recordings from accent sites",
+   "speakers": 6,
+   "tokens": 522
+  },
+  {
+   "label": "New York City",
+   "kind": "measured",
+   "source": "reference recordings from accent sites",
+   "speakers": 6,
+   "tokens": 524
+  },
+  {
+   "label": "Boston",
+   "kind": "measured",
+   "source": "reference recordings from accent sites",
+   "speakers": 6,
+   "tokens": 524
+  },
+  {
+   "label": "Philadelphia / Delaware County (Delco)",
+   "kind": "measured",
+   "source": "reference recordings from accent sites",
+   "speakers": 4,
+   "tokens": 352
   }
  ],
  "accents": {
-  "Philadelphia / Delaware County (Delco)": [
-   {
-    "sample_id": "ccd1866fec",
-    "speaker": "S1",
-    "score": 0.827,
-    "confidence": "solid",
-    "seconds": 55.0,
-    "searched_as": "Posh British (RP)"
-   },
-   {
-    "sample_id": "1e47bad4a2",
-    "speaker": "S1",
-    "score": 0.797,
-    "confidence": "solid",
-    "seconds": 61.3,
-    "searched_as": "Philadelphian"
-   },
-   {
-    "sample_id": "51dfcb6d18",
-    "speaker": "S1",
-    "score": 0.784,
-    "confidence": "solid",
-    "seconds": 65.1,
-    "searched_as": "Philadelphian"
-   },
-   {
-    "sample_id": "3d9ee53af0",
-    "speaker": "S1",
-    "score": 0.769,
-    "confidence": "solid",
-    "seconds": 67.7,
-    "searched_as": "Philadelphian"
-   },
-   {
-    "sample_id": "61b58d7189",
-    "speaker": "S1",
-    "score": 0.701,
-    "confidence": "fair",
-    "seconds": 61.6,
-    "searched_as": "Philadelphian"
-   },
-   {
-    "sample_id": "bf4b98ac6f",
-    "speaker": "S1",
-    "score": 0.665,
-    "confidence": "fair",
-    "seconds": 64.0,
-    "searched_as": "Posh British (RP)"
-   },
-   {
-    "sample_id": "176049922b",
-    "speaker": "S1",
-    "score": 0.648,
-    "confidence": "fair",
-    "seconds": 50.1,
-    "searched_as": "Posh British (RP)"
-   },
+  "Received Pronunciation": [
    {
     "sample_id": "c20b4beb43",
     "speaker": "S1",
-    "score": 0.632,
+    "score": 0.58,
     "confidence": "fair",
     "seconds": 49.6,
     "searched_as": "Posh British (RP)"
    },
    {
-    "sample_id": "7c31946021",
-    "speaker": "S1",
-    "score": 0.562,
-    "confidence": "fair",
-    "seconds": 40.4,
-    "searched_as": "Philadelphian"
-   }
-  ],
-  "Received Pronunciation": [
-   {
     "sample_id": "4d4d8ada0b",
     "speaker": "S1",
-    "score": 0.61,
+    "score": 0.528,
     "confidence": "fair",
     "seconds": 40.1,
     "searched_as": "Posh British (RP)"

@@ -1,0 +1,564 @@
+{
+ "method": "each reference speaker is classified against references built without them (leave one out)",
+ "overall": {
+  "n": 34,
+  "correct": 0,
+  "accuracy": 0.0
+ },
+ "accents": {
+  "General American": {
+   "n": 6,
+   "correct": 0,
+   "unclassified": 6,
+   "accuracy": 0.0,
+   "confused_with": {}
+  },
+  "Received Pronunciation (RP)": {
+   "n": 6,
+   "correct": 0,
+   "unclassified": 6,
+   "accuracy": 0.0,
+   "confused_with": {}
+  },
+  "Southern US": {
+   "n": 6,
+   "correct": 0,
+   "unclassified": 6,
+   "accuracy": 0.0,
+   "confused_with": {}
+  },
+  "New York City": {
+   "n": 6,
+   "correct": 0,
+   "unclassified": 6,
+   "accuracy": 0.0,
+   "confused_with": {}
+  },
+  "Boston": {
+   "n": 6,
+   "correct": 0,
+   "unclassified": 6,
+   "accuracy": 0.0,
+   "confused_with": {}
+  },
+  "Philadelphia / Delaware County (Delco)": {
+   "n": 4,
+   "correct": 0,
+   "unclassified": 4,
+   "accuracy": 0.0,
+   "confused_with": {}
+  }
+ },
+ "speakers": [
+  {
+   "sample_id": "ref_saaenglish10",
+   "speaker": null,
+   "true": "General American",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.185
+   },
+   "score": 0.185,
+   "confidence": "thin",
+   "birthplace": "davenport, iowa, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish104",
+   "speaker": null,
+   "true": "General American",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.265
+   },
+   "score": 0.265,
+   "confidence": "thin",
+   "birthplace": "youngstown, ohio, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish107",
+   "speaker": null,
+   "true": "General American",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "Philadelphia / Delaware County (Delco)",
+    "name": "Philadelphia / Delaware County (Delco)",
+    "score": 0.215
+   },
+   "score": 0.215,
+   "confidence": "thin",
+   "birthplace": "chicago, illinois, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish109",
+   "speaker": null,
+   "true": "Received Pronunciation (RP)",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.237
+   },
+   "score": 0.237,
+   "confidence": "thin",
+   "birthplace": "concord, new hampshire, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish114",
+   "speaker": null,
+   "true": "Southern US",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "Received Pronunciation",
+    "name": "Received Pronunciation",
+    "score": 0.258
+   },
+   "score": 0.258,
+   "confidence": "thin",
+   "birthplace": "birmingham 2, alabama, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish115",
+   "speaker": null,
+   "true": "Received Pronunciation (RP)",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.217
+   },
+   "score": 0.217,
+   "confidence": "thin",
+   "birthplace": "st. albans, hertfordshire, uk",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish116",
+   "speaker": null,
+   "true": "Southern US",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.199
+   },
+   "score": 0.199,
+   "confidence": "thin",
+   "birthplace": "atlanta, georgia, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish117",
+   "speaker": null,
+   "true": "Southern US",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.31
+   },
+   "score": 0.31,
+   "confidence": "thin",
+   "birthplace": "elmore, alabama, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish118",
+   "speaker": null,
+   "true": "General American",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.227
+   },
+   "score": 0.227,
+   "confidence": "thin",
+   "birthplace": "akron, ohio, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish121",
+   "speaker": null,
+   "true": "General American",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.277
+   },
+   "score": 0.277,
+   "confidence": "thin",
+   "birthplace": "waconia, minnesota, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish124",
+   "speaker": null,
+   "true": "New York City",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.279
+   },
+   "score": 0.279,
+   "confidence": "thin",
+   "birthplace": "brooklyn, new york, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish126",
+   "speaker": null,
+   "true": "General American",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "Boston",
+    "name": "Boston",
+    "score": 0.199
+   },
+   "score": 0.199,
+   "confidence": "thin",
+   "birthplace": "cincinnati, ohio, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish135",
+   "speaker": null,
+   "true": "Southern US",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.182
+   },
+   "score": 0.182,
+   "confidence": "thin",
+   "birthplace": "orange beach, alabama, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish169",
+   "speaker": null,
+   "true": "Southern US",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.305
+   },
+   "score": 0.305,
+   "confidence": "thin",
+   "birthplace": "cleveland, mississippi, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish170",
+   "speaker": null,
+   "true": "Southern US",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "Southern US",
+    "name": "Southern US",
+    "score": 0.264
+   },
+   "score": 0.264,
+   "confidence": "thin",
+   "birthplace": "belmont, mississippi, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish185",
+   "speaker": null,
+   "true": "Received Pronunciation (RP)",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.211
+   },
+   "score": 0.211,
+   "confidence": "thin",
+   "birthplace": "oxford, uk",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish203",
+   "speaker": null,
+   "true": "Boston",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "Philadelphia / Delaware County (Delco)",
+    "name": "Philadelphia / Delaware County (Delco)",
+    "score": 0.228
+   },
+   "score": 0.228,
+   "confidence": "thin",
+   "birthplace": "boston, massachusetts, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish21",
+   "speaker": null,
+   "true": "Boston",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.19
+   },
+   "score": 0.19,
+   "confidence": "thin",
+   "birthplace": "boston, massachusetts, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish221",
+   "speaker": null,
+   "true": "Received Pronunciation (RP)",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "Received Pronunciation",
+    "name": "Received Pronunciation",
+    "score": 0.251
+   },
+   "score": 0.251,
+   "confidence": "thin",
+   "birthplace": "london, uk",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish226",
+   "speaker": null,
+   "true": "Received Pronunciation (RP)",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "Received Pronunciation (RP)",
+    "name": "Received Pronunciation (RP)",
+    "score": 0.264
+   },
+   "score": 0.264,
+   "confidence": "thin",
+   "birthplace": "walton-on-thames, surrey, uk",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish227",
+   "speaker": null,
+   "true": "Received Pronunciation (RP)",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "Received Pronunciation",
+    "name": "Received Pronunciation",
+    "score": 0.305
+   },
+   "score": 0.305,
+   "confidence": "thin",
+   "birthplace": "camberley, surrey, uk",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish248",
+   "speaker": null,
+   "true": "Philadelphia / Delaware County (Delco)",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "Boston",
+    "name": "Boston",
+    "score": 0.212
+   },
+   "score": 0.212,
+   "confidence": "thin",
+   "birthplace": "philadelphia, pennsylvania, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish249",
+   "speaker": null,
+   "true": "Boston",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "Southern US",
+    "name": "Southern US",
+    "score": 0.225
+   },
+   "score": 0.225,
+   "confidence": "thin",
+   "birthplace": "boston, massachusetts, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish321",
+   "speaker": null,
+   "true": "New York City",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.249
+   },
+   "score": 0.249,
+   "confidence": "thin",
+   "birthplace": "brooklyn, new york, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish341",
+   "speaker": null,
+   "true": "New York City",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "New York City",
+    "name": "New York City",
+    "score": 0.225
+   },
+   "score": 0.225,
+   "confidence": "thin",
+   "birthplace": "new york, new york, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish429",
+   "speaker": null,
+   "true": "Philadelphia / Delaware County (Delco)",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.283
+   },
+   "score": 0.283,
+   "confidence": "thin",
+   "birthplace": "philadelphia, pennsylvania, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish463",
+   "speaker": null,
+   "true": "New York City",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.244
+   },
+   "score": 0.244,
+   "confidence": "thin",
+   "birthplace": "brooklyn, new york, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish479",
+   "speaker": null,
+   "true": "New York City",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.193
+   },
+   "score": 0.193,
+   "confidence": "thin",
+   "birthplace": "new york, new york, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish483",
+   "speaker": null,
+   "true": "Boston",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.292
+   },
+   "score": 0.292,
+   "confidence": "thin",
+   "birthplace": "boston, massachusetts, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish510",
+   "speaker": null,
+   "true": "Philadelphia / Delaware County (Delco)",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "General American",
+    "name": "General American",
+    "score": 0.226
+   },
+   "score": 0.226,
+   "confidence": "thin",
+   "birthplace": "philadelphia, pennsylvania, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish555",
+   "speaker": null,
+   "true": "New York City",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "New York City",
+    "name": "New York City",
+    "score": 0.202
+   },
+   "score": 0.202,
+   "confidence": "thin",
+   "birthplace": "brooklyn, new york, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish587",
+   "speaker": null,
+   "true": "Philadelphia / Delaware County (Delco)",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "Received Pronunciation",
+    "name": "Received Pronunciation",
+    "score": 0.177
+   },
+   "score": 0.177,
+   "confidence": "thin",
+   "birthplace": "philadelphia, pennsylvania, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish593",
+   "speaker": null,
+   "true": "Boston",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "Boston",
+    "name": "Boston",
+    "score": 0.186
+   },
+   "score": 0.186,
+   "confidence": "thin",
+   "birthplace": "boston, massachusetts, usa",
+   "site": "Speech Accent Archive"
+  },
+  {
+   "sample_id": "ref_saaenglish76",
+   "speaker": null,
+   "true": "Boston",
+   "predicted": "Unclassified",
+   "best_guess": {
+    "label": "New York City",
+    "name": "New York City",
+    "score": 0.215
+   },
+   "score": 0.215,
+   "confidence": "thin",
+   "birthplace": "boston, massachusetts, usa",
+   "site": "Speech Accent Archive"
+  }
+ ]
+}
