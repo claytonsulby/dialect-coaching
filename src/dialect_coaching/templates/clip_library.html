@@ -163,7 +163,7 @@ table.cmp .exs{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
   <div class="dots" id="dots"></div>
   <input id="popName" placeholder="Name this clip" maxlength="120">
   <div class="row"><button class="btn primary sm" id="popSave" type="button">Save clip</button><button class="btn sm" id="popPlay" type="button">Play</button><span class="small mono" id="popLen"></span></div>
-  <div class="sprow" id="popSp" hidden><span>Spoken by</span><button class="chip" type="button" id="popSpBtn"></button><span class="grow"></span><span>Wrong speaker? Pick the right one.</span></div>
+  <div class="sprow" id="popSp" hidden><span style="white-space:nowrap">Spoken by</span><button class="chip" type="button" id="popSpBtn" title="Wrong speaker? Pick the right one."></button></div>
 </div>
 <div id="menuHost"></div>
 <div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="toastUndo" type="button">Undo</button></div>
@@ -693,13 +693,18 @@ const pageCompare = () => {
   <section class="panel cmpwrap"><table class="t cmp"><thead>${cmpHead(cols)}</thead><tbody>${body || `<tr><td colspan="${1 + cols.length * (v.synth ? 2 : 1)}" class="empty">${v.rows === 'words' && cols.length > 1 ? 'No word is said in every column yet.' : 'Nothing to compare yet.'}</td></tr>`}</tbody></table>
   ${more ? `<div class="panel-b"><button class="btn" type="button" data-cmpmore>Show more (${(v._total || 0) - 40 - v.more} left)</button></div>` : ''}</section>`;
 };
-const cmpAudio = new Audio(); let cmpStop = null, cmpBtnOn = null;
+const cmpAudio = new Audio(); let cmpStop = null, cmpBtnOn = null, cmpViaEl = false;
 const cmpPlay = (b, src, s, e) => { cmpBtnOn?.classList.remove('on'); audio.pause(); cmpBtnOn = b; b.classList.add('on');
+  if (settings.speed === 1) { cmpViaEl = false; if (!cmpAudio.paused) cmpAudio.pause(); cmpBtnOn = b; b.classList.add('on');
+    const off = () => { b.classList.remove('on'); if (cmpBtnOn === b) cmpBtnOn = null; };
+    bufOf(src).then(buf => { if (cmpBtnOn !== b) return; snip(buf, s === '' ? 0 : +s, e === '' ? buf.duration : +e, {onEnd: off, onStop: off}); }).catch(off); return; }
+  if (sn) snipStop(); cmpViaEl = true;
   if (cmpAudio.getAttribute('src') !== src) cmpAudio.src = src; cmpAudio.playbackRate = settings.speed; cmpStop = e === '' ? null : +e;
   const g = () => { cmpAudio.currentTime = s === '' ? 0 : Math.max(0, +s); cmpAudio.play().catch(() => {}); }; cmpAudio.readyState >= 1 ? g() : cmpAudio.addEventListener('loadedmetadata', g, {once: true}); };
 cmpAudio.addEventListener('timeupdate', () => { if (cmpStop != null && cmpAudio.currentTime >= cmpStop) cmpAudio.pause(); });
 const cmpTick = () => { if (cmpStop != null && !cmpAudio.paused && cmpAudio.currentTime >= cmpStop) cmpAudio.pause(); requestAnimationFrame(cmpTick); }; cmpTick();
-cmpAudio.addEventListener('pause', () => { cmpBtnOn?.classList.remove('on'); cmpBtnOn = null; });
+cmpAudio.addEventListener('pause', () => { if (!cmpViaEl) return; cmpBtnOn?.classList.remove('on'); cmpBtnOn = null; });
+document.addEventListener('pointerover', e => { const b = e.target.closest?.('[data-cp]'); if (b && settings.speed === 1) bufOf(b.dataset.cp.split('|')[0]).catch(() => {}); });
 const cmpFromHash = qs => { const p = new URLSearchParams(qs); if (p.get('a')) view.cmp.cols = p.get('a').split('|'); if (p.get('sp')) { const [l, k] = p.get('sp').split('='); if (l && k) view.cmp.sp[l] = k; }
   if (p.get('rows')) view.cmp.rows = p.get('rows'); if (p.has('q')) view.cmp.q = p.get('q'); };
 const compareSpeaker = (c, sid) => { const l = spOf(c, sid)?.accent?.label || c.label; if (!l) return toast('Give this speaker an accent first.');
@@ -714,7 +719,7 @@ const render = () => {
   if (prev.page !== R.page || prev.id !== R.id) { view.add = null; view.tx.set = keepSet || ''; view.tx.sp = keepSp || ''; view.tx.q = ''; view.tx.acc = ''; }
   keepSet = keepSp = null;
   applyAll();
-  if (R.page === 'compare') { if (R.qs) { cmpFromHash(R.qs); history.replaceState(null, '', '#compare'); } if (view.cmp.synth == null) view.cmp.synth = !!Object.keys(L.synth || {}).length; } else if (!cmpAudio.paused) cmpAudio.pause();
+  if (R.page === 'compare') { if (R.qs) { cmpFromHash(R.qs); history.replaceState(null, '', '#compare'); } if (view.cmp.synth == null) view.cmp.synth = !!Object.keys(L.synth || {}).length; } else { if (!cmpAudio.paused) cmpAudio.pause(); if (sn && !sn.main) snipStop(); }
   renderNav(R);
   const f = {accents: pageAccents, accent: pageAccent, clips: pageClips, clip: pageClip, saved: pageSaved, savedclip: pageSavedClip, sources: pageSources, report: pageReport, compare: pageCompare, settings: pageSettings}[R.page] || pageClips;
   $('page').innerHTML = f(R);
@@ -725,6 +730,30 @@ let keepSet = null, keepSp = null;
 window.addEventListener('hashchange', () => { render(); if (!/^source-/.test(location.hash.slice(1))) scrollTo(0, 0); });
 
 // ---------- player
+
+// ---------- sample-accurate playback: each sample is decoded once into a Web Audio buffer, and a word or
+// sentence plays exactly from its start to its end, with no seeking. The <audio> element is kept for
+// long listening and for slowed-down speed (it keeps the pitch; a buffer played slower would drop it).
+let actx = null; const abuf = {}, decoded = {}, abufOrder = [];
+const actxOf = () => actx || (actx = new (window.AudioContext || window.webkitAudioContext)());
+const bufOf = src => abuf[src] || (abuf[src] = fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+  .then(a => actxOf().decodeAudioData(a)).then(b => { decoded[src] = b; abufOrder.push(src);
+    while (abufOrder.length > 8) { const old = abufOrder.shift(); if (old !== pc?.audio) { delete decoded[old]; delete abuf[old]; } } return b; })
+  .catch(e => { delete abuf[src]; throw e; }));
+let sn = null;
+const snipNow = () => sn ? Math.min(sn.e, Math.max(sn.s, sn.s + (actx.currentTime - sn.t0) * sn.rate)) : null;
+const snipStop = () => { if (!sn) return; const n = sn; sn = null; try { const t = actx.currentTime; n.gain.gain.cancelScheduledValues(t); n.gain.gain.setValueAtTime(n.gain.gain.value, t); n.gain.gain.linearRampToValueAtTime(0, t + .01); n.node.stop(t + .015); } catch (e) {} n.onStop && n.onStop(); };
+const snip = (buf, s, e, {rate = 1, onEnd, onStop} = {}) => {
+  snipStop(); const c = actxOf(); if (c.state === 'suspended') c.resume();
+  s = Math.max(0, s); e = Math.min(buf.duration, e); const dur = Math.max(0.03, e - s);
+  const node = c.createBufferSource(), gain = c.createGain(); node.buffer = buf; node.playbackRate.value = rate; node.connect(gain).connect(c.destination);
+  const t0 = c.currentTime + 0.003, end = t0 + dur / rate, f = Math.min(.006, dur / 4);
+  gain.gain.setValueAtTime(0, t0); gain.gain.linearRampToValueAtTime(1, t0 + f); gain.gain.setValueAtTime(1, end - f); gain.gain.linearRampToValueAtTime(0, end);
+  node.start(t0, s, dur);
+  const me = sn = {node, gain, s, e, t0, rate, onStop};
+  node.onended = () => { if (sn === me) { sn = null; onEnd && onEnd(); } };
+  return me;
+};
 const audio = new Audio(); audio.preload = 'auto';
 let pc = null, stopAt = null, queue = [], sel = null, loop = false, curW = -1;
 const peaks = {};
@@ -733,6 +762,7 @@ const setupPlayer = () => {
   const c = ctxClip();
   $('player').hidden = !c;
   if (!c) { if (!audio.paused) audio.pause(); return; }
+  bufOf(c.audio).catch(() => {});
   if (!pc || pc.id !== c.id) { document.querySelectorAll('.w.on').forEach(el => el.classList.remove('on')); pc = c; stop(); audio.src = c.audio; audio.playbackRate = settings.speed; sel = null; curW = -1; loadPeaks(c); }
   if (R.page === 'savedclip') { const x = savedById(R.id); if (x) { sel = {s: x.s, e: x.e, saved: x.id}; if (audio.paused) audio.currentTime = x.s; } }
   else if (sel && sel.saved) sel = null;
@@ -740,13 +770,26 @@ const setupPlayer = () => {
   updateClipBtn(); updateRate(); drawWave(); showTime();
 };
 const showTime = () => { if (pc) $('time').textContent = sel ? fmt1(sel.s) + '–' + fmt1(sel.e) : fmt(audio.currentTime) + ' / ' + fmt(pc.duration); };
-const stop = () => { queue = []; stopAt = null; audio.pause(); };
-const play = (s, e) => { stopAt = e ?? null; const g = () => { audio.currentTime = Math.max(0, s); audio.play().catch(() => {}); }; audio.readyState >= 1 ? g() : audio.addEventListener('loadedmetadata', g, {once: true}); };
+const playing = () => !audio.paused || !!(sn && sn.main);
+const nowT = () => sn && sn.main ? snipNow() : audio.currentTime;
+const stop = () => { queue = []; stopAt = null; audio.pause(); if (sn?.main) snipStop(); };
+const play = (s, e) => {
+  const b = pc && decoded[pc.audio];
+  if (e != null && b && settings.speed === 1) {   // a bounded word, sentence or clip: exact, instant
+    audio.pause(); stopAt = null; if (!cmpAudio.paused) cmpAudio.pause();
+    const me = snip(b, s, e, {onEnd: () => { audio.currentTime = e;
+      if (loop && sel && !queue.length && Math.abs(e - (sel.e + 0.05)) < 0.3) return play(sel.s, e);
+      setPP(); tick(); if (queue.length) { const [s2, e2] = queue.shift(); setTimeout(() => play(s2, e2), 300); } }, onStop: () => { audio.currentTime = snipNowAt(me); setPP(); tick(); }});
+    me.main = true; setPP(); requestAnimationFrame(tick); return;
+  }
+  if (sn?.main) snipStop();
+  stopAt = e ?? null; const g = () => { audio.currentTime = Math.max(0, s); audio.play().catch(() => {}); }; audio.readyState >= 1 ? g() : audio.addEventListener('loadedmetadata', g, {once: true}); };
+const snipNowAt = me => Math.min(me.e, Math.max(me.s, me.s + (actx.currentTime - me.t0) * me.rate));
 const playRange = (s, e) => { queue = []; play(s - 0.04, settings.keep ? null : e + 0.06); };
 const playSeq = list => { stop(); queue = list.slice(); const [s, e] = queue.shift() || []; if (s != null) play(s, e); };
 const tick = () => {
-  const t = audio.currentTime;
-  if (stopAt != null && t >= stopAt) {
+  const t = nowT();
+  if (!sn?.main && stopAt != null && t >= stopAt) {
     if (loop && sel && !queue.length && Math.abs(stopAt - (sel.e + 0.05)) < 0.3) audio.currentTime = sel.s;
     else { audio.pause(); stopAt = null; if (queue.length) { const [s, e] = queue.shift(); setTimeout(() => play(s, e), 300); } }
   }
@@ -754,23 +797,23 @@ const tick = () => {
     let lo = 0, hi = pc.words.length - 1, k = -1;
     while (lo <= hi) { const m = (lo + hi) >> 1; if (pc.words[m].s <= t) { k = m; lo = m + 1; } else hi = m - 1; }
     if (k >= 0 && t > pc.words[k].e + 0.35) k = -1;
-    if (audio.paused) k = -1;
+    if (!playing()) k = -1;
     if (k !== curW) { document.querySelectorAll('.w.on,.wchip.on').forEach(el => el.classList.remove('on')); curW = k; if (k >= 0) (scopeEl?.isConnected ? scopeEl : document).querySelectorAll(R.page === 'accent' ? `[data-cid="${pc.id}"] [data-wi="${k}"]` : `[data-wi="${k}"]`).forEach(el => el.classList.add('on')); }
     if (!sel) showTime();
   }
   drawWave();
-  if (!audio.paused) requestAnimationFrame(tick);
+  if (playing()) requestAnimationFrame(tick);
 };
-const setPP = () => { $('pp').innerHTML = I(audio.paused ? 'play' : 'pause'); $('pp').setAttribute('aria-label', audio.paused ? 'Play' : 'Pause'); };
-audio.addEventListener('play', () => { setPP(); requestAnimationFrame(tick); });
+const setPP = () => { const on = playing(); $('pp').innerHTML = I(on ? 'pause' : 'play'); $('pp').setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+audio.addEventListener('play', () => { if (sn?.main) snipStop(); setPP(); requestAnimationFrame(tick); });
 audio.addEventListener('pause', () => { setPP(); tick(); });
 $('pp').addEventListener('click', () => {
-  if (!audio.paused) return stop();
+  if (playing()) return stop();
   if (sel && (audio.currentTime < sel.s - 0.1 || audio.currentTime >= sel.e)) play(sel.s, loop || sel.saved ? sel.e + 0.05 : null);
   else { queue = []; stopAt = sel && (loop || sel.saved) ? sel.e + 0.05 : null; audio.play().catch(() => {}); }
 });
-$('back').addEventListener('click', () => { audio.currentTime = Math.max(0, audio.currentTime - settings.skip); tick(); });
-$('fwd').addEventListener('click', () => { audio.currentTime = Math.min(pc ? pc.duration : 1e9, audio.currentTime + settings.skip); tick(); });
+$('back').addEventListener('click', () => { if (sn?.main) snipStop(); audio.currentTime = Math.max(0, audio.currentTime - settings.skip); tick(); });
+$('fwd').addEventListener('click', () => { if (sn?.main) snipStop(); audio.currentTime = Math.min(pc ? pc.duration : 1e9, audio.currentTime + settings.skip); tick(); });
 $('loop').addEventListener('click', () => { loop = !loop; $('loop').setAttribute('aria-pressed', loop); if (sel && !audio.paused) stopAt = loop ? sel.e + 0.05 : null; });
 $('rateBtn').addEventListener('click', e => openMenu('rate', e.currentTarget));
 const updateRate = () => { $('rateBtn').innerHTML = I('gauge') + `<span class="rate">${+audio.playbackRate.toFixed(2)}×</span>`; };
@@ -780,8 +823,7 @@ const loadPeaks = async c => {
   if (peaks[c.id]) return drawWave();
   peaks[c.id] = {p: null};
   try {
-    const buf = await (await fetch(c.audio)).arrayBuffer();
-    const ab = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(buf);
+    const ab = await bufOf(c.audio);
     const d = ab.getChannelData(0), N = 800, step = Math.max(1, Math.floor(d.length / N)), out = new Float32Array(N);
     for (let i = 0; i < N; i++) { let m = 0; for (let j = i * step, z = Math.min(d.length, j + step); j < z; j += 3) { const v = Math.abs(d[j]); if (v > m) m = v; } out[i] = m; }
     let mx = 0; out.forEach(v => { if (v > mx) mx = v; }); peaks[c.id] = {p: out.map(v => Math.sqrt(v / (mx || 1)))};
@@ -794,7 +836,7 @@ const drawWave = () => {
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
   const cs = getComputedStyle(document.documentElement), fg = cs.getPropertyValue('--fg').trim(), mf = cs.getPropertyValue('--ring').trim(), hl = cs.getPropertyValue('--h1').trim();
-  const D = pc.duration || 90, x = t => t / D * W, now = audio.currentTime;
+  const D = pc.duration || 90, x = t => t / D * W, now = nowT();
   if (sel) { g.fillStyle = hl; g.globalAlpha = .4; g.fillRect(x(sel.s), 0, Math.max(2, x(sel.e) - x(sel.s)), H); g.globalAlpha = 1; }
   const pk = peaks[pc.id]?.p, bw = 2, gap = 1, n = Math.floor(W / (bw + gap));
   for (let i = 0; i < n; i++) {
@@ -1010,7 +1052,7 @@ document.addEventListener('click', e => {
   if ((b = t.closest('[data-onlysp]'))) { e.preventDefault(); keepSp = b.dataset.onlysp; keepSet = view.tx.set; go(b.getAttribute('href').slice(1)); return; }
   if ((b = t.closest('[data-onlyset]'))) { e.preventDefault(); keepSet = b.dataset.onlyset; keepSp = view.tx.sp; if (location.hash === b.getAttribute('href')) { view.tx.set = keepSet; keepSet = keepSp = null; rerenderTx(); } else go(b.getAttribute('href').slice(1)); return; }
   if (t.closest('a[href]')) return;
-  if ((b = t.closest('[data-cp]'))) { const [src, s0, e0] = b.dataset.cp.split('|'); if (cmpBtnOn === b && !cmpAudio.paused) return cmpAudio.pause(); return cmpPlay(b, src, s0, e0); }
+  if ((b = t.closest('[data-cp]'))) { const [src, s0, e0] = b.dataset.cp.split('|'); if (cmpBtnOn === b) { if (sn && !sn.main) { snipStop(); return; } if (!cmpAudio.paused) return cmpAudio.pause(); } return cmpPlay(b, src, s0, e0); }
   if ((b = t.closest('[data-cmpseg]'))) { view.cmp[b.dataset.cmpseg] = b.dataset.v; view.cmp.more = 0; if (b.dataset.cmpseg === 'rows') view.cmp.q = ''; return render(); }
   if ((b = t.closest('[data-cmprm]'))) { view.cmp.cols = cmpCols().filter(l => l !== b.dataset.cmprm); return render(); }
   if ((b = t.closest('[data-cmpmore]'))) { view.cmp.more += 40; return render(); }
@@ -1072,7 +1114,7 @@ document.addEventListener('change', e => {
   if (t.id === 'cmpSyn') { view.cmp.synth = t.checked; return render(); }
   if (t.dataset.cmpsp != null) { view.cmp.sp[t.dataset.cmpsp] = t.value; if (!t.value) delete view.cmp.sp[t.dataset.cmpsp]; return render(); }
   if (t.id === 'ipaT') { view.tx.ipa = t.checked; $('tx').classList.toggle('ipa-on', t.checked); }
-  if (t.dataset.set) { const k = t.dataset.set; settings[k] = t.type === 'checkbox' ? t.checked : (k === 'group' ? t.value : +t.value); if (k === 'speed') { audio.playbackRate = settings.speed; updateRate(); } if (k === 'ipa') view.tx.ipa = null; if (k === 'group') view.tx.group = null; putSettings(); }
+  if (t.dataset.set) { const k = t.dataset.set; settings[k] = t.type === 'checkbox' ? t.checked : (k === 'group' ? t.value : +t.value); if (k === 'speed') { audio.playbackRate = settings.speed; if (sn) snipStop(); updateRate(); } if (k === 'ipa') view.tx.ipa = null; if (k === 'group') view.tx.group = null; putSettings(); }
   if (t.dataset.accname) { const old = t.dataset.accname, name = t.value.trim().slice(0, 80); if (name && name !== old) { const slug = accSlug(old); putAcc(slug, {label: acc[slug]?.label || old, name}); if (R.page === 'accent') go('accent/' + accSlug(name)); } }
   if (t.dataset.accnote) putAcc(t.dataset.accnote, {label: acc[t.dataset.accnote]?.label || accBySlug(t.dataset.accnote)?.label || t.dataset.accnote, note: t.value.slice(0, 4000)});
   if (t.dataset.srcf) putSrc(t.dataset.sid, {[t.dataset.srcf]: t.value.trim().slice(0, 500)});
