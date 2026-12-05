@@ -170,7 +170,7 @@ const rows = D.rows;
 const SURE = {high: 'Solid', medium: 'Fair', low: 'Thin: listen before trusting'};
 const times = s => `${Math.round(s.share * s.n)} of ${s.n} times`;
 const group = r => (r.kind === 'vowel' ? 'Words in this group: ' : 'For example: ') + r.keywords;
-const hear = (x, side, lab) => x ? btn(x.audio, side, `Hear it in “${x.word}”`) + `<span class="cap">a real word from a ${esc(lab)} speaker</span>` : '';
+const hear = (x, side, lab) => x ? btn(x.audio, side, `Hear it in “${x.word}”`) + ' ' + btn(x.sentence_audio, side, 'Whole sentence', 'sub') + `<span class="cap">a real word from a ${esc(lab)} speaker</span>` : '';
 const labOf = side => side === 'a' ? D.label_a : D.label_b;
 document.querySelector('#map tbody').innerHTML = rows.map(r => {
   const a = r.a, b = r.b;
@@ -182,7 +182,7 @@ document.querySelector('#map tbody').innerHTML = rows.map(r => {
 // ---------- cards
 const exList = (s, side) => (s?.examples || []).map(x => `<div class="ex">
   ${btn(x.audio, side, `Hear it in “${x.word}”`)} ${btn(x.sentence_audio, side, 'Whole sentence', 'sub')} ${btn(x.voice_audio, side, 'Computer voice', 'sub')}
-  <span class="ipa">${ipa(x.heard)}</span><span class="small">${ipa(x.word_ipa)}</span>
+  <span class="ipa">${ipa(x.heard)}</span><span class="small" title="What the computer voice says">${ipa(x.voice_ipa || x.word_ipa)}</span>
   ${x.sentence ? `<span class="sent">“${esc(x.sentence)}”</span>` : ''}</div>`).join('') || '<p class="small">No example heard.</p>';
 const changed = rows.filter(r => r.differs && r.confidence !== 'low');
 const unsure = rows.filter(r => r.differs && r.confidence === 'low' && r.a && r.b);
@@ -204,6 +204,7 @@ document.getElementById('sources').innerHTML = D.clips.map(c => `<div style="bor
   <p class="small">${esc(c.side === 'a' ? D.label_a : D.label_b)} · ${esc(c.duration)} s · ${esc(c.words)} words${c.match != null ? ' · accent match ' + pct(c.match) : ''}</p>
   ${c.url ? `<p class="small"><a href="${esc(c.url)}">${esc(c.url)}</a></p>` : ''}
   ${c.license ? `<p class="small">${esc(c.license)}</p>` : ''}
+  ${c.speaker ? `<p class="small"><b>${esc(c.speaker)}</b>. Only this speaker's words are counted.</p>` : ''}
   ${c.why ? `<p class="small">${esc(c.why)}</p>` : ''}
 </div>`).join('');
 document.getElementById('notes').innerHTML = (D.notes || []).map(n => `<p>${esc(n)}</p>`).join('');

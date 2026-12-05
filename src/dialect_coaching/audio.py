@@ -59,3 +59,38 @@ def substitute(ref_ipa: str, target: str, replacement: str) -> str:
         else:
             out.append(mark + u)
     return "".join(out)
+
+
+def accent_word(word: str, target: str, replacement: str, accent: str) -> str:
+    """The whole dictionary word in the given accent ('gb' = RP, 'us' = General
+    American), with only the sound under study swapped for `replacement`.
+
+    This is what the computer voice should say: the full word, spoken through,
+    with the one changed sound, not the raw phones the model heard (which are
+    often a fragment of the word)."""
+    us = P.reference_ipa([word], "en-us").get(word, "")
+    if accent != "gb":
+        return substitute(us, target, replacement)
+    gb = P.reference_ipa([word], "en-gb-x-rp").get(word, "")
+    ut, gt = P.tokenize(us), P.tokenize(gb)
+    idx = [i for i, (u, _) in enumerate(ut) if u == target]
+    if not idx or not gt:
+        return gb or substitute(us, target, replacement)
+    k = ([i for i in idx if ut[i][1]] or idx)[0]
+    pair = dict((i, j) for i, j in P.align([u for u, _ in ut], [u for u, _ in gt]) if i is not None)
+    j = pair.get(k)
+    if j is None:  # the sound does not exist in RP (e.g. the R in "car"): RP word as is
+        return gb
+    out = []
+    for i, (u, st) in enumerate(gt):
+        mark = "ˈ" if st == 1 else "ˌ" if st == 2 else ""
+        if i == j:
+            if replacement in ("∅", ""):
+                continue
+            rep = replacement
+            if rep.endswith("ɹ") and i + 1 < len(gt) and gt[i + 1][0] == "ɹ":
+                rep = rep[:-1]
+            out.append(mark + rep)
+        else:
+            out.append(mark + u)
+    return "".join(out)

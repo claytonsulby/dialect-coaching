@@ -27,6 +27,15 @@ by place or topic instead:
   2 to 4 clips per accent with at least about 40 words, and listen-check any
   clip where the interviewer may have a different accent.
 
+## Speakers, not clips
+
+Almost every found clip has several voices (interviewer, host, caller, ad
+read). Never judge or compare a whole clip: run `label_speakers` on each
+analysis, then `split_speakers`, and score and compare each speaker on their
+own. Keep at most one speaker per recording unless told otherwise, and
+name which speaker was used in the report. The pipeline does this by default
+(`diarize: true`, `min_speaker_words: 30`, `speakers_per_clip: 1`).
+
 ## 2. Map the sounds (goal 2)
 
 `compare_accents(analyses_a, analyses_b, label_a, label_b)` returns the map:

@@ -62,7 +62,7 @@ def sentence_bounds(clip: ClipAnalysis, start: float, end: float, max_gap: float
 
 def build_report_data(comp: Comparison, clips: dict[str, ClipAnalysis], title: str | None = None,
                       subtitle: str = "", match_scores: dict[str, float] | None = None,
-                      notes: list[str] | None = None, word_pad: float = 0.35) -> dict:
+                      notes: list[str] | None = None, word_pad: float = 0.5) -> dict:
     from dialect_coaching import tts
     from dialect_coaching.phones import reference_ipa
 
@@ -90,7 +90,7 @@ def build_report_data(comp: Comparison, clips: dict[str, ClipAnalysis], title: s
             return uri
         return add(("tts", ipa, accent[side]), make)
 
-    def side_dict(s, side: str, full: bool):
+    def side_dict(s, side: str, full: bool, target: str = ""):
         if s is None:
             return None
         exs = []
@@ -100,12 +100,16 @@ def build_report_data(comp: Comparison, clips: dict[str, ClipAnalysis], title: s
                  "start": ex.start, "end": ex.end,
                  "audio": add(("cut", ex.clip_id, ex.start, ex.end),
                               lambda: AU.snippet(clip.audio_path, ex.start, ex.end, pad=word_pad))}
+            # every example, table rows included, gets the whole sentence too
+            s0, s1, text = sentence_bounds(clip, ex.start, ex.end)
+            e["sentence"] = text
+            e["sentence_audio"] = add(("cut", ex.clip_id, s0, s1),
+                                      lambda: AU.snippet(clip.audio_path, s0, s1, pad=0.25))
             if full:
-                s0, s1, text = sentence_bounds(clip, ex.start, ex.end)
-                e["sentence"] = text
-                e["sentence_audio"] = add(("cut", ex.clip_id, s0, s1),
-                                          lambda: AU.snippet(clip.audio_path, s0, s1, pad=0.15))
-                e["voice_audio"] = voice(ex.word_ipa, side) if ex.word_ipa else None
+                # say the full word in this accent with the heard sound, never the raw (often partial) phones
+                v_ipa = AU.accent_word(ex.word, target, ex.heard, accent[side])
+                e["voice_ipa"] = v_ipa
+                e["voice_audio"] = voice(v_ipa, side) if v_ipa else None
             exs.append(e)
         return {"dominant": s.dominant, "share": s.share, "n": s.n, "variants": s.variants, "examples": exs}
 
@@ -114,12 +118,12 @@ def build_report_data(comp: Comparison, clips: dict[str, ClipAnalysis], title: s
         strong = r.differs and r.confidence != "low"
         row = {"kind": r.kind, "key": r.key, "label": r.label, "keywords": r.keywords,
                "reference": r.reference, "differs": r.differs, "confidence": r.confidence,
-               "a": side_dict(r.a, "a", strong), "b": side_dict(r.b, "b", strong), "synth": None}
+               "a": side_dict(r.a, "a", strong, r.reference), "b": side_dict(r.b, "b", strong, r.reference),
+               "synth": None}
         if strong:
             word = r.keywords.split(",")[0].strip()
-            ref = reference_ipa([word], "en-us").get(word, "")
-            a_ipa = AU.substitute(ref, r.reference, r.a.dominant)
-            b_ipa = AU.substitute(ref, r.reference, r.b.dominant)
+            a_ipa = AU.accent_word(word, r.reference, r.a.dominant, accent["a"])
+            b_ipa = AU.accent_word(word, r.reference, r.b.dominant, accent["b"])
             row["synth"] = {"word": word, "a_ipa": a_ipa, "b_ipa": b_ipa,
                             "a_audio": voice(a_ipa, "a"), "b_audio": voice(b_ipa, "b"),
                             "a_phrase": voice(tts.in_phrase(a_ipa, accent["a"]), "a"),
@@ -132,6 +136,7 @@ def build_report_data(comp: Comparison, clips: dict[str, ClipAnalysis], title: s
             src = m.get("source") or {}
             clip_meta.append({"side": side, "label": m["label"], "title": src.get("title"),
                               "url": src.get("url"), "license": src.get("license"), "why": src.get("why"),
+                              "speaker": src.get("speaker_note"),
                               "duration": m["duration"], "words": m["words"],
                               "match": (match_scores or {}).get(m["clip_id"])})
 

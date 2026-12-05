@@ -120,11 +120,12 @@ def trial(
     config: Annotated[Path, typer.Argument(help="Trial config JSON, e.g. trials/rp_to_philadelphia.json")],
     work: Annotated[Path, typer.Option("--work", "-w")] = Path("data/trial"),
     whisper_model: Annotated[str, typer.Option("--model", "-m")] = "small",
+    cached: Annotated[bool, typer.Option("--cached", help="Reuse the last search and analyses; no new search")] = False,
 ):
     """Run all four goals end to end from a config file."""
     import json as _json
     from dialect_coaching.pipeline import run
-    out = run(_json.loads(config.read_text()), work, whisper=whisper_model, log=lambda m: console.print(f"[dim]{m}[/dim]"))
+    out = run(_json.loads(config.read_text()), work, whisper=whisper_model, cached=cached, log=lambda m: console.print(f"[dim]{m}[/dim]"))
     console.print(f"[bold green]Report written:[/bold green] {out}")
 
 
