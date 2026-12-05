@@ -46,7 +46,12 @@ def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: p
                                         c.get("audio_url") or c["path"], c.get("license", ""), "",
                                         c.get("why", "chosen by hand"), {"start": c.get("start", 0), "duration": c.get("duration", 90)})
                               for c in cfg.get("clips", [])]
-    if cfg.get("place") or cfg.get("extra_terms"):
+    cached = work / f"candidates_{side}.json"
+    if cfg.get("_cached") and cached.exists():
+        # reuse the last search: no network search, no new downloads beyond what is cached
+        cands = [Candidate(**d) for d in json.loads(cached.read_text())]
+        log(f"[{side}] reusing {len(cands)} cached candidates")
+    elif cfg.get("place") or cfg.get("extra_terms"):
         found = find_candidates(cfg.get("place", ""), cfg.get("sources"), cfg.get("extra_terms"))
         log(f"[{side}] {len(found)} search hits")
         cands += found[: cfg.get("max_candidates", 12)]
@@ -119,8 +124,12 @@ def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: p
     return chosen[:keep], scores
 
 
-def run(config: dict, work: str | Path, whisper: str = "small", log=lambda *a: print(*a, flush=True)) -> Path:
+def run(config: dict, work: str | Path, whisper: str = "small", log=lambda *a: print(*a, flush=True),
+        cached: bool = False) -> Path:
+    """cached=True skips searching and reuses work/candidates_<side>.json and cached analyses."""
     work = Path(work)
+    if cached:
+        config = {**config, "a": {**config["a"], "_cached": True}, "b": {**config["b"], "_cached": True}}
     a, sa = gather_side("a", config["a"], work, whisper, log)
     b, sb = gather_side("b", config["b"], work, whisper, log)
     if not a or not b:
