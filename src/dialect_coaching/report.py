@@ -62,7 +62,7 @@ def sentence_bounds(clip: ClipAnalysis, start: float, end: float, max_gap: float
 
 def build_report_data(comp: Comparison, clips: dict[str, ClipAnalysis], title: str | None = None,
                       subtitle: str = "", match_scores: dict[str, float] | None = None,
-                      notes: list[str] | None = None, word_pad: float = 0.35) -> dict:
+                      notes: list[str] | None = None, word_pad: float = 0.5) -> dict:
     from dialect_coaching import tts
     from dialect_coaching.phones import reference_ipa
 
@@ -100,11 +100,12 @@ def build_report_data(comp: Comparison, clips: dict[str, ClipAnalysis], title: s
                  "start": ex.start, "end": ex.end,
                  "audio": add(("cut", ex.clip_id, ex.start, ex.end),
                               lambda: AU.snippet(clip.audio_path, ex.start, ex.end, pad=word_pad))}
+            # every example, table rows included, gets the whole sentence too
+            s0, s1, text = sentence_bounds(clip, ex.start, ex.end)
+            e["sentence"] = text
+            e["sentence_audio"] = add(("cut", ex.clip_id, s0, s1),
+                                      lambda: AU.snippet(clip.audio_path, s0, s1, pad=0.25))
             if full:
-                s0, s1, text = sentence_bounds(clip, ex.start, ex.end)
-                e["sentence"] = text
-                e["sentence_audio"] = add(("cut", ex.clip_id, s0, s1),
-                                          lambda: AU.snippet(clip.audio_path, s0, s1, pad=0.15))
                 e["voice_audio"] = voice(ex.word_ipa, side) if ex.word_ipa else None
             exs.append(e)
         return {"dominant": s.dominant, "share": s.share, "n": s.n, "variants": s.variants, "examples": exs}
