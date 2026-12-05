@@ -251,6 +251,7 @@ def label_speakers(clip: ClipAnalysis, threshold: float = 0.6, min_share: float 
             turns.append([w.start, w.end, w.speaker])
     clip.speaker_turns = [[round(a, 2), round(b, 2), sp] for a, b, sp in turns]
     clip.diarizer = used
+    langs = speaker_languages(clip)
 
     from dialect_coaching.compare import accent_match
     speakers = []
@@ -261,9 +262,35 @@ def label_speakers(clip: ClipAnalysis, threshold: float = 0.6, min_share: float 
         speakers.append({"id": sid, "seconds": round(secs, 1), "words": n,
                          "start": words[idx[0]].start, "end": words[idx[-1]].end,
                          "match": accent_match(sub, profile) if profile else None,
-                         "sample": _sample(words, idx), "diarizer": used})
+                         "sample": _sample(words, idx), "diarizer": used,
+                         "language": langs.get(sid)})
     clip.speakers = speakers
     return clip
+
+
+def speaker_languages(clip: ClipAnalysis, min_seconds: float = 4.0, whisper: str = "small") -> dict:
+    """Whisper language ID on each speaker's own speech (up to 30 s of it).
+    A podcast can switch language between speakers."""
+    from dialect_coaching.analyze import detect_language
+    audio = load_audio(clip.audio_path)
+    out = {}
+    for sid in sorted({w.speaker for w in clip.words if w.speaker}):
+        parts, total = [], 0.0
+        for w in clip.words:
+            if w.speaker == sid and total < 30:
+                parts.append(audio[int(w.start * SR):int(w.end * SR)])
+                total += w.end - w.start
+        if total < min_seconds:
+            out[sid] = None
+            continue
+        code, p = detect_language(np.concatenate(parts))
+        out[sid] = {"code": code, "prob": round(p, 3)}
+    return out
+
+
+def is_english(lang: dict | None) -> bool:
+    """Unknown counts as English; a confident other language does not."""
+    return not lang or lang.get("code") == "en" or lang.get("prob", 0) < 0.5
 
 
 def split_by_speaker(clip: ClipAnalysis, min_words: int = 30) -> list[ClipAnalysis]:
@@ -274,7 +301,7 @@ def split_by_speaker(clip: ClipAnalysis, min_words: int = 30) -> list[ClipAnalys
     out = []
     for sp in clip.speakers:
         ws = [w for w in clip.words if w.speaker == sp["id"]]
-        if len(ws) < min_words:
+        if len(ws) < min_words or not is_english(sp.get("language")):
             continue
         src = dict(clip.source or {})
         src["speaker"] = sp["id"]
@@ -283,3 +310,27 @@ def split_by_speaker(clip: ClipAnalysis, min_words: int = 30) -> list[ClipAnalys
         out.append(replace(clip, clip_id=f"{clip.clip_id}:{sp['id']}", words=ws,
                            text=" ".join(w.word for w in ws), source=src, speakers=[sp]))
     return out
+
+
+def resummarise(clip: ClipAnalysis) -> ClipAnalysis:
+    """Rebuild clip.speakers and clip.speaker_turns after word labels changed
+    (e.g. the coach moved words to another speaker). Keeps each speaker's
+    language and names where known; new speakers get language None."""
+    old = {sp["id"]: sp for sp in clip.speakers or []}
+    words = clip.words
+    speakers = []
+    for sid, n in sorted(Counter(w.speaker for w in words if w.speaker).items(), key=lambda kv: int(kv[0][1:]) if kv[0][1:].isdigit() else 999):
+        idx = [i for i, w in enumerate(words) if w.speaker == sid]
+        prev = old.get(sid, {})
+        speakers.append({**{k: v for k, v in prev.items() if k in ("language", "name", "diarizer")},
+                         "id": sid, "seconds": round(sum(words[i].end - words[i].start for i in idx), 1), "words": n,
+                         "start": words[idx[0]].start, "end": words[idx[-1]].end, "sample": _sample(words, idx)})
+    clip.speakers = speakers
+    turns = []
+    for w in words:
+        if turns and turns[-1][2] == w.speaker:
+            turns[-1][1] = round(w.end, 2)
+        else:
+            turns.append([round(w.start, 2), round(w.end, 2), w.speaker])
+    clip.speaker_turns = turns
+    return clip

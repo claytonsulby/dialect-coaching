@@ -129,3 +129,19 @@ def test_accent_classifier_separates_synthetic_accents():
     assert clf.classify(rp.words)["accent"]["label"] == "Received Pronunciation"
     r = clf.classify(ph.words)
     assert r["accent"]["label"] == "Philadelphia" and r["accent_evidence"]
+
+
+def test_apply_corrections():
+    from dialect_coaching.accents import apply_corrections
+    clip = make_clip("RP", "en-gb-x-rp", None, tempfile.mkdtemp())
+    for w in clip.words:
+        w.speaker = "S1"
+    clip.speakers = [{"id": "S1", "seconds": 30.0, "language": {"code": "en", "prob": 0.99}}]
+    tags = apply_corrections([clip], {"samples": {"RP": {"accent": "Received Pronunciation",
+                                                         "speaker_of_word": {"2": "S2"},
+                                                         "speaker_accent": {"S1": "Received Pronunciation"},
+                                                         "names": {"S2": "Interviewer"}}}})
+    assert clip.words[2].speaker == "S2" and clip.searched_as == "Received Pronunciation"
+    assert [sp["id"] for sp in clip.speakers] == ["S1", "S2"] and clip.speakers[1]["name"] == "Interviewer"
+    assert clip.speakers[0]["language"]["code"] == "en"
+    assert tags == [{"sample_id": "RP", "speaker": "S1", "accent": "Received Pronunciation"}]

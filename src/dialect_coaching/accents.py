@@ -144,6 +144,48 @@ def baseline_from_speech_accent_archive(name: str, birthplace: str, work: Path, 
     return measured_baseline(name, members, f"Speech Accent Archive, {len(members)} speakers born in {birthplace}")
 
 
+def add_into(base: Baseline, extra: Baseline) -> Baseline:
+    """Pool a second measured baseline into one of the same accent."""
+    for k, d in extra.dist.items():
+        tgt = base.dist.setdefault(k, {})
+        for h, n in d.items():
+            tgt[h] = tgt.get(h, 0) + n
+    base.speakers += extra.speakers
+    base.tokens += extra.tokens
+    base.source = f"{base.source}; {extra.source}"
+    return base
+
+
+def apply_corrections(samples: list[ClipAnalysis], corrections: dict) -> list[dict]:
+    """Apply the coach's edits from the clip library (corrections.json:
+    {"samples": {id: {accent, speaker_of_word, speaker_accent, names, ...}}}).
+    Her word-to-speaker moves override the diarizer, her sample tag replaces
+    "searched as", and her speaker accents are returned as trusted tags."""
+    from dialect_coaching.speakers import resummarise
+    tags = []
+    by_id = {c.clip_id: c for c in samples}
+    for sid, ed in (corrections.get("samples") or {}).items():
+        c = by_id.get(sid)
+        if not c or not ed:
+            continue
+        moves = ed.get("speaker_of_word") or {}
+        for i, sp in moves.items():
+            i = int(i)
+            if 0 <= i < len(c.words):
+                c.words[i].speaker = sp
+        if moves or ed.get("names"):
+            resummarise(c)
+            for sp in c.speakers:
+                if (ed.get("names") or {}).get(sp["id"]):
+                    sp["name"] = ed["names"][sp["id"]]
+        if ed.get("accent"):
+            c.searched_as = ed["accent"]
+        for spk, acc in (ed.get("speaker_accent") or {}).items():
+            if acc:
+                tags.append({"sample_id": sid, "speaker": spk, "accent": acc})
+    return tags
+
+
 def save_baselines(bs: list[Baseline], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps([b.to_json() for b in bs], ensure_ascii=False, indent=1))
@@ -165,6 +207,10 @@ def merge(measured: list[Baseline], textbook: list[Baseline]) -> list[Baseline]:
 
 
 # ---------------------------------------------------------------- classifying
+
+def ev_placeholder() -> list:
+    return []
+
 
 class Classifier:
     def __init__(self, baselines: list[Baseline], pool: list[ClipAnalysis]):
@@ -215,9 +261,9 @@ class Classifier:
                         key=lambda d: -d["score"])
         top, second = scores[0], scores[1] if len(scores) > 1 else None
         b_top = next(b for b in self.baselines if b.name == top["label"])
-        k = len(self.baselines)
-        conf = ("solid" if n_tok >= 80 and top["score"] >= max(0.75, 2 / k) and b_top.kind == "measured" else
-                "fair" if n_tok >= 30 and top["score"] >= min(0.6, 1.5 / k) else "thin")
+        n_bl = len(self.baselines)
+        conf = ("solid" if n_tok >= 80 and top["score"] >= max(0.75, 2 / n_bl) and b_top.kind == "measured" else
+                "fair" if n_tok >= 30 and top["score"] >= min(0.6, 1.5 / n_bl) else "thin")
         heard: dict[str, Counter] = defaultdict(Counter)
         for w in words:
             for s in w.slots:
@@ -231,6 +277,13 @@ class Classifier:
                     ev.append({"key": k.split(":", 1)[1], "heard": h, "n": sum(heard[k].values()),
                                "favours": top["label"], "weight": round(gap, 2)})
             ev = sorted(ev, key=lambda e: -e["weight"])[:5]
+        # a weak "best of a bad lot" is not an accent: below the bar, say so
+        bar = max(0.5, 1.5 / n_bl)
+        if top["score"] < bar:
+            accent = {"label": "Unclassified", "name": "Unclassified", "score": top["score"], "confidence": "thin",
+                      "tokens": n_tok, "runner_up": None, "best_guess": top, "method": "below threshold",
+                      "baseline": f"no baseline above {bar:.2f}"}
+            return {"accent": accent, "accent_scores": scores[:6], "accent_evidence": ev_placeholder(), "tokens": n_tok}
         accent = {"label": top["label"], "name": top["label"], "score": top["score"], "confidence": conf,
                   "tokens": n_tok, "runner_up": second, "method": "baseline likelihood (lexical sets + consonant habits)",
                   "baseline": b_top.source}
@@ -242,7 +295,13 @@ def classify_sample(clip: ClipAnalysis, clf: Classifier, min_seconds: float = 30
     if not getattr(clip, "searched_as", None):
         clip.searched_as = clip.label
     sps = clip.speakers or [{"id": None, "seconds": clip.duration, "words": len(clip.words)}]
+    from dialect_coaching.speakers import is_english
     for sp in sps:
+        lang = sp.get("language") or ({"code": clip.language, "prob": clip.language_prob or 1} if clip.language else None)
+        if not is_english(lang):
+            sp["accent"], sp["accent_scores"], sp["accents"], sp["accent_evidence"] = None, [], [], []
+            sp["excluded"] = f"not English ({lang['code']}): accents are only classified in English"
+            continue
         words = speaker_words(clip, sp["id"])
         r = clf.classify(words)
         enough = sp.get("seconds", 0) >= min_seconds or sp.get("words", 0) >= min_words
@@ -259,7 +318,7 @@ def accents_index(samples: list[ClipAnalysis], baselines: list[Baseline]) -> dic
     for c in samples:
         for sp in c.speakers or []:
             a = sp.get("accent")
-            if a:
+            if a and a["label"] != "Unclassified":
                 idx[a["label"]].append({"sample_id": c.clip_id, "speaker": sp["id"], "score": a["score"],
                                         "confidence": a["confidence"], "seconds": sp.get("seconds"),
                                         "searched_as": getattr(c, "searched_as", c.label)})

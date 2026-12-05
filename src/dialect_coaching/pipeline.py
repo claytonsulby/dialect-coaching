@@ -91,13 +91,22 @@ def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: p
         except Exception as e:
             log(f"[{side}] skip {c.title[:60]}: {e}")
             continue
+        if a.language is None:  # analysed before language ID existed
+            a = ensure_language(a, whisper, log)
+            aj.write_text(a.to_json())
+        if a.language and a.language != "en":
+            if samples is not None:
+                a.searched_as = a.searched_as or cfg["label"]
+                samples.append((a, aj))
+            log(f"[{side}] skip {c.title[:60]}: not English ({a.language}); no accent analysis")
+            continue
         if len(a.words) < 40:
             log(f"[{side}] skip {c.title[:60]}: only {len(a.words)} words of speech")
             continue
         # one clip often holds several voices (interviewer, host, caller, ads):
         # label speakers, then judge and compare each speaker on their own
         from dialect_coaching.speakers import hf_token
-        stale = (not a.speakers or a.diarizer is None
+        stale = (not a.speakers or a.diarizer is None or any("language" not in sp for sp in a.speakers)
                  or (a.diarizer == "ecapa" and hf_token() and cfg.get("diarizer", "auto") != "ecapa"))
         if cfg.get("diarize", True) and stale:
             try:
@@ -174,7 +183,36 @@ def classify_all(samples: list, work: Path, log=print) -> dict:
     """Give every speaker in every sample their own accent label (see accents.py)
     and write work/accents.json for the library's Accents page."""
     from dialect_coaching.accents import Classifier, accents_index, classify_sample, load_baselines, merge, textbook_baselines
+    for i, (a, aj) in enumerate(samples):
+        if a.language is None:
+            a = ensure_language(a, log=log)
+            aj.write_text(a.to_json())
+            samples[i] = (a, aj)
+        if a.language == "en" and a.speakers and any("language" not in sp for sp in a.speakers):
+            from dialect_coaching.speakers import speaker_languages
+            langs = speaker_languages(a)
+            for sp in a.speakers:
+                sp["language"] = langs.get(sp["id"])
     measured = load_baselines(work / "baselines.json")
+    # the coach's own corrections and "right" verdicts are the most trusted tags
+    from dialect_coaching.accents import add_into, apply_corrections, baselines_from_tags
+    tags = []
+    if (work / "corrections.json").exists():
+        tags += apply_corrections([a for a, _ in samples], json.loads((work / "corrections.json").read_text()))
+    if (work / "tags.json").exists():
+        tags += json.loads((work / "tags.json").read_text())
+    if tags:
+        seen, uniq = set(), []
+        for t in tags:
+            key = (t["sample_id"], t.get("speaker"), t["accent"])
+            if key not in seen:
+                seen.add(key)
+                uniq.append(t)
+        by_name = {b.name: b for b in measured}
+        for tb in baselines_from_tags(uniq, {a.clip_id: a for a, _ in samples}, "tagged by the coach"):
+            by_name[tb.name] = add_into(by_name[tb.name], tb) if tb.name in by_name else tb
+        measured = list(by_name.values())
+        log(f"[accent] {len(uniq)} coach-tagged speakers added to baselines")
     bls = merge(measured, textbook_baselines())
     clf = Classifier(bls, [a for a, _ in samples])
     for a, aj in samples:
@@ -188,3 +226,18 @@ def classify_all(samples: list, work: Path, log=print) -> dict:
     (work / "accents.json").write_text(json.dumps(idx, ensure_ascii=False, indent=1))
     log(f"[accent] baselines: {len(measured)} measured, {len(bls) - len(measured)} textbook")
     return idx
+
+
+def ensure_language(a: ClipAnalysis, whisper: str = "small", log=print) -> ClipAnalysis:
+    """For analyses made before language ID: detect the language, and if it is
+    not English re-transcribe in that language (the old forced-English
+    transcript is a pseudo-translation) with no accent analysis."""
+    from dialect_coaching.analyze import detect_language, load_audio
+    code, prob = detect_language(load_audio(a.audio_path), whisper)
+    if code != "en" and prob >= 0.5:
+        log(f"[language] {a.clip_id}: {code} ({prob:.2f}); re-transcribing in {code}")
+        b = analyze_clip(a.audio_path, a.clip_id, a.label, whisper_size=whisper, source=a.source)
+        b.searched_as = a.searched_as
+        return b
+    a.language, a.language_prob = "en", round(prob, 3)
+    return a
