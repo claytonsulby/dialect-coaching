@@ -36,7 +36,8 @@ DEFAULT_NOTES = [
 
 
 def render(data: dict, out: str | Path) -> Path:
-    html = TEMPLATE.read_text()
+    from dialect_coaching.library import inline_ui
+    html = inline_ui(TEMPLATE.read_text())
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = html.replace("__TITLE__", data["title"].replace("<", "")).replace("__DATA__", blob)
     out = Path(out)
@@ -139,7 +140,7 @@ def build_report_data(comp: Comparison, clips: dict[str, ClipAnalysis], title: s
     for side, metas in (("a", comp.clips_a), ("b", comp.clips_b)):
         for m in metas:
             src = m.get("source") or {}
-            clip_meta.append({"side": side, "label": m["label"], "title": src.get("title"),
+            clip_meta.append({"id": m["clip_id"], "side": side, "label": m["label"], "title": src.get("title"),
                               "url": src.get("url"), "license": src.get("license"), "why": src.get("why"),
                               "speaker": src.get("speaker_note"),
                               "duration": m["duration"], "words": m["words"],
@@ -165,7 +166,8 @@ def build_report_data(comp: Comparison, clips: dict[str, ClipAnalysis], title: s
 def render_viewer(out: str | Path, title: str = "Accent report viewer") -> Path:
     """The template with no data: an empty viewer that opens any report_data.json
     dropped or pasted into it. Publish it once and reuse it for every report."""
-    html = TEMPLATE.read_text().replace("__TITLE__", title)
+    from dialect_coaching.library import inline_ui
+    html = inline_ui(TEMPLATE.read_text()).replace("__TITLE__", title)
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html)

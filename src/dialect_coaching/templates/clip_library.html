@@ -2,176 +2,118 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Accent clip library</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&family=Gentium+Book+Plus&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday work tool for a dialect coach: calm, exact, listening first
-   IDEA a lyrics screen crossed with a reading highlighter: the transcript is the instrument
-   PICTURE the clip's transcript set large, line by line, lit word by word as the speaker talks
-   COLOUR same paper as the accent report: white or night ground, ink, cobalt for accent A, vermilion for accent B, highlighter colours for saved clips
-   TYPE Inter Tight for labels and lyric lines, Gentium Book Plus for IPA and sources
-   LAYOUT laptop: clip list left, now-playing card and big transcript right, player bar pinned under it; phone: clip picker, card, transcript, player bar at the foot */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#141414,#ecebe8);--mute:light-dark(#62605b,#a3a19c);--rule:light-dark(#dedbd5,#34353a);--panel:light-dark(#f5f4f1,#1b1c20);--a:light-dark(#1f4fd6,#7d9dff);--b:light-dark(#d6452a,#ff8a6e);--o:light-dark(#6b6b6b,#9a9a9a);--h1:#f2c94c;--h2:#7ccf7a;--h3:#7fb0ff;--h4:#ff8fab;--h5:#bb9cff}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{letter-spacing:-.02em;line-height:1.08;margin:0}
-h1{font-size:clamp(30px,4vw,42px);font-weight:700}
-h2{font-size:clamp(22px,2.6vw,28px);font-weight:700;text-wrap:balance}
-button,select,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-.serif{font-family:"Gentium Book Plus","Charis SIL","Doulos SIL",Georgia,serif}
-.mute{color:var(--mute)}
-.small{font-size:14px;color:var(--mute)}
-header{padding:18px max(3vw,16px) 14px;border-top:6px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
-header p{margin:0}
-.app{display:grid;grid-template-columns:minmax(0,1fr)}
-aside{border-bottom:1px solid var(--rule);background:var(--panel)}
-.tabs{display:flex;gap:4px;padding:10px max(3vw,16px) 0}
-.tab{border:0;background:none;min-height:44px;padding:0 14px;font-weight:600;border-bottom:3px solid transparent;color:var(--mute)}
-.tab[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
-.filters{display:flex;flex-wrap:wrap;gap:6px;padding:10px max(3vw,16px)}
-.chip{border:1.5px solid var(--rule);background:var(--bg);border-radius:20px;min-height:36px;padding:0 12px;font-size:14px;font-weight:500}
-.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.list{list-style:none;margin:0;padding:0 max(3vw,16px) 16px;display:grid;gap:8px}
-.item{display:block;width:100%;text-align:left;border:1.5px solid transparent;background:var(--bg);border-radius:10px;padding:10px 12px}
-.item[aria-current=true]{border-color:var(--ink)}
-.item .t{font-weight:600;font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.item .m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--mute);margin-top:5px}
-.pill{display:inline-block;font-size:13px;font-weight:600;color:var(--c);white-space:nowrap}
-.pill::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:1px}
-.mini{display:inline-block;width:54px;height:5px;border-radius:3px;background:var(--rule);vertical-align:middle;overflow:hidden}
-.mini i{display:block;height:100%;background:var(--c)}
-.v-right{color:light-dark(#1d7a3a,#7fd69b)}.v-wrong{color:var(--b)}.v-unsure{color:var(--mute)}
-.picker{display:none}
-main{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.now{padding:16px max(3vw,16px) 12px;border-bottom:1px solid var(--rule);display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-.src{font-size:15px}
-.src a{color:inherit;overflow-wrap:anywhere}
-.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 24px}
-.bar{height:8px;border-radius:4px;background:var(--rule);overflow:hidden;margin:4px 0}
-.bar i{display:block;height:100%;background:var(--c)}
-.rank{list-style:none;padding:0;margin:4px 0 0;font-size:14px}
-.rank li{display:grid;grid-template-columns:minmax(0,1fr) 60px 3.2em;gap:8px;align-items:center}
-.rank .n{text-align:right;font-variant-numeric:tabular-nums}
-.verdict{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.seg{display:inline-flex;border:1.5px solid var(--rule);border-radius:22px;overflow:hidden}
-.seg button{border:0;background:none;min-height:40px;padding:0 12px;font-size:14px;font-weight:500}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}
-.tools select{min-height:40px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);padding:0 8px;font-size:16px;max-width:100%}
-.btn{border:1.5px solid var(--ink);background:none;border-radius:22px;min-height:40px;padding:0 14px;font-size:14px;font-weight:600;white-space:nowrap}
-.btn.solid{background:var(--ink);color:var(--bg)}
-.lyrics{padding:18px max(3vw,16px) 40vh;overflow-y:auto}
-.line{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0;transition:opacity .25s}
-.playing .line{opacity:.42}
-.playing .line.cur{opacity:1}
-.ts{border:0;background:none;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums;min-height:32px;padding:0;text-align:left}
-.ts:hover{color:var(--ink)}
-.words{font-size:clamp(21px,2.3vw,27px);font-weight:600;line-height:1.45;letter-spacing:-.01em}
-.w{cursor:pointer;border-radius:4px;padding:0 1px;box-decoration-break:clone}
-.w:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
-.w.on{color:var(--c,var(--a));text-decoration:underline 3px;text-underline-offset:5px}
-.w.find{box-shadow:inset 0 -4px 0 var(--c,var(--a))}
-.w.mk{background:color-mix(in srgb,var(--hc) 45%,transparent)}
-.ipa-on .w{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin-bottom:4px}
-.w small{display:none;font:400 15px/1.2 "Gentium Book Plus","Charis SIL",serif;color:var(--mute);letter-spacing:0}
+/*__UI_CSS__*/
+/* VOICE everyday work tool for a dialect coach, in the owner's shadcn style: quiet chrome, the speech is the content
+   IDEA a reading app for found speech: the transcript reads as prose, every word is a play button, a highlighter saves clips
+   PICTURE the clip's transcript as paragraphs, lit word by word, over a waveform player pinned to the foot
+   COLOUR zinc neutrals; blue = accent A, orange = accent B; Notion status chips; highlighter colours for saved clips
+   TYPE Geist for the interface and transcript, Geist Mono for numbers and refs, Gentium Book Plus for IPA
+   LAYOUT top app bar (Clips, Saved, Report, Sources, Settings); each page: breadcrumbs, title, chips, sub-nav, toolbar, content; player bar on clip pages */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar .grow{flex:1}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px 0 10px;border-radius:999px;border:1px dashed var(--ring);font-size:12.5px;background:var(--bg)}
+.fchip button{border:0;background:none;cursor:pointer;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:var(--mfg)}
+.fchip button:hover{background:var(--muted);color:var(--fg)}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--border);text-decoration:none;cursor:pointer}
+.cl:last-child{border-bottom:0}
+.cl:hover{background:var(--hl)}
+.cl.hidden-c{opacity:.55}
+.cl .t{font-weight:500;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cl .m{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12.5px;color:var(--mfg);margin-top:5px}
+.cl .r{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mfg)}
+.cl .r .mono{font-size:12px;color:var(--fg);min-width:3em;text-align:right}
+.cl input.ttl,.li input.ttl{font-weight:500;border:1px solid var(--border);border-radius:6px;padding:3px 6px;width:100%;background:var(--bg)}
+.swatch{width:10px;height:28px;border-radius:3px;background:var(--hc);flex:none}
+.hdr{display:grid;gap:8px}
+.hdr input.title{border:1px solid var(--border);border-radius:6px;padding:2px 6px;margin-left:-7px;background:var(--bg);width:100%;max-width:900px}
+.note{white-space:pre-wrap;color:var(--mfg);max-width:80ch;margin:0}
+textarea.note-in{width:100%;max-width:900px;min-height:64px;border:1px solid var(--input);border-radius:6px;background:var(--bg);padding:8px 10px;resize:vertical}
+/* transcript */
+.tx{font-size:clamp(18px,1.9vw,21px);line-height:1.75;max-width:78ch}
+.tx p{margin:0 0 1.05em}
+.tx .spk{display:block;font:600 12px/1.2 var(--sans);color:var(--mfg);margin:0 0 4px}
+.w{cursor:pointer;border-radius:4px;padding:1px 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.w:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.w.on{background:color-mix(in srgb,var(--fg) 14%,transparent);box-shadow:inset 0 -2px 0 var(--fg)}
+.w.find{box-shadow:inset 0 -3px 0 var(--c,var(--a))}
+.w.hit{background:var(--st-y-bg)}
+.w.mk{background:color-mix(in srgb,var(--hc) 42%,transparent)}
+.ipa-on .w{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.3;margin:0 0 8px}
+.w small{display:none;font:400 13.5px/1.2 var(--ipa);color:var(--mfg)}
 .ipa-on .w small{display:block}
-.player{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--rule);padding:10px max(3vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;z-index:5}
-.pp{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
-.pp svg{width:20px;height:20px;fill:currentColor}
-.time{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
-input[type=range]{flex:1 1 200px;accent-color:var(--ink);min-height:40px}
-.pop{position:fixed;z-index:20;background:var(--bg);border:1px solid var(--rule);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px;width:min(340px,calc(100vw - 24px));display:grid;gap:10px}
-.pop[hidden]{display:none}
-.dots{display:flex;gap:10px}
-.dot{width:32px;height:32px;border-radius:50%;border:3px solid transparent;background:var(--hc)}
-.dot[aria-pressed=true]{border-color:var(--ink)}
-.pop input{border:1.5px solid var(--rule);border-radius:8px;min-height:44px;padding:0 10px;font-size:16px;background:var(--bg);width:100%}
-.pop .row{display:flex;gap:8px;flex-wrap:wrap}
-.saved{list-style:none;margin:0;padding:0 max(3vw,16px) 16px;display:grid;gap:10px}
-.sv{background:var(--bg);border-radius:10px;padding:10px 12px;border-left:6px solid var(--hc)}
-.sv input{width:100%;border:0;border-bottom:1.5px solid transparent;background:none;font-weight:600;font-size:16px;padding:2px 0}
-.sv input:focus{border-color:var(--rule);outline:0}
-.sv q{display:block;font-family:"Gentium Book Plus",Georgia,serif;font-size:15px;margin:4px 0}
-.sv .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.sv .btn{min-height:36px;font-size:13px;border-width:1px}
-.empty{padding:6px max(3vw,16px) 16px;color:var(--mute);font-size:15px}
-.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:22px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;z-index:30;font-size:14px}
-.toast[hidden]{display:none}
-.toast button{background:none;border:1px solid currentColor;color:inherit;border-radius:18px;min-height:34px;padding:0 12px}
-.loading{padding:40px max(3vw,16px);color:var(--mute)}
-.spk{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px}
-.spk li{border:1.5px solid var(--rule);border-radius:10px;padding:8px 10px;display:grid;gap:6px}
-.spk li.sel{border-color:var(--ink)}
-.spk .hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px}
-.spk .hd b{font-size:15px}
-.sp-tag{display:block;font-size:12px;font-weight:600;color:var(--mute);line-height:1.2}
-.focus .line.other{opacity:.28}
-.playing.focus .line.other.cur{opacity:.6}
-@media(min-width:960px){
-  html,body{height:100%}
-  body{display:grid;grid-template-rows:auto minmax(0,1fr)}
-  .app{grid-template-columns:340px minmax(0,1fr);min-height:0}
-  aside{border-bottom:0;border-right:1px solid var(--rule);overflow-y:auto}
-  main{min-height:0}
-  .now{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
-}
-@media(max-width:959px){
-  .picker{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px max(3vw,16px) 12px}
-  .picker .btn{flex:none}
-  #pickNow{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  aside:not(.open) .filters,aside:not(.open) .list,aside:not(.open) .saved,aside:not(.open) .empty,aside:not(.open) .tabs{display:none}
-  .lyrics{padding-bottom:30px}
-}
-@media(prefers-reduced-motion:reduce){.line{transition:none}}
+.sents{display:grid}
+.sent{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--border);font-size:17px;line-height:1.6}
+.sent:last-child{border-bottom:0}
+.grp{display:grid;gap:10px}
+.grp+.grp{margin-top:22px}
+.grp h3{margin:0;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wchips{display:flex;flex-wrap:wrap;gap:6px}
+.wchip{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--border);border-radius:6px;background:var(--card);padding:4px 9px;cursor:pointer;font-size:14px}
+.wchip:hover{background:var(--muted)}
+.wchip .ipa{font-size:14px;color:var(--mfg)}
+.wchip.on{border-color:var(--fg)}
+/* player */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.pl{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.pl .ctl{display:flex;align-items:center;gap:4px}
+.pp{width:40px;height:40px;border-radius:50%;border:0;background:var(--fg);color:var(--bg);display:grid;place-items:center;cursor:pointer}
+.pp .i{width:18px;height:18px;fill:currentColor;stroke:none}
+.wave{position:relative;height:48px;cursor:crosshair;touch-action:none;border-radius:6px}
+.wave canvas{position:absolute;inset:0;width:100%;height:100%}
+.pl .side{display:flex;align-items:center;gap:4px}
+.rate{font:600 12px var(--mono);min-width:3.2em}
+.selinfo{font:500 11.5px var(--mono);color:var(--mfg);white-space:nowrap;margin-right:4px}
+.pop{position:fixed;z-index:65;background:var(--bg);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:12px;width:min(340px,calc(100vw - 24px));display:grid;gap:10px}
+.dots{display:flex;gap:8px}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid transparent;background:var(--hc);cursor:pointer;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .1)}
+.dot[aria-pressed=true]{border-color:var(--fg)}
+.pop input{height:34px;border:1px solid var(--input);border-radius:6px;padding:0 10px;background:var(--bg);font-size:14px;width:100%}
+.settings select{height:32px;border:1px solid var(--input);border-radius:6px;background:var(--bg);padding:0 8px}
+.srcitem{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:10px;padding:12px 16px;border-bottom:1px solid var(--border)}
+.srcitem:last-child{border-bottom:0}
+.srcitem.flash{background:var(--hl);box-shadow:inset 3px 0 0 var(--b)}
+.srcitem .n{font:600 12px var(--mono);color:var(--ref-fg);padding-top:2px}
+.srcitem a.u{overflow-wrap:anywhere;color:var(--mfg);font-size:12.5px}
+iframe.rep{width:100%;height:calc(100vh - 150px);min-height:600px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+.quote{font-size:19px;line-height:1.7;max-width:70ch;border-left:4px solid var(--hc);padding:4px 0 4px 16px}
+@media (max-width:720px){.pl{grid-template-columns:auto minmax(0,1fr)}.pl .side{grid-column:1/-1;justify-content:space-between}.cl{grid-template-columns:minmax(0,1fr)}.cl .r{justify-content:flex-start}.tx{font-size:18px}.page{padding-bottom:170px}}
 </style>
 </head>
 <body>
-<header>
-  <h1 id="title">Accent clip library</h1>
-  <p class="small" id="sub">Loading clips…</p>
+<header class="appnav">
+  <a class="brand" href="#clips"><svg class="i" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span id="brand">Accent clips</span></a>
+  <nav id="nav"></nav>
 </header>
-<div class="app">
-  <aside id="side">
-    <div class="picker"><span class="small" id="pickNow"></span><button class="btn" id="pickBtn" type="button" aria-expanded="false">All clips</button></div>
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="tabClips" aria-selected="true" type="button">Clips</button>
-      <button class="tab" role="tab" id="tabSaved" aria-selected="false" type="button">Saved clips</button>
+<main class="page" id="page"><p class="small">Loading clips…</p></main>
+<div class="player" id="player" hidden>
+  <div class="pl">
+    <div class="ctl">
+      <button class="btn ghost icon" id="back" type="button" aria-label="Skip back"></button>
+      <button class="pp" id="pp" type="button" aria-label="Play"></button>
+      <button class="btn ghost icon" id="fwd" type="button" aria-label="Skip forward"></button>
     </div>
-    <div id="paneClips">
-      <div class="filters" id="filters"></div>
-      <ul class="list" id="list"></ul>
+    <div class="wave" id="wave" aria-label="Waveform. Click to jump, drag to select a stretch to clip."><canvas id="cv"></canvas></div>
+    <div class="side">
+      <span class="selinfo" id="time">0:00 / 0:00</span>
+      <button class="btn ghost icon" id="loop" type="button" aria-label="Loop the selection" aria-pressed="false"></button>
+      <button class="btn sm" id="clipBtn" type="button" disabled></button>
+      <button class="btn sm" id="rateBtn" type="button" aria-haspopup="menu" aria-label="Speed"></button>
     </div>
-    <div id="paneSaved" hidden>
-      <p class="empty" id="savedNote"></p>
-      <ul class="saved" id="saved"></ul>
-    </div>
-  </aside>
-  <main>
-    <section class="now" id="now" aria-live="polite"></section>
-    <section class="lyrics" id="lyrics" aria-label="Transcript. Click a word to hear it, click a time to hear the line, or select words to save a clip."><p class="loading">Loading transcript…</p></section>
-    <div class="player">
-      <button class="pp" id="pp" type="button" aria-label="Play"><svg viewBox="0 0 20 20" id="ppIcon"><path d="M5 3l12 7-12 7z"/></svg></button>
-      <span class="time" id="time">0:00 / 0:00</span>
-      <input type="range" id="seek" min="0" max="90" step="0.1" value="0" aria-label="Position in clip">
-      <div class="seg" role="group" aria-label="Speed">
-        <button type="button" data-rate="0.5" aria-pressed="false">½×</button><button type="button" data-rate="0.75" aria-pressed="false">¾×</button><button type="button" data-rate="1" aria-pressed="true">1×</button>
-      </div>
-    </div>
-  </main>
+  </div>
 </div>
-
-<div class="pop" id="pop" hidden role="dialog" aria-label="Save selection as a clip">
+<div class="pop" id="pop" hidden role="dialog" aria-label="Save as a clip">
   <div class="dots" id="dots"></div>
   <input id="popName" placeholder="Name this clip" maxlength="120">
-  <div class="row"><button class="btn solid" id="popSave" type="button">Save clip</button><button class="btn" id="popPlay" type="button">Play selection</button><span class="small" id="popLen"></span></div>
+  <div class="row"><button class="btn primary sm" id="popSave" type="button">Save clip</button><button class="btn sm" id="popPlay" type="button">Play</button><span class="small mono" id="popLen"></span></div>
 </div>
+<div id="menuHost"></div>
 <div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="toastUndo" type="button">Undo</button></div>
 
 <script>
@@ -179,311 +121,557 @@ input[type=range]{flex:1 1 200px;accent-color:var(--ink);min-height:40px}
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = t => { t = Math.max(0, t || 0); return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'); };
+const fmt1 = t => fmt(t) + '.' + Math.floor(((t || 0) % 1) * 10);
 const pct = x => Math.round((x || 0) * 100) + '%';
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
-const HL = ['--h1', '--h2', '--h3', '--h4', '--h5'];
-const HLNAME = ['Yellow', 'Green', 'Blue', 'Pink', 'Purple'];
-const STATUS = {used: 'Used in the report', dropped: 'Left out by hand: not the target accent', extra: 'Found, not used in the report'};
-const VERD = [['right', 'Right accent'], ['unsure', 'Not sure'], ['wrong', 'Wrong accent']];
+const P = {
+  play:'<polygon points="6 3 20 12 6 21 6 3"/>', pause:'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+  back:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>', fwd:'<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
+  scissors:'<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
+  repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>', search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  filter:'<path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/>', sort:'<path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/>',
+  pencil:'<path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/>',
+  more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>', check:'<path d="M20 6 9 17l-5-5"/>', down:'<path d="m6 9 6 6 6-6"/>',
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  list:'<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>',
+  bookmark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+  book:'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  sliders:'<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+  file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  layers:'<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+  copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  eyeoff:'<path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/>',
+  eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>', user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  headphones:'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>'
+};
+const I = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ''}</svg>`;
+const HL = ['--h1', '--h2', '--h3', '--h4', '--h5'], HLN = ['Yellow', 'Green', 'Blue', 'Pink', 'Purple'];
+const ST = [['new', 'Not reviewed'], ['right', 'Right accent'], ['unsure', 'Not sure'], ['wrong', 'Wrong accent']];
+const STDOT = {new: 'u', right: 'g', unsure: 'y', wrong: 'r'};
+const stName = k => (ST.find(x => x[0] === k) || ST[0])[1];
+const PIPE = {used: 'Used in the report', dropped: 'Left out by hand', extra: 'Found, not used in the report'};
+const RATES = [0.5, 0.6, 0.75, 0.9, 1, 1.25, 1.5];
+const SORTN = {match: 'Best match', low: 'Weakest match', title: 'Title', accent: 'Accent', status: 'Status', words: 'Most words', speakers: 'Most speakers'};
+const SSORTN = {new: 'Newest', old: 'Oldest', name: 'Name', clip: 'Source clip', len: 'Longest'};
+const GN = {para: 'Paragraphs', sentence: 'Sentences', speaker: 'Speakers', sound: 'Sounds'};
 const ls = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
 
-let L = null, clip = null, flat = [], lineEls = [], wordEls = [];
-let filt = {accent: 'all', verdict: 'all'};
-let saved = [], verdicts = {}, db = null, dl = null;
-let colour = 0, sel = null, findSet = '';
-let stopAt = null, queue = [], curW = -1, curL = -1;
-const audio = new Audio();
-audio.preload = 'auto';
+let L = null, db = null, dl = null;
+let saved = [], status = {}, edits = {};
+let settings = Object.assign({keep: true, ipa: false, speed: 1, skip: 5, group: 'para'}, ls.get('cl.settings', {}));
+let editMode = false;
+const view = {clips: {q: '', sort: 'match', acc: [], st: [], rep: 'any', hidden: false}, saved: {q: '', sort: 'new', col: [], acc: []}, tx: {q: '', group: null, set: '', sp: '', ipa: null}};
 
-const spName = (c, id) => { const k = (c.speakers || []).findIndex(x => x.id === id); const x = (c.speakers || [])[k]; return x ? (x.name || 'Speaker ' + (k + 1)) : ''; };
+// ---------- data helpers
+const clipById = id => L.clips.find(c => c.id === id);
+const savedById = id => saved.find(x => x.id === id);
+const accCls = c => { const i = L.accents.indexOf(c.label); return i === 0 ? 'acc-a' : i === 1 ? 'acc-b' : ''; };
+const accVar = c => { const i = L.accents.indexOf(c.label); return i === 0 ? 'var(--a)' : i === 1 ? 'var(--b)' : 'var(--mfg)'; };
 const multi = c => (c.speakers || []).length > 1;
-const vkeys = c => (c.speakers || []).length ? c.speakers.map(x => c.id + ':' + x.id) : [c.id];
-const clipVerdicts = c => vkeys(c).map(k => verdicts[k]).filter(Boolean);
+const spName = (c, id) => { const k = (c.speakers || []).findIndex(x => x.id === id); if (k < 0) return ''; return (edits[c.id]?.names || {})[id] || c.speakers[k].name || 'Speaker ' + (k + 1); };
+const titleOf = c => edits[c.id]?.title || c.source.title || c.id;
+const stOf = k => status[k] || 'new';
 const bestTarget = c => (c.speakers || []).reduce((b, x) => x.target && (!b || x.target.score > b.score) ? x.target : b, null) || c.target;
-let focus = '';
-const accentVar = label => { const i = L.accents.indexOf(label); return i === 0 ? 'var(--a)' : i === 1 ? 'var(--b)' : 'var(--o)'; };
+const setName = k => L.set_names[k] || k;
+const wordsText = (c, a, b) => c.words.slice(a, b + 1).map((w, i) => (i && !w.j ? ' ' : '') + w.w).join('');
+const allText = c => c._t || (c._t = wordsText(c, 0, c.words.length - 1).toLowerCase());
+const ipaOn = () => view.tx.ipa ?? settings.ipa;
 
-// ---------- clip list
-const renderFilters = () => {
-  const acc = [['all', 'All accents'], ...L.accents.map(a => [a, a])];
-  $('filters').innerHTML = acc.map(([k, t]) => `<button class="chip" type="button" data-acc="${esc(k)}" aria-pressed="${filt.accent === k}">${esc(t)}</button>`).join('') +
-    `<select class="chip" id="verSel" aria-label="Filter by your verdict">${[['all', 'Any verdict'], ['none', 'Not checked yet'], ...VERD].map(([k, t]) => `<option value="${k}"${filt.verdict === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+// ---------- routing
+const go = h => { if (location.hash !== '#' + h) location.hash = h; else render(); };
+const route = () => {
+  const h = location.hash.slice(1) || 'clips';
+  let m;
+  if ((m = h.match(/^clip-([a-z0-9]+)(?:-(analysis))?$/))) return {page: 'clip', id: m[1], tab: m[2] || 'transcript'};
+  if ((m = h.match(/^saved-([a-z0-9]+)$/))) return {page: 'savedclip', id: m[1]};
+  if ((m = h.match(/^source-(\d+)$/))) return {page: 'sources', n: +m[1]};
+  if (['clips', 'saved', 'sources', 'report', 'settings'].includes(h)) return {page: h};
+  return {page: 'clips'};
 };
-const renderList = () => {
-  const rows = L.clips.filter(c => (filt.accent === 'all' || c.label === filt.accent) &&
-    (filt.verdict === 'all' || (filt.verdict === 'none' ? !clipVerdicts(c).length : clipVerdicts(c).includes(filt.verdict))));
-  $('list').innerHTML = rows.map(c => {
-    const vs = vkeys(c).map((k, i) => [verdicts[k], multi(c) ? spName(c, c.speakers[i].id) + ': ' : '']).filter(x => x[0]);
-    const t = bestTarget(c);
-    return `<li><button class="item" type="button" data-clip="${esc(c.id)}" aria-current="${clip && clip.id === c.id}" style="--c:${accentVar(c.label)}">
-      <span class="t">${esc(c.source.title || c.id)}</span>
-      <span class="m"><span class="pill">${esc(c.label)}</span>${t ? `<span><span class="mini"><i style="width:${pct(t.score)}"></i></span> ${pct(t.score)} match${multi(c) ? ' (best speaker)' : ''}</span>` : ''}<span>${fmt(c.duration)}</span>${multi(c) ? `<span>${c.speakers.length} speakers</span>` : ''}${vs.map(([v, p]) => `<span class="v-${v}">${esc(p + VERD.find(x => x[0] === v)[1])}</span>`).join('')}</span>
-      <span class="m">${esc(STATUS[c.status] || '')}</span></button></li>`;
-  }).join('') || '<li class="small">No clips match these filters.</li>';
+const NAV = [['clips', 'Clips', 'list'], ['saved', 'Saved clips', 'bookmark'], ['report', 'Report', 'file'], ['sources', 'Sources', 'book'], ['settings', 'Settings', 'sliders']];
+const renderNav = r => {
+  const cur = r.page === 'clip' ? 'clips' : r.page === 'savedclip' ? 'saved' : r.page;
+  $('nav').innerHTML = NAV.filter(([k]) => k !== 'report' || L.report).map(([k, t, ic]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ''}>${I(ic)}${t}${k === 'saved' && saved.length ? ` <span class="small mono">${saved.length}</span>` : ''}</a>`).join('');
+};
+const crumbs = items => `<div class="crumbs">${items.map(([t, h], i) => (i ? '<span class="sep">/</span>' : '') + (h ? `<a href="#${h}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`)).join('')}</div>`;
+const editBtn = () => `<button class="btn" type="button" data-act="edit" aria-pressed="${editMode}">${I('pencil')}${editMode ? 'Done' : 'Edit'}</button>`;
+const statusChip = key => `<button class="chip st-${stOf(key)}" type="button" data-stmenu="${esc(key)}" aria-haspopup="menu"><span class="dot"></span>${esc(stName(stOf(key)))}${I('down', 'caret')}</button>`;
+const accChip = (c, pre = '') => `<span class="chip ${accCls(c)}"><span class="dot"></span>${esc(pre + c.label)}</span>`;
+const ref = c => `<a class="ref" href="#source-${c.ref}" title="Source ${c.ref}: ${esc(c.source.title)}">${c.ref}</a>`;
+const fchips = list => list.length ? `<div class="fchips">${list.map(([k, val, t]) => `<span class="fchip">${esc(t)}<button type="button" data-unf="${k}" data-v="${esc(val)}" aria-label="Remove filter">${I('x')}</button></span>`).join('')}</div>` : '';
+
+// ---------- pages
+const pageClips = () => {
+  const v = view.clips;
+  let rows = L.clips.filter(c => (v.hidden || !edits[c.id]?.hidden) && (!v.acc.length || v.acc.includes(c.label)) &&
+    (!v.st.length || v.st.includes(stOf(c.id)) || (c.speakers || []).some(x => v.st.includes(stOf(c.id + ':' + x.id)))) &&
+    (v.rep === 'any' || (v.rep === 'yes') === !!c.in_report));
+  const q = v.q.toLowerCase().trim();
+  if (q) rows = rows.filter(c => (titleOf(c) + ' ' + c.source.why + ' ' + c.label + ' ' + (edits[c.id]?.note || '')).toLowerCase().includes(q) || allText(c).includes(q));
+  const sc = c => bestTarget(c)?.score || 0;
+  const S = {match: (a, b) => sc(b) - sc(a), low: (a, b) => sc(a) - sc(b), title: (a, b) => titleOf(a).localeCompare(titleOf(b)),
+    accent: (a, b) => L.accents.indexOf(a.label) - L.accents.indexOf(b.label) || sc(b) - sc(a),
+    status: (a, b) => ST.findIndex(x => x[0] === stOf(a.id)) - ST.findIndex(x => x[0] === stOf(b.id)) || sc(b) - sc(a),
+    words: (a, b) => b.words.length - a.words.length, speakers: (a, b) => (b.speakers || []).length - (a.speakers || []).length};
+  rows.sort(S[v.sort] || S.match);
+  const fc = [...v.acc.map(a => ['acc', a, a]), ...v.st.map(s => ['st', s, 'Status: ' + stName(s)]), ...(v.rep !== 'any' ? [['rep', v.rep, v.rep === 'yes' ? 'In the report' : 'Not in the report']] : []), ...(v.hidden ? [['hid', 1, 'Showing hidden']] : [])];
+  const mins = L.clips.reduce((t, c) => t + (c.duration || 0), 0) / 60;
+  return `${crumbs([['Clips']])}
+  <div class="spread"><div><h1 class="title">${esc(L.title)}</h1><p class="desc">${L.clips.length} clips, ${Math.round(mins)} minutes of speech found in sources not labelled by accent · ${esc(L.accents.join(' and '))} · gathered ${esc(L.generated)}</p></div>${editBtn()}</div>
+  <div class="toolbar"><label class="search">${I('search')}<input id="q" type="search" placeholder="Search titles and transcripts" value="${esc(v.q)}"></label>
+    <button class="btn" type="button" data-menu="cfilter">${I('filter')}Filter${v.acc.length + v.st.length + (v.rep !== 'any') ? ` <span class="mono small">${v.acc.length + v.st.length + (v.rep !== 'any')}</span>` : ''}</button>
+    <button class="btn" type="button" data-menu="csort">${I('sort')}${esc(SORTN[v.sort])}</button>
+    <span class="grow"></span><span class="small">${rows.length} of ${L.clips.length}</span></div>
+  ${fchips(fc)}
+  <div class="panel">${rows.map(c => {
+    const t = bestTarget(c), hid = edits[c.id]?.hidden;
+    return `<div class="cl${hid ? ' hidden-c' : ''}" data-open="clip-${esc(c.id)}" data-ctx="clip" data-id="${esc(c.id)}" tabindex="0">
+      <div>${editMode ? `<input class="ttl" data-etitle="${esc(c.id)}" value="${esc(titleOf(c))}" aria-label="Clip title">` : `<div class="t">${esc(titleOf(c))}${ref(c)}</div>`}
+        <div class="m">${accChip(c)}${statusChip(c.id)}${c.in_report ? '<span class="badge">In report</span>' : ''}${hid ? '<span class="badge">Hidden</span>' : ''}${multi(c) ? `<span>${c.speakers.length} speakers</span>` : ''}<span class="mono">${fmt(c.duration)}</span>${edits[c.id]?.note ? `<span>${esc(edits[c.id].note.slice(0, 80))}</span>` : ''}</div></div>
+      <div class="r">${t ? `<span class="meter" style="--c:${accVar(c)}"><i style="width:${pct(t.score)}"></i></span><span class="mono">${pct(t.score)}</span>` : ''}${editMode ? `<button class="btn ghost sm icon" type="button" data-ctxbtn="clip" data-id="${esc(c.id)}" aria-label="Actions">${I('more')}</button>` : ''}</div></div>`;
+  }).join('') || '<div class="empty">No clips match. Clear a filter or the search.</div>'}</div>
+  <p class="small">The percentage is how often a clip's sounds follow its accent's checklist of habits: a rough ranking. The status is your call. Right-click a clip for more.</p>`;
 };
 
-// ---------- now playing card
-const renderNow = () => {
-  const c = clip, s = c.source;
-  const url = safeUrl(s.url);
-  const sets = Object.entries(c.sets || {});
-  $('now').style.setProperty('--c', accentVar(c.label));
-  $('now').innerHTML = `<div>
-      <span class="pill">Searched as ${esc(c.label)}</span>
-      <h2 style="margin-top:6px">${esc(s.title || c.id)}</h2>
-      <div class="src serif" style="margin-top:6px">
-        ${s.why ? `<div>${esc(s.why)}</div>` : ''}
-        ${url ? `<div><a href="${esc(url)}" target="_blank" rel="noopener">Open the source page</a></div>` : ''}
-        ${s.license ? `<div class="small">${esc(s.license)}</div>` : ''}
-        <div class="small">${fmt(c.duration)} excerpt · ${esc(STATUS[c.status] || '')}</div>
-      </div>
-    </div>
-    <div class="score">
-      <div>
-        ${multi(c) ? speakerBlock(c) : `${c.target ? `<div><b>${pct(c.target.score)}</b> match to ${esc(c.target.name)}</div><div class="bar"><i style="width:${pct(c.target.score)}"></i></div>` : '<div class="small">No accent profile to score against.</div>'}
-        <div class="small">How often the speaker's sounds follow that accent's checklist of habits. A rough guide: your ear decides.${(c.speakers || []).length ? '' : ' Speakers in this clip have not been told apart yet, so this score mixes everyone who talks.'}</div>
-        <div class="verdict" style="margin-top:8px"><span class="small">Your ear:</span>${verdictSeg(vkeys(c)[0])}</div>`}
-      </div>
-      <div>
-        <div class="small">Closest accents in the computer's list${multi(c) ? ', ' + esc(focus ? spName(c, focus) : spName(c, c.speakers[0].id)) : ''}</div>
-        <ol class="rank">${((multi(c) ? (c.speakers.find(x => x.id === focus) || c.speakers[0]).ranking : c.ranking) || []).map(r => `<li><span>${esc(r.name)}</span><span class="bar"><i style="width:${pct(r.score)};background:var(--ink)"></i></span><span class="n">${pct(r.score)}</span></li>`).join('')}</ol>
-      </div>
-    </div>
-    <div class="tools" style="grid-column:1/-1">
-      <label><input type="checkbox" id="ipaT"> Show the sounds heard (IPA)</label>
-      <label>Find a sound <select id="findSel"><option value="">None</option>${sets.map(([k, n]) => `<option value="${esc(k)}"${k === findSet ? ' selected' : ''}>${esc(L.set_names[k] || k)}: ${n}</option>`).join('')}</select></label>
-      <button class="btn" type="button" id="playFound" ${findSet ? '' : 'disabled'}>Play each one</button>
-      <label><input type="checkbox" id="keepT"> Keep playing after a click</label>
-    </div>`;
-  $('ipaT').checked = $('lyrics').classList.contains('ipa-on');
-  $('keepT').checked = ls.get('cl.keep', false);
-  $('pickNow').textContent = s.title || c.id;
-};
-
-// ---------- transcript
-const renderLyrics = () => {
-  flat = []; wordEls = []; lineEls = [];
-  const mu = multi(clip);
-  $('lyrics').innerHTML = clip.lines.map((ln, li) => `<div class="line${focus && ln.sp !== focus ? ' other' : ''}" data-li="${li}"><button class="ts" type="button" data-line="${li}" aria-label="Play line from ${fmt(ln.s)}">${mu && (li === 0 || clip.lines[li - 1].sp !== ln.sp) ? `<span class="sp-tag">${esc(spName(clip, ln.sp) || '?')}</span>` : ''}${fmt(ln.s)}</button><div class="words">${ln.words.map(w => {
-    const i = flat.push({...w, li}) - 1;
-    return `<span class="w" data-wi="${i}">${esc(w.w)}<small>${esc(w.ipa ? '[' + w.ipa + ']' : '·')}</small></span>`;
-  }).join(' ')}</div></div>`).join('');
-  wordEls = [...$('lyrics').querySelectorAll('.w')];
-  lineEls = [...$('lyrics').querySelectorAll('.line')];
-  $('lyrics').classList.toggle('focus', !!focus);
-  paintMarks(); paintFind();
-};
-const verdictSeg = key => `<div class="seg" role="group" aria-label="Your verdict">${VERD.map(([k, t]) => `<button type="button" data-verdict="${k}" data-vkey="${esc(key)}" aria-pressed="${verdicts[key] === k}">${esc(t)}</button>`).join('')}</div>`;
-const speakerBlock = c => `<div><b>${c.speakers.length} speakers</b> <span class="small">Each is scored on their own words. Pick one to fade the others.</span></div>
-  <ul class="spk">${c.speakers.map((x, i) => `<li class="${focus === x.id ? 'sel' : ''}">
-    <div class="hd"><b>${esc(spName(c, x.id))}</b><span class="small">${x.words} words, ${fmt(x.seconds)}</span>${x.target ? `<span><span class="mini" style="--c:${accentVar(c.label)}"><i style="width:${pct(x.target.score)}"></i></span> ${pct(x.target.score)} match to ${esc(c.label)}</span>` : ''}</div>
-    <div class="hd"><button class="btn" type="button" data-focus="${esc(x.id)}" aria-pressed="${focus === x.id}">${focus === x.id ? 'Show everyone' : 'Only this speaker'}</button><button class="btn" type="button" data-sphear="${esc(x.id)}">Hear them</button></div>
-    <div class="verdict"><span class="small">Your ear:</span>${verdictSeg(c.id + ':' + x.id)}</div></li>`).join('')}</ul>`;
-const paintMarks = () => {
-  if (!clip) return;
-  wordEls.forEach(el => { el.classList.remove('mk'); el.style.removeProperty('--hc'); el.title = ''; });
-  saved.filter(x => x.clip === clip.id).forEach(x => flat.forEach((w, i) => {
-    if (w.s >= x.s - 0.01 && w.e <= x.e + 0.01) { const el = wordEls[i]; el.classList.add('mk'); el.style.setProperty('--hc', `var(${HL[x.color] || HL[0]})`); el.title = 'Saved: ' + (x.name || ''); }
-  }));
-};
-const paintFind = () => wordEls.forEach((el, i) => el.classList.toggle('find', !!findSet && flat[i].sets.includes(findSet)));
-
-const openClip = (id, at) => {
-  const c = L.clips.find(x => x.id === id) || L.clips[0];
-  if (!c) return;
-  if (!clip || clip.id !== c.id) {
-    clip = c; findSet = ''; focus = ''; stop();
-    audio.src = c.audio; ls.set('cl.clip', c.id);
-    $('seek').max = c.duration || 90;
-    renderNow(); renderLyrics(); renderList();
-    $('seek').value = 0; $('time').textContent = '0:00 / ' + fmt(c.duration);
+// transcript, shared by the clip and saved-clip pages
+const wordSpan = (c, i) => { const w = c.words[i]; return `${!w.j ? ' ' : ''}<span class="w" data-wi="${i}">${esc(w.w)}<small>${esc(w.ipa ? '[' + w.ipa + ']' : '·')}</small></span>`; };
+const spans = (c, a, b) => { let h = ''; for (let i = a; i <= b; i++) h += wordSpan(c, i); return h; };
+const renderTx = c => {
+  const t = view.tx, g = t.group || settings.group;
+  const sents = c.sentences.map((s, k) => ({...s, k})).filter(s => !t.sp || s.sp === t.sp);
+  const hasSet = s => !t.set || c.words.slice(s.a, s.b + 1).some(w => w.sets.includes(t.set));
+  const paraHtml = list => { const out = []; let cur = null; list.forEach(s => { if (!cur || c.paras.includes(s.k) || cur.sp !== s.sp) { cur = {sp: s.sp, ss: []}; out.push(cur); } cur.ss.push(s); });
+    return out.map(p => `<p>${multi(c) ? `<span class="spk">${esc(spName(c, p.sp))}</span>` : ''}${p.ss.map(s => spans(c, s.a, s.b)).join('')}</p>`).join(''); };
+  const none = '<p class="small">Nothing matches these filters.</p>';
+  if (g === 'sentence') return `<div class="sents">${sents.filter(hasSet).map(s => `<div class="sent"><button class="btn ghost sm icon" type="button" data-psent="${s.k}" aria-label="Play sentence">${I('play')}</button><div>${multi(c) ? `<span class="small">${esc(spName(c, s.sp))} · </span>` : ''}${spans(c, s.a, s.b)}</div></div>`).join('') || none}</div>`;
+  if (g === 'speaker') {
+    if (!(c.speakers || []).length) return `<p class="small">Speakers in this clip have not been told apart yet.</p><div class="tx">${paraHtml(sents.filter(hasSet))}</div>`;
+    return c.speakers.filter(x => !t.sp || x.id === t.sp).map(x => { const ss = sents.filter(s => s.sp === x.id && hasSet(s)); return ss.length ? `<section class="grp"><h3>${esc(spName(c, x.id))} <span class="small">${ss.length} sentences</span>${statusChip(c.id + ':' + x.id)}</h3><div class="tx">${paraHtml(ss)}</div></section>` : ''; }).join('') || none;
   }
-  if (at != null) { const i = flat.findIndex(w => w.s >= at - 0.01); if (i >= 0) wordEls[i].scrollIntoView({block: 'center'}); }
-  $('side').classList.remove('open'); $('pickBtn').setAttribute('aria-expanded', 'false');
+  if (g === 'sound') {
+    return Object.keys(c.sets).filter(k => !t.set || k === t.set).map(k => {
+      const idx = []; c.words.forEach((w, i) => { if (w.sets.includes(k) && (!t.sp || w.sp === t.sp)) idx.push(i); }); const st = c.sets[k];
+      return idx.length ? `<section class="grp"><h3>${esc(setName(k))} <span class="small">${idx.length} heard, mostly <span class="ipa">[${esc(st.heard)}]</span>, dictionary <span class="ipa">[${esc(st.dict)}]</span></span><button class="btn sm" type="button" data-pset="${esc(k)}">${I('play')}Play all</button></h3>
+        <div class="wchips">${idx.map(i => `<button class="wchip" type="button" data-wi="${i}">${esc(c.words[i].w.replace(/[.,?!;:"…]/g, ''))}<span class="ipa">[${esc(c.words[i].ipa)}]</span></button>`).join('')}</div></section>` : '';
+    }).join('') || none;
+  }
+  return `<div class="tx">${paraHtml(sents.filter(hasSet)) || none}</div>`;
 };
+const txToolbar = c => {
+  const t = view.tx, g = t.group || settings.group;
+  return `<div class="toolbar" id="txbar"><label class="search">${I('search')}<input id="txq" type="search" placeholder="Find words" value="${esc(t.q)}"></label>
+    <button class="btn" type="button" data-menu="group">${I('layers')}Group by: ${GN[g]}</button>
+    <button class="btn" type="button" data-menu="fset">${I('filter')}${t.set ? esc(setName(t.set).split(' (')[0]) : 'Any sound'}</button>
+    ${multi(c) ? `<button class="btn" type="button" data-menu="fsp">${I('user')}${t.sp ? esc(spName(c, t.sp)) : 'Everyone'}</button>` : ''}
+    <span class="grow"></span><label class="switch"><input type="checkbox" id="ipaT" ${ipaOn() ? 'checked' : ''}>Sounds heard (IPA)</label></div>`;
+};
+const pageClip = r => {
+  const c = clipById(r.id); if (!c) return pageMissing();
+  const e = edits[c.id] || {}, t = bestTarget(c);
+  const head = `${crumbs([['Clips', 'clips'], [titleOf(c)]])}
+  <div class="hdr"><div class="spread">${editMode ? `<input class="title" data-etitle="${esc(c.id)}" value="${esc(titleOf(c))}" aria-label="Clip title">` : `<h1 class="title">${esc(titleOf(c))}${ref(c)}</h1>`}${editBtn()}</div>
+  <div class="row">${accChip(c, 'Searched as ')}${statusChip(c.id)}${c.in_report ? '<span class="badge">In report</span>' : ''}${t ? `<span class="badge">${pct(t.score)} match${multi(c) ? ', best speaker' : ''}</span>` : ''}${multi(c) ? `<span class="badge">${c.speakers.length} speakers</span>` : ''}<span class="badge mono">${fmt(c.duration)}</span></div>
+  ${editMode ? `<textarea class="note-in" data-enote="${esc(c.id)}" placeholder="Notes on this clip">${esc(e.note || '')}</textarea>` : e.note ? `<p class="note">${esc(e.note)}</p>` : ''}</div>
+  <nav class="subnav"><a href="#clip-${esc(c.id)}" ${r.tab === 'transcript' ? 'aria-current="page"' : ''}>Transcript <span class="ct">${c.words.length} words</span></a><a href="#clip-${esc(c.id)}-analysis" ${r.tab === 'analysis' ? 'aria-current="page"' : ''}>Analysis</a></nav>`;
+  if (r.tab === 'analysis') return head + analysis(c);
+  return head + txToolbar(c) + `<div id="tx" class="${ipaOn() ? 'ipa-on' : ''}">${renderTx(c)}</div>`;
+};
+const rankList = rk => (rk || []).map(x => `<div class="kv"><span>${esc(x.name)}</span><span class="meter"><i style="width:${pct(x.score)}"></i></span><span class="n">${pct(x.score)}</span></div>`).join('');
+const analysis = c => `<div class="grid2">
+  <section class="panel"><div class="panel-h"><h3>Match to ${esc(c.target?.name || c.label)}</h3></div><div class="panel-b">
+    <div class="stats"><div class="stat"><b>${c.target ? pct(c.target.score) : '–'}</b><span>whole clip</span></div><div class="stat"><b>${c.words.length}</b><span>words</span></div><div class="stat"><b>${Object.values(c.sets).reduce((t, s) => t + s.n, 0)}</b><span>sounds checked</span></div></div>
+    <p class="small">How often the clip's sounds follow that accent's checklist of habits. A rough ranking, not a verdict.${(c.speakers || []).length ? '' : ' Speakers have not been told apart yet, so this mixes everyone who talks.'}</p>
+    <p class="small">In the search: ${esc(PIPE[c.status] || '')}. Found by ${esc(c.source.why)}${ref(c)}</p></div></section>
+  <section class="panel"><div class="panel-h"><h3>Closest accents in the computer's list</h3></div><div class="panel-b">${rankList(c.ranking)}<p class="small">Unreliable for American accents for now: the listening model cannot yet hear the Philadelphia vowel shifts.</p></div></section>
+  ${(c.speakers || []).length ? `<section class="panel" style="grid-column:1/-1"><div class="panel-h"><h3>Speakers</h3><span class="small">Each scored on their own words</span></div>${c.speakers.map(x => `<div class="li"><div>
+      ${editMode ? `<input class="ttl" data-ename="${esc(c.id)}" data-sp="${esc(x.id)}" value="${esc(spName(c, x.id))}" aria-label="Speaker name">` : `<div class="t">${esc(spName(c, x.id))}</div>`}
+      <div class="m">${statusChip(c.id + ':' + x.id)}<span>${x.words} words, <span class="mono">${fmt(x.seconds)}</span></span>${x.target ? `<span class="meter" style="--c:${accVar(c)}"><i style="width:${pct(x.target.score)}"></i></span><span class="mono">${pct(x.target.score)}</span><span>match</span>` : ''}${x.ranking?.[0] ? `<span>closest: ${esc(x.ranking[0].name)}</span>` : ''}</div></div>
+      <div class="row"><button class="btn sm" type="button" data-sphear="${esc(x.id)}">${I('play')}Hear</button><a class="btn sm" href="#clip-${esc(c.id)}" data-onlysp="${esc(x.id)}">Transcript</a></div></div>`).join('')}</section>` : ''}
+  <section class="panel" style="grid-column:1/-1"><div class="panel-h"><h3>Sounds heard</h3><span class="small">The most common way each sound group came out</span></div><div class="scroll"><table class="t"><thead><tr><th>Sound group</th><th>Times heard</th><th>Mostly heard as</th><th>How consistent</th><th>Dictionary</th><th></th></tr></thead><tbody>
+    ${Object.entries(c.sets).map(([k, s]) => `<tr><td>${esc(setName(k))}</td><td class="mono">${s.n}</td><td class="ipa" style="font-size:17px">[${esc(s.heard)}]</td><td><span class="meter"><i style="width:${pct(s.share)}"></i></span> <span class="mono small">${pct(s.share)}</span></td><td class="ipa mfg">[${esc(s.dict)}]</td><td><a class="btn sm ghost" href="#clip-${esc(c.id)}" data-onlyset="${esc(k)}">Show</a></td></tr>`).join('')}
+  </tbody></table></div></section></div>`;
+const pageSaved = () => {
+  const v = view.saved;
+  let rows = saved.filter(x => (!v.col.length || v.col.includes(String(x.color))) && (!v.acc.length || v.acc.includes(clipById(x.clip)?.label)));
+  const q = v.q.toLowerCase().trim();
+  if (q) rows = rows.filter(x => (x.name + ' ' + x.text + ' ' + (x.note || '') + ' ' + (clipById(x.clip) ? titleOf(clipById(x.clip)) : '')).toLowerCase().includes(q));
+  const S = {new: (a, b) => b.at - a.at, old: (a, b) => a.at - b.at, name: (a, b) => a.name.localeCompare(b.name), clip: (a, b) => a.clip.localeCompare(b.clip) || a.s - b.s, len: (a, b) => (b.e - b.s) - (a.e - a.s)};
+  rows.sort(S[v.sort] || S.new);
+  const fc = [...v.col.map(k => ['col', k, HLN[k]]), ...v.acc.map(a => ['sacc', a, a])];
+  return `${crumbs([['Saved clips']])}
+  <div class="spread"><div><h1 class="title">Saved clips</h1><p class="desc">Stretches you highlighted in a transcript or cut from the player. ${db ? 'Kept with this page, on every device.' : 'Kept in this browser only.'}</p></div>${editBtn()}</div>
+  <div class="toolbar"><label class="search">${I('search')}<input id="sq" type="search" placeholder="Search names, words, notes" value="${esc(v.q)}"></label>
+    <button class="btn" type="button" data-menu="sfilter">${I('filter')}Filter${fc.length ? ` <span class="mono small">${fc.length}</span>` : ''}</button>
+    <button class="btn" type="button" data-menu="ssort">${I('sort')}${esc(SSORTN[v.sort])}</button><span class="grow"></span><span class="small">${rows.length} of ${saved.length}</span></div>
+  ${fchips(fc)}
+  <div class="panel">${rows.map(x => { const c = clipById(x.clip);
+    return `<div class="cl" data-open="saved-${esc(x.id)}" data-ctx="saved" data-id="${esc(x.id)}" tabindex="0" style="--hc:var(${HL[x.color] || HL[0]})"><div style="display:flex;gap:12px;align-items:flex-start"><span class="swatch"></span><div style="flex:1;min-width:0">
+      ${editMode ? `<input class="ttl" data-sname="${esc(x.id)}" value="${esc(x.name)}" aria-label="Clip name">` : `<div class="t">${esc(x.name)}</div>`}
+      <div class="m"><span>“${esc(x.text.slice(0, 140))}${x.text.length > 140 ? '…' : ''}”</span></div>
+      <div class="m">${c ? `${accChip(c)}${x.speaker && multi(c) ? `<span>${esc(spName(c, x.speaker))}</span>` : ''}<span>${esc(titleOf(c))}${ref(c)}</span>` : '<span>Source clip no longer in the library</span>'}<span class="mono">${fmt1(x.s)}–${fmt1(x.e)}</span></div></div></div>
+      <div class="r"><button class="btn sm icon" type="button" data-splay="${esc(x.id)}" aria-label="Play">${I('play')}</button>${editMode ? `<button class="btn ghost sm icon" type="button" data-ctxbtn="saved" data-id="${esc(x.id)}" aria-label="Actions">${I('more')}</button>` : ''}</div></div>`;
+  }).join('') || `<div class="empty">${saved.length ? 'No saved clips match.' : 'Nothing saved yet. Open a clip, then select words like a highlighter or drag across the waveform and press Clip.'}</div>`}</div>`;
+};
+const savedRange = x => { const c = clipById(x.clip); if (!c) return null; const a = c.words.findIndex(w => w.e > x.s + 0.01); if (a < 0) return null; let b = a; while (b + 1 < c.words.length && c.words[b + 1].s < x.e - 0.01) b++; return {c, a, b}; };
+const pageSavedClip = r => {
+  const x = savedById(r.id); if (!x) return pageMissing('That saved clip was deleted.');
+  const rg = savedRange(x), c = rg?.c || clipById(x.clip), col = `var(${HL[x.color] || HL[0]})`;
+  const sets = {}; if (rg) for (let i = rg.a; i <= rg.b; i++) c.words[i].sets.forEach(k => { sets[k] = (sets[k] || 0) + 1; });
+  return `${crumbs([['Saved clips', 'saved'], [x.name]])}
+  <div class="hdr"><div class="spread">${editMode ? `<input class="title" data-sname="${esc(x.id)}" value="${esc(x.name)}" aria-label="Clip name">` : `<h1 class="title">${esc(x.name)}</h1>`}${editBtn()}</div>
+  <div class="row">${c ? accChip(c) : ''}<button class="chip" type="button" data-colmenu="${esc(x.id)}" style="--chip-bg:color-mix(in srgb,${col} 35%,transparent);--chip-dot:${col}"><span class="dot"></span>${HLN[x.color] || HLN[0]}${I('down', 'caret')}</button>
+    <span class="badge mono">${fmt1(x.s)}–${fmt1(x.e)} · ${(x.e - x.s).toFixed(1)} s</span>${c ? `<a class="badge" href="#clip-${esc(c.id)}">From ${esc(titleOf(c))}</a>${ref(c)}` : ''}${c && x.speaker && multi(c) ? `<span class="badge">${esc(spName(c, x.speaker))}</span>` : ''}
+    <span class="grow"></span><button class="btn sm" type="button" data-splay="${esc(x.id)}">${I('play')}Play</button>${dl ? `<button class="btn sm" type="button" data-sdl="${esc(x.id)}">${I('download')}WAV</button>` : ''}<button class="btn sm" type="button" data-sdel="${esc(x.id)}">${I('trash')}Delete</button></div>
+  ${editMode ? `<textarea class="note-in" data-snote="${esc(x.id)}" placeholder="Notes, e.g. what to listen for">${esc(x.note || '')}</textarea>` : x.note ? `<p class="note">${esc(x.note)}</p>` : ''}</div>
+  ${rg ? `<div class="toolbar"><span class="small">Click a word to hear it. The player below is set to this clip; turn on loop to drill it.</span><span class="grow"></span><label class="switch"><input type="checkbox" id="ipaT" ${ipaOn() ? 'checked' : ''}>Sounds heard (IPA)</label></div>
+  <div id="tx" class="${ipaOn() ? 'ipa-on' : ''}"><div class="quote" style="--hc:${col}">${spans(c, rg.a, rg.b)}</div></div>
+  ${Object.keys(sets).length ? `<section class="panel"><div class="panel-h"><h3>Sounds in this clip</h3></div><div class="panel-b wchips">${Object.entries(sets).map(([k, n]) => `<a class="badge" href="#clip-${esc(c.id)}" data-onlyset="${esc(k)}">${esc(setName(k))} · ${n}</a>`).join('')}</div></section>` : ''}` : '<p class="small">The source clip is no longer in the library.</p>'}`;
+};
+const pageSources = r => `${crumbs([['Sources']])}<div><h1 class="title">Sources</h1><p class="desc">Where every clip came from. The numbers match the footnotes on clips and saved clips. Excerpts are short and for study; rights stay with each publisher.</p></div>
+  <div class="panel">${L.sources.map(s => `<div class="srcitem${r.n === s.n ? ' flash' : ''}" id="src-${s.n}"><span class="n">[${s.n}]</span><div><div style="font-weight:500">${esc(s.title || 'Untitled')}</div>
+    <div class="small">${esc(s.why)}${s.license ? ' · ' + esc(s.license) : ''}</div>
+    ${safeUrl(s.url) ? `<a class="u" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.url)} ${I('ext')}</a>` : ''}
+    <div class="row" style="margin-top:6px">${s.clips.map(id => { const c = clipById(id); return c ? `<a class="badge" href="#clip-${esc(id)}">${esc(c.label)} clip, ${fmt(c.duration)}</a>` : ''; }).join('')}</div></div></div>`).join('')}</div>`;
+const pageReport = () => `${crumbs([['Report']])}<div class="spread"><div><h1 class="title">${esc(L.report?.title || 'Accent report')}</h1><p class="desc">The sound changes between the two accents, with real examples from these clips.</p></div>${L.report ? `<a class="btn" href="${esc(L.report.file)}" target="_blank" rel="noopener">${I('ext')}Open on its own</a>` : ''}</div>
+  ${L.report ? `<iframe class="rep" src="${esc(L.report.file)}#embed" title="Accent report"></iframe>` : '<div class="panel empty">No report has been built for these clips yet.</div>'}`;
+const pageSettings = () => `${crumbs([['Settings']])}<div><h1 class="title">Settings</h1><p class="desc">For the whole app. ${db ? 'Saved with this page, so they follow you to any device.' : 'Saved in this browser.'}</p></div>
+  <section class="panel"><div class="panel-h"><h3>Playback</h3></div>
+    <div class="li"><div><div class="t">Keep playing after a click</div><div class="m">On: clicking a word or sentence plays on from there. Off: it plays just that word or sentence.</div></div><label class="switch"><input type="checkbox" data-set="keep" ${settings.keep ? 'checked' : ''} aria-label="Keep playing after a click"></label></div>
+    <div class="li"><div class="t">Skip back and forward by</div><select class="sel" data-set="skip">${[2, 5, 10, 15].map(n => `<option value="${n}" ${settings.skip === n ? 'selected' : ''}>${n} seconds</option>`).join('')}</select></div>
+    <div class="li"><div class="t">Starting speed</div><select class="sel" data-set="speed">${RATES.map(n => `<option value="${n}" ${settings.speed === n ? 'selected' : ''}>${n}×</option>`).join('')}</select></div></section>
+  <section class="panel"><div class="panel-h"><h3>Transcripts</h3></div>
+    <div class="li"><div class="t">Show the sounds heard (IPA) under words</div><label class="switch"><input type="checkbox" data-set="ipa" ${settings.ipa ? 'checked' : ''} aria-label="Show IPA"></label></div>
+    <div class="li"><div class="t">Group transcripts by</div><select class="sel" data-set="group">${Object.entries(GN).map(([k, t]) => `<option value="${k}" ${settings.group === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div></section>`;
+const pageMissing = (msg = 'That page is not here.') => `${crumbs([['Clips', 'clips'], ['Not found']])}<div class="panel empty">${esc(msg)}</div>`;
 
-// ---------- playback
-const setIcon = on => { $('ppIcon').innerHTML = on ? '<path d="M5 3h4v14H5zM11 3h4v14h-4z"/>' : '<path d="M5 3l12 7-12 7z"/>'; $('pp').setAttribute('aria-label', on ? 'Pause' : 'Play'); };
-const stop = () => { queue = []; stopAt = null; audio.pause(); };
-const play = (s, e) => {
-  stopAt = e ?? null;
-  const go = () => { audio.currentTime = Math.max(0, s); audio.play().catch(() => {}); };
-  audio.readyState >= 1 ? go() : audio.addEventListener('loadedmetadata', go, {once: true});
+// ---------- render
+let R = route();
+const render = () => {
+  if (!L) return;
+  closeMenu(); $('pop').hidden = true;
+  const prev = R; R = route();
+  if (prev.page !== R.page || prev.id !== R.id) { view.tx.set = keepSet || ''; view.tx.sp = keepSp || ''; view.tx.q = ''; }
+  keepSet = keepSp = null;
+  renderNav(R);
+  const f = {clips: pageClips, clip: pageClip, saved: pageSaved, savedclip: pageSavedClip, sources: pageSources, report: pageReport, settings: pageSettings}[R.page] || pageClips;
+  $('page').innerHTML = f(R);
+  setupPlayer(); paintTx();
+  if (R.page === 'sources' && R.n) document.getElementById('src-' + R.n)?.scrollIntoView({block: 'center'});
 };
-const playRange = (s, e) => { queue = []; play(s - 0.04, ls.get('cl.keep', false) ? null : e + 0.06); };
+let keepSet = null, keepSp = null;
+window.addEventListener('hashchange', () => { render(); if (!/^source-/.test(location.hash.slice(1))) scrollTo(0, 0); });
+
+// ---------- player
+const audio = new Audio(); audio.preload = 'auto';
+let pc = null, stopAt = null, queue = [], sel = null, loop = false, curW = -1;
+const peaks = {};
+const ctxClip = () => R.page === 'clip' ? clipById(R.id) : R.page === 'savedclip' ? clipById(savedById(R.id)?.clip) : null;
+const setupPlayer = () => {
+  const c = ctxClip();
+  $('player').hidden = !c;
+  if (!c) { if (!audio.paused) audio.pause(); return; }
+  if (!pc || pc.id !== c.id) { pc = c; stop(); audio.src = c.audio; audio.playbackRate = settings.speed; sel = null; curW = -1; loadPeaks(c); }
+  if (R.page === 'savedclip') { const x = savedById(R.id); if (x) { sel = {s: x.s, e: x.e, saved: x.id}; if (audio.paused) audio.currentTime = x.s; } }
+  else if (sel && sel.saved) sel = null;
+  $('back').setAttribute('aria-label', `Back ${settings.skip} seconds`); $('fwd').setAttribute('aria-label', `Forward ${settings.skip} seconds`);
+  updateClipBtn(); updateRate(); drawWave(); showTime();
+};
+const showTime = () => { if (pc) $('time').textContent = sel ? fmt1(sel.s) + '–' + fmt1(sel.e) : fmt(audio.currentTime) + ' / ' + fmt(pc.duration); };
+const stop = () => { queue = []; stopAt = null; audio.pause(); };
+const play = (s, e) => { stopAt = e ?? null; const g = () => { audio.currentTime = Math.max(0, s); audio.play().catch(() => {}); }; audio.readyState >= 1 ? g() : audio.addEventListener('loadedmetadata', g, {once: true}); };
+const playRange = (s, e) => { queue = []; play(s - 0.04, settings.keep ? null : e + 0.06); };
+const playSeq = list => { stop(); queue = list.slice(); const [s, e] = queue.shift() || []; if (s != null) play(s, e); };
 const tick = () => {
   const t = audio.currentTime;
   if (stopAt != null && t >= stopAt) {
-    audio.pause(); stopAt = null;
-    if (queue.length) { const [s, e] = queue.shift(); setTimeout(() => play(s, e), 350); }
+    if (loop && sel && !queue.length && Math.abs(stopAt - (sel.e + 0.05)) < 0.3) audio.currentTime = sel.s;
+    else { audio.pause(); stopAt = null; if (queue.length) { const [s, e] = queue.shift(); setTimeout(() => play(s, e), 300); } }
   }
-  let lo = 0, hi = flat.length - 1, k = -1;
-  while (lo <= hi) { const m = (lo + hi) >> 1; if (flat[m].s <= t) { k = m; lo = m + 1; } else hi = m - 1; }
-  if (k >= 0 && t > flat[k].e + 0.35) k = -1;
-  if (k !== curW) { if (curW >= 0 && wordEls[curW]) wordEls[curW].classList.remove('on'); curW = k; if (k >= 0) wordEls[k].classList.add('on'); }
-  const li = k >= 0 ? flat[k].li : curL;
-  if (li !== curL && li >= 0) {
-    if (lineEls[curL]) lineEls[curL].classList.remove('cur');
-    curL = li; lineEls[li].classList.add('cur');
-    if (!audio.paused && !document.getSelection().toString()) lineEls[li].scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  if (pc) {
+    let lo = 0, hi = pc.words.length - 1, k = -1;
+    while (lo <= hi) { const m = (lo + hi) >> 1; if (pc.words[m].s <= t) { k = m; lo = m + 1; } else hi = m - 1; }
+    if (k >= 0 && t > pc.words[k].e + 0.35) k = -1;
+    if (audio.paused) k = -1;
+    if (k !== curW) { document.querySelectorAll('.w.on,.wchip.on').forEach(el => el.classList.remove('on')); curW = k; if (k >= 0) document.querySelectorAll(`[data-wi="${k}"]`).forEach(el => el.classList.add('on')); }
+    if (!sel) showTime();
   }
-  if (!seeking) $('seek').value = t;
-  $('time').textContent = fmt(t) + ' / ' + fmt(clip ? clip.duration : 0);
+  drawWave();
   if (!audio.paused) requestAnimationFrame(tick);
 };
-let seeking = false;
-audio.addEventListener('play', () => { setIcon(true); $('lyrics').classList.add('playing'); requestAnimationFrame(tick); });
-audio.addEventListener('pause', () => { setIcon(false); $('lyrics').classList.remove('playing'); tick(); });
-audio.addEventListener('ended', () => { stopAt = null; });
-$('pp').addEventListener('click', () => { if (audio.paused) { stopAt = null; queue = []; audio.play().catch(() => {}); } else stop(); });
-$('seek').addEventListener('input', () => { seeking = true; audio.currentTime = +$('seek').value; tick(); });
-$('seek').addEventListener('change', () => { seeking = false; });
-document.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => {
-  audio.playbackRate = +b.dataset.rate;
-  document.querySelectorAll('[data-rate]').forEach(x => x.setAttribute('aria-pressed', x === b));
-}));
-
-// ---------- clicks
-document.addEventListener('click', e => {
-  const t = e.target;
-  const it = t.closest('[data-clip]'); if (it) { openClip(it.dataset.clip); return; }
-  const ac = t.closest('[data-acc]'); if (ac) { filt.accent = ac.dataset.acc; renderFilters(); renderList(); return; }
-  const vd = t.closest('[data-verdict]'); if (vd) { const k = vd.dataset.vkey; setVerdict(k, verdicts[k] === vd.dataset.verdict ? null : vd.dataset.verdict); return; }
-  const fo = t.closest('[data-focus]'); if (fo) { focus = focus === fo.dataset.focus ? '' : fo.dataset.focus; renderNow(); renderLyrics(); return; }
-  const sh = t.closest('[data-sphear]'); if (sh) {
-    const x = clip.speakers.find(k => k.id === sh.dataset.sphear); stop();
-    if (x && Array.isArray(x.sample) && x.sample.length === 2) play(+x.sample[0], +x.sample[1]);
-    else { queue = clip.lines.filter(l => l.sp === sh.dataset.sphear).map(l => [l.s - 0.04, l.e + 0.06]); const [a, b] = queue.shift() || []; if (a != null) play(a, b); }
-    return;
+const setPP = () => { $('pp').innerHTML = I(audio.paused ? 'play' : 'pause'); $('pp').setAttribute('aria-label', audio.paused ? 'Play' : 'Pause'); };
+audio.addEventListener('play', () => { setPP(); requestAnimationFrame(tick); });
+audio.addEventListener('pause', () => { setPP(); tick(); });
+$('pp').addEventListener('click', () => {
+  if (!audio.paused) return stop();
+  if (sel && (audio.currentTime < sel.s - 0.1 || audio.currentTime >= sel.e)) play(sel.s, loop || sel.saved ? sel.e + 0.05 : null);
+  else { queue = []; stopAt = sel && (loop || sel.saved) ? sel.e + 0.05 : null; audio.play().catch(() => {}); }
+});
+$('back').addEventListener('click', () => { audio.currentTime = Math.max(0, audio.currentTime - settings.skip); tick(); });
+$('fwd').addEventListener('click', () => { audio.currentTime = Math.min(pc ? pc.duration : 1e9, audio.currentTime + settings.skip); tick(); });
+$('loop').addEventListener('click', () => { loop = !loop; $('loop').setAttribute('aria-pressed', loop); if (sel && !audio.paused) stopAt = loop ? sel.e + 0.05 : null; });
+$('rateBtn').addEventListener('click', e => openMenu('rate', e.currentTarget));
+const updateRate = () => { $('rateBtn').innerHTML = I('gauge') + `<span class="rate">${+audio.playbackRate.toFixed(2)}×</span>`; };
+const updateClipBtn = () => { $('clipBtn').innerHTML = I('scissors') + 'Clip'; $('clipBtn').disabled = !sel || !!sel.saved; };
+$('clipBtn').addEventListener('click', () => { if (sel && !sel.saved) openSave({s: sel.s, e: sel.e}, $('clipBtn').getBoundingClientRect(), true); });
+const loadPeaks = async c => {
+  if (peaks[c.id]) return drawWave();
+  peaks[c.id] = {p: null};
+  try {
+    const buf = await (await fetch(c.audio)).arrayBuffer();
+    const ab = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(buf);
+    const d = ab.getChannelData(0), N = 800, step = Math.max(1, Math.floor(d.length / N)), out = new Float32Array(N);
+    for (let i = 0; i < N; i++) { let m = 0; for (let j = i * step, z = Math.min(d.length, j + step); j < z; j += 3) { const v = Math.abs(d[j]); if (v > m) m = v; } out[i] = m; }
+    let mx = 0; out.forEach(v => { if (v > mx) mx = v; }); peaks[c.id] = {p: out.map(v => Math.sqrt(v / (mx || 1)))};
+  } catch (e) {}
+  drawWave();
+};
+const drawWave = () => {
+  const cv = $('cv'); if (!pc || $('player').hidden) return;
+  const W = cv.clientWidth, H = cv.clientHeight, dpr = devicePixelRatio || 1; if (!W) return;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const cs = getComputedStyle(document.documentElement), fg = cs.getPropertyValue('--fg').trim(), mf = cs.getPropertyValue('--ring').trim(), hl = cs.getPropertyValue('--h1').trim();
+  const D = pc.duration || 90, x = t => t / D * W, now = audio.currentTime;
+  if (sel) { g.fillStyle = hl; g.globalAlpha = .4; g.fillRect(x(sel.s), 0, Math.max(2, x(sel.e) - x(sel.s)), H); g.globalAlpha = 1; }
+  const pk = peaks[pc.id]?.p, bw = 2, gap = 1, n = Math.floor(W / (bw + gap));
+  for (let i = 0; i < n; i++) {
+    const t0 = (i + .5) / n * D, v = pk ? pk[Math.min(pk.length - 1, Math.floor(i / n * pk.length))] : .12;
+    const h = Math.max(2, v * (H - 6));
+    g.fillStyle = t0 <= now ? fg : mf; g.fillRect(i * (bw + gap), (H - h) / 2, bw, h);
   }
-  if (document.getSelection().toString()) return;
-  const w = t.closest('.w'); if (w) { const x = flat[+w.dataset.wi]; playRange(x.s, x.e); return; }
-  const ln = t.closest('[data-line]'); if (ln) { const x = clip.lines[+ln.dataset.line]; playRange(x.s, x.e); return; }
-});
-document.addEventListener('change', e => {
-  if (e.target.id === 'verSel') { filt.verdict = e.target.value; renderList(); }
-  if (e.target.id === 'ipaT') $('lyrics').classList.toggle('ipa-on', e.target.checked);
-  if (e.target.id === 'keepT') ls.set('cl.keep', e.target.checked);
-  if (e.target.id === 'findSel') { findSet = e.target.value; paintFind(); $('playFound').disabled = !findSet; const i = flat.findIndex(w => w.sets.includes(findSet)); if (i >= 0) wordEls[i].scrollIntoView({block: 'center'}); }
-});
-document.addEventListener('click', e => {
-  if (e.target.id !== 'playFound' || !findSet) return;
-  stop(); queue = flat.filter(w => w.sets.includes(findSet)).map(w => [w.s - 0.04, w.e + 0.06]);
-  const [s, en] = queue.shift() || []; if (s != null) play(s, en);
-});
-$('pickBtn').addEventListener('click', () => { const o = $('side').classList.toggle('open'); $('pickBtn').setAttribute('aria-expanded', o); });
-const showTab = saved_ => { $('tabClips').setAttribute('aria-selected', !saved_); $('tabSaved').setAttribute('aria-selected', saved_); $('paneClips').hidden = saved_; $('paneSaved').hidden = !saved_; };
-$('tabClips').addEventListener('click', () => showTab(false));
-$('tabSaved').addEventListener('click', () => showTab(true));
+  g.fillStyle = fg; g.fillRect(Math.max(0, x(now) - 1), 0, 2, H);
+};
+const waveRO = new ResizeObserver(() => drawWave()); waveRO.observe($('wave'));
+{
+  let down = null;
+  const tAt = e => { const r = $('wave').getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (pc ? pc.duration : 0); };
+  $('wave').addEventListener('pointerdown', e => { if (!pc) return; down = {t: tAt(e), x: e.clientX}; $('wave').setPointerCapture(e.pointerId); });
+  $('wave').addEventListener('pointermove', e => { if (!down || Math.abs(e.clientX - down.x) < 4) return; const t = tAt(e); sel = {s: Math.min(down.t, t), e: Math.max(down.t, t)}; updateClipBtn(); drawWave(); showTime(); });
+  $('wave').addEventListener('pointerup', e => {
+    if (!down) return;
+    if (Math.abs(e.clientX - down.x) < 4) { if (sel && !sel.saved) sel = null; audio.currentTime = down.t; updateClipBtn(); tick(); showTime(); }
+    down = null;
+  });
+}
 
-// ---------- highlighter selection
-$('dots').innerHTML = HL.map((v, i) => `<button class="dot" type="button" data-col="${i}" style="--hc:var(${v})" aria-label="${HLNAME[i]}" aria-pressed="${i === colour}"></button>`).join('');
-$('dots').addEventListener('click', e => { const d = e.target.closest('[data-col]'); if (!d) return; colour = +d.dataset.col; [...$('dots').children].forEach((x, i) => x.setAttribute('aria-pressed', i === colour)); });
+// ---------- transcript interaction
+const paintTx = () => {
+  const c = ctxClip(); if (!c || !$('tx')) return;
+  const t = view.tx, q = (t.q || '').toLowerCase().trim();
+  const marks = R.page === 'clip' ? saved.filter(x => x.clip === c.id) : [];
+  $('tx').querySelectorAll('.w').forEach(el => {
+    const w = c.words[+el.dataset.wi];
+    el.classList.toggle('find', !!t.set && w.sets.includes(t.set));
+    el.classList.toggle('hit', !!q && w.w.toLowerCase().replace(/[^\w'’-]/g, '').startsWith(q));
+    const m = marks.find(x => w.s >= x.s - 0.02 && w.e <= x.e + 0.02);
+    el.classList.toggle('mk', !!m);
+    if (m) { el.style.setProperty('--hc', `var(${HL[m.color] || HL[0]})`); el.title = 'Saved: ' + m.name; } else { el.style.removeProperty('--hc'); el.removeAttribute('title'); }
+  });
+  $('tx').style.setProperty('--c', accVar(c));
+};
 const readSel = () => {
-  const s = document.getSelection();
-  if (!s || s.isCollapsed || !s.rangeCount || !clip) return null;
-  const r = s.getRangeAt(0);
-  if (!$('lyrics').contains(r.commonAncestorContainer)) return null;
-  const hit = wordEls.filter(el => r.intersectsNode(el)).map(el => +el.dataset.wi);
+  const s = document.getSelection(), c = ctxClip();
+  if (!s || s.isCollapsed || !s.rangeCount || !c || !$('tx')) return null;
+  const r = s.getRangeAt(0); if (!$('tx').contains(r.commonAncestorContainer)) return null;
+  const hit = [...$('tx').querySelectorAll('.w')].filter(el => r.intersectsNode(el)).map(el => +el.dataset.wi).sort((a, b) => a - b);
   if (!hit.length) return null;
-  const a = flat[hit[0]], b = flat[hit[hit.length - 1]];
-  return {s: a.s, e: b.e, sp: a.sp, text: flat.slice(hit[0], hit[hit.length - 1] + 1).map(w => w.w).join(' '), rect: r.getBoundingClientRect()};
+  const a = hit[0], b = hit[hit.length - 1];
+  return {s: c.words[a].s, e: c.words[b].e, sp: c.words[a].sp, text: wordsText(c, a, b), rect: r.getBoundingClientRect()};
 };
 let selT = 0;
-const onSel = () => { clearTimeout(selT); selT = setTimeout(() => {
-  const s = readSel();
-  if (!s) { if (!$('pop').contains(document.activeElement)) $('pop').hidden = true; return; }
-  sel = s;
-  const p = $('pop'); p.hidden = false;
-  const words = s.text.split(' ');
-  $('popName').value = words.slice(0, 7).join(' ') + (words.length > 7 ? '…' : '');
+document.addEventListener('selectionchange', () => { clearTimeout(selT); selT = setTimeout(() => {
+  if ($('pop').contains(document.activeElement)) return;
+  const s = readSel(); if (!s) { if (!$('pop').hidden && pending && !pending.fromPlayer) $('pop').hidden = true; return; }
+  if (R.page === 'clip') { sel = {s: s.s, e: s.e}; updateClipBtn(); drawWave(); showTime(); }
+  openSave(s, s.rect, false);
+}, 220); });
+let pending = null, colour = 0;
+$('dots').innerHTML = HL.map((v, i) => `<button class="dot" type="button" data-col="${i}" style="--hc:var(${v})" aria-label="${HLN[i]}" aria-pressed="${i === colour}"></button>`).join('');
+$('dots').addEventListener('click', e => { const d = e.target.closest('[data-col]'); if (!d) return; colour = +d.dataset.col; [...$('dots').children].forEach((x, i) => x.setAttribute('aria-pressed', i === colour)); });
+const openSave = (s, rect, fromPlayer) => {
+  const c = ctxClip(); if (!c) return;
+  if (s.text == null) { const a = c.words.findIndex(w => w.e > s.s), b = c.words.findLastIndex(w => w.s < s.e); s.text = a >= 0 && b >= a ? wordsText(c, a, b) : ''; s.sp = a >= 0 ? c.words[a].sp : null; }
+  pending = {...s, fromPlayer}; const p = $('pop'); p.hidden = false;
+  const ws = s.text.split(' ').filter(Boolean);
+  $('popName').value = ws.length ? ws.slice(0, 7).join(' ') + (ws.length > 7 ? '…' : '') : 'Clip at ' + fmt(s.s);
   $('popLen').textContent = (s.e - s.s).toFixed(1) + ' s';
   const w = p.offsetWidth, h = p.offsetHeight;
-  let x = Math.min(Math.max(12, s.rect.left), innerWidth - w - 12);
-  let y = s.rect.bottom + 12; if (y + h > innerHeight - 70) y = Math.max(12, s.rect.top - h - 12);
-  p.style.left = x + 'px'; p.style.top = y + 'px';
-}, 220); };
-document.addEventListener('selectionchange', onSel);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') $('pop').hidden = true; });
-$('popPlay').addEventListener('click', () => sel && (queue = [], play(sel.s - 0.04, sel.e + 0.08)));
+  p.style.left = Math.min(Math.max(12, rect.left), innerWidth - w - 12) + 'px';
+  let y = fromPlayer ? rect.top - h - 10 : rect.bottom + 10; if (!fromPlayer && y + h > innerHeight - 100) y = Math.max(12, rect.top - h - 10);
+  p.style.top = y + 'px';
+  if (fromPlayer) $('popName').select();
+};
+$('popPlay').addEventListener('click', () => { if (pending) { queue = []; play(pending.s - 0.04, pending.e + 0.08); } });
 $('popSave').addEventListener('click', () => {
-  if (!sel) return;
-  const item = {id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), clip: clip.id, s: +sel.s.toFixed(2), e: +sel.e.toFixed(2),
-    text: sel.text.slice(0, 2000), speaker: sel.sp || null, name: $('popName').value.trim() || sel.text.slice(0, 60), color: colour, note: '', at: Date.now()};
-  putSaved(item);
-  $('pop').hidden = true; document.getSelection().removeAllRanges();
-  toast('Saved “' + item.name + '”', null);
+  const c = ctxClip(); if (!pending || !c) return;
+  const x = {id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), clip: c.id, s: +pending.s.toFixed(2), e: +pending.e.toFixed(2), text: (pending.text || '').slice(0, 2000),
+    name: $('popName').value.trim().slice(0, 120) || 'Clip at ' + fmt(pending.s), color: colour, note: '', speaker: pending.sp || null, at: Date.now()};
+  $('pop').hidden = true; pending = null; document.getSelection().removeAllRanges(); sel = null; updateClipBtn(); drawWave(); showTime();
+  putSaved(x); toast(`Saved “${x.name}”`, null, 'saved-' + x.id);
+});
+$('popName').addEventListener('keydown', e => { if (e.key === 'Enter') $('popSave').click(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { $('pop').hidden = true; closeMenu(); }
+  if (e.key === ' ' && pc && !$('player').hidden && !/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(document.activeElement.tagName)) { e.preventDefault(); $('pp').click(); }
 });
 
-// ---------- saved clips
-const renderSaved = () => {
-  const items = [...saved].sort((a, b) => b.at - a.at);
-  $('tabSaved').textContent = 'Saved clips (' + items.length + ')';
-  $('savedNote').textContent = (items.length ? '' : 'Select words in a transcript, like a highlighter, then press Save clip. ') +
-    (db ? 'Saved clips are kept with this page, on every device.' : 'Saved clips are kept in this browser only.');
-  $('saved').innerHTML = items.map(x => {
-    const c = L.clips.find(k => k.id === x.clip);
-    return `<li class="sv" style="--hc:var(${HL[x.color] || HL[0]})" data-sid="${esc(x.id)}">
-      <input value="${esc(x.name)}" aria-label="Clip name" data-rename="${esc(x.id)}">
-      <q>${esc(x.text)}</q>
-      <div class="small">${c ? esc(c.label) + (x.speaker && multi(c) ? ' · ' + esc(spName(c, x.speaker)) : '') + ' · ' + esc(c.source.title) : 'Clip no longer in the library'} · ${fmt(x.s)}–${fmt(x.e)}</div>
-      <div class="row"><button class="btn" type="button" data-splay="${esc(x.id)}">Play</button><button class="btn" type="button" data-sgo="${esc(x.id)}">Show in transcript</button>${dl ? `<button class="btn" type="button" data-sdl="${esc(x.id)}">Download WAV</button>` : ''}<button class="btn" type="button" data-sdel="${esc(x.id)}">Delete</button></div>
-    </li>`;
+// ---------- menus
+const closeMenu = () => { $('menuHost').innerHTML = ''; };
+let menuAct = {};
+const showMenu = (items, at) => {
+  menuAct = {};
+  const html = items.map((it, i) => {
+    if (it === '-') return '<hr>'; if (it.h) return `<div class="mh">${esc(it.h)}</div>`; if (it.html) return it.html;
+    menuAct[i] = it.run;
+    return `<button type="button" role="menuitemcheckbox" data-mi="${i}" aria-checked="${!!it.on}">${it.icon ? I(it.icon) : ''}${it.dot ? `<span style="width:9px;height:9px;border-radius:50%;background:${it.dot};flex:none"></span>` : ''}<span>${esc(it.t)}</span>${I('check', 'i ck')}</button>`;
   }).join('');
+  $('menuHost').innerHTML = `<div class="menu" role="menu" id="menu">${html}</div>`;
+  const m = $('menu'), w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.min(Math.max(8, at.x), innerWidth - w - 8) + 'px';
+  m.style.top = (at.y + h > innerHeight - 8 ? Math.max(8, at.y - h - (at.h || 0) - 4) : at.y) + 'px';
 };
-$('saved').addEventListener('click', e => {
-  const g = k => { const b = e.target.closest('[data-' + k + ']'); return b && saved.find(x => x.id === b.dataset[k]); };
-  let x;
-  if ((x = g('splay'))) { openClip(x.clip); queue = []; play(x.s - 0.04, x.e + 0.08); }
-  else if ((x = g('sgo'))) { openClip(x.clip, x.s); }
-  else if ((x = g('sdl'))) { download(x); }
-  else if ((x = g('sdel'))) { delSaved(x); toast('Deleted “' + x.name + '”', () => putSaved(x)); }
+const below = el => { const r = el.getBoundingClientRect(); return {x: r.left, y: r.bottom + 4, h: r.height + 4}; };
+$('menuHost').addEventListener('click', e => { const b = e.target.closest('[data-mi]'); if (!b) return; const f = menuAct[b.dataset.mi]; closeMenu(); f && f(); });
+$('menuHost').addEventListener('input', e => { if (e.target.id === 'rateR') { audio.playbackRate = +e.target.value; $('rateV').textContent = (+e.target.value).toFixed(2) + '×'; updateRate(); } });
+document.addEventListener('pointerdown', e => { if ($('menu') && !$('menu').contains(e.target) && !e.target.closest('[data-menu],[data-stmenu],[data-ctxbtn],[data-colmenu],#rateBtn')) closeMenu(); });
+const toggle = (arr, v) => { const i = arr.indexOf(v); i < 0 ? arr.push(v) : arr.splice(i, 1); };
+const statusItems = key => [{h: 'Status'}, ...ST.map(([k, t]) => ({t, on: stOf(key) === k, dot: `var(--st-${STDOT[k]}-dot)`, run: () => setStatus(key, k)}))];
+const colourItems = x => HLN.map((n, i) => ({t: n, dot: `var(${HL[i]})`, on: x.color === i, run: () => putSaved({...x, color: i})}));
+const openMenu = (name, el) => {
+  const v = view.clips, s = view.saved, t = view.tx, c = ctxClip();
+  const M = {
+    cfilter: () => [{h: 'Accent'}, ...L.accents.map(a => ({t: a, on: v.acc.includes(a), run: () => { toggle(v.acc, a); render(); }})), '-', {h: 'Status, of the clip or any speaker'}, ...ST.map(([k, n]) => ({t: n, dot: `var(--st-${STDOT[k]}-dot)`, on: v.st.includes(k), run: () => { toggle(v.st, k); render(); }})), '-', {h: 'Report'},
+      {t: 'In the report', on: v.rep === 'yes', run: () => { v.rep = v.rep === 'yes' ? 'any' : 'yes'; render(); }}, {t: 'Not in the report', on: v.rep === 'no', run: () => { v.rep = v.rep === 'no' ? 'any' : 'no'; render(); }}, '-', {t: 'Show hidden clips', icon: 'eye', on: v.hidden, run: () => { v.hidden = !v.hidden; render(); }}],
+    csort: () => [{h: 'Sort by'}, ...Object.entries(SORTN).map(([k, n]) => ({t: n, on: v.sort === k, run: () => { v.sort = k; render(); }}))],
+    sfilter: () => [{h: 'Colour'}, ...HLN.map((n, i) => ({t: n, dot: `var(${HL[i]})`, on: s.col.includes(String(i)), run: () => { toggle(s.col, String(i)); render(); }})), '-', {h: 'Accent'}, ...L.accents.map(a => ({t: a, on: s.acc.includes(a), run: () => { toggle(s.acc, a); render(); }}))],
+    ssort: () => [{h: 'Sort by'}, ...Object.entries(SSORTN).map(([k, n]) => ({t: n, on: s.sort === k, run: () => { s.sort = k; render(); }}))],
+    group: () => [{h: 'Group by'}, ...Object.entries(GN).map(([k, n]) => ({t: n, on: (t.group || settings.group) === k, run: () => { t.group = k; rerenderTx(); }}))],
+    fset: () => [{h: 'Filter by sound'}, {t: 'Any sound', on: !t.set, run: () => { t.set = ''; rerenderTx(); }}, '-', ...Object.entries(c.sets).map(([k, st]) => ({t: `${setName(k)} · ${st.n}`, on: t.set === k, run: () => { t.set = k; rerenderTx(); }}))],
+    fsp: () => [{h: 'Filter by speaker'}, {t: 'Everyone', on: !t.sp, run: () => { t.sp = ''; rerenderTx(); }}, '-', ...c.speakers.map(x => ({t: `${spName(c, x.id)} · ${x.words} words`, on: t.sp === x.id, run: () => { t.sp = x.id; rerenderTx(); }}))],
+    rate: () => [{h: 'Speed'}, ...RATES.map(r => ({t: r + '×' + (r === 1 ? '  normal' : ''), on: Math.abs(audio.playbackRate - r) < 0.001, run: () => { audio.playbackRate = r; updateRate(); }})), '-',
+      {html: `<div class="rng"><span>Fine tune <b id="rateV" class="mono">${audio.playbackRate.toFixed(2)}×</b></span><input type="range" id="rateR" min="0.4" max="1.6" step="0.05" value="${audio.playbackRate}" aria-label="Speed"></div>`}],
+  };
+  if (M[name]) showMenu(M[name](), below(el));
+};
+const rerenderTx = () => { const c = ctxClip(); if (!c || !$('tx')) return; $('txbar').outerHTML = txToolbar(c); $('tx').innerHTML = renderTx(c); paintTx(); };
+const clipCtx = (id, at) => {
+  const c = clipById(id); if (!c) return;
+  const src = safeUrl(c.source.url), hid = edits[id]?.hidden;
+  showMenu([{t: 'Open', icon: 'list', run: () => go('clip-' + id)}, {t: 'Analysis', icon: 'layers', run: () => go('clip-' + id + '-analysis')}, '-',
+    ...statusItems(id), '-',
+    {t: 'Rename', icon: 'pencil', run: () => { editMode = true; render(); setTimeout(() => document.querySelector(`[data-etitle="${id}"]`)?.select(), 30); }},
+    {t: hid ? 'Show in the library' : 'Hide from the library', icon: hid ? 'eye' : 'eyeoff', run: () => putEdit(id, {hidden: !hid})},
+    {t: `Source ${c.ref}`, icon: 'book', run: () => go('source-' + c.ref)}, ...(src ? [{t: 'Copy source link', icon: 'copy', run: () => copy(src)}] : [])], at);
+};
+const savedCtx = (id, at) => {
+  const x = savedById(id); if (!x) return;
+  showMenu([{t: 'Open', icon: 'list', run: () => go('saved-' + id)}, {t: 'Play', icon: 'play', run: () => playSaved(x)}, {t: 'Open the source clip', icon: 'headphones', run: () => go('clip-' + x.clip)}, '-',
+    {h: 'Colour'}, ...colourItems(x), '-',
+    {t: 'Rename', icon: 'pencil', run: () => { editMode = true; render(); setTimeout(() => document.querySelector(`[data-sname="${id}"]`)?.select(), 30); }},
+    {t: 'Copy the words', icon: 'copy', run: () => copy(x.text)}, ...(dl ? [{t: 'Download WAV', icon: 'download', run: () => download(x)}] : []),
+    {t: 'Delete', icon: 'trash', run: () => delSaved(x)}], at);
+};
+const copy = t => navigator.clipboard?.writeText(t).then(() => toast('Copied', null)).catch(() => toast('Could not copy', null));
+const playSaved = x => { if (!x) return; if (R.page !== 'savedclip' || R.id !== x.id) { go('saved-' + x.id); setTimeout(() => play(x.s - 0.04, x.e + 0.08), 120); } else { queue = []; play(x.s - 0.04, x.e + 0.08); } };
+
+// ---------- events
+document.addEventListener('click', e => {
+  const t = e.target; let b;
+  if ((b = t.closest('[data-onlysp]'))) { e.preventDefault(); keepSp = b.dataset.onlysp; keepSet = view.tx.set; go(b.getAttribute('href').slice(1)); return; }
+  if ((b = t.closest('[data-onlyset]'))) { e.preventDefault(); keepSet = b.dataset.onlyset; keepSp = view.tx.sp; if (location.hash === b.getAttribute('href')) { view.tx.set = keepSet; keepSet = keepSp = null; rerenderTx(); } else go(b.getAttribute('href').slice(1)); return; }
+  if (t.closest('a[href]')) return;
+  if ((b = t.closest('[data-menu]'))) return openMenu(b.dataset.menu, b);
+  if ((b = t.closest('[data-stmenu]'))) { e.stopPropagation(); return showMenu(statusItems(b.dataset.stmenu), below(b)); }
+  if ((b = t.closest('[data-colmenu]'))) { const x = savedById(b.dataset.colmenu); return x && showMenu(colourItems(x), below(b)); }
+  if ((b = t.closest('[data-ctxbtn]'))) return (b.dataset.ctxbtn === 'clip' ? clipCtx : savedCtx)(b.dataset.id, below(b));
+  if ((b = t.closest('[data-act="edit"]'))) { editMode = !editMode; return render(); }
+  if ((b = t.closest('[data-unf]'))) { const k = b.dataset.unf, v = b.dataset.v; if (k === 'acc') toggle(view.clips.acc, v); if (k === 'st') toggle(view.clips.st, v); if (k === 'rep') view.clips.rep = 'any'; if (k === 'hid') view.clips.hidden = false; if (k === 'col') toggle(view.saved.col, v); if (k === 'sacc') toggle(view.saved.acc, v); return render(); }
+  if ((b = t.closest('[data-splay]'))) return playSaved(savedById(b.dataset.splay));
+  if ((b = t.closest('[data-sdl]'))) return download(savedById(b.dataset.sdl));
+  if ((b = t.closest('[data-sdel]'))) { const x = savedById(b.dataset.sdel); go('saved'); return delSaved(x); }
+  if ((b = t.closest('[data-sphear]'))) { const c = ctxClip(), x = c.speakers.find(k => k.id === b.dataset.sphear); if (x && Array.isArray(x.sample) && x.sample.length === 2) { stop(); play(+x.sample[0], +x.sample[1]); } else playSeq(c.sentences.filter(s => s.sp === b.dataset.sphear).slice(0, 4).map(s => [s.s - 0.04, s.e + 0.06])); return; }
+  if ((b = t.closest('[data-psent]'))) { const s = pc.sentences[+b.dataset.psent]; return playRange(s.s, s.e); }
+  if ((b = t.closest('[data-pset]'))) { const k = b.dataset.pset; return playSeq(pc.words.filter(w => w.sets.includes(k) && (!view.tx.sp || w.sp === view.tx.sp)).map(w => [w.s - 0.05, w.e + 0.07])); }
+  if (document.getSelection().toString()) return;
+  if ((b = t.closest('[data-wi]')) && pc) { const w = pc.words[+b.dataset.wi]; return b.classList.contains('wchip') ? (queue = [], play(w.s - 0.05, w.e + 0.07)) : playRange(w.s, w.e); }
+  if (t.closest('input,textarea,select,button,label')) return;
+  if ((b = t.closest('[data-open]'))) return go(b.dataset.open);
 });
-$('saved').addEventListener('change', e => {
-  const id = e.target.dataset.rename; if (!id) return;
-  const x = saved.find(k => k.id === id); if (!x) return;
-  putSaved({...x, name: e.target.value.trim().slice(0, 120) || x.name});
+document.addEventListener('contextmenu', e => {
+  const row = e.target.closest('[data-ctx]');
+  if (row && !e.target.closest('input,textarea')) { e.preventDefault(); return (row.dataset.ctx === 'clip' ? clipCtx : savedCtx)(row.dataset.id, {x: e.clientX, y: e.clientY}); }
+  const w = e.target.closest('.w[data-wi]');
+  if (w && pc && !document.getSelection().toString()) {
+    e.preventDefault();
+    const i = +w.dataset.wi, s = pc.sentences.find(x => x.a <= i && x.b >= i), wd = pc.words[i];
+    showMenu([{t: 'Play this word', icon: 'play', run: () => { queue = []; play(wd.s - 0.04, wd.e + 0.06); }}, {t: 'Play from here', icon: 'play', run: () => { queue = []; play(wd.s - 0.04, null); }},
+      ...(s ? [{t: 'Play this sentence', icon: 'play', run: () => { queue = []; play(s.s - 0.04, s.e + 0.06); }},
+        {t: 'Save this sentence as a clip', icon: 'scissors', run: () => { sel = {s: s.s, e: s.e}; updateClipBtn(); drawWave(); showTime(); openSave({s: s.s, e: s.e, sp: s.sp, text: wordsText(pc, s.a, s.b)}, {left: e.clientX, top: e.clientY, bottom: e.clientY}, false); }}] : []),
+      ...(wd.sets.length && R.page === 'clip' ? ['-', {h: 'Show every word with this sound'}, ...wd.sets.map(k => ({t: setName(k), run: () => { view.tx.set = k; rerenderTx(); }}))] : [])], {x: e.clientX, y: e.clientY});
+  }
 });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('[data-open]')) go(e.target.dataset.open);
+  if ((e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) && e.target.matches('[data-ctx]')) { e.preventDefault(); (e.target.dataset.ctx === 'clip' ? clipCtx : savedCtx)(e.target.dataset.id, below(e.target)); }
+});
+let qT = 0;
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'q' || t.id === 'sq') { clearTimeout(qT); qT = setTimeout(() => { (t.id === 'q' ? view.clips : view.saved).q = t.value; const pos = t.selectionStart; render(); const n = $(t.id); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 200); }
+  if (t.id === 'txq') { view.tx.q = t.value; paintTx(); $('tx').querySelector('.w.hit')?.scrollIntoView({block: 'center', behavior: 'smooth'}); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'ipaT') { view.tx.ipa = t.checked; $('tx').classList.toggle('ipa-on', t.checked); }
+  if (t.dataset.set) { const k = t.dataset.set; settings[k] = t.type === 'checkbox' ? t.checked : (k === 'group' ? t.value : +t.value); if (k === 'speed') { audio.playbackRate = settings.speed; updateRate(); } if (k === 'ipa') view.tx.ipa = null; if (k === 'group') view.tx.group = null; putSettings(); }
+  if (t.dataset.etitle) putEdit(t.dataset.etitle, {title: t.value.trim().slice(0, 200)});
+  if (t.dataset.enote) putEdit(t.dataset.enote, {note: t.value.slice(0, 4000)});
+  if (t.dataset.ename) { const c = clipById(t.dataset.ename); putEdit(c.id, {names: {...(edits[c.id]?.names || {}), [t.dataset.sp]: t.value.trim().slice(0, 60)}}); }
+  if (t.dataset.sname) { const x = savedById(t.dataset.sname); if (x) putSaved({...x, name: t.value.trim().slice(0, 120) || x.name}); }
+  if (t.dataset.snote) { const x = savedById(t.dataset.snote); if (x) putSaved({...x, note: t.value.slice(0, 4000)}); }
+});
+
+// ---------- toast
 let toastT = 0;
-const toast = (msg, undo) => {
-  $('toastMsg').textContent = msg; $('toastUndo').hidden = !undo; $('toast').hidden = false;
+const toast = (msg, undo, link) => {
+  $('toastMsg').innerHTML = esc(msg) + (link ? ` · <a href="#${esc(link)}" style="color:inherit">Open</a>` : '');
+  $('toastUndo').hidden = !undo; $('toast').hidden = false;
   $('toastUndo').onclick = () => { $('toast').hidden = true; undo && undo(); };
   clearTimeout(toastT); toastT = setTimeout(() => { $('toast').hidden = true; }, 6000);
 };
 
 // ---------- storage: the page's database when available, this browser otherwise
-const localSave = () => { ls.set('cl.saved', saved); ls.set('cl.verdicts', verdicts); };
-const refresh = () => { renderSaved(); paintMarks(); if (clip) renderNow(); renderList(); };
-const putSaved = async x => {
-  saved = [...saved.filter(k => k.id !== x.id), x]; refresh();
-  if (db) { try { await db.collection('saved').doc(x.id).set(x); } catch (e) { toast('Could not save to the page: ' + (e.code || 'error'), null); } } else localSave();
+const local = () => { ls.set('cl.saved', saved); ls.set('cl.status', status); ls.set('cl.edits', edits); ls.set('cl.settings', settings); };
+const soft = () => {
+  if (!L) return;
+  const a = document.activeElement;
+  if (a && a.matches('input:not([type=checkbox]),textarea') && $('page').contains(a)) { renderNav(R); paintTx(); return; }
+  if ($('menu')) return;
+  const y = scrollY; render(); scrollTo(0, y);
 };
-const delSaved = async x => {
-  saved = saved.filter(k => k.id !== x.id); refresh();
-  if (db) { try { await db.collection('saved').doc(x.id).delete(); } catch (e) {} } else localSave();
-};
-const setVerdict = async (id, v) => {
-  if (v) verdicts[id] = v; else delete verdicts[id];
-  refresh();
-  if (db) { try { v ? await db.collection('verdicts').doc(id).set({v, at: Date.now()}) : await db.collection('verdicts').doc(id).delete(); } catch (e) { toast('Could not save your verdict', null); } } else localSave();
-};
+const dbw = async (path, id, body) => { if (!db) return local(); try { body ? await db.collection(path).doc(id).set(body) : await db.collection(path).doc(id).delete(); } catch (e) { toast('Could not save: ' + (e.code || 'error'), null); } };
+const putSaved = x => { saved = [...saved.filter(k => k.id !== x.id), x]; soft(); dbw('saved', x.id, x); };
+const delSaved = x => { if (!x) return; saved = saved.filter(k => k.id !== x.id); soft(); dbw('saved', x.id, null); toast(`Deleted “${x.name}”`, () => putSaved(x)); };
+const setStatus = (k, v) => { if (v === 'new') delete status[k]; else status[k] = v; soft(); dbw('status', k, v === 'new' ? null : {v, at: Date.now()}); };
+const putEdit = (id, patch) => { edits[id] = {...(edits[id] || {}), ...patch}; soft(); dbw('edits', id, edits[id]); };
+const putSettings = () => dbw('settings', 'app', {...settings});
 const connect = async () => {
   try { db = await window.claude?.use?.('db'); } catch (e) { db = null; }
   try { dl = await window.claude?.use?.('downloads'); } catch (e) { dl = null; }
-  if (!db) { renderSaved(); return; }
-  db.collection('saved').onSnapshot(s => {
-    saved = s.docs.map(d => d.data()).filter(x => x && typeof x.clip === 'string' && isFinite(x.s) && isFinite(x.e));
-    refresh();
-  }, () => { db = null; renderSaved(); });
-  db.collection('verdicts').onSnapshot(s => {
-    verdicts = {}; s.docs.forEach(d => { const v = d.data()?.v; if (VERD.some(k => k[0] === v)) verdicts[d.id] = v; });
-    refresh();
-  }, () => {});
+  if (!db) return soft();
+  const sub = (path, fn) => db.collection(path).onSnapshot(s => { fn(s.docs); soft(); }, () => {});
+  sub('saved', d => { saved = d.map(x => x.data()).filter(x => x && typeof x.clip === 'string' && isFinite(x.s) && isFinite(x.e)); });
+  sub('status', d => { status = {}; d.forEach(x => { const v = x.data()?.v; if (ST.some(k => k[0] === v)) status[x.id] = v; }); });
+  sub('edits', d => { edits = {}; d.forEach(x => { const v = x.data(); if (v && typeof v === 'object') edits[x.id] = v; }); });
+  db.collection('settings').doc('app').onSnapshot(s => { const v = s.exists ? s.data() : null; if (v) { settings = {...settings, ...v}; audio.playbackRate = +settings.speed || 1; updateRate(); soft(); } }, () => {});
 };
 
 // ---------- download a saved clip as WAV
 const download = async x => {
-  const c = L.clips.find(k => k.id === x.clip); if (!c || !dl) return;
+  const c = x && clipById(x.clip); if (!c || !dl) return;
   try {
     const buf = await (await fetch(c.audio)).arrayBuffer();
     const ab = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(buf);
@@ -494,25 +682,19 @@ const download = async x => {
     str(0, 'RIFF'); out.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
     out.setUint32(24, sr, true); out.setUint32(28, sr * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true); str(36, 'data'); out.setUint32(40, n * 2, true);
     for (let i = 0; i < n; i++) out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, d[a + i])) * 32767, true);
-    const name = (x.name || 'clip').replace(/[^\w\- ]+/g, '').trim().slice(0, 60) || 'clip';
-    await dl.save({filename: name + '.wav', data: new Blob([out], {type: 'audio/wav'})});
+    await dl.save({filename: ((x.name || 'clip').replace(/[^\w\- ]+/g, '').trim().slice(0, 60) || 'clip') + '.wav', data: new Blob([out], {type: 'audio/wav'})});
   } catch (e) { toast('The download did not go through', null); }
 };
 
 // ---------- boot
+$('back').innerHTML = I('back'); $('fwd').innerHTML = I('fwd'); $('loop').innerHTML = I('repeat'); setPP(); updateRate(); updateClipBtn();
 fetch('library.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
-  L = data;
-  const rankS = {used: 0, extra: 1, dropped: 2};
-  const ai = c => { const i = L.accents.indexOf(c.label); return i < 0 ? 99 : i; };
-  L.clips.sort((a, b) => ai(a) - ai(b) || (rankS[a.status] ?? 3) - (rankS[b.status] ?? 3) || (b.target?.score || 0) - (a.target?.score || 0));
-  $('title').textContent = L.title || 'Accent clip library';
-  const n = L.clips.length, mins = L.clips.reduce((t, c) => t + (c.duration || 0), 0) / 60;
-  $('sub').textContent = `${n} clips, ${Math.round(mins)} minutes of found speech · ${L.accents.join(' and ')} · gathered ${L.generated}`;
-  $('pickBtn').textContent = `All clips (${n})`;
-  saved = ls.get('cl.saved', []); verdicts = ls.get('cl.verdicts', {});
-  renderFilters(); openClip(ls.get('cl.clip', null)); renderSaved();
-  connect();
-}).catch(e => { $('sub').textContent = 'Could not load the clips (' + e.message + ').'; $('lyrics').innerHTML = ''; });
+  L = data; L.sources = L.sources || [];
+  $('brand').textContent = L.title || 'Accent clips';
+  saved = ls.get('cl.saved', []); status = ls.get('cl.status', {}); edits = ls.get('cl.edits', {});
+  audio.playbackRate = settings.speed;
+  render(); connect();
+}).catch(e => { $('page').innerHTML = `<div class="panel empty">Could not load the clips (${esc(e.message)}).</div>`; });
 }
 </script>
 </body>

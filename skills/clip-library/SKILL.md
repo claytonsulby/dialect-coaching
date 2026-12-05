@@ -31,48 +31,58 @@ for the same clip set; a different accent pair gets its own artifact.
    audio hosts.
 2. On the Mac (folder access or Remote Control, with ffmpeg):
    `python -m dialect_coaching library data/trial -o data/trial/library -c trials/<config>.json --title "<A> and <B> clips"`
-   It writes `index.html`, `library.json` and `audio/<clip_id>.mp3`
-   (40 kbps mono, about 450 KB per 90 s clip).
+   It writes `index.html`, `library.json`, `audio/<clip_id>.mp3`
+   (40 kbps mono, about 450 KB per 90 s clip) and, when `data/trial/report.html`
+   exists, `report.html`: that report re-rendered with the current template
+   and shown as the app's Report page (`library.build(..., report=path)`).
+   Only the report's embedded data is needed, so a staged report.html plus the
+   committed analyses is enough to rebuild in the cloud.
 3. Stage the folder into the cloud session, copy it under /home/user (the
    publish tool refuses /tmp), and publish with `publish_files`:
-   `index.html`, `library.json` and every `audio/*.mp3` at the same paths.
-   New artifact: then `declare_capabilities` with the three above.
+   `index.html`, `library.json`, `report.html` and every `audio/*.mp3` at the
+   same paths. New artifact: then `declare_capabilities` with db, user,
+   downloads.
 4. Never commit the library folder or its MP3s: they are BBC and podcast
    audio and the repo is public (`*.mp3` and `data/` are git-ignored).
 
-## What the page shows, and the words to use with the coach
+## The app
 
-- "Match to <accent>": how often the speaker's sounds follow that accent's
-  checklist of habits in `web/seed_data/accent_profiles.json`
-  (`compare.accent_match`). A ranking, not a verdict. American accents score
-  low and the "closest accents" list is noisy for them until the GOAT/MOUTH
-  formant check lands; say so rather than quoting the number as a finding.
-- Status: used in the report / left out by hand (the config's `exclude`) /
-  found, not used.
-- "Your ear": the coach's own verdict per clip (Right accent, Not sure, Wrong
-  accent). This is the real classification; feed it back by adding wrong
-  clips to the config's `exclude` list before the next report.
-- Speakers: when the analyses carry per-word `speaker` labels
-  (`speakers.label_speakers`, from the report pipeline), lines split at
-  speaker turns, each speaker is scored on their own words, and the coach can
-  fade the others, hear one speaker, and give a verdict per speaker
-  (verdict doc id `<clip_id>:<speaker>`). Without labels the page says the
-  score mixes everyone who talks.
-- Find a sound: underlines every word in one lexical set or consonant habit
-  and plays them one after another.
-- Show the sounds heard: the IPA the phoneme model heard under each word.
+One page app in the style of the user's other artifacts (shadcn zinc, Geist,
+shared `templates/ui.css`, also used by the accent report). Top nav: Clips,
+Saved clips, Report, Sources, Settings; breadcrumbs on every page; no
+sidebar. Hash routes: `#clips`, `#clip-<id>`, `#clip-<id>-analysis`,
+`#saved`, `#saved-<id>`, `#sources`, `#source-<n>`, `#report`, `#settings`.
+
+- Clips: search, filter (accent, status, in report, hidden), sort, Edit mode
+  (rename inline, ⋯ menus) and right-click menus.
+- Clip page, Transcript tab: the whole transcript as punctuated paragraphs;
+  click a word to play it (keeps playing by default; Settings), select
+  words to save a highlighted clip, right-click a word for more. Group by
+  paragraphs, sentences, speakers or sounds; filter by sound and speaker;
+  IPA switch shows the sounds heard under each word.
+- Clip page, Analysis tab: match score, closest accents, one card per
+  speaker with its own status, and the sounds heard table.
+- Player: waveform, skip back/forward, loop, Clip button for a dragged
+  stretch, speed menu with presets and fine tune.
+- Sources: numbered like footnotes; every clip shows its number.
+- Words for the coach: "Match to <accent>" is a ranking from
+  `accent_profiles.json`, not a finding (American accents score low until the
+  GOAT/MOUTH formant check lands). "Status" (Not reviewed, Right accent, Not
+  sure, Wrong accent) is her own call and the real classification: add
+  wrong clips to the config's `exclude` before the next report.
 
 ## Reading what the coach saved
 
-Saved clips and verdicts live in the page's database (shared docs, readable
-by Claude):
-- `db_list` / `db_query` on collection `saved`: `{clip, s, e, text, name,
-  color (0-4), note, at}`; `clip` is the clip id in `library.json`, `s`/`e`
-  seconds into its MP3.
-- collection `verdicts`: doc id = clip id, `{v: right|unsure|wrong, at}`.
+These live in the page's database (shared docs, readable by Claude):
+- collection `saved`: `{clip, s, e, text, name, color (0-4), note, at}`;
+  `clip` is the clip id in `library.json`, `s`/`e` seconds into its MP3.
+- collection `status`: doc id = clip id or `<clip_id>:<speaker>`,
+  `{v: right|unsure|wrong, at}`.
+- collection `edits`: doc id = clip id, `{title, note, hidden, names}`.
+- doc `settings/app`: `{keep, skip, speed, ipa, group}`.
 Without the database (signed out) the page keeps them in that browser only.
 When the page is shared with the coach, she needs Contributor access or
-above to save clips there.
+above to save there.
 
 ## Check
 

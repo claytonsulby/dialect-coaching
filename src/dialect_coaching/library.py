@@ -58,34 +58,69 @@ def score_profile(words: list[dict], profile: dict) -> float:
     return round(sum(obs) / len(obs), 2) if obs else 0.0
 
 
-def lines_from(text: str, words: list[dict], max_words: int = 12) -> list[dict]:
-    """Split the transcript into short lines (sentence ends, long pauses, or a
-    comma once a line is long) keeping Whisper's punctuation and capitals."""
+SENT_END = (".", "?", "!", "…")
+
+
+def transcript(text: str, words: list[dict]) -> tuple[list[dict], list[dict], list[int]]:
+    """Words with readable punctuation, sentences and paragraphs.
+
+    Uses the analysis's own `display`/`sentence` fields when present (from
+    analyze.punctuate); otherwise aligns Whisper's punctuated text to the
+    timed words. Where Whisper left a stretch unpunctuated, a pause over
+    0.6 s ends a sentence. Fragments such as "-dog?" join the word before
+    ("pig-dog?"), a lone "i" becomes "I", and sentences start with a capital.
+    Paragraphs break at a speaker change, a pause over 1.5 s, or after six
+    sentences. Returns (words, sentences, paragraph start sentence indexes).
+    """
     toks = text.split()
-    out, line = [], []
     ti = 0
-    for wi, w in enumerate(words):
-        shown = w["word"]
-        # walk the punctuated text in step with the timed words
-        for k in range(ti, min(ti + 4, len(toks))):
-            if _norm(toks[k]) == _norm(w["word"]):
-                shown, ti = toks[k], k + 1
-                break
-        sets = [s["key"] for s in w["slots"]]
-        line.append({"w": shown, "s": round(w["start"], 2), "e": round(w["end"], 2),
-                     "ipa": w.get("actual", ""), "ref": w.get("ref_gb") or w.get("ref_us", ""), "sets": sets,
-                     "sp": w.get("speaker")})
-        gap = (words[wi + 1]["start"] - w["end"]) if wi + 1 < len(words) else 9.0
-        n = len(line)
-        turn = wi + 1 < len(words) and words[wi + 1].get("speaker") != w.get("speaker")
-        end = turn or (shown.endswith((".", "?", "!")) and n >= 3) or gap > 1.0 or (gap > 0.6 and n >= 5) or (
-            n >= max_words and (gap > 0.25 or shown.endswith((",", ";", ":")))) or n >= max_words + 4
+    out: list[dict] = []
+    for w in words:
+        shown = w.get("display")
+        if not shown:
+            shown = w["word"]
+            for k in range(ti, min(ti + 4, len(toks))):
+                if _norm(toks[k]) == _norm(w["word"]):
+                    shown, ti = toks[k], k + 1
+                    break
+        out.append({"w": shown, "s": round(w["start"], 2), "e": round(w["end"], 2),
+                    "ipa": w.get("actual", ""), "sets": [x["key"] for x in w["slots"]],
+                    "sp": w.get("speaker"), "_sn": w.get("sentence")})
+    has_given = any(x["_sn"] is not None for x in out)
+    punct = sum(x["w"].endswith(SENT_END) for x in out)
+    sparse = punct < len(out) / 30
+    sents, cur, start = [], 0, 0
+    for i, x in enumerate(out):
+        if x["w"].startswith("-") and i > 0:
+            x["w"], x["j"] = x["w"][1:] or "-", 1
+        if x["w"] == "i" or x["w"].startswith(("i'", "i’")):
+            x["w"] = "I" + x["w"][1:]
+        if i == start and x["w"][:1].islower():
+            x["w"] = x["w"][0].upper() + x["w"][1:]
+        nxt = out[i + 1] if i + 1 < len(out) else None
+        gap = (nxt["s"] - x["e"]) if nxt else 9.0
+        if has_given:
+            end = nxt is None or nxt["_sn"] != x["_sn"] or nxt["sp"] != x["sp"]
+        else:
+            end = (nxt is None or x["w"].endswith(SENT_END) or (nxt["sp"] != x["sp"])
+                   or (sparse and gap > 0.6 and i - start >= 2) or gap > 1.5 or i - start >= 40)
         if end:
-            out.append(line)
-            line = []
-    if line:
-        out.append(line)
-    return [{"s": l[0]["s"], "e": l[-1]["e"], "sp": l[0]["sp"], "words": l} for l in out]
+            if not x["w"].rstrip('"\'”’)').endswith(SENT_END):
+                x["w"] = x["w"].rstrip(",;:") + "."
+            sents.append({"a": start, "b": i, "s": out[start]["s"], "e": x["e"], "sp": out[start]["sp"]})
+            start = i + 1
+    for x in out:
+        x.pop("_sn", None)
+        if x.get("sp") is None:
+            x.pop("sp", None)
+    paras, since = [0], 0
+    for k in range(1, len(sents)):
+        gap = sents[k]["s"] - sents[k - 1]["e"]
+        since += 1
+        if sents[k].get("sp") != sents[k - 1].get("sp") or gap > 1.5 or since >= 6:
+            paras.append(k)
+            since = 0
+    return out, sents, paras
 
 
 def speakers_of(a: dict, profiles: list[dict], want: str | None) -> list[dict]:
@@ -108,6 +143,14 @@ def speakers_of(a: dict, profiles: list[dict], want: str | None) -> list[dict]:
     return out
 
 
+UI_CSS = Path(__file__).parent / "templates" / "ui.css"
+
+
+def inline_ui(html: str) -> str:
+    """Put the shared design system (templates/ui.css) into a page."""
+    return html.replace("/*__UI_CSS__*/", UI_CSS.read_text() if UI_CSS.exists() else "")
+
+
 def to_mp3(src: Path, dst: Path, kbps: int = 40) -> bool:
     if not shutil.which("ffmpeg") or not src.exists() or src.stat().st_size < 1000:
         return False
@@ -118,7 +161,31 @@ def to_mp3(src: Path, dst: Path, kbps: int = 40) -> bool:
     return True
 
 
-def build(work: str | Path, out: str | Path, config: dict | None = None, title: str | None = None) -> Path:
+def embed_report(src: Path, out: Path, comparison: Path | None = None) -> bool:
+    """Re-render a finished report.html (its data is embedded) with the
+    current report template, as the app's Report page."""
+    if not src.exists():
+        return False
+    m = re.search(r'<script type="application/json" id="report-data">(.*?)</script>', src.read_text(), re.S)
+    if not m:
+        return False
+    from dialect_coaching.report import render
+    data = json.loads(m.group(1).replace("<\\/", "</"))
+    # older reports carry no clip ids; they follow comparison.json's clip order
+    if comparison and comparison.exists() and any("id" not in c for c in data.get("clips", [])):
+        cd = json.loads(comparison.read_text())
+        metas = cd.get("clips_a", []) + cd.get("clips_b", [])
+        if len(metas) == len(data["clips"]):
+            for c, mt in zip(data["clips"], metas):
+                c.setdefault("id", mt["clip_id"])
+    render(data, out)
+    return True
+
+
+def build(work: str | Path, out: str | Path, config: dict | None = None, title: str | None = None,
+          report: str | Path | None = None) -> Path:
+    """report: a finished report.html to include as the app's Report page
+    (default: <work>/report.html when it exists)."""
     work, out = Path(work), Path(out)
     profiles = json.loads(PROFILES.read_text()) if PROFILES.exists() else []
     config = config or {}
@@ -129,11 +196,13 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
         if c.get("label"):
             searched_profile[c["label"]] = c.get("profile")
             exclude[c["label"]] = [x.lower() for x in c.get("exclude", [])]
-    used = set()
+    used, used_sp = set(), set()
     comp = work / "comparison.json"
     if comp.exists():
         cd = json.loads(comp.read_text())
-        used = {c["clip_id"] for c in cd.get("clips_a", []) + cd.get("clips_b", [])}
+        # Report clip ids may name one speaker: "<clip>:<speaker>".
+        used_sp = {c["clip_id"] for c in cd.get("clips_a", []) + cd.get("clips_b", [])}
+        used = {u.split(":")[0] for u in used_sp}
 
     clips = []
     for aj in sorted((work / "analysis").glob("*.json")):
@@ -155,18 +224,36 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
             status = "dropped"
         else:
             status = "extra"
-        sets = Counter(k for w in a["words"] for s in w["slots"] for k in [s["key"]])
+        heard: dict[str, Counter] = defaultdict(Counter)
+        expect: dict[str, Counter] = defaultdict(Counter)
+        for w in a["words"]:
+            for sl in w["slots"]:
+                heard[sl["key"]][sl["actual"]] += 1
+                expect[sl["key"]][sl["ref"]] += 1
+        sets = {k: {"n": sum(c.values()), "heard": c.most_common(1)[0][0], "share": round(c.most_common(1)[0][1] / sum(c.values()), 2),
+                    "dict": expect[k].most_common(1)[0][0]} for k, c in sorted(heard.items(), key=lambda kv: -sum(kv[1].values()))}
         clips.append({
             "id": cid, "label": a["label"], "audio": f"audio/{cid}.mp3", "duration": a["duration"],
             "source": {k: src.get(k, "") for k in ("title", "url", "license", "why")},
-            "status": status,
+            "status": status, "in_report": status == "used",
             "target": target, "ranking": scores[:4],
-            "sets": dict(sets.most_common()),
-            "speakers": speakers_of(a, profiles, want),
-            "lines": lines_from(a["text"], a["words"]),
+            "sets": sets,
+            "speakers": [dict(sp, in_report=f"{cid}:{sp['id']}" in used_sp) for sp in speakers_of(a, profiles, want)],
         })
+        clips[-1]["words"], clips[-1]["sentences"], clips[-1]["paras"] = transcript(a["text"], a["words"])
     clips.sort(key=lambda c: (c["label"], -(c["target"] or {}).get("score", 0)))
+    # numbered sources, one per page/URL, cited as footnotes
+    refs: dict[str, int] = {}
+    sources = []
+    for c in clips:
+        key = c["source"]["url"] or c["source"]["title"]
+        if key not in refs:
+            refs[key] = len(sources) + 1
+            sources.append({"n": refs[key], **c["source"], "clips": []})
+        sources[refs[key] - 1]["clips"].append(c["id"])
+        c["ref"] = refs[key]
     data = {
+        "sources": sources,
         "title": title or config.get("title") or "Clip library",
         "generated": dt.date.today().isoformat(),
         "accents": [l for l in searched_profile if any(c["label"] == l for c in clips)]
@@ -175,6 +262,9 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
         "clips": clips,
     }
     out.mkdir(parents=True, exist_ok=True)
+    rep = Path(report) if report else work / "report.html"
+    if embed_report(rep, out / "report.html", work / "comparison.json"):
+        data["report"] = {"file": "report.html", "title": config.get("title") or "Accent report"}
     (out / "library.json").write_text(json.dumps(data, ensure_ascii=False))
-    shutil.copy(TEMPLATE, out / "index.html")
+    (out / "index.html").write_text(inline_ui(TEMPLATE.read_text()))
     return out
