@@ -52,6 +52,12 @@ for the same clip set; a different accent pair gets its own artifact.
 - "Your ear": the coach's own verdict per clip (Right accent, Not sure, Wrong
   accent). This is the real classification; feed it back by adding wrong
   clips to the config's `exclude` list before the next report.
+- Speakers: when the analyses carry per-word `speaker` labels
+  (`speakers.label_speakers`, from the report pipeline), lines split at
+  speaker turns, each speaker is scored on their own words, and the coach can
+  fade the others, hear one speaker, and give a verdict per speaker
+  (verdict doc id `<clip_id>:<speaker>`). Without labels the page says the
+  score mixes everyone who talks.
 - Find a sound: underlines every word in one lexical set or consonant habit
   and plays them one after another.
 - Show the sounds heard: the IPA the phoneme model heard under each word.

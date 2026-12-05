@@ -34,6 +34,27 @@ def test_library_from_trial():
         assert all(len(l["words"]) <= 16 for l in c["lines"])
 
 
+
+def test_library_speakers():
+    """Words labelled by speaker (speakers.label_speakers) split lines at turns
+    and get their own accent scores."""
+    work = Path(tempfile.mkdtemp())
+    (work / "analysis").mkdir()
+    src = json.loads((RES / "analysis" / "1f0973ee2e.json").read_text())
+    for i, w in enumerate(src["words"]):
+        w["speaker"] = "S2" if (i // 25) % 3 == 1 else "S1"
+    (work / "analysis" / "1f0973ee2e.json").write_text(json.dumps(src))
+    out = work / "lib"
+    (out / "audio").mkdir(parents=True)
+    (out / "audio" / "1f0973ee2e.mp3").write_bytes(b"x")
+    build(work, out, json.loads((ROOT / "trials" / "rp_to_philadelphia.json").read_text()))
+    c = json.loads((out / "library.json").read_text())["clips"][0]
+    assert [s["id"] for s in c["speakers"]] == ["S1", "S2"]
+    assert all(s["target"] is not None for s in c["speakers"])
+    assert all(len({w["sp"] for w in l["words"]}) == 1 for l in c["lines"])
+
+
 if __name__ == "__main__":
     test_library_from_trial()
+    test_library_speakers()
     print("ok")

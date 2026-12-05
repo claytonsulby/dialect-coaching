@@ -73,17 +73,39 @@ def lines_from(text: str, words: list[dict], max_words: int = 12) -> list[dict]:
                 break
         sets = [s["key"] for s in w["slots"]]
         line.append({"w": shown, "s": round(w["start"], 2), "e": round(w["end"], 2),
-                     "ipa": w.get("actual", ""), "ref": w.get("ref_gb") or w.get("ref_us", ""), "sets": sets})
+                     "ipa": w.get("actual", ""), "ref": w.get("ref_gb") or w.get("ref_us", ""), "sets": sets,
+                     "sp": w.get("speaker")})
         gap = (words[wi + 1]["start"] - w["end"]) if wi + 1 < len(words) else 9.0
         n = len(line)
-        end = (shown.endswith((".", "?", "!")) and n >= 3) or gap > 1.0 or (gap > 0.6 and n >= 5) or (
+        turn = wi + 1 < len(words) and words[wi + 1].get("speaker") != w.get("speaker")
+        end = turn or (shown.endswith((".", "?", "!")) and n >= 3) or gap > 1.0 or (gap > 0.6 and n >= 5) or (
             n >= max_words and (gap > 0.25 or shown.endswith((",", ";", ":")))) or n >= max_words + 4
         if end:
             out.append(line)
             line = []
     if line:
         out.append(line)
-    return [{"s": l[0]["s"], "e": l[-1]["e"], "words": l} for l in out]
+    return [{"s": l[0]["s"], "e": l[-1]["e"], "sp": l[0]["sp"], "words": l} for l in out]
+
+
+def speakers_of(a: dict, profiles: list[dict], want: str | None) -> list[dict]:
+    """Per-speaker share and accent scores. Uses the words' "speaker" labels
+    (speakers.label_speakers); a clip without them is one unnamed speaker."""
+    info = {s["id"]: s for s in a.get("speakers") or [] if isinstance(s, dict) and s.get("id")}
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for w in a["words"]:
+        if w.get("speaker"):
+            groups[w["speaker"]].append(w)
+    out = []
+    for sid, ws in groups.items():
+        scores = sorted(({"name": p["name"], "score": score_profile(ws, p)} for p in profiles), key=lambda x: -x["score"])
+        target = next((x for x in scores if want and want.lower() in x["name"].lower()), None)
+        meta = info.get(sid, {})
+        out.append({"id": sid, "name": meta.get("name") or "", "words": len(ws),
+                    "seconds": round(meta.get("seconds") or sum(w["end"] - w["start"] for w in ws), 1),
+                    "sample": meta.get("sample"), "target": target, "ranking": scores[:4]})
+    out.sort(key=lambda x: -x["words"])
+    return out
 
 
 def to_mp3(src: Path, dst: Path, kbps: int = 40) -> bool:
@@ -140,6 +162,7 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
             "status": status,
             "target": target, "ranking": scores[:4],
             "sets": dict(sets.most_common()),
+            "speakers": speakers_of(a, profiles, want),
             "lines": lines_from(a["text"], a["words"]),
         })
     clips.sort(key=lambda c: (c["label"], -(c["target"] or {}).get("score", 0)))

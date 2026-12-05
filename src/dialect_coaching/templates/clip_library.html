@@ -106,6 +106,14 @@ input[type=range]{flex:1 1 200px;accent-color:var(--ink);min-height:40px}
 .toast[hidden]{display:none}
 .toast button{background:none;border:1px solid currentColor;color:inherit;border-radius:18px;min-height:34px;padding:0 12px}
 .loading{padding:40px max(3vw,16px);color:var(--mute)}
+.spk{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px}
+.spk li{border:1.5px solid var(--rule);border-radius:10px;padding:8px 10px;display:grid;gap:6px}
+.spk li.sel{border-color:var(--ink)}
+.spk .hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px}
+.spk .hd b{font-size:15px}
+.sp-tag{display:block;font-size:12px;font-weight:600;color:var(--mute);line-height:1.2}
+.focus .line.other{opacity:.28}
+.playing.focus .line.other.cur{opacity:.6}
 @media(min-width:960px){
   html,body{height:100%}
   body{display:grid;grid-template-rows:auto minmax(0,1fr)}
@@ -187,6 +195,12 @@ let stopAt = null, queue = [], curW = -1, curL = -1;
 const audio = new Audio();
 audio.preload = 'auto';
 
+const spName = (c, id) => { const k = (c.speakers || []).findIndex(x => x.id === id); const x = (c.speakers || [])[k]; return x ? (x.name || 'Speaker ' + (k + 1)) : ''; };
+const multi = c => (c.speakers || []).length > 1;
+const vkeys = c => (c.speakers || []).length ? c.speakers.map(x => c.id + ':' + x.id) : [c.id];
+const clipVerdicts = c => vkeys(c).map(k => verdicts[k]).filter(Boolean);
+const bestTarget = c => (c.speakers || []).reduce((b, x) => x.target && (!b || x.target.score > b.score) ? x.target : b, null) || c.target;
+let focus = '';
 const accentVar = label => { const i = L.accents.indexOf(label); return i === 0 ? 'var(--a)' : i === 1 ? 'var(--b)' : 'var(--o)'; };
 
 // ---------- clip list
@@ -197,19 +211,20 @@ const renderFilters = () => {
 };
 const renderList = () => {
   const rows = L.clips.filter(c => (filt.accent === 'all' || c.label === filt.accent) &&
-    (filt.verdict === 'all' || (filt.verdict === 'none' ? !verdicts[c.id] : verdicts[c.id] === filt.verdict)));
+    (filt.verdict === 'all' || (filt.verdict === 'none' ? !clipVerdicts(c).length : clipVerdicts(c).includes(filt.verdict))));
   $('list').innerHTML = rows.map(c => {
-    const v = verdicts[c.id], vt = VERD.find(x => x[0] === v);
+    const vs = vkeys(c).map((k, i) => [verdicts[k], multi(c) ? spName(c, c.speakers[i].id) + ': ' : '']).filter(x => x[0]);
+    const t = bestTarget(c);
     return `<li><button class="item" type="button" data-clip="${esc(c.id)}" aria-current="${clip && clip.id === c.id}" style="--c:${accentVar(c.label)}">
       <span class="t">${esc(c.source.title || c.id)}</span>
-      <span class="m"><span class="pill">${esc(c.label)}</span>${c.target ? `<span><span class="mini"><i style="width:${pct(c.target.score)}"></i></span> ${pct(c.target.score)} match</span>` : ''}<span>${fmt(c.duration)}</span>${vt ? `<span class="v-${v}">${esc(vt[1])}</span>` : ''}</span>
+      <span class="m"><span class="pill">${esc(c.label)}</span>${t ? `<span><span class="mini"><i style="width:${pct(t.score)}"></i></span> ${pct(t.score)} match${multi(c) ? ' (best speaker)' : ''}</span>` : ''}<span>${fmt(c.duration)}</span>${multi(c) ? `<span>${c.speakers.length} speakers</span>` : ''}${vs.map(([v, p]) => `<span class="v-${v}">${esc(p + VERD.find(x => x[0] === v)[1])}</span>`).join('')}</span>
       <span class="m">${esc(STATUS[c.status] || '')}</span></button></li>`;
   }).join('') || '<li class="small">No clips match these filters.</li>';
 };
 
 // ---------- now playing card
 const renderNow = () => {
-  const c = clip, s = c.source, v = verdicts[c.id];
+  const c = clip, s = c.source;
   const url = safeUrl(s.url);
   const sets = Object.entries(c.sets || {});
   $('now').style.setProperty('--c', accentVar(c.label));
@@ -225,13 +240,13 @@ const renderNow = () => {
     </div>
     <div class="score">
       <div>
-        ${c.target ? `<div><b>${pct(c.target.score)}</b> match to ${esc(c.target.name)}</div><div class="bar"><i style="width:${pct(c.target.score)}"></i></div>` : '<div class="small">No accent profile to score against.</div>'}
-        <div class="small">How often this speaker's sounds follow that accent's checklist of habits. A rough guide: your ear decides.</div>
-        <div class="verdict" style="margin-top:8px"><span class="small">Your ear:</span><div class="seg" role="group" aria-label="Your verdict">${VERD.map(([k, t]) => `<button type="button" data-verdict="${k}" aria-pressed="${v === k}">${esc(t)}</button>`).join('')}</div></div>
+        ${multi(c) ? speakerBlock(c) : `${c.target ? `<div><b>${pct(c.target.score)}</b> match to ${esc(c.target.name)}</div><div class="bar"><i style="width:${pct(c.target.score)}"></i></div>` : '<div class="small">No accent profile to score against.</div>'}
+        <div class="small">How often the speaker's sounds follow that accent's checklist of habits. A rough guide: your ear decides.${(c.speakers || []).length ? '' : ' Speakers in this clip have not been told apart yet, so this score mixes everyone who talks.'}</div>
+        <div class="verdict" style="margin-top:8px"><span class="small">Your ear:</span>${verdictSeg(vkeys(c)[0])}</div>`}
       </div>
       <div>
-        <div class="small">Closest accents in the computer's list</div>
-        <ol class="rank">${(c.ranking || []).map(r => `<li><span>${esc(r.name)}</span><span class="bar"><i style="width:${pct(r.score)};background:var(--ink)"></i></span><span class="n">${pct(r.score)}</span></li>`).join('')}</ol>
+        <div class="small">Closest accents in the computer's list${multi(c) ? ', ' + esc(focus ? spName(c, focus) : spName(c, c.speakers[0].id)) : ''}</div>
+        <ol class="rank">${((multi(c) ? (c.speakers.find(x => x.id === focus) || c.speakers[0]).ranking : c.ranking) || []).map(r => `<li><span>${esc(r.name)}</span><span class="bar"><i style="width:${pct(r.score)};background:var(--ink)"></i></span><span class="n">${pct(r.score)}</span></li>`).join('')}</ol>
       </div>
     </div>
     <div class="tools" style="grid-column:1/-1">
@@ -248,14 +263,22 @@ const renderNow = () => {
 // ---------- transcript
 const renderLyrics = () => {
   flat = []; wordEls = []; lineEls = [];
-  $('lyrics').innerHTML = clip.lines.map((ln, li) => `<div class="line" data-li="${li}"><button class="ts" type="button" data-line="${li}" aria-label="Play line from ${fmt(ln.s)}">${fmt(ln.s)}</button><div class="words">${ln.words.map(w => {
+  const mu = multi(clip);
+  $('lyrics').innerHTML = clip.lines.map((ln, li) => `<div class="line${focus && ln.sp !== focus ? ' other' : ''}" data-li="${li}"><button class="ts" type="button" data-line="${li}" aria-label="Play line from ${fmt(ln.s)}">${mu && (li === 0 || clip.lines[li - 1].sp !== ln.sp) ? `<span class="sp-tag">${esc(spName(clip, ln.sp) || '?')}</span>` : ''}${fmt(ln.s)}</button><div class="words">${ln.words.map(w => {
     const i = flat.push({...w, li}) - 1;
     return `<span class="w" data-wi="${i}">${esc(w.w)}<small>${esc(w.ipa ? '[' + w.ipa + ']' : '·')}</small></span>`;
   }).join(' ')}</div></div>`).join('');
   wordEls = [...$('lyrics').querySelectorAll('.w')];
   lineEls = [...$('lyrics').querySelectorAll('.line')];
+  $('lyrics').classList.toggle('focus', !!focus);
   paintMarks(); paintFind();
 };
+const verdictSeg = key => `<div class="seg" role="group" aria-label="Your verdict">${VERD.map(([k, t]) => `<button type="button" data-verdict="${k}" data-vkey="${esc(key)}" aria-pressed="${verdicts[key] === k}">${esc(t)}</button>`).join('')}</div>`;
+const speakerBlock = c => `<div><b>${c.speakers.length} speakers</b> <span class="small">Each is scored on their own words. Pick one to fade the others.</span></div>
+  <ul class="spk">${c.speakers.map((x, i) => `<li class="${focus === x.id ? 'sel' : ''}">
+    <div class="hd"><b>${esc(spName(c, x.id))}</b><span class="small">${x.words} words, ${fmt(x.seconds)}</span>${x.target ? `<span><span class="mini" style="--c:${accentVar(c.label)}"><i style="width:${pct(x.target.score)}"></i></span> ${pct(x.target.score)} match to ${esc(c.label)}</span>` : ''}</div>
+    <div class="hd"><button class="btn" type="button" data-focus="${esc(x.id)}" aria-pressed="${focus === x.id}">${focus === x.id ? 'Show everyone' : 'Only this speaker'}</button><button class="btn" type="button" data-sphear="${esc(x.id)}">Hear them</button></div>
+    <div class="verdict"><span class="small">Your ear:</span>${verdictSeg(c.id + ':' + x.id)}</div></li>`).join('')}</ul>`;
 const paintMarks = () => {
   if (!clip) return;
   wordEls.forEach(el => { el.classList.remove('mk'); el.style.removeProperty('--hc'); el.title = ''; });
@@ -269,7 +292,7 @@ const openClip = (id, at) => {
   const c = L.clips.find(x => x.id === id) || L.clips[0];
   if (!c) return;
   if (!clip || clip.id !== c.id) {
-    clip = c; findSet = ''; stop();
+    clip = c; findSet = ''; focus = ''; stop();
     audio.src = c.audio; ls.set('cl.clip', c.id);
     $('seek').max = c.duration || 90;
     renderNow(); renderLyrics(); renderList();
@@ -325,7 +348,14 @@ document.addEventListener('click', e => {
   const t = e.target;
   const it = t.closest('[data-clip]'); if (it) { openClip(it.dataset.clip); return; }
   const ac = t.closest('[data-acc]'); if (ac) { filt.accent = ac.dataset.acc; renderFilters(); renderList(); return; }
-  const vd = t.closest('[data-verdict]'); if (vd) { setVerdict(clip.id, verdicts[clip.id] === vd.dataset.verdict ? null : vd.dataset.verdict); return; }
+  const vd = t.closest('[data-verdict]'); if (vd) { const k = vd.dataset.vkey; setVerdict(k, verdicts[k] === vd.dataset.verdict ? null : vd.dataset.verdict); return; }
+  const fo = t.closest('[data-focus]'); if (fo) { focus = focus === fo.dataset.focus ? '' : fo.dataset.focus; renderNow(); renderLyrics(); return; }
+  const sh = t.closest('[data-sphear]'); if (sh) {
+    const x = clip.speakers.find(k => k.id === sh.dataset.sphear); stop();
+    if (x && Array.isArray(x.sample) && x.sample.length === 2) play(+x.sample[0], +x.sample[1]);
+    else { queue = clip.lines.filter(l => l.sp === sh.dataset.sphear).map(l => [l.s - 0.04, l.e + 0.06]); const [a, b] = queue.shift() || []; if (a != null) play(a, b); }
+    return;
+  }
   if (document.getSelection().toString()) return;
   const w = t.closest('.w'); if (w) { const x = flat[+w.dataset.wi]; playRange(x.s, x.e); return; }
   const ln = t.closest('[data-line]'); if (ln) { const x = clip.lines[+ln.dataset.line]; playRange(x.s, x.e); return; }
@@ -357,7 +387,7 @@ const readSel = () => {
   const hit = wordEls.filter(el => r.intersectsNode(el)).map(el => +el.dataset.wi);
   if (!hit.length) return null;
   const a = flat[hit[0]], b = flat[hit[hit.length - 1]];
-  return {s: a.s, e: b.e, text: flat.slice(hit[0], hit[hit.length - 1] + 1).map(w => w.w).join(' '), rect: r.getBoundingClientRect()};
+  return {s: a.s, e: b.e, sp: a.sp, text: flat.slice(hit[0], hit[hit.length - 1] + 1).map(w => w.w).join(' '), rect: r.getBoundingClientRect()};
 };
 let selT = 0;
 const onSel = () => { clearTimeout(selT); selT = setTimeout(() => {
@@ -379,7 +409,7 @@ $('popPlay').addEventListener('click', () => sel && (queue = [], play(sel.s - 0.
 $('popSave').addEventListener('click', () => {
   if (!sel) return;
   const item = {id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), clip: clip.id, s: +sel.s.toFixed(2), e: +sel.e.toFixed(2),
-    text: sel.text.slice(0, 2000), name: $('popName').value.trim() || sel.text.slice(0, 60), color: colour, note: '', at: Date.now()};
+    text: sel.text.slice(0, 2000), speaker: sel.sp || null, name: $('popName').value.trim() || sel.text.slice(0, 60), color: colour, note: '', at: Date.now()};
   putSaved(item);
   $('pop').hidden = true; document.getSelection().removeAllRanges();
   toast('Saved “' + item.name + '”', null);
@@ -396,7 +426,7 @@ const renderSaved = () => {
     return `<li class="sv" style="--hc:var(${HL[x.color] || HL[0]})" data-sid="${esc(x.id)}">
       <input value="${esc(x.name)}" aria-label="Clip name" data-rename="${esc(x.id)}">
       <q>${esc(x.text)}</q>
-      <div class="small">${c ? esc(c.label) + ' · ' + esc(c.source.title) : 'Clip no longer in the library'} · ${fmt(x.s)}–${fmt(x.e)}</div>
+      <div class="small">${c ? esc(c.label) + (x.speaker && multi(c) ? ' · ' + esc(spName(c, x.speaker)) : '') + ' · ' + esc(c.source.title) : 'Clip no longer in the library'} · ${fmt(x.s)}–${fmt(x.e)}</div>
       <div class="row"><button class="btn" type="button" data-splay="${esc(x.id)}">Play</button><button class="btn" type="button" data-sgo="${esc(x.id)}">Show in transcript</button>${dl ? `<button class="btn" type="button" data-sdl="${esc(x.id)}">Download WAV</button>` : ''}<button class="btn" type="button" data-sdel="${esc(x.id)}">Delete</button></div>
     </li>`;
   }).join('');
