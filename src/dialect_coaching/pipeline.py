@@ -109,10 +109,22 @@ def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: p
         if a.speakers:
             log(f"[{side}] {c.title[:60]}: {len(a.speakers)} speaker(s): " +
                 ", ".join(f"{sp['id']} {sp['seconds']:.0f}s" for sp in a.speakers))
-        for part in parts:
+        # A speaker only competes on accent match if they say enough to judge
+        # (min_speaker_seconds or min_speaker_words_strong); otherwise the
+        # recording's main speaker stands. 10-25 s of an interviewer or a comic
+        # character should never outrank the interviewee.
+        min_s, min_w = cfg.get("min_speaker_seconds", 30), cfg.get("min_speaker_words_strong", 100)
+        secs = {sp["id"]: sp["seconds"] for sp in a.speakers}
+        def spk_secs(p):
+            return secs.get(p.clip_id.split(":")[-1], a.duration) if ":" in p.clip_id else a.duration
+        solid = [p for p in parts if spk_secs(p) >= min_s or len(p.words) >= min_w]
+        if a.speakers and not solid and parts:
+            solid = [max(parts, key=spk_secs)]
+            log(f"[{side}]   no speaker with {min_s}s / {min_w} words; using main speaker {solid[0].clip_id}")
+        for part in solid:
             m = accent_match(part, profile) if profile else {"score": None}
             scores[part.clip_id] = m["score"]
-            log(f"[{side}]   {part.clip_id} words={len(part.words)} match={m['score']}")
+            log(f"[{side}]   {part.clip_id} {spk_secs(part):.0f}s words={len(part.words)} match={m['score']}")
             analyses.append(part)
 
     keep = cfg.get("keep", 3)
