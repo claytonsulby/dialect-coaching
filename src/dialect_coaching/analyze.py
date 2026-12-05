@@ -96,7 +96,11 @@ def _get_whisper(size: str):
 def _get_w2v():
     global _w2v
     if _w2v is None:
-        import torch  # noqa: F401
+        import torch
+        # faster-whisper (ctranslate2) and torch each bundle their own Intel OpenMP
+        # runtime on x86 Macs; with both multi-threaded in one process, torch's
+        # conv kernels deadlock in a kmp barrier. One torch thread avoids that.
+        torch.set_num_threads(1)
         from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
         proc = Wav2Vec2Processor.from_pretrained(PHONE_MODEL)
         # main has only pytorch_model.bin, which transformers will not torch.load with
