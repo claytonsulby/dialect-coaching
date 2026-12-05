@@ -47,6 +47,10 @@ class Word:
     speaker: str | None = None   # "S1", "S2", ... once speakers.label_speakers has run
     display: str | None = None   # the word as Whisper wrote it, with casing and punctuation ("Well,")
     sentence: int | None = None  # sentence number within the clip (0, 1, ...), from punctuation
+    # sub-word timing (forced alignment): one [start, end] per letter of `word`,
+    # and the phones heard as [ipa, start, end]
+    letters: list | None = None
+    phones: list | None = None
 
 
 @dataclass
@@ -285,7 +289,7 @@ def analyze_clip(path: str | Path, clip_id: str, label: str, whisper_size: str =
             new = align_words(audio, [_clean(w["word"]) for w in words], [(w["start"], w["end"]) for w in words])
             for w, t in zip(words, new):
                 if t:
-                    w["start"], w["end"] = t
+                    w["start"], w["end"], w["letters"] = t["start"], t["end"], t["letters"]
             timing = "ctc"
         except Exception as e:  # noqa: BLE001
             print(f"[align] forced alignment unavailable ({e}); using Whisper timings")
@@ -314,11 +318,25 @@ def analyze_clip(path: str | Path, clip_id: str, label: str, whisper_size: str =
         rus, rgb = ref_us.get(c, ""), ref_gb.get(c, "")
         slots = word_slots(rus, rgb, units, c) if w["prob"] >= min_prob else []
         out.append(Word(word=c, start=round(w["start"], 3), end=round(w["end"], 3), prob=round(w["prob"], 3),
-                        ref_us=rus, ref_gb=rgb, actual="".join(units), slots=slots))
+                        ref_us=rus, ref_gb=rgb, actual="".join(units), slots=slots,
+                        letters=w.get("letters"), phones=word_phones(frames, w["start"], w["end"])))
 
     return punctuate(ClipAnalysis(clip_id=clip_id, audio_path=str(path), label=label, duration=duration,
                                   text=" ".join(w["word"] for w in words), words=out, source=source or {},
                                   language="en", language_prob=round(lang_p, 3), timing=timing))
+
+
+def word_phones(frames: list[tuple[float, str]], start: float, end: float) -> list:
+    """Phones heard inside a word as [ipa, start, end]: each phone runs from
+    its CTC spike to the next one (the first from the word start, the last to
+    the word end)."""
+    inside = [(t, u) for t, u in frames if start - 0.02 <= t < end + 0.02]
+    out = []
+    for i, (t, u) in enumerate(inside):
+        a = start if i == 0 else max(start, t)
+        b = inside[i + 1][0] if i + 1 < len(inside) else end
+        out.append([u, round(a, 3), round(max(b, a + 0.02), 3)])
+    return out
 
 
 def realign(clip: ClipAnalysis, min_prob: float = 0.5, log=print) -> ClipAnalysis:
@@ -334,8 +352,8 @@ def realign(clip: ClipAnalysis, min_prob: float = 0.5, log=print) -> ClipAnalysi
     moved = 0
     for w, t in zip(clip.words, new):
         if t:
-            moved += abs(w.start - t[0]) > 0.05 or abs(w.end - t[1]) > 0.05
-            w.start, w.end = t
+            moved += abs(w.start - t["start"]) > 0.05 or abs(w.end - t["end"]) > 0.05
+            w.start, w.end, w.letters = t["start"], t["end"], t["letters"]
     frames: list[tuple[float, str]] = []
     a = None
     for i, w in enumerate(clip.words):  # phone frames over stretches of speech
@@ -350,6 +368,7 @@ def realign(clip: ClipAnalysis, min_prob: float = 0.5, log=print) -> ClipAnalysi
     for w in clip.words:
         units = [u for t, u in frames if w.start - 0.02 <= t < w.end + 0.02]
         w.actual = "".join(units)
+        w.phones = word_phones(frames, w.start, w.end)
         w.slots = word_slots(w.ref_us, w.ref_gb, units, w.word) if w.prob >= min_prob and w.ref_us else []
     for sp in clip.speakers or []:
         idx = [w for w in clip.words if w.speaker == sp["id"]]
