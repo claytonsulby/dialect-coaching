@@ -13,7 +13,10 @@
    "ref_us": "ˈænd",
    "ref_gb": "ˈænd",
    "actual": "ænd",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 0
   },
   {
    "word": "taught",
@@ -23,7 +26,10 @@
    "ref_us": "tˈɔːt",
    "ref_gb": "tˈɔːt",
    "actual": "dtoʊ",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "taught,",
+   "sentence": 0
   },
   {
    "word": "and",
@@ -40,7 +46,10 @@
      "ref": "æ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 0
   },
   {
    "word": "then",
@@ -63,7 +72,10 @@
      "ref": "ɛ",
      "actual": "ɛ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "then",
+   "sentence": 0
   },
   {
    "word": "of",
@@ -80,7 +92,10 @@
      "ref": "ʌ",
      "actual": "ə"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "of",
+   "sentence": 0
   },
   {
    "word": "course",
@@ -103,7 +118,10 @@
      "ref": "ɹ",
      "actual": "ɹ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "course",
+   "sentence": 0
   },
   {
    "word": "the",
@@ -120,7 +138,10 @@
      "ref": "ð",
      "actual": "ð"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 0
   },
   {
    "word": "moment",
@@ -137,7 +158,10 @@
      "ref": "oʊ",
      "actual": "aɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "moment",
+   "sentence": 0
   },
   {
    "word": "she",
@@ -154,7 +178,10 @@
      "ref": "iː",
      "actual": "iː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "she",
+   "sentence": 0
   },
   {
    "word": "got",
@@ -177,7 +204,10 @@
      "ref": "t",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "got",
+   "sentence": 0
   },
   {
    "word": "married",
@@ -194,7 +224,10 @@
      "ref": "æ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "married",
+   "sentence": 0
   },
   {
    "word": "she",
@@ -211,7 +244,10 @@
      "ref": "iː",
      "actual": "iː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "she",
+   "sentence": 0
   },
   {
    "word": "never",
@@ -234,7 +270,10 @@
      "ref": "ɚ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "never",
+   "sentence": 0
   },
   {
    "word": "worked",
@@ -251,7 +290,10 @@
      "ref": "ɜː",
      "actual": "ɜː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "worked",
+   "sentence": 0
   },
   {
    "word": "again",
@@ -268,7 +310,10 @@
      "ref": "ɛ",
      "actual": "ɛ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "again,",
+   "sentence": 0
   },
   {
    "word": "but",
@@ -291,7 +336,10 @@
      "ref": "t",
      "actual": "ɾ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "but",
+   "sentence": 0
   },
   {
    "word": "i",
@@ -308,7 +356,10 @@
      "ref": "aɪ",
      "actual": "aɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 0
   },
   {
    "word": "think",
@@ -331,7 +382,10 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "think",
+   "sentence": 0
   },
   {
    "word": "in",
@@ -348,7 +402,10 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "in",
+   "sentence": 0
   },
   {
    "word": "some",
@@ -365,7 +422,10 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "some",
+   "sentence": 0
   },
   {
    "word": "ways",
@@ -382,7 +442,10 @@
      "ref": "eɪ",
      "actual": "eɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "ways",
+   "sentence": 0
   },
   {
    "word": "that",
@@ -411,7 +474,10 @@
      "ref": "t",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "that",
+   "sentence": 0
   },
   {
    "word": "was",
@@ -428,7 +494,10 @@
      "ref": "ʌ",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 0
   },
   {
    "word": "probably",
@@ -445,7 +514,10 @@
      "ref": "ɑː",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "probably",
+   "sentence": 0
   },
   {
    "word": "a",
@@ -462,7 +534,10 @@
      "ref": "eɪ",
      "actual": "ʌ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 0
   },
   {
    "word": "frustration",
@@ -479,7 +554,10 @@
      "ref": "eɪ",
      "actual": "eɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "frustration",
+   "sentence": 0
   },
   {
    "word": "for",
@@ -502,7 +580,10 @@
      "ref": "ɹ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "for",
+   "sentence": 0
   },
   {
    "word": "her",
@@ -519,7 +600,10 @@
      "ref": "ɜː",
      "actual": "ɚ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "her.",
+   "sentence": 0
   },
   {
    "word": "so",
@@ -536,7 +620,10 @@
      "ref": "oʊ",
      "actual": "eɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "So",
+   "sentence": 1
   },
   {
    "word": "you",
@@ -553,7 +640,10 @@
      "ref": "uː",
      "actual": "iː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "you",
+   "sentence": 1
   },
   {
    "word": "did",
@@ -570,7 +660,10 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "did",
+   "sentence": 1
   },
   {
    "word": "well",
@@ -593,7 +686,10 @@
      "ref": "l",
      "actual": "l"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "well",
+   "sentence": 1
   },
   {
    "word": "in",
@@ -610,7 +706,10 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "in",
+   "sentence": 1
   },
   {
    "word": "maths",
@@ -633,7 +732,10 @@
      "ref": "θ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "maths",
+   "sentence": 1
   },
   {
    "word": "at",
@@ -656,7 +758,10 @@
      "ref": "t",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "at",
+   "sentence": 1
   },
   {
    "word": "secondary",
@@ -679,7 +784,10 @@
      "ref": "ɚ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "secondary",
+   "sentence": 1
   },
   {
    "word": "school",
@@ -702,7 +810,10 @@
      "ref": "l",
      "actual": "l"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "school,",
+   "sentence": 1
   },
   {
    "word": "and",
@@ -719,7 +830,10 @@
      "ref": "æ",
      "actual": "oʊ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 1
   },
   {
    "word": "did",
@@ -736,7 +850,10 @@
      "ref": "ɪ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "did",
+   "sentence": 1
   },
   {
    "word": "you",
@@ -753,7 +870,10 @@
      "ref": "uː",
      "actual": "uː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "you",
+   "sentence": 1
   },
   {
    "word": "choose",
@@ -770,7 +890,10 @@
      "ref": "uː",
      "actual": "uː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "choose",
+   "sentence": 1
   },
   {
    "word": "to",
@@ -787,7 +910,10 @@
      "ref": "uː",
      "actual": "ə"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 1
   },
   {
    "word": "read",
@@ -804,7 +930,10 @@
      "ref": "iː",
      "actual": "iː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "read",
+   "sentence": 1
   },
   {
    "word": "pure",
@@ -814,7 +943,10 @@
    "ref_us": "pjˈʊɹ",
    "ref_gb": "pjˈɔː",
    "actual": "dpjoʊ",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "pure",
+   "sentence": 1
   },
   {
    "word": "mathematics",
@@ -849,7 +981,10 @@
      "ref": "ɾ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "mathematics",
+   "sentence": 1
   },
   {
    "word": "at",
@@ -872,7 +1007,10 @@
      "ref": "t",
      "actual": "ɾ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "at",
+   "sentence": 1
   },
   {
    "word": "university",
@@ -901,7 +1039,10 @@
      "ref": "ɾ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "university?",
+   "sentence": 1
   },
   {
    "word": "yes",
@@ -911,7 +1052,10 @@
    "ref_us": "jˈɛs",
    "ref_gb": "jˈɛs",
    "actual": "jɛ",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "Yes,",
+   "sentence": 2
   },
   {
    "word": "i",
@@ -921,7 +1065,10 @@
    "ref_us": "ˈaɪ",
    "ref_gb": "ˈaɪ",
    "actual": "",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 2
   },
   {
    "word": "say",
@@ -931,7 +1078,10 @@
    "ref_us": "sˈeɪ",
    "ref_gb": "sˈeɪ",
    "actual": "ʌnaɪseɪ",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "say",
+   "sentence": 2
   },
   {
    "word": "i",
@@ -941,7 +1091,10 @@
    "ref_us": "ˈaɪ",
    "ref_gb": "ˈaɪ",
    "actual": "ðɚ",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 2
   },
   {
    "word": "had",
@@ -958,7 +1111,10 @@
      "ref": "æ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "had",
+   "sentence": 2
   },
   {
    "word": "this",
@@ -981,7 +1137,10 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "this",
+   "sentence": 2
   },
   {
    "word": "strong",
@@ -998,7 +1157,10 @@
      "ref": "ɔ",
      "actual": "ɑː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "strong",
+   "sentence": 2
   },
   {
    "word": "maths",
@@ -1021,7 +1183,10 @@
      "ref": "θ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "maths",
+   "sentence": 2
   },
   {
    "word": "teacher",
@@ -1044,7 +1209,10 @@
      "ref": "ɚ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "teacher,",
+   "sentence": 2
   },
   {
    "word": "and",
@@ -1061,7 +1229,10 @@
      "ref": "æ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 2
   },
   {
    "word": "he",
@@ -1078,7 +1249,10 @@
      "ref": "iː",
      "actual": "iː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "he",
+   "sentence": 2
   },
   {
    "word": "had",
@@ -1095,7 +1269,10 @@
      "ref": "æ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "had",
+   "sentence": 2
   },
   {
    "word": "got",
@@ -1118,7 +1295,10 @@
      "ref": "t",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "got",
+   "sentence": 2
   },
   {
    "word": "boys",
@@ -1135,7 +1315,10 @@
      "ref": "ɔɪ",
      "actual": "oːɹ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "boys",
+   "sentence": 2
   },
   {
    "word": "before",
@@ -1158,7 +1341,10 @@
      "ref": "ɹ",
      "actual": "ɹ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "before",
+   "sentence": 2
   },
   {
    "word": "into",
@@ -1175,7 +1361,10 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "into",
+   "sentence": 2
   },
   {
    "word": "oxford",
@@ -1198,7 +1387,10 @@
      "ref": "ɚ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "Oxford.",
+   "sentence": 2
   },
   {
    "word": "so",
@@ -1215,7 +1407,10 @@
      "ref": "oʊ",
      "actual": "aʊ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "So",
+   "sentence": 3
   },
   {
    "word": "he",
@@ -1232,7 +1427,10 @@
      "ref": "iː",
      "actual": "iː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "he",
+   "sentence": 3
   },
   {
    "word": "was",
@@ -1249,7 +1447,10 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 3
   },
   {
    "word": "keen",
@@ -1266,7 +1467,10 @@
      "ref": "iː",
      "actual": "eɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "keen",
+   "sentence": 3
   },
   {
    "word": "that",
@@ -1295,7 +1499,10 @@
      "ref": "t",
      "actual": "h"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "that",
+   "sentence": 3
   },
   {
    "word": "i",
@@ -1312,7 +1519,10 @@
      "ref": "aɪ",
      "actual": "aɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 3
   },
   {
    "word": "had",
@@ -1329,7 +1539,10 @@
      "ref": "æ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "had",
+   "sentence": 3
   },
   {
    "word": "a",
@@ -1346,7 +1559,10 @@
      "ref": "eɪ",
      "actual": "ɛ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 3
   },
   {
    "word": "go",
@@ -1363,7 +1579,10 @@
      "ref": "oʊ",
      "actual": "ɛ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "go",
+   "sentence": 3
   },
   {
    "word": "at",
@@ -1386,7 +1605,10 @@
      "ref": "t",
      "actual": "ɡ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "at",
+   "sentence": 3
   },
   {
    "word": "going",
@@ -1409,7 +1631,10 @@
      "ref": "ŋ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "going",
+   "sentence": 3
   },
   {
    "word": "to",
@@ -1426,7 +1651,10 @@
      "ref": "uː",
      "actual": "uː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 3
   },
   {
    "word": "oxford",
@@ -1449,7 +1677,10 @@
      "ref": "ɚ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "Oxford.",
+   "sentence": 3
   },
   {
    "word": "my",
@@ -1466,7 +1697,10 @@
      "ref": "aɪ",
      "actual": "aɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "My",
+   "sentence": 4
   },
   {
    "word": "sister",
@@ -1489,7 +1723,10 @@
      "ref": "ɚ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "sister",
+   "sentence": 4
   },
   {
    "word": "heard",
@@ -1506,7 +1743,10 @@
      "ref": "ɜː",
      "actual": "ɜː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "heard",
+   "sentence": 4
   },
   {
    "word": "who",
@@ -1523,7 +1763,10 @@
      "ref": "uː",
      "actual": "uː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "who",
+   "sentence": 4
   },
   {
    "word": "was",
@@ -1540,7 +1783,10 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 4
   },
   {
    "word": "two",
@@ -1557,7 +1803,10 @@
      "ref": "uː",
      "actual": "uː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "two",
+   "sentence": 4
   },
   {
    "word": "years",
@@ -1580,7 +1829,10 @@
      "ref": "ɹ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "years",
+   "sentence": 4
   },
   {
    "word": "ahead",
@@ -1597,7 +1849,10 @@
      "ref": "ɛ",
      "actual": "ɛ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "ahead",
+   "sentence": 4
   },
   {
    "word": "of",
@@ -1614,7 +1869,10 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "of",
+   "sentence": 4
   },
   {
    "word": "me",
@@ -1631,7 +1889,10 @@
      "ref": "iː",
      "actual": "iː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "me,",
+   "sentence": 4
   },
   {
    "word": "she'd",
@@ -1648,7 +1909,10 @@
      "ref": "iː",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "she'd",
+   "sentence": 4
   },
   {
    "word": "gone",
@@ -1665,7 +1929,10 @@
      "ref": "ɔ",
      "actual": "ʌ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "gone",
+   "sentence": 4
   },
   {
    "word": "to",
@@ -1682,7 +1949,10 @@
      "ref": "uː",
      "actual": "ə"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 4
   },
   {
    "word": "cambridge",
@@ -1699,7 +1969,10 @@
      "ref": "eɪ",
      "actual": "eɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "Cambridge",
+   "sentence": 4
   },
   {
    "word": "to",
@@ -1716,7 +1989,10 @@
      "ref": "uː",
      "actual": "ə"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 4
   },
   {
    "word": "do",
@@ -1733,7 +2009,10 @@
      "ref": "uː",
      "actual": "uː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "do",
+   "sentence": 4
   },
   {
    "word": "history",
@@ -1756,7 +2035,10 @@
      "ref": "ɚ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "history.",
+   "sentence": 4
   },
   {
    "word": "so",
@@ -1766,7 +2048,10 @@
    "ref_us": "sˈoʊ",
    "ref_gb": "sˈəʊ",
    "actual": "oʊ",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "So",
+   "sentence": 5
   },
   {
    "word": "it",
@@ -1789,7 +2074,10 @@
      "ref": "t",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "it",
+   "sentence": 5
   },
   {
    "word": "didn't",
@@ -1806,7 +2094,10 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "didn't",
+   "sentence": 5
   },
   {
    "word": "seem",
@@ -1823,7 +2114,10 @@
      "ref": "iː",
      "actual": "iː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "seem",
+   "sentence": 5
   },
   {
    "word": "impossible",
@@ -1846,7 +2140,10 @@
      "ref": "l",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "impossible",
+   "sentence": 5
   },
   {
    "word": "to",
@@ -1863,7 +2160,10 @@
      "ref": "uː",
      "actual": "ə"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 5
   },
   {
    "word": "go",
@@ -1880,7 +2180,10 @@
      "ref": "oʊ",
      "actual": "oʊ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "go",
+   "sentence": 5
   },
   {
    "word": "to",
@@ -1897,7 +2200,10 @@
      "ref": "uː",
      "actual": "ə"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 5
   },
   {
    "word": "oxford",
@@ -1920,7 +2226,10 @@
      "ref": "ɚ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "Oxford",
+   "sentence": 5
   },
   {
    "word": "to",
@@ -1937,7 +2246,10 @@
      "ref": "uː",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 5
   },
   {
    "word": "do",
@@ -1954,7 +2266,10 @@
      "ref": "uː",
      "actual": "iː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "do",
+   "sentence": 5
   },
   {
    "word": "maths",
@@ -1977,7 +2292,10 @@
      "ref": "θ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "maths,",
+   "sentence": 5
   },
   {
    "word": "but",
@@ -2000,7 +2318,10 @@
      "ref": "t",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "but",
+   "sentence": 5
   },
   {
    "word": "because",
@@ -2017,7 +2338,10 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "because",
+   "sentence": 5
   },
   {
    "word": "it",
@@ -2040,7 +2364,10 @@
      "ref": "t",
      "actual": "w"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "it",
+   "sentence": 5
   },
   {
    "word": "was",
@@ -2057,7 +2384,10 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 5
   },
   {
    "word": "a",
@@ -2074,7 +2404,10 @@
      "ref": "eɪ",
      "actual": "ɐ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 5
   },
   {
    "word": "comprehensive",
@@ -2097,7 +2430,10 @@
      "ref": "ɛ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "comprehensive",
+   "sentence": 5
   },
   {
    "word": "school",
@@ -2120,7 +2456,10 @@
      "ref": "l",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "school",
+   "sentence": 5
   },
   {
    "word": "we",
@@ -2130,7 +2469,10 @@
    "ref_us": "wˈiː",
    "ref_gb": "wˈiː",
    "actual": "wiːd",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "we",
+   "sentence": 5
   },
   {
    "word": "didn't",
@@ -2147,7 +2489,10 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "didn't",
+   "sentence": 5
   },
   {
    "word": "have",
@@ -2164,7 +2509,10 @@
      "ref": "æ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "have",
+   "sentence": 5
   },
   {
    "word": "the",
@@ -2181,7 +2529,10 @@
      "ref": "ð",
      "actual": "ð"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 5
   },
   {
    "word": "tradition",
@@ -2198,7 +2549,10 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "tradition",
+   "sentence": 5
   },
   {
    "word": "of",
@@ -2215,7 +2569,10 @@
      "ref": "ʌ",
      "actual": "ə"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "of",
+   "sentence": 5
   },
   {
    "word": "doing",
@@ -2238,7 +2595,10 @@
      "ref": "ŋ",
      "actual": "ŋ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "doing",
+   "sentence": 5
   },
   {
    "word": "exams",
@@ -2255,7 +2615,10 @@
      "ref": "æ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "exams",
+   "sentence": 5
   },
   {
    "word": "to",
@@ -2272,7 +2635,10 @@
      "ref": "uː",
      "actual": "ə"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 5
   },
   {
    "word": "do",
@@ -2289,7 +2655,10 @@
      "ref": "uː",
      "actual": "uː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "do",
+   "sentence": 5
   },
   {
    "word": "the",
@@ -2306,7 +2675,10 @@
      "ref": "ð",
      "actual": "l"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 5
   },
   {
    "word": "oxford",
@@ -2329,7 +2701,10 @@
      "ref": "ɚ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "Oxford",
+   "sentence": 5
   },
   {
    "word": "entrance",
@@ -2346,7 +2721,10 @@
      "ref": "ɛ",
      "actual": "ɛ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "entrance",
+   "sentence": 5
   },
   {
    "word": "exam",
@@ -2363,7 +2741,10 @@
      "ref": "æ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "exam",
+   "sentence": 5
   },
   {
    "word": "in",
@@ -2380,7 +2761,10 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "in",
+   "sentence": 5
   },
   {
    "word": "the",
@@ -2397,7 +2781,10 @@
      "ref": "ð",
      "actual": "ð"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 5
   },
   {
    "word": "th",
@@ -2420,7 +2807,10 @@
      "ref": "eɪ",
      "actual": "ə"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "7th",
+   "sentence": 5
   },
   {
    "word": "term",
@@ -2437,7 +2827,10 @@
      "ref": "ɜː",
      "actual": "ɜː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "term.",
+   "sentence": 5
   },
   {
    "word": "so",
@@ -2454,7 +2847,10 @@
      "ref": "oʊ",
      "actual": "oʊ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "So",
+   "sentence": 6
   },
   {
    "word": "i",
@@ -2471,7 +2867,10 @@
      "ref": "aɪ",
      "actual": "aɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 6
   },
   {
    "word": "actually",
@@ -2488,7 +2887,10 @@
      "ref": "æ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "actually",
+   "sentence": 6
   },
   {
    "word": "did",
@@ -2505,7 +2907,10 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "did",
+   "sentence": 6
   },
   {
    "word": "pure",
@@ -2528,7 +2933,10 @@
      "ref": "ɹ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "pure",
+   "sentence": 6
   },
   {
    "word": "maths",
@@ -2551,7 +2959,10 @@
      "ref": "θ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "maths",
+   "sentence": 6
   },
   {
    "word": "for",
@@ -2561,7 +2972,10 @@
    "ref_us": "fˈɔːɹ",
    "ref_gb": "fˈɔː",
    "actual": "peɪ",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "for",
+   "sentence": 6
   },
   {
    "word": "pay",
@@ -2578,7 +2992,10 @@
      "ref": "eɪ",
      "actual": "eɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "pay",
+   "sentence": 6
   },
   {
    "word": "level",
@@ -2601,7 +3018,10 @@
      "ref": "l",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "level",
+   "sentence": 6
   },
   {
    "word": "and",
@@ -2618,7 +3038,10 @@
      "ref": "æ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 6
   },
   {
    "word": "applied",
@@ -2635,7 +3058,10 @@
      "ref": "aɪ",
      "actual": "aɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "applied",
+   "sentence": 6
   },
   {
    "word": "maths",
@@ -2658,7 +3084,10 @@
      "ref": "θ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "maths",
+   "sentence": 6
   },
   {
    "word": "pay",
@@ -2675,7 +3104,10 @@
      "ref": "eɪ",
      "actual": "eɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "pay",
+   "sentence": 6
   },
   {
    "word": "level",
@@ -2698,7 +3130,10 @@
      "ref": "l",
      "actual": "l"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "level",
+   "sentence": 6
   },
   {
    "word": "after",
@@ -2721,7 +3156,10 @@
      "ref": "ɚ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "after",
+   "sentence": 6
   },
   {
    "word": "only",
@@ -2738,7 +3176,10 @@
      "ref": "oʊ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "only",
+   "sentence": 6
   },
   {
    "word": "one",
@@ -2755,7 +3196,10 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "one",
+   "sentence": 6
   },
   {
    "word": "year",
@@ -2778,7 +3222,10 @@
      "ref": "ɹ",
      "actual": "ɹ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "year",
+   "sentence": 6
   },
   {
    "word": "in",
@@ -2788,7 +3235,10 @@
    "ref_us": "ˈɪn",
    "ref_gb": "ˈɪn",
    "actual": "ɹnð",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "in",
+   "sentence": 6
   },
   {
    "word": "the",
@@ -2805,7 +3255,10 @@
      "ref": "ð",
      "actual": "ð"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 6
   },
   {
    "word": "th",
@@ -2828,7 +3281,10 @@
      "ref": "eɪ",
      "actual": "əl"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "6th",
+   "sentence": 6
   },
   {
    "word": "form",
@@ -2851,7 +3307,10 @@
      "ref": "ɹ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "form,",
+   "sentence": 6
   },
   {
    "word": "then",
@@ -2874,7 +3333,10 @@
      "ref": "ɛ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "then",
+   "sentence": 6
   },
   {
    "word": "did",
@@ -2891,7 +3353,10 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "did",
+   "sentence": 6
   },
   {
    "word": "a",
@@ -2908,7 +3373,10 @@
      "ref": "eɪ",
      "actual": "ɐ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 6
   },
   {
    "word": "term",
@@ -2925,7 +3393,10 @@
      "ref": "ɜː",
      "actual": "ɜː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "term",
+   "sentence": 6
   },
   {
    "word": "of",
@@ -2942,7 +3413,10 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "of",
+   "sentence": 6
   },
   {
    "word": "swatting",
@@ -2971,7 +3445,10 @@
      "ref": "ŋ",
      "actual": "ŋ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "swatting",
+   "sentence": 6
   },
   {
    "word": "for",
@@ -2994,7 +3471,10 @@
      "ref": "ɹ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "for",
+   "sentence": 6
   },
   {
    "word": "the",
@@ -3011,7 +3491,10 @@
      "ref": "ð",
      "actual": "ð"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 6
   },
   {
    "word": "oxford",
@@ -3034,7 +3517,10 @@
      "ref": "ɚ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "Oxford",
+   "sentence": 6
   },
   {
    "word": "entrance",
@@ -3051,7 +3537,10 @@
      "ref": "ɛ",
      "actual": "ɛ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "entrance,",
+   "sentence": 6
   },
   {
    "word": "did",
@@ -3068,7 +3557,10 @@
      "ref": "ɪ",
      "actual": "ə"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "did",
+   "sentence": 6
   },
   {
    "word": "the",
@@ -3085,7 +3577,10 @@
      "ref": "ð",
      "actual": "ð"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 6
   },
   {
    "word": "oxford",
@@ -3108,7 +3603,10 @@
      "ref": "ɚ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "Oxford",
+   "sentence": 6
   },
   {
    "word": "entrance",
@@ -3125,7 +3623,10 @@
      "ref": "ɛ",
      "actual": "ɚ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "entrance",
+   "sentence": 6
   },
   {
    "word": "and",
@@ -3142,7 +3643,10 @@
      "ref": "æ",
      "actual": "ə"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 6
   },
   {
    "word": "then",
@@ -3165,7 +3669,10 @@
      "ref": "ɛ",
      "actual": "ɛ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "then",
+   "sentence": 6
   },
   {
    "word": "did",
@@ -3182,7 +3689,10 @@
      "ref": "ɪ",
      "actual": "ᵻ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "did",
+   "sentence": 6
   },
   {
    "word": "something",
@@ -3211,7 +3721,10 @@
      "ref": "ŋ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "something",
+   "sentence": 6
   },
   {
    "word": "called",
@@ -3234,7 +3747,10 @@
      "ref": "l",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "called",
+   "sentence": 6
   },
   {
    "word": "higher",
@@ -3257,7 +3773,10 @@
      "ref": "ɚ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "higher",
+   "sentence": 6
   },
   {
    "word": "mathematics",
@@ -3292,7 +3811,10 @@
      "ref": "ɾ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "mathematics",
+   "sentence": 6
   },
   {
    "word": "which",
@@ -3302,7 +3824,10 @@
    "ref_us": "wˈɪtʃ",
    "ref_gb": "wˈɪtʃ",
    "actual": "ætɪkswɪtʃ",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "which",
+   "sentence": 6
   },
   {
    "word": "apparently",
@@ -3319,7 +3844,10 @@
      "ref": "æ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "apparently",
+   "sentence": 6
   },
   {
    "word": "only",
@@ -3336,7 +3864,10 @@
      "ref": "oʊ",
      "actual": "ioʊ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "only",
+   "sentence": 6
   },
   {
    "word": "a",
@@ -3353,7 +3884,10 @@
      "ref": "eɪ",
      "actual": "iɐ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 6
   },
   {
    "word": "handful",
@@ -3376,7 +3910,10 @@
      "ref": "l",
      "actual": "p"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "handful",
+   "sentence": 6
   },
   {
    "word": "of",
@@ -3393,7 +3930,10 @@
      "ref": "ʌ",
      "actual": "ə"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "of",
+   "sentence": 6
   },
   {
    "word": "people",
@@ -3416,7 +3956,10 @@
      "ref": "l",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "people",
+   "sentence": 6
   },
   {
    "word": "in",
@@ -3433,7 +3976,10 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "in",
+   "sentence": 6
   },
   {
    "word": "the",
@@ -3450,7 +3996,10 @@
      "ref": "ð",
      "actual": "ð"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 6
   },
   {
    "word": "country",
@@ -3467,7 +4016,10 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "country",
+   "sentence": 6
   },
   {
    "word": "did",
@@ -3484,7 +4036,10 @@
      "ref": "ɪ",
      "actual": "i"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "did,",
+   "sentence": 6
   },
   {
    "word": "but",
@@ -3494,7 +4049,10 @@
    "ref_us": "bˈʌt",
    "ref_gb": "bˈʌt",
    "actual": "",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "but",
+   "sentence": 6
   },
   {
    "word": "i",
@@ -3511,7 +4069,10 @@
      "ref": "aɪ",
      "actual": "h"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 6
   },
   {
    "word": "had",
@@ -3528,7 +4089,10 @@
      "ref": "æ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "had",
+   "sentence": 6
   },
   {
    "word": "to",
@@ -3545,7 +4109,10 @@
      "ref": "uː",
      "actual": "t"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 6
   },
   {
    "word": "do",
@@ -3562,7 +4129,10 @@
      "ref": "uː",
      "actual": "uː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "do",
+   "sentence": 6
   },
   {
    "word": "something",
@@ -3591,7 +4161,10 @@
      "ref": "ŋ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "something",
+   "sentence": 6
   },
   {
    "word": "else",
@@ -3614,7 +4187,10 @@
      "ref": "l",
      "actual": "l"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "else.",
+   "sentence": 6
   },
   {
    "word": "so",
@@ -3631,7 +4207,10 @@
      "ref": "oʊ",
      "actual": "oʊ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "So",
+   "sentence": 7
   },
   {
    "word": "i",
@@ -3648,7 +4227,10 @@
      "ref": "aɪ",
      "actual": "aɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 7
   },
   {
    "word": "ended",
@@ -3665,7 +4247,10 @@
      "ref": "ɛ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "ended",
+   "sentence": 7
   },
   {
    "word": "up",
@@ -3682,7 +4267,10 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "up",
+   "sentence": 7
   },
   {
    "word": "with",
@@ -3705,7 +4293,10 @@
      "ref": "ð",
      "actual": "ð"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "with",
+   "sentence": 7
   },
   {
    "word": "three",
@@ -3728,7 +4319,10 @@
      "ref": "iː",
      "actual": "iː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "three",
+   "sentence": 7
   },
   {
    "word": "maths",
@@ -3738,7 +4332,10 @@
    "ref_us": "mˈæθs",
    "ref_gb": "mˈæθs",
    "actual": "mɐf",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "maths",
+   "sentence": 7
   },
   {
    "word": "a",
@@ -3755,7 +4352,10 @@
      "ref": "eɪ",
      "actual": "eɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "A",
+   "sentence": 7
   },
   {
    "word": "levels",
@@ -3778,7 +4378,10 @@
      "ref": "l",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "levels",
+   "sentence": 7
   },
   {
    "word": "and",
@@ -3795,7 +4398,10 @@
      "ref": "æ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 7
   },
   {
    "word": "a",
@@ -3812,7 +4418,10 @@
      "ref": "eɪ",
      "actual": "ə"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 7
   },
   {
    "word": "history",
@@ -3835,7 +4444,10 @@
      "ref": "ɚ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "history",
+   "sentence": 7
   },
   {
    "word": "a",
@@ -3852,7 +4464,10 @@
      "ref": "eɪ",
      "actual": "iɛ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "A",
+   "sentence": 7
   },
   {
    "word": "level",
@@ -3875,7 +4490,10 @@
      "ref": "l",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "level.",
+   "sentence": 7
   },
   {
    "word": "so",
@@ -3892,7 +4510,10 @@
      "ref": "oʊ",
      "actual": "ʌ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "So",
+   "sentence": 8
   },
   {
    "word": "not",
@@ -3915,7 +4536,10 @@
      "ref": "t",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "not",
+   "sentence": 8
   },
   {
    "word": "typical",
@@ -3938,7 +4562,10 @@
      "ref": "l",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "typical",
+   "sentence": 8
   },
   {
    "word": "i",
@@ -3955,7 +4582,10 @@
      "ref": "aɪ",
      "actual": "aɪ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 8
   },
   {
    "word": "think",
@@ -3978,7 +4608,10 @@
      "ref": "ɪ",
      "actual": "i5"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "think.",
+   "sentence": 8
   },
   {
    "word": "and",
@@ -3995,7 +4628,10 @@
      "ref": "æ",
      "actual": "æ"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "And",
+   "sentence": 9
   },
   {
    "word": "where",
@@ -4018,7 +4654,10 @@
      "ref": "ɹ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "where",
+   "sentence": 9
   },
   {
    "word": "was",
@@ -4035,7 +4674,10 @@
      "ref": "ʌ",
      "actual": "ə"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 9
   },
   {
    "word": "your",
@@ -4058,7 +4700,10 @@
      "ref": "ɹ",
      "actual": "∅"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "your",
+   "sentence": 9
   },
   {
    "word": "school",
@@ -4081,7 +4726,10 @@
      "ref": "l",
      "actual": "l"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "school",
+   "sentence": 9
   },
   {
    "word": "level",
@@ -4091,7 +4739,10 @@
    "ref_us": "lˈɛvəl",
    "ref_gb": "lˈɛvəl",
    "actual": "lə",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "level?",
+   "sentence": 9
   },
   {
    "word": "harlem",
@@ -4101,7 +4752,10 @@
    "ref_us": "hˈɑːɹləm",
    "ref_gb": "hˈɑːləm",
    "actual": "ɜːtɚsfɪl",
-   "slots": []
+   "slots": [],
+   "speaker": "S1",
+   "display": "Harlem,",
+   "sentence": 10
   },
   {
    "word": "newtown",
@@ -4118,7 +4772,10 @@
      "ref": "uː",
      "actual": "uː"
     }
-   ]
+   ],
+   "speaker": "S1",
+   "display": "Newtown.",
+   "sentence": 10
   }
  ],
  "source": {
@@ -4127,5 +4784,60 @@
   "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
   "why": "Podcast: found by 'Oxford Women in Computing: An Oral History'",
   "audio_url": "https://media.podcasts.ox.ac.uk/bodlib/women_in_computing/2018-07-05-bodlib-owc-scott-14.mp3"
- }
+ },
+ "speakers": [
+  {
+   "id": "S1",
+   "seconds": 74.6,
+   "words": 219,
+   "start": 0.43,
+   "end": 89.79,
+   "match": {
+    "profile": "Received Pronunciation (RP)",
+    "score": 0.24,
+    "patterns": [
+     {
+      "expected": "ɹ",
+      "actual": "∅",
+      "observed": 0.7,
+      "n": 10
+     },
+     {
+      "expected": "ɑ",
+      "actual": "ɒ",
+      "observed": 0.0,
+      "n": 13
+     },
+     {
+      "expected": "æ",
+      "actual": "ɑ",
+      "observed": 0.03,
+      "n": 33
+     },
+     {
+      "expected": "oʊ",
+      "actual": "əʊ",
+      "observed": 0.0,
+      "n": 11
+     },
+     {
+      "expected": "t",
+      "actual": "t",
+      "observed": 0.0,
+      "n": 12
+     },
+     {
+      "expected": "ʌ",
+      "actual": "ʌ",
+      "observed": 0.68,
+      "n": 19
+     }
+    ]
+   },
+   "sample": [
+    59.71,
+    65.71
+   ]
+  }
+ ]
 }

@@ -6,25 +6,13 @@
  "generated": "2026-12-05",
  "summary": {
   "sets_compared": 22,
-  "sets_changed": 5,
+  "sets_changed": 6,
   "features_compared": 6,
-  "features_changed": 1,
-  "minutes_a": 6.0,
-  "minutes_b": 6.0
+  "features_changed": 3,
+  "minutes_a": 2.045,
+  "minutes_b": 3.5399999999999996
  },
  "clips": [
-  {
-   "side": "a",
-   "label": "Posh British (RP)",
-   "title": "Recollecting Oxford Medicine: Oral Histories: Martin Vessey",
-   "url": "https://podcasts.ox.ac.uk/martin-vessey",
-   "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
-   "why": "Podcast: found by 'Recollecting Oxford Medicine: Oral Histories'",
-   "speaker": null,
-   "duration": 90.0,
-   "words": 208,
-   "match": 0.35
-  },
   {
    "side": "a",
    "label": "Posh British (RP)",
@@ -32,10 +20,34 @@
    "url": "https://archive.org/details/hut-33-bbc-radio-sitcom-completed-serie-1-bbc-radio-drama",
    "license": "See item page for rights",
    "why": "Internet Archive: found by 'Bletchley Park'",
-   "speaker": null,
-   "duration": 90.0,
-   "words": 238,
-   "match": 0.34
+   "speaker": "Speaker 1 of 5 in this clip, 25 s of speech",
+   "duration": 25.1,
+   "words": 72,
+   "match": 0.49
+  },
+  {
+   "side": "a",
+   "label": "Posh British (RP)",
+   "title": "Recollecting Oxford Medicine: Oral Histories: Martin Vessey",
+   "url": "https://podcasts.ox.ac.uk/martin-vessey",
+   "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
+   "why": "Podcast: found by 'Recollecting Oxford Medicine: Oral Histories'",
+   "speaker": "Speaker 2 of 2 in this clip, 10 s of speech",
+   "duration": 10.4,
+   "words": 38,
+   "match": 0.44
+  },
+  {
+   "side": "a",
+   "label": "Posh British (RP)",
+   "title": "Bletchley Park: E197 - Backing the Mighty Eighth",
+   "url": "https://audioboom.com/posts/8981564",
+   "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
+   "why": "Podcast: found by 'Bletchley Park'",
+   "speaker": "Speaker 2 of 2 in this clip, 19 s of speech",
+   "duration": 19.3,
+   "words": 63,
+   "match": 0.27
   },
   {
    "side": "a",
@@ -44,22 +56,34 @@
    "url": "http://www.bbc.co.uk/programmes/p009mmxg",
    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
    "why": "Podcast: found by 'Desert Island Discs: Archive 1981-1985'",
-   "speaker": null,
-   "duration": 90.0,
+   "speaker": "Speaker 1 of 1 in this clip, 68 s of speech",
+   "duration": 67.9,
    "words": 302,
    "match": 0.26
   },
   {
-   "side": "a",
-   "label": "Posh British (RP)",
-   "title": "Oxford Women in Computing: An Oral History: Interview with Jennifer Scott, Professor of Mathematics at University of Reading, and Individual Merit Research Fellow at the Rutherford Appleton Laboratory",
-   "url": "https://podcasts.ox.ac.uk/interview-jennifer-scott-professor-mathematics-university-reading-and-individual-merit-research",
+   "side": "b",
+   "label": "Philadelphian",
+   "title": "Delcos Finest Podcast: Episode 106 Make Believe",
+   "url": "https://soundcloud.com/user-951394535/episode-106-make-believe",
    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
-   "why": "Podcast: found by 'Oxford Women in Computing: An Oral History'",
-   "speaker": null,
-   "duration": 90.0,
-   "words": 219,
-   "match": 0.24
+   "why": "Podcast: found by 'Delcos Finest Podcast'",
+   "speaker": "Speaker 1 of 3 in this clip, 20 s of speech",
+   "duration": 19.7,
+   "words": 55,
+   "match": 0.2
+  },
+  {
+   "side": "b",
+   "label": "Philadelphian",
+   "title": "94WIP Morning Show with Joe DeCamara and Jon Ritchie: Best of Eagles on 94WIP: More Reaction to Joe Milton's INCREDIBLE Game vs the Cowboys",
+   "url": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9144864_2026-12-05-075304&playerDisplay-logoType=Audacy",
+   "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
+   "why": "Podcast: found by '94WIP Morning Show'",
+   "speaker": "Speaker 1 of 3 in this clip, 54 s of speech",
+   "duration": 54.0,
+   "words": 162,
+   "match": 0.11
   },
   {
    "side": "b",
@@ -68,9 +92,9 @@
    "url": "https://podcasters.spotify.com/pod/show/yo-south-philly/episodes/Yo--South-Philly--Bobby-Rydell-e10032f",
    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
    "why": "Podcast: found by 'YO! SOUTH PHILLY!'",
-   "speaker": null,
-   "duration": 90.0,
-   "words": 248,
+   "speaker": "Speaker 1 of 2 in this clip, 64 s of speech",
+   "duration": 63.5,
+   "words": 219,
    "match": 0.11
   },
   {
@@ -80,34 +104,10 @@
    "url": "https://podcasters.spotify.com/pod/show/whatshappeningdelco/episodes/Chasing-Rich---Nick-Schwartz---Episode-230-e3t1ssh",
    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
    "why": "Podcast: found by 'The What's Happening Delco Podcast'",
-   "speaker": null,
-   "duration": 90.0,
+   "speaker": "Speaker 1 of 1 in this clip, 75 s of speech",
+   "duration": 75.2,
    "words": 294,
    "match": 0.09
-  },
-  {
-   "side": "b",
-   "label": "Philadelphian",
-   "title": "South Philly Sauce: A Philadelphia Flyers Podcast: Snapshot: A Pleasant Surprise",
-   "url": "https://podcasts.apple.com/us/podcast/south-philly-sauce-a-philadelphia-flyers-podcast/id1711278966?uo=4",
-   "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
-   "why": "Podcast: found by 'South Philly Sauce Flyers'",
-   "speaker": null,
-   "duration": 90.0,
-   "words": 317,
-   "match": 0.09
-  },
-  {
-   "side": "b",
-   "label": "Philadelphian",
-   "title": "94WIP Morning Show with Joe DeCamara and Jon Ritchie: Best of Eagles on 94WIP: More Reaction to Joe Milton's INCREDIBLE Game vs the Cowboys",
-   "url": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9144864_2026-12-05-075304&playerDisplay-logoType=Audacy",
-   "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
-   "why": "Podcast: found by '94WIP Morning Show'",
-   "speaker": null,
-   "duration": 90.0,
-   "words": 258,
-   "match": 0.07
   }
  ],
  "rows": [
@@ -121,12 +121,12 @@
    "confidence": "high",
    "a": {
     "dominant": "iː",
-    "share": 0.84,
-    "n": 61,
+    "share": 0.79,
+    "n": 34,
     "variants": [
      [
       "i",
-      51
+      27
      ],
      [
       "ɪ",
@@ -134,59 +134,55 @@
      ],
      [
       "eɪ",
-      2
-     ],
-     [
-      "ɛ",
-      2
+      1
      ]
     ],
     "examples": [
      {
-      "word": "extremely",
+      "word": "previously",
       "heard": "iː",
-      "word_ipa": "nkɛkstɹiː",
-      "clip_id": "c20b4beb43",
-      "start": 2.18,
-      "end": 3.22,
+      "word_ipa": "pɹiːvɪ",
+      "clip_id": "176049922b:S2",
+      "start": 7.62,
+      "end": 8.18,
       "audio": 0,
-      "sentence": "difficult at times i always found john extremely helpful and i was very pleased to have him around obviously there were others left over",
+      "sentence": "Previously in the podcast, in episodes",
       "sentence_audio": 1
      }
     ]
    },
    "b": {
     "dominant": "iː",
-    "share": 0.84,
-    "n": 70,
+    "share": 0.86,
+    "n": 50,
     "variants": [
      [
       "i",
-      59
+      43
      ],
      [
       "∅",
-      4
-     ],
-     [
-      "ɪ",
       3
      ],
      [
       "iɪ",
       2
+     ],
+     [
+      "ɪ",
+      1
      ]
     ],
     "examples": [
      {
-      "word": "we",
+      "word": "th",
       "heard": "iː",
-      "word_ipa": "wiːɡ",
-      "clip_id": "7c31946021",
-      "start": 78.32,
-      "end": 79.44,
+      "word_ipa": "nsɛvəntiːnθə",
+      "clip_id": "1e47bad4a2:S1",
+      "start": 72.02,
+      "end": 72.76,
       "audio": 2,
-      "sentence": "in the moment you've taken the moment a few steps in your project i plan for the future here's what i'll say here's what i'll say yeah we got a",
+      "sentence": "Frankie had a club on 17th and Jackson called the frat.",
       "sentence_audio": 3
      }
     ]
@@ -203,60 +199,60 @@
    "confidence": "high",
    "a": {
     "dominant": "ɪ",
-    "share": 0.83,
-    "n": 115,
+    "share": 0.82,
+    "n": 60,
     "variants": [
      [
       "ɪ",
-      96
-     ],
-     [
-      "eɪ",
-      5
+      49
      ],
      [
       "∅",
-      4
+      6
      ],
      [
       "i",
-      3
+      2
+     ],
+     [
+      "iɪ",
+      1
      ]
     ],
     "examples": [
      {
-      "word": "history",
+      "word": "in",
       "heard": "ɪ",
-      "word_ipa": "hɪhɪs",
-      "clip_id": "ccd1866fec",
-      "start": 40.27,
-      "end": 42.19,
+      "word_ipa": "dʒɪ",
+      "clip_id": "1f0973ee2e:S1",
+      "start": 2.0,
+      "end": 2.92,
       "audio": 4,
-      "sentence": "my sister heard who was two years ahead of me she'd gone to cambridge to do history",
+      "sentence": "What is message in the language of the pig -dog?",
       "sentence_audio": 5
      }
     ]
    },
    "b": {
     "dominant": "ɪ",
-    "share": 0.86,
-    "n": 121,
+    "share": 0.89,
+    "n": 87,
     "variants": [
      [
       "ɪ",
-      104
+      77
+     ],
+     [
+      "æ",
+      2
      ],
      [
       "∅",
-      4
+      2
      ],
      [
-      "iɪ",
-      3
-     ],
-     [
-      "ə",
-      3
+      "ʌ",
+      1
      ]
     ],
     "examples": [
@@ -264,11 +260,11 @@
       "word": "is",
       "heard": "ɪ",
       "word_ipa": "tsɪ",
-      "clip_id": "7c31946021",
+      "clip_id": "7c31946021:S1",
       "start": 15.24,
       "end": 16.24,
       "audio": 6,
-      "sentence": "of the season the idea of cinderella story joe milton coming into training camp next year with jaylen hertz is",
+      "sentence": "of the season, the idea of Cinderella Story Joe Milton coming into training camp next year with Jaylen Hertz is",
       "sentence_audio": 7
      }
     ]
@@ -285,20 +281,20 @@
    "confidence": "high",
    "a": {
     "dominant": "eɪ",
-    "share": 0.55,
-    "n": 60,
+    "share": 0.65,
+    "n": 26,
     "variants": [
      [
       "eɪ",
-      33
-     ],
-     [
-      "ɐ",
-      11
+      17
      ],
      [
       "ə",
-      6
+      3
+     ],
+     [
+      "aɪ",
+      2
      ],
      [
       "ɪ",
@@ -307,38 +303,38 @@
     ],
     "examples": [
      {
-      "word": "facilitate",
+      "word": "campaign",
       "heard": "eɪ",
-      "word_ipa": "fəsɪlᵻteɪ",
-      "clip_id": "c20b4beb43",
-      "start": 45.32,
-      "end": 45.92,
+      "word_ipa": "mɚkæmpeɪ",
+      "clip_id": "176049922b:S2",
+      "start": 17.52,
+      "end": 18.34,
       "audio": 8,
-      "sentence": "mean what you said about john because your sort of medicine wasn't john's sort of medicine i mean he was a laboratory worker and it's very good that he was out to facilitate",
+      "sentence": "we covered Bletchley Park's support of the bomber campaign during World War II.",
       "sentence_audio": 9
      }
     ]
    },
    "b": {
     "dominant": "eɪ",
-    "share": 0.71,
-    "n": 99,
+    "share": 0.68,
+    "n": 56,
     "variants": [
      [
       "eɪ",
-      70
+      38
      ],
      [
       "ɐ",
-      16
+      11
      ],
      [
-      "ɪ",
-      3
+      "a",
+      1
      ],
      [
-      "ə",
-      2
+      "ɐɐ",
+      1
      ]
     ],
     "examples": [
@@ -346,11 +342,11 @@
       "word": "brain",
       "heard": "eɪ",
       "word_ipa": "əlɐbɹeɪ",
-      "clip_id": "51dfcb6d18",
+      "clip_id": "51dfcb6d18:S1",
       "start": 78.24,
       "end": 79.48,
       "audio": 10,
-      "sentence": "i learned that he had horrible ocd in schizophrenia which explained why he walked backwards it was all from a single brain injury that he had i learned that he had horrible memory",
+      "sentence": "It was all from a single brain injury that he had.",
       "sentence_audio": 11
      }
     ]
@@ -367,60 +363,60 @@
    "confidence": "high",
    "a": {
     "dominant": "ɛ",
-    "share": 0.79,
-    "n": 70,
+    "share": 0.85,
+    "n": 34,
     "variants": [
      [
       "ɛ",
-      55
-     ],
-     [
-      "∅",
-      5
+      29
      ],
      [
       "e",
       2
      ],
      [
-      "æ",
-      2
+      "ɪ",
+      1
+     ],
+     [
+      "iɛ",
+      1
      ]
     ],
     "examples": [
      {
-      "word": "mrc",
+      "word": "usaf",
       "heard": "ɛ",
-      "word_ipa": "ɛmɑːɹsiː",
-      "clip_id": "c20b4beb43",
-      "start": 83.34,
-      "end": 84.16,
+      "word_ipa": "juːɛsaɪjɛfɜː",
+      "clip_id": "176049922b:S2",
+      "start": 28.2,
+      "end": 28.9,
       "audio": 12,
-      "sentence": "then that certainly gave you a good start with john and richard dole had been there i think no well richard certainly the mrc",
+      "sentence": "But in this episode, we're going to concentrate just on the USAF, aren't we, Tom?",
       "sentence_audio": 13
      }
     ]
    },
    "b": {
     "dominant": "ɛ",
-    "share": 0.68,
-    "n": 74,
+    "share": 0.74,
+    "n": 39,
     "variants": [
      [
       "ɛ",
-      50
-     ],
-     [
-      "æ",
-      7
+      29
      ],
      [
       "∅",
-      7
+      4
      ],
      [
       "ɪ",
-      4
+      3
+     ],
+     [
+      "ɚ",
+      1
      ]
     ],
     "examples": [
@@ -428,11 +424,11 @@
       "word": "texting",
       "heard": "ɛ",
       "word_ipa": "tɛkst",
-      "clip_id": "51dfcb6d18",
+      "clip_id": "51dfcb6d18:S1",
       "start": 50.72,
       "end": 51.78,
       "audio": 14,
-      "sentence": "and that morphs into seven years of this homeless man rich texting me about once a month food question mark",
+      "sentence": "And that morphs into seven years of this homeless man Rich texting me about once a month food question mark.",
       "sentence_audio": 15
      }
     ]
@@ -446,27 +442,27 @@
    "keywords": "trap, cat, man",
    "reference": "æ",
    "differs": false,
-   "confidence": "high",
+   "confidence": "medium",
    "a": {
     "dominant": "æ",
-    "share": 0.6,
-    "n": 104,
+    "share": 0.48,
+    "n": 52,
     "variants": [
      [
       "æ",
-      62
+      25
      ],
      [
       "ə",
-      14
+      8
      ],
      [
       "∅",
-      6
+      4
      ],
      [
-      "a",
-      4
+      "ɛ",
+      3
      ]
     ],
     "examples": [
@@ -474,23 +470,23 @@
       "word": "sang",
       "heard": "æ",
       "word_ipa": "isæ",
-      "clip_id": "bf4b98ac6f",
+      "clip_id": "bf4b98ac6f:S1",
       "start": 0.38,
       "end": 1.62,
       "audio": 16,
-      "sentence": "actually sang an opera which when and where well my agent phoned me this is all of two years ago christmas a year back as it were",
+      "sentence": "actually sang an opera.",
       "sentence_audio": 17
      }
     ]
    },
    "b": {
     "dominant": "æ",
-    "share": 0.68,
-    "n": 138,
+    "share": 0.72,
+    "n": 95,
     "variants": [
      [
       "æ",
-      94
+      68
      ],
      [
       "∅",
@@ -498,23 +494,23 @@
      ],
      [
       "ɐ",
-      8
+      4
      ],
      [
-      "ɪ",
-      7
+      "ə",
+      3
      ]
     ],
     "examples": [
      {
-      "word": "bambi's",
+      "word": "that",
       "heard": "æ",
-      "word_ipa": "vðəbænbizk",
-      "clip_id": "1e47bad4a2",
-      "start": 77.0,
-      "end": 78.0,
+      "word_ipa": "ðæ",
+      "clip_id": "7c31946021:S1",
+      "start": 38.58,
+      "end": 39.58,
       "audio": 18,
-      "sentence": "veterans hospitals so on so forth frankie had a club on th and jackson called the frat and then it moved to broad and porter right above bambi's",
+      "sentence": "It would be the backup quarterback that we did see that was good that had the most outrageous Thanksgiving comeback of all time as the backup.",
       "sentence_audio": 19
      }
     ]
@@ -528,18 +524,18 @@
    "keywords": "bath, ask, dance",
    "reference": "æ",
    "differs": true,
-   "confidence": "high",
+   "confidence": "medium",
    "a": {
-    "dominant": "ɑː",
-    "share": 0.62,
-    "n": 8,
+    "dominant": "æ",
+    "share": 0.4,
+    "n": 5,
     "variants": [
      [
-      "ɑ",
-      5
+      "æ",
+      2
      ],
      [
-      "æ",
+      "ɑ",
       2
      ],
      [
@@ -549,106 +545,110 @@
     ],
     "examples": [
      {
-      "word": "laughter",
-      "heard": "ɑː",
-      "word_ipa": "lɑː",
-      "clip_id": "bf4b98ac6f",
-      "start": 47.82,
-      "end": 48.1,
+      "word": "underpants",
+      "heard": "æ",
+      "word_ipa": "ʌndɚpæ",
+      "clip_id": "1f0973ee2e:S1",
+      "start": 19.12,
+      "end": 20.1,
       "audio": 20,
-      "sentence": "and of course it wasn't at all what it was frightfully i wrote on the floor with laughter i really did i fell over and thought they've made some terrible mistake",
+      "sentence": "Unterhausen is underpants.",
       "sentence_audio": 21,
-      "voice_ipa": "lˈɑːftɐ",
+      "voice_ipa": "ˌʌndəpˈænts",
       "voice_audio": 22
      },
      {
-      "word": "asked",
-      "heard": "ɑː",
-      "word_ipa": "nɑːs",
-      "clip_id": "bf4b98ac6f",
-      "start": 12.22,
-      "end": 12.48,
+      "word": "pantomime",
+      "heard": "æ",
+      "word_ipa": "pæntɪmaɪ",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 16.04,
+      "end": 16.44,
       "audio": 23,
-      "sentence": "and my agent phoned me and said you've been asked to do hansel and gretel and i said oh that's jolly good because i've never done a pantomime i never have and i thought that would be great and the witch",
+      "sentence": "And I said, oh, that's jolly good, because I've never done a pantomime.",
       "sentence_audio": 24,
-      "voice_ipa": "ˈɑːskt",
+      "voice_ipa": "pˈæntəmˌaɪm",
       "voice_audio": 25
      },
      {
-      "word": "can't",
+      "word": "laughter",
       "heard": "ɑː",
-      "word_ipa": "kɑːntk",
-      "clip_id": "1f0973ee2e",
-      "start": 81.64,
-      "end": 81.88,
+      "word_ipa": "lɑː",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 47.82,
+      "end": 48.1,
       "audio": 26,
-      "sentence": "well until archie gets here you two have got to raise your game there's a war on if you can't get your end away now you might as well forget it mrs b i'm doing my best",
+      "sentence": "Frightfully, I wrote on the floor with laughter.",
       "sentence_audio": 27,
-      "voice_ipa": "kˈɑːnt",
+      "voice_ipa": "lˈɑːftɐ",
       "voice_audio": 28
      }
     ]
    },
    "b": {
-    "dominant": "æ",
-    "share": 0.83,
-    "n": 6,
+    "dominant": "ɪ",
+    "share": 0.33,
+    "n": 3,
     "variants": [
      [
-      "æ",
-      5
+      "ɪ",
+      1
      ],
      [
       "eɪ",
+      1
+     ],
+     [
+      "æ",
       1
      ]
     ],
     "examples": [
      {
-      "word": "afterwards",
-      "heard": "æ",
-      "word_ipa": "kæftɚw",
-      "clip_id": "3d9ee53af0",
-      "start": 56.75,
-      "end": 57.21,
+      "word": "santa",
+      "heard": "ɪ",
+      "word_ipa": "ɪnsæ",
+      "clip_id": "feeb54a1c6:S1",
+      "start": 16.3,
+      "end": 16.62,
       "audio": 29,
-      "sentence": "before to be a little bit tired to be a team that should be a little bit fatigued or whatever so the flyers kind of led up in the game and then they came back afterwards",
+      "sentence": "You think about flying the slide that was the point of that movie you couldn't fly the ship and fucking Santa had to have a",
       "sentence_audio": 30,
-      "voice_ipa": "ˈæftɚwɚdz",
+      "voice_ipa": "sˈɪntə",
       "voice_audio": 31
      },
      {
-      "word": "staff",
-      "heard": "æ",
-      "word_ipa": "ɪŋstæ",
-      "clip_id": "3d9ee53af0",
-      "start": 28.35,
-      "end": 28.71,
+      "word": "can't",
+      "heard": "eɪ",
+      "word_ipa": "keɪkeɪn",
+      "clip_id": "7c31946021:S1",
+      "start": 54.02,
+      "end": 54.62,
       "audio": 32,
-      "sentence": "lucky goal i mean for as many as he scores this one is as fortunate as it gets just don't surrender get back so that's i think is if you're a coaching staff which",
+      "sentence": "I can't take",
       "sentence_audio": 33,
-      "voice_ipa": "stˈæf",
+      "voice_ipa": "kˈeɪnt",
       "voice_audio": 34
      },
      {
-      "word": "advantage",
+      "word": "half",
       "heard": "æ",
-      "word_ipa": "kədvænɪ",
-      "clip_id": "3d9ee53af0",
-      "start": 43.07,
-      "end": 43.41,
+      "word_ipa": "hæf",
+      "clip_id": "1e47bad4a2:S1",
+      "start": 83.94,
+      "end": 84.2,
       "audio": 35,
-      "sentence": "really when you look at it you know you had a pittsburgh team that they have a they were not a good start but they've got some soft spots to their lineup that you should be able to take advantage of",
+      "sentence": "And although Fabian lived only a half a block away from me, I never knew him because I'm sure as you know, Nick, you know,",
       "sentence_audio": 36,
-      "voice_ipa": "ɐdvˈæntɪdʒ",
+      "voice_ipa": "hˈæf",
       "voice_audio": 37
      }
     ]
    },
    "synth": {
     "word": "bath",
-    "a_ipa": "bˈɑːθ",
-    "b_ipa": "bˈæθ",
+    "a_ipa": "bˈæθ",
+    "b_ipa": "bˈɪθ",
     "a_audio": 38,
     "b_audio": 39,
     "a_phrase": 40,
@@ -662,27 +662,27 @@
    "keywords": "lot, stop, job",
    "reference": "ɑː",
    "differs": true,
-   "confidence": "medium",
+   "confidence": "high",
    "a": {
     "dominant": "ɔ",
-    "share": 0.42,
-    "n": 36,
+    "share": 0.5,
+    "n": 16,
     "variants": [
      [
       "ɔ",
-      15
-     ],
-     [
-      "ɑ",
       8
      ],
      [
       "∅",
-      5
+      3
      ],
      [
       "oʊ",
-      3
+      2
+     ],
+     [
+      "ɑ",
+      2
      ]
     ],
     "examples": [
@@ -690,104 +690,100 @@
       "word": "not",
       "heard": "ɔ",
       "word_ipa": "tnɔ",
-      "clip_id": "bf4b98ac6f",
+      "clip_id": "bf4b98ac6f:S1",
       "start": 59.3,
       "end": 60.18,
       "audio": 42,
-      "sentence": "so i phoned up and i said look i'm awfully sorry you're quite wrong i mean i do sing a bit yes i do but not an opera i mean and the other thing is not an easy opera to learn",
+      "sentence": "Yes, I do, but not an opera.",
       "sentence_audio": 43,
       "voice_ipa": "nˈɔt",
       "voice_audio": 44
      },
      {
+      "word": "concentrate",
+      "heard": "ɔ",
+      "word_ipa": "kɔnsəntɹeɪaɪ",
+      "clip_id": "176049922b:S2",
+      "start": 26.42,
+      "end": 27.06,
+      "audio": 45,
+      "sentence": "But in this episode, we're going to concentrate just on the USAF, aren't we, Tom?",
+      "sentence_audio": 13,
+      "voice_ipa": "kˈɔnsəntɹˌeɪt",
+      "voice_audio": 46
+     },
+     {
       "word": "john's",
       "heard": "ɔ",
       "word_ipa": "ndʒɔzənsɔː",
-      "clip_id": "c20b4beb43",
+      "clip_id": "c20b4beb43:S2",
       "start": 40.68,
       "end": 41.14,
-      "audio": 45,
-      "sentence": "i mean what you said about john because your sort of medicine wasn't john's sort of medicine i mean he was a laboratory worker and it's very good that he was out to",
-      "sentence_audio": 46,
+      "audio": 47,
+      "sentence": "I mean what you said about John, because your sort of medicine wasn't John's sort of medicine, I mean he was a laboratory worker, and it's very good that he was out to facilitate your sort of supplies.",
+      "sentence_audio": 48,
       "voice_ipa": "dʒˈɔnz",
-      "voice_audio": 47
-     },
-     {
-      "word": "holiday",
-      "heard": "ɔ",
-      "word_ipa": "ɪŋhɔlədeɪ",
-      "clip_id": "1f0973ee2e",
-      "start": 15.62,
-      "end": 16.08,
-      "audio": 48,
-      "sentence": "pfundprer unterhausen the unterhausen i think i went on a walking holiday there",
-      "sentence_audio": 49,
-      "voice_ipa": "hˈɔlɪdˌeɪ",
-      "voice_audio": 50
+      "voice_audio": 49
      }
     ]
    },
    "b": {
     "dominant": "ɑː",
-    "share": 0.79,
-    "n": 24,
+    "share": 0.83,
+    "n": 12,
     "variants": [
      [
       "ɑ",
-      19
+      10
      ],
      [
-      "æ",
-      2
-     ],
-     [
-      "a",
+      "ə",
       1
      ],
      [
-      "ʌ",
+      "æ",
       1
      ]
     ],
     "examples": [
      {
+      "word": "robber",
+      "heard": "ɑː",
+      "word_ipa": "dhəɹɛfənsahahahahaðɛɾɪzɡɹeɪvɹɑːbɚɹ",
+      "clip_id": "feeb54a1c6:S1",
+      "start": 79.2,
+      "end": 83.8,
+      "audio": 50,
+      "sentence": "This grey robber",
+      "sentence_audio": 51,
+      "voice_ipa": "ɹˈɑːbɚ",
+      "voice_audio": 52
+     },
+     {
       "word": "octogenarian",
       "heard": "ɑː",
       "word_ipa": "ɑːktədʒᵻnɛɹi",
-      "clip_id": "1e47bad4a2",
+      "clip_id": "1e47bad4a2:S1",
       "start": 55.24,
       "end": 56.02,
-      "audio": 51,
-      "sentence": "he's an octogenarian and i'll be one next year god spares",
-      "sentence_audio": 52,
+      "audio": 53,
+      "sentence": "Frank just turned He's an octogenarian.",
+      "sentence_audio": 54,
       "voice_ipa": "ˌɑːktədʒənˈɛɹiən",
-      "voice_audio": 53
+      "voice_audio": 55
      },
      {
       "word": "blockball",
       "heard": "ɑː",
       "word_ipa": "ŋblɑːkbɔːl",
-      "clip_id": "1e47bad4a2",
+      "clip_id": "1e47bad4a2:S1",
       "start": 28.96,
       "end": 29.66,
-      "audio": 54,
-      "sentence": "for god's sake but you know just you know going back you know just playing blockball stickball buck buck",
-      "sentence_audio": 55,
+      "audio": 56,
+      "sentence": "But, you know, just, you know, going back, you know, just playing blockball, stickball, buck, buck, you know, you know, you know, all of the games we played back then.",
+      "sentence_audio": 57,
       "voice_ipa": "blˈɑːkbɔːl",
-      "voice_audio": 56
-     },
-     {
-      "word": "hospitals",
-      "heard": "ɑː",
-      "word_ipa": "ɹənzhɑːspɪɾəl",
-      "clip_id": "1e47bad4a2",
-      "start": 68.28,
-      "end": 68.92,
-      "audio": 57,
-      "sentence": "and he played trumpet i played drums and we used to do shows for uso veterans hospitals so on so forth frankie had a club on th and jackson called the",
-      "sentence_audio": 58,
-      "voice_ipa": "hˈɑːspɪɾəlz",
-      "voice_audio": 59
+      "voice_audio": 58
      }
     ]
    },
@@ -795,10 +791,10 @@
     "word": "lot",
     "a_ipa": "lˈɔt",
     "b_ipa": "lˈɑːt",
-    "a_audio": 60,
-    "b_audio": 61,
-    "a_phrase": 62,
-    "b_phrase": 63
+    "a_audio": 59,
+    "b_audio": 60,
+    "a_phrase": 61,
+    "b_phrase": 62
    }
   },
   {
@@ -811,23 +807,15 @@
    "confidence": "medium",
    "a": {
     "dominant": "ɔ",
-    "share": 0.7,
-    "n": 10,
+    "share": 0.83,
+    "n": 6,
     "variants": [
      [
       "ɔ",
-      7
+      5
      ],
      [
       "oʊ",
-      1
-     ],
-     [
-      "ɑ",
-      1
-     ],
-     [
-      "ʌ",
       1
      ]
     ],
@@ -836,48 +824,48 @@
       "word": "songs",
       "heard": "ɔ",
       "word_ipa": "sɔŋ",
-      "clip_id": "bf4b98ac6f",
+      "clip_id": "bf4b98ac6f:S1",
       "start": 75.58,
       "end": 76.0,
-      "audio": 64,
-      "sentence": "i said well what i'll do is come and meet the conductor christopher fivefield and i'll audition for him and i got my pianist and i sang a few songs straight songs and i sounded all right surprised we",
-      "sentence_audio": 65
+      "audio": 63,
+      "sentence": "And I got my pianist and I sang a few songs, straight songs.",
+      "sentence_audio": 64
      }
     ]
    },
    "b": {
     "dominant": "ɔ",
-    "share": 0.44,
-    "n": 25,
+    "share": 0.46,
+    "n": 13,
     "variants": [
      [
       "ɔ",
-      11
+      6
      ],
      [
-      "ʌ",
-      4
-     ],
-     [
-      "ɑ",
-      4
+      "ʊ",
+      2
      ],
      [
       "ɔɹ",
-      3
+      2
+     ],
+     [
+      "ɑ",
+      2
      ]
     ],
     "examples": [
      {
-      "word": "long",
+      "word": "on",
       "heard": "ɔ",
-      "word_ipa": "lɔ",
-      "clip_id": "7c31946021",
-      "start": 79.7,
-      "end": 80.26,
-      "audio": 66,
-      "sentence": "moment you've taken the moment a few steps in your project i plan for the future here's what i'll say here's what i'll say yeah we got a long",
-      "sentence_audio": 67
+      "word_ipa": "ɔnm",
+      "clip_id": "51dfcb6d18:S1",
+      "start": 1.06,
+      "end": 1.28,
+      "audio": 65,
+      "sentence": "every single day on my commute to work.",
+      "sentence_audio": 66
      }
     ]
    },
@@ -893,72 +881,72 @@
    "confidence": "medium",
    "a": {
     "dominant": "oʊ",
-    "share": 0.5,
-    "n": 14,
+    "share": 0.44,
+    "n": 9,
     "variants": [
      [
       "oʊ",
-      7
+      4
      ],
      [
       "o",
-      2
-     ],
-     [
-      "ɔ",
       1
      ],
      [
       "∅",
       1
+     ],
+     [
+      "u",
+      1
      ]
     ],
     "examples": [
      {
-      "word": "naughty",
+      "word": "awfully",
       "heard": "oʊ",
-      "word_ipa": "inoʊɾ",
-      "clip_id": "1f0973ee2e",
-      "start": 50.52,
-      "end": 51.08,
-      "audio": 68,
-      "sentence": "well let's say a human doesn't travel still it's very naughty of hut six to waste our time they're a bunch of stucco public school nancy boys they are quite clever inventing that massive",
-      "sentence_audio": 69,
-      "voice_ipa": "nˈoʊtɪ",
-      "voice_audio": 70
+      "word_ipa": "oʊfli",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 55.9,
+      "end": 56.18,
+      "audio": 67,
+      "sentence": "So I phoned up and I said, look, I'm awfully sorry.",
+      "sentence_audio": 68,
+      "voice_ipa": "ˈoʊfəlɪ",
+      "voice_audio": 69
      },
      {
-      "word": "called",
+      "word": "thought",
       "heard": "oʊ",
-      "word_ipa": "ɚɪŋkoʊ",
-      "clip_id": "ccd1866fec",
-      "start": 73.75,
-      "end": 74.21,
-      "audio": 71,
-      "sentence": "did the oxford entrance and then did something called higher mathematics which apparently only a handful of people in the country did but i had to do something else so i ended up with three maths a levels",
-      "sentence_audio": 72,
-      "voice_ipa": "kˈoʊld",
-      "voice_audio": 73
+      "word_ipa": "ndθoʊ",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 50.22,
+      "end": 50.44,
+      "audio": 70,
+      "sentence": "I fell over and thought they've made some terrible mistake.",
+      "sentence_audio": 71,
+      "voice_ipa": "θˈoʊt",
+      "voice_audio": 72
      },
      {
-      "word": "laundry",
+      "word": "all",
       "heard": "oʊ",
-      "word_ipa": "zloʊndɹ",
-      "clip_id": "1f0973ee2e",
-      "start": 27.96,
-      "end": 28.38,
-      "audio": 74,
-      "sentence": "it's his laundry bill",
-      "sentence_audio": 75,
-      "voice_ipa": "lˈoʊndɹɪ",
-      "voice_audio": 76
+      "word_ipa": "noʊl",
+      "clip_id": "176049922b:S2",
+      "start": 20.02,
+      "end": 20.18,
+      "audio": 73,
+      "sentence": "In all three of those episodes, we mainly looked at the RAF side of the story.",
+      "sentence_audio": 74,
+      "voice_ipa": "ˈoʊl",
+      "voice_audio": 75
      }
     ]
    },
    "b": {
     "dominant": "ɔː",
-    "share": 0.38,
-    "n": 13,
+    "share": 0.5,
+    "n": 10,
     "variants": [
      [
       "ɔ",
@@ -970,10 +958,10 @@
      ],
      [
       "∅",
-      2
+      1
      ],
      [
-      "uɔ",
+      "oʊ",
       1
      ]
     ],
@@ -982,40 +970,40 @@
       "word": "called",
       "heard": "ɔː",
       "word_ipa": "sənkɔːl",
-      "clip_id": "1e47bad4a2",
+      "clip_id": "1e47bad4a2:S1",
       "start": 73.22,
       "end": 73.6,
-      "audio": 77,
-      "sentence": "and he played trumpet i played drums and we used to do shows for uso veterans hospitals so on so forth frankie had a club on th and jackson called the",
-      "sentence_audio": 58,
+      "audio": 76,
+      "sentence": "Frankie had a club on 17th and Jackson called the frat.",
+      "sentence_audio": 3,
       "voice_ipa": "kˈɔːld",
-      "voice_audio": 78
+      "voice_audio": 77
      },
      {
       "word": "all",
       "heard": "ɔː",
       "word_ipa": "zɔːl",
-      "clip_id": "51dfcb6d18",
+      "clip_id": "51dfcb6d18:S1",
       "start": 77.42,
       "end": 77.6,
-      "audio": 79,
-      "sentence": "i learned that he had horrible ocd in schizophrenia which explained why he walked backwards it was all from a single brain injury that he had i learned that he had horrible memory",
+      "audio": 78,
+      "sentence": "It was all from a single brain injury that he had.",
       "sentence_audio": 11,
       "voice_ipa": "ˈɔːl",
-      "voice_audio": 80
+      "voice_audio": 79
      },
      {
       "word": "walking",
       "heard": "ɑː",
       "word_ipa": "lwɑːkɪ",
-      "clip_id": "51dfcb6d18",
+      "clip_id": "51dfcb6d18:S1",
       "start": 7.52,
       "end": 8.3,
-      "audio": 81,
-      "sentence": "every single day on my commute to work i would be in a suit and tie and bumper to bumper traffic and there was rich just out my window walking backwards down the road",
-      "sentence_audio": 82,
+      "audio": 80,
+      "sentence": "I would be in a suit and tie and bumper to bumper traffic and there was Rich just out my window walking backwards down the road.",
+      "sentence_audio": 81,
       "voice_ipa": "wˈɑːkɪŋ",
-      "voice_audio": 83
+      "voice_audio": 82
      }
     ]
    },
@@ -1023,10 +1011,10 @@
     "word": "thought",
     "a_ipa": "θˈoʊt",
     "b_ipa": "θˈɔːt",
-    "a_audio": 84,
-    "b_audio": 85,
-    "a_phrase": 86,
-    "b_phrase": 87
+    "a_audio": 72,
+    "b_audio": 83,
+    "a_phrase": 84,
+    "b_phrase": 85
    }
   },
   {
@@ -1039,73 +1027,73 @@
    "confidence": "high",
    "a": {
     "dominant": "ʌ",
-    "share": 0.68,
-    "n": 97,
+    "share": 0.77,
+    "n": 48,
     "variants": [
      [
       "ʌ",
-      66
-     ],
-     [
-      "ə",
-      8
+      37
      ],
      [
       "a",
-      7
+      6
      ],
      [
-      "∅",
-      3
+      "ə",
+      2
+     ],
+     [
+      "onɡ5",
+      1
      ]
     ],
     "examples": [
      {
-      "word": "because",
+      "word": "underpants",
       "heard": "ʌ",
-      "word_ipa": "bɑːpɪkʌ",
-      "clip_id": "ccd1866fec",
-      "start": 49.37,
-      "end": 50.41,
-      "audio": 88,
-      "sentence": "but because it was a comprehensive school we didn't have the tradition of doing exams to do the oxford entrance exam in the th term",
-      "sentence_audio": 89
+      "word_ipa": "ʌndɚpæ",
+      "clip_id": "1f0973ee2e:S1",
+      "start": 19.12,
+      "end": 20.1,
+      "audio": 20,
+      "sentence": "Unterhausen is underpants.",
+      "sentence_audio": 21
      }
     ]
    },
    "b": {
     "dominant": "ʌ",
-    "share": 0.77,
-    "n": 104,
+    "share": 0.79,
+    "n": 71,
     "variants": [
      [
       "ʌ",
-      80
+      56
      ],
      [
       "ə",
-      8
-     ],
-     [
-      "ɪ",
       5
      ],
      [
-      "∅",
-      4
+      "ɔ",
+      2
+     ],
+     [
+      "ɪ",
+      2
      ]
     ],
     "examples": [
      {
-      "word": "but",
+      "word": "coming",
       "heard": "ʌ",
-      "word_ipa": "bʌt",
-      "clip_id": "3d9ee53af0",
-      "start": 32.57,
-      "end": 33.67,
-      "audio": 90,
-      "sentence": "just don't surrender get back so that's i think is if you're a coaching staff which you really want to see in addition to that they played well but",
-      "sentence_audio": 91
+      "word_ipa": "tənkʌmɪ",
+      "clip_id": "7c31946021:S1",
+      "start": 10.28,
+      "end": 10.98,
+      "audio": 86,
+      "sentence": "would say this, if he plays well and he looks like a good starter by the end of the season, the idea of Cinderella Story Joe Milton coming",
+      "sentence_audio": 87
      }
     ]
    },
@@ -1121,56 +1109,52 @@
    "confidence": "high",
    "a": {
     "dominant": "ʊ",
-    "share": 0.55,
-    "n": 11,
+    "share": 0.57,
+    "n": 7,
     "variants": [
      [
       "ʊ",
-      6
-     ],
-     [
-      "ʌ",
-      1
-     ],
-     [
-      "ɜ",
-      1
+      4
      ],
      [
       "u",
+      1
+     ],
+     [
+      "oʊ",
+      1
+     ],
+     [
+      "∅",
       1
      ]
     ],
     "examples": [
      {
-      "word": "nookie",
+      "word": "looked",
       "heard": "ʊ",
-      "word_ipa": "nʊki",
-      "clip_id": "1f0973ee2e",
-      "start": 87.46,
-      "end": 87.78,
-      "audio": 92,
-      "sentence": "you two have got to raise your game there's a war on if you can't get your end away now you might as well forget it mrs b i'm doing my best always remember if it comes to nookie the air",
-      "sentence_audio": 93
+      "word_ipa": "ilʊk",
+      "clip_id": "176049922b:S2",
+      "start": 21.96,
+      "end": 22.28,
+      "audio": 88,
+      "sentence": "In all three of those episodes, we mainly looked at the RAF side of the story.",
+      "sentence_audio": 74
      }
     ]
    },
    "b": {
     "dominant": "ʊ",
-    "share": 0.76,
-    "n": 25,
+    "share": 0.78,
+    "n": 18,
     "variants": [
      [
       "ʊ",
-      19
+      14
      ],
      [
       "əl",
       3
-     ],
-     [
-      "u",
-      2
      ],
      [
       "ə",
@@ -1182,12 +1166,12 @@
       "word": "wouldn't",
       "heard": "ʊ",
       "word_ipa": "wʊdən",
-      "clip_id": "7c31946021",
+      "clip_id": "7c31946021:S1",
       "start": 26.74,
       "end": 27.24,
-      "audio": 94,
-      "sentence": "situation it puts hertz in a crazy situation in that hertz would get in there and any time he wouldn't play well",
-      "sentence_audio": 95
+      "audio": 89,
+      "sentence": "situation. It puts Hertz in a crazy situation in that Hertz would get in there and any time he wouldn't play well,",
+      "sentence_audio": 90
      }
     ]
    },
@@ -1200,63 +1184,55 @@
    "keywords": "goose, too, school",
    "reference": "uː",
    "differs": false,
-   "confidence": "medium",
+   "confidence": "high",
    "a": {
     "dominant": "uː",
-    "share": 0.56,
-    "n": 75,
+    "share": 0.68,
+    "n": 28,
     "variants": [
      [
       "u",
-      42
+      19
      ],
      [
       "ə",
-      22
-     ],
-     [
-      "i",
-      4
-     ],
-     [
-      "eɪ",
-      1
+      9
      ]
     ],
     "examples": [
      {
-      "word": "who",
+      "word": "usaf",
       "heard": "uː",
-      "word_ipa": "dhuː",
-      "clip_id": "ccd1866fec",
-      "start": 36.85,
-      "end": 37.47,
-      "audio": 96,
-      "sentence": "my sister heard who was two years ahead of me she'd gone to cambridge to do history",
-      "sentence_audio": 5
+      "word_ipa": "juːɛsaɪjɛfɜː",
+      "clip_id": "176049922b:S2",
+      "start": 28.2,
+      "end": 28.9,
+      "audio": 12,
+      "sentence": "But in this episode, we're going to concentrate just on the USAF, aren't we, Tom?",
+      "sentence_audio": 13
      }
     ]
    },
    "b": {
     "dominant": "uː",
-    "share": 0.45,
-    "n": 74,
+    "share": 0.58,
+    "n": 43,
     "variants": [
      [
       "u",
-      33
+      25
      ],
      [
       "ə",
-      20
-     ],
-     [
-      "i",
-      8
+      9
      ],
      [
       "∅",
-      4
+      3
+     ],
+     [
+      "ɪ",
+      2
      ]
     ],
     "examples": [
@@ -1264,12 +1240,12 @@
       "word": "uso",
       "heard": "uː",
       "word_ipa": "juːwɛsoʊ",
-      "clip_id": "1e47bad4a2",
+      "clip_id": "1e47bad4a2:S1",
       "start": 67.04,
       "end": 67.82,
-      "audio": 97,
-      "sentence": "and he played trumpet i played drums and we used to do shows for uso veterans hospitals so on so forth frankie had a club on th and jackson called the",
-      "sentence_audio": 58
+      "audio": 91,
+      "sentence": "And we used to do shows for USO, veterans hospitals, so on, so forth.",
+      "sentence_audio": 92
      }
     ]
    },
@@ -1285,60 +1261,60 @@
    "confidence": "high",
    "a": {
     "dominant": "oʊ",
-    "share": 0.6,
-    "n": 40,
+    "share": 0.67,
+    "n": 24,
     "variants": [
      [
       "oʊ",
-      24
+      16
      ],
      [
       "∅",
       3
      ],
      [
-      "ʌ",
+      "ə",
       2
      ],
      [
-      "aʊ",
-      2
+      "ɜ",
+      1
      ]
     ],
     "examples": [
      {
-      "word": "no",
+      "word": "episode",
       "heard": "oʊ",
-      "word_ipa": "noʊ",
-      "clip_id": "c20b4beb43",
-      "start": 79.42,
-      "end": 80.02,
-      "audio": 98,
-      "sentence": "and there were quite a lot of uch people around but if you were from uch then that certainly gave you a good start with john and richard dole had been there i think no",
-      "sentence_audio": 99
+      "word_ipa": "sɛpɪsoʊ",
+      "clip_id": "176049922b:S2",
+      "start": 25.08,
+      "end": 25.62,
+      "audio": 93,
+      "sentence": "But in this episode, we're going to concentrate just on the USAF, aren't we, Tom?",
+      "sentence_audio": 13
      }
     ]
    },
    "b": {
     "dominant": "oʊ",
-    "share": 0.69,
-    "n": 68,
+    "share": 0.74,
+    "n": 42,
     "variants": [
      [
       "oʊ",
-      47
+      31
      ],
      [
       "ɔ",
-      6
+      3
      ],
      [
-      "ʌ",
+      "onɡ5",
       2
      ],
      [
-      "aʊ",
-      2
+      "ɔ̃",
+      1
      ]
     ],
     "examples": [
@@ -1346,12 +1322,12 @@
       "word": "know",
       "heard": "oʊ",
       "word_ipa": "wɔjuːnoʊ",
-      "clip_id": "1e47bad4a2",
+      "clip_id": "1e47bad4a2:S1",
       "start": 33.9,
       "end": 34.4,
-      "audio": 100,
-      "sentence": "you know you know you know all of the games we played back then it brings back so many fun memories it was a great great place to grow up in yeah that was",
-      "sentence_audio": 101
+      "audio": 94,
+      "sentence": "But, you know, just, you know, going back, you know, just playing blockball, stickball, buck, buck, you know, you know, you know, all of the games we played back then.",
+      "sentence_audio": 57
      }
     ]
    },
@@ -1367,59 +1343,59 @@
    "confidence": "high",
    "a": {
     "dominant": "aɪ",
-    "share": 0.79,
-    "n": 77,
+    "share": 0.76,
+    "n": 42,
     "variants": [
      [
       "aɪ",
-      61
+      32
      ],
      [
       "ɑ",
-      3
-     ],
-     [
-      "ɑɹ",
       2
      ],
      [
       "æ",
       2
+     ],
+     [
+      "ɹ",
+      1
      ]
     ],
     "examples": [
      {
-      "word": "higher",
+      "word": "i",
       "heard": "aɪ",
-      "word_ipa": "dhaɪ",
-      "clip_id": "ccd1866fec",
-      "start": 74.21,
-      "end": 75.51,
-      "audio": 102,
-      "sentence": "did the oxford entrance and then did something called higher mathematics which apparently only a handful of people in the country did but i had to do something else so i ended up with three maths a levels",
-      "sentence_audio": 72
+      "word_ipa": "aɪθ",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 36.72,
+      "end": 38.02,
+      "audio": 95,
+      "sentence": "Anyway, I thought, well, I'll listen to the disc.",
+      "sentence_audio": 96
      }
     ]
    },
    "b": {
     "dominant": "aɪ",
-    "share": 0.76,
-    "n": 78,
+    "share": 0.77,
+    "n": 60,
     "variants": [
      [
       "aɪ",
-      59
+      46
      ],
      [
-      "aʊ",
-      4
-     ],
-     [
-      "æ",
+      "a",
       3
      ],
      [
-      "ɑ",
+      "æ",
+      2
+     ],
+     [
+      "aʊ",
       2
      ]
     ],
@@ -1427,13 +1403,13 @@
      {
       "word": "i",
       "heard": "aɪ",
-      "word_ipa": "saɪ",
-      "clip_id": "7c31946021",
-      "start": 83.54,
-      "end": 84.14,
-      "audio": 103,
-      "sentence": "plan for the future here's what i'll say here's what i'll say yeah we got a long way to go for sure before we get to that yes i",
-      "sentence_audio": 104
+      "word_ipa": "aɪdʒ",
+      "clip_id": "7c31946021:S1",
+      "start": 52.12,
+      "end": 52.68,
+      "audio": 97,
+      "sentence": "So I just I don't know we're all in the moment and it's fun to be in the moment but I was just thinking if he continues to play well I just don't see how this works.",
+      "sentence_audio": 98
      }
     ]
    },
@@ -1448,49 +1424,37 @@
    "differs": true,
    "confidence": "low",
    "a": {
-    "dominant": "oʊ",
-    "share": 0.25,
-    "n": 4,
+    "dominant": "ɔ",
+    "share": 1.0,
+    "n": 1,
     "variants": [
      [
-      "oʊ",
-      1
-     ],
-     [
-      "oɪ",
-      1
-     ],
-     [
       "ɔ",
-      1
-     ],
-     [
-      "oɹ",
       1
      ]
     ],
     "examples": [
      {
-      "word": "loyal",
-      "heard": "oʊ",
-      "word_ipa": "iloʊ",
-      "clip_id": "c20b4beb43",
-      "start": 68.14,
-      "end": 68.5,
-      "audio": 105,
-      "sentence": "and john was very very loyal to uch",
-      "sentence_audio": 106
+      "word": "deutschmarks",
+      "heard": "ɔ",
+      "word_ipa": "dɔtʃma",
+      "clip_id": "1f0973ee2e:S1",
+      "start": 26.32,
+      "end": 26.78,
+      "audio": 99,
+      "sentence": "Five pair of underpants, one uniform, X -dain removed, three Deutschmarks.",
+      "sentence_audio": 100
      }
     ]
    },
    "b": {
     "dominant": "oɪ",
     "share": 1.0,
-    "n": 1,
+    "n": 2,
     "variants": [
      [
       "oɪ",
-      1
+      2
      ]
     ],
     "examples": [
@@ -1498,12 +1462,12 @@
       "word": "join",
       "heard": "oɪ",
       "word_ipa": "ddʒoɪ",
-      "clip_id": "51dfcb6d18",
+      "clip_id": "51dfcb6d18:S1",
       "start": 42.48,
       "end": 42.66,
-      "audio": 107,
-      "sentence": "and then one day i was on my lunch break and there was rich and i pulled over pulled down my window and just said hey bud i'm getting a slice of pizza why don't you jump in and join me",
-      "sentence_audio": 108
+      "audio": 101,
+      "sentence": "Why don't you jump in and join me?",
+      "sentence_audio": 102
      }
     ]
    },
@@ -1519,48 +1483,44 @@
    "confidence": "high",
    "a": {
     "dominant": "aʊ",
-    "share": 0.56,
-    "n": 16,
+    "share": 0.67,
+    "n": 6,
     "variants": [
      [
       "aʊ",
-      9
-     ],
-     [
-      "ɑ",
-      2
-     ],
-     [
-      "ɚ",
-      1
+      4
      ],
      [
       "æ",
+      1
+     ],
+     [
+      "n",
       1
      ]
     ],
     "examples": [
      {
-      "word": "now",
+      "word": "sounded",
       "heard": "aʊ",
-      "word_ipa": "huːɪznaʊ",
-      "clip_id": "c20b4beb43",
-      "start": 17.56,
-      "end": 18.2,
-      "audio": 109,
-      "sentence": "were others left over from george pickering's time perhaps the most notable would be laurie baylin who was now",
-      "sentence_audio": 110
+      "word_ipa": "saʊndᵻ",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 77.06,
+      "end": 77.36,
+      "audio": 103,
+      "sentence": "And I sounded all right, surprised.",
+      "sentence_audio": 104
      }
     ]
    },
    "b": {
     "dominant": "aʊ",
-    "share": 0.86,
-    "n": 22,
+    "share": 0.88,
+    "n": 17,
     "variants": [
      [
       "aʊ",
-      19
+      15
      ],
      [
       "ɪ",
@@ -1569,23 +1529,19 @@
      [
       "ɑɹ",
       1
-     ],
-     [
-      "ɑ",
-      1
      ]
     ],
     "examples": [
      {
-      "word": "disallowed",
+      "word": "down",
       "heard": "aʊ",
-      "word_ipa": "tdɪsəlaʊdɡ",
-      "clip_id": "3d9ee53af0",
-      "start": 9.77,
-      "end": 10.47,
-      "audio": 111,
-      "sentence": "okay wipe that out play great from there on then you get disallowed goals you know forster has a rocket of a shot okay we'll just regroup here and get back together",
-      "sentence_audio": 112
+      "word_ipa": "dzdaʊ",
+      "clip_id": "51dfcb6d18:S1",
+      "start": 8.74,
+      "end": 9.02,
+      "audio": 105,
+      "sentence": "I would be in a suit and tie and bumper to bumper traffic and there was Rich just out my window walking backwards down the road.",
+      "sentence_audio": 81
      }
     ]
    },
@@ -1601,24 +1557,24 @@
    "confidence": "high",
    "a": {
     "dominant": "ɜː",
-    "share": 0.63,
-    "n": 27,
+    "share": 0.5,
+    "n": 10,
     "variants": [
      [
       "ɜ",
-      17
-     ],
-     [
-      "ɚ",
-      4
-     ],
-     [
-      "ʌ",
-      2
+      5
      ],
      [
       "ə",
-      2
+      1
+     ],
+     [
+      "ɚ",
+      1
+     ],
+     [
+      "∅",
+      1
      ]
     ],
     "examples": [
@@ -1626,27 +1582,23 @@
       "word": "worker",
       "heard": "ɜː",
       "word_ipa": "tɹiwɜːkɚ",
-      "clip_id": "c20b4beb43",
+      "clip_id": "c20b4beb43:S2",
       "start": 42.66,
       "end": 43.22,
-      "audio": 113,
-      "sentence": "i mean what you said about john because your sort of medicine wasn't john's sort of medicine i mean he was a laboratory worker and it's very good that he was out to",
-      "sentence_audio": 46
+      "audio": 106,
+      "sentence": "I mean what you said about John, because your sort of medicine wasn't John's sort of medicine, I mean he was a laboratory worker, and it's very good that he was out to facilitate your sort of supplies.",
+      "sentence_audio": 48
      }
     ]
    },
    "b": {
     "dominant": "ɜː",
-    "share": 0.92,
-    "n": 13,
+    "share": 1.0,
+    "n": 9,
     "variants": [
      [
       "ɜ",
-      12
-     ],
-     [
-      "ɚ",
-      1
+      9
      ]
     ],
     "examples": [
@@ -1654,12 +1606,12 @@
       "word": "hertz",
       "heard": "ɜː",
       "word_ipa": "tshɜː",
-      "clip_id": "7c31946021",
+      "clip_id": "7c31946021:S1",
       "start": 19.4,
       "end": 19.9,
-      "audio": 114,
-      "sentence": "milton coming into training camp next year with jaylen hertz is an untenable situation it puts hertz",
-      "sentence_audio": 115
+      "audio": 107,
+      "sentence": "Milton coming into training camp next year with Jaylen Hertz is an untenable situation. It puts Hertz",
+      "sentence_audio": 108
      }
     ]
    },
@@ -1672,54 +1624,18 @@
    "keywords": "start, car, heart",
    "reference": "ɑː",
    "differs": false,
-   "confidence": "high",
+   "confidence": "medium",
    "a": {
     "dominant": "ɑːɹ",
     "share": 0.75,
-    "n": 8,
+    "n": 4,
     "variants": [
      [
       "ɑɹ",
-      6
+      3
      ],
      [
-      "ɑ",
-      2
-     ]
-    ],
-    "examples": [
-     {
-      "word": "mrc",
-      "heard": "ɑːɹ",
-      "word_ipa": "ɛmɑːɹsiː",
-      "clip_id": "c20b4beb43",
-      "start": 83.34,
-      "end": 84.16,
-      "audio": 12,
-      "sentence": "then that certainly gave you a good start with john and richard dole had been there i think no well richard certainly the mrc",
-      "sentence_audio": 13
-     }
-    ]
-   },
-   "b": {
-    "dominant": "ɑːɹ",
-    "share": 0.7,
-    "n": 10,
-    "variants": [
-     [
-      "ɑɹ",
-      7
-     ],
-     [
-      "ɑ",
-      1
-     ],
-     [
-      "u",
-      1
-     ],
-     [
-      "ə",
+      "∅",
       1
      ]
     ],
@@ -1727,13 +1643,37 @@
      {
       "word": "started",
       "heard": "ɑːɹ",
+      "word_ipa": "stɑːɹɾᵻ",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 83.88,
+      "end": 84.3,
+      "audio": 109,
+      "sentence": "See, he sat at the piano and I started to sing and he stopped and he said, ah, now.",
+      "sentence_audio": 110
+     }
+    ]
+   },
+   "b": {
+    "dominant": "ɑːɹ",
+    "share": 1.0,
+    "n": 6,
+    "variants": [
+     [
+      "ɑɹ",
+      6
+     ]
+    ],
+    "examples": [
+     {
+      "word": "started",
+      "heard": "ɑːɹ",
       "word_ipa": "wiːstɑːɹ",
-      "clip_id": "1e47bad4a2",
+      "clip_id": "1e47bad4a2:S1",
       "start": 15.88,
       "end": 16.38,
-      "audio": 116,
-      "sentence": "and it's yeah yeah and it's a great show we started it back in",
-      "sentence_audio": 117
+      "audio": 111,
+      "sentence": "We started it back in And my God, we're still doing it.",
+      "sentence_audio": 112
      }
     ]
    },
@@ -1745,60 +1685,88 @@
    "label": "NORTH",
    "keywords": "north, for, war",
    "reference": "ɔː",
-   "differs": false,
+   "differs": true,
    "confidence": "medium",
    "a": {
-    "dominant": "ɔːɹ",
-    "share": 0.2,
-    "n": 20,
+    "dominant": "oʊ",
+    "share": 0.36,
+    "n": 14,
     "variants": [
      [
-      "ɔɹ",
-      4
+      "oʊ",
+      5
      ],
      [
       "∅",
       3
      ],
      [
-      "oʊ",
-      3
+      "ɔ",
+      2
      ],
      [
-      "ɔ",
+      "ɔɹ",
       2
      ]
     ],
     "examples": [
      {
-      "word": "or",
-      "heard": "ɔːɹ",
-      "word_ipa": "nɔːɹ",
-      "clip_id": "bf4b98ac6f",
-      "start": 63.74,
-      "end": 64.44,
-      "audio": 118,
-      "sentence": "i phoned up and i said look i'm awfully sorry you're quite wrong i mean i do sing a bit yes i do but not an opera i mean and the other thing is not an easy opera to learn or",
-      "sentence_audio": 119
+      "word": "story",
+      "heard": "oʊ",
+      "word_ipa": "stoʊɹi",
+      "clip_id": "176049922b:S2",
+      "start": 23.8,
+      "end": 24.1,
+      "audio": 113,
+      "sentence": "In all three of those episodes, we mainly looked at the RAF side of the story.",
+      "sentence_audio": 74,
+      "voice_ipa": "stˈoʊɹɪ",
+      "voice_audio": 114
+     },
+     {
+      "word": "sort",
+      "heard": "oʊ",
+      "word_ipa": "soʊɾ",
+      "clip_id": "c20b4beb43:S2",
+      "start": 46.56,
+      "end": 46.84,
+      "audio": 115,
+      "sentence": "I mean what you said about John, because your sort of medicine wasn't John's sort of medicine, I mean he was a laboratory worker, and it's very good that he was out to facilitate your sort of supplies.",
+      "sentence_audio": 48,
+      "voice_ipa": "sˈoʊt",
+      "voice_audio": 116
+     },
+     {
+      "word": "floor",
+      "heard": "oʊ",
+      "word_ipa": "floʊ",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 47.4,
+      "end": 47.6,
+      "audio": 117,
+      "sentence": "Frightfully, I wrote on the floor with laughter.",
+      "sentence_audio": 27,
+      "voice_ipa": "flˈoʊ",
+      "voice_audio": 118
      }
     ]
    },
    "b": {
     "dominant": "ɔːɹ",
-    "share": 0.48,
-    "n": 27,
+    "share": 0.53,
+    "n": 15,
     "variants": [
      [
       "ɔɹ",
-      13
-     ],
-     [
-      "ɜ",
-      4
+      8
      ],
      [
       "oɹ",
-      3
+      2
+     ],
+     [
+      "ɜ",
+      2
      ],
      [
       "ɚ",
@@ -1810,16 +1778,52 @@
       "word": "morphs",
       "heard": "ɔːɹ",
       "word_ipa": "tmɔːɹfs",
-      "clip_id": "51dfcb6d18",
+      "clip_id": "51dfcb6d18:S1",
       "start": 46.64,
       "end": 47.34,
-      "audio": 120,
-      "sentence": "and that morphs into seven years of this homeless man rich texting me about once a month food question mark",
-      "sentence_audio": 15
+      "audio": 119,
+      "sentence": "And that morphs into seven years of this homeless man Rich texting me about once a month food question mark.",
+      "sentence_audio": 15,
+      "voice_ipa": "mˈɔːɹfz",
+      "voice_audio": 120
+     },
+     {
+      "word": "story",
+      "heard": "ɔːɹ",
+      "word_ipa": "ɹɛləstɔːɹɹi",
+      "clip_id": "7c31946021:S1",
+      "start": 9.14,
+      "end": 9.66,
+      "audio": 121,
+      "sentence": "to play. But I would say this, if he plays well and he looks like a good starter by the end of the season, the idea of Cinderella Story Joe",
+      "sentence_audio": 122,
+      "voice_ipa": "stˈɔːɹi",
+      "voice_audio": 123
+     },
+     {
+      "word": "towards",
+      "heard": "ɔːɹ",
+      "word_ipa": "ltɔːɹdz",
+      "clip_id": "51dfcb6d18:S1",
+      "start": 19.66,
+      "end": 20.04,
+      "audio": 124,
+      "sentence": "I saw him and you know what it's like to see somebody who's down on their luck and just feel this gravitational pull towards them.",
+      "sentence_audio": 125,
+      "voice_ipa": "təwˈɔːɹdz",
+      "voice_audio": 126
      }
     ]
    },
-   "synth": null
+   "synth": {
+    "word": "north",
+    "a_ipa": "nˈoʊθ",
+    "b_ipa": "nˈɔːɹθ",
+    "a_audio": 127,
+    "b_audio": 128,
+    "a_phrase": 129,
+    "b_phrase": 130
+   }
   },
   {
    "kind": "vowel",
@@ -1827,81 +1831,141 @@
    "label": "NEAR",
    "keywords": "near, here, year",
    "reference": "ɪ",
-   "differs": false,
+   "differs": true,
    "confidence": "medium",
    "a": {
-    "dominant": "ɪ",
-    "share": 0.38,
-    "n": 8,
+    "dominant": "ɜː",
+    "share": 0.5,
+    "n": 6,
     "variants": [
-     [
-      "ɪ",
-      3
-     ],
      [
       "ɜ",
       3
+     ],
+     [
+      "ɪ",
+      2
      ],
      [
       "a",
       1
-     ],
-     [
-      "ɪɹ",
-      1
      ]
     ],
     "examples": [
      {
-      "word": "hear",
-      "heard": "ɪ",
-      "word_ipa": "hɪ",
-      "clip_id": "bf4b98ac6f",
-      "start": 40.2,
-      "end": 40.58,
-      "audio": 121,
-      "sentence": "i thought well i'll listen to the disc and when i hear the speaking bit that'll be me that'll be the witch",
-      "sentence_audio": 122
+      "word": "we're",
+      "heard": "ɜː",
+      "word_ipa": "wɜːɡ",
+      "clip_id": "176049922b:S2",
+      "start": 25.82,
+      "end": 26.18,
+      "audio": 131,
+      "sentence": "But in this episode, we're going to concentrate just on the USAF, aren't we, Tom?",
+      "sentence_audio": 13,
+      "voice_ipa": "wˈɜː",
+      "voice_audio": 132
+     },
+     {
+      "word": "years",
+      "heard": "ɜː",
+      "word_ipa": "jɜː",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 6.88,
+      "end": 7.14,
+      "audio": 133,
+      "sentence": "Well, my agent phoned me, this is all of two years ago, Christmas a year back, as it were.",
+      "sentence_audio": 134,
+      "voice_ipa": "jˈɜːz",
+      "voice_audio": 135
+     },
+     {
+      "word": "year",
+      "heard": "ɜː",
+      "word_ipa": "jɜː",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 8.44,
+      "end": 8.62,
+      "audio": 136,
+      "sentence": "Well, my agent phoned me, this is all of two years ago, Christmas a year back, as it were.",
+      "sentence_audio": 134,
+      "voice_ipa": "jˈɜː",
+      "voice_audio": 137
      }
     ]
    },
    "b": {
-    "dominant": "ɪ",
-    "share": 0.28,
-    "n": 18,
+    "dominant": "ɪɹ",
+    "share": 0.38,
+    "n": 13,
     "variants": [
-     [
-      "ɪ",
-      5
-     ],
      [
       "ɪɹ",
       5
      ],
      [
       "ɜ",
-      4
+      3
      ],
      [
       "i",
       2
+     ],
+     [
+      "eɪ",
+      1
      ]
     ],
     "examples": [
      {
-      "word": "here's",
-      "heard": "ɪ",
-      "word_ipa": "ɪzhɪz",
-      "clip_id": "7c31946021",
-      "start": 75.9,
-      "end": 76.38,
-      "audio": 123,
-      "sentence": "you i am in the moment i'm gonna tell you this well you're not fully in the moment you've taken the moment a few steps in your project i plan for the future here's what",
-      "sentence_audio": 124
+      "word": "years",
+      "heard": "ɪɹ",
+      "word_ipa": "ənjɪɹ",
+      "clip_id": "51dfcb6d18:S1",
+      "start": 48.68,
+      "end": 49.0,
+      "audio": 138,
+      "sentence": "And that morphs into seven years of this homeless man Rich texting me about once a month food question mark.",
+      "sentence_audio": 15,
+      "voice_ipa": "jˈɪɹz",
+      "voice_audio": 139
+     },
+     {
+      "word": "year",
+      "heard": "ɪɹ",
+      "word_ipa": "stɪɹ",
+      "clip_id": "7c31946021:S1",
+      "start": 12.98,
+      "end": 13.26,
+      "audio": 140,
+      "sentence": "he looks like a good starter by the end of the season, the idea of Cinderella Story Joe Milton coming into training camp next year",
+      "sentence_audio": 141,
+      "voice_ipa": "jˈɪɹ",
+      "voice_audio": 142
+     },
+     {
+      "word": "we're",
+      "heard": "ɜː",
+      "word_ipa": "wɜːɹɔː",
+      "clip_id": "7c31946021:S1",
+      "start": 46.18,
+      "end": 46.7,
+      "audio": 143,
+      "sentence": "So I just I don't know we're all in the moment and it's fun to be in the moment but I was just thinking if he continues to play well I just don't see how this works.",
+      "sentence_audio": 98,
+      "voice_ipa": "wˈɜːɹ",
+      "voice_audio": 144
      }
     ]
    },
-   "synth": null
+   "synth": {
+    "word": "near",
+    "a_ipa": "nˈɜː",
+    "b_ipa": "nˈɪɹ",
+    "a_audio": 145,
+    "b_audio": 146,
+    "a_phrase": 147,
+    "b_phrase": 148
+   }
   },
   {
    "kind": "vowel",
@@ -1913,20 +1977,12 @@
    "confidence": "medium",
    "a": {
     "dominant": "ɛ",
-    "share": 0.77,
-    "n": 22,
+    "share": 1.0,
+    "n": 7,
     "variants": [
      [
       "ɛ",
-      17
-     ],
-     [
-      "æ",
-      3
-     ],
-     [
-      "eɪ",
-      2
+      7
      ]
     ],
     "examples": [
@@ -1934,27 +1990,27 @@
       "word": "prayer",
       "heard": "ɛ",
       "word_ipa": "pɹɛ",
-      "clip_id": "bf4b98ac6f",
+      "clip_id": "bf4b98ac6f:S1",
       "start": 32.34,
       "end": 33.1,
-      "audio": 125,
-      "sentence": "plus a few others singing the opera which i didn't know at all i never heard it apart from the prayer in the forest which everybody knows and loves anyway",
-      "sentence_audio": 126
+      "audio": 149,
+      "sentence": "I never heard it, apart from the prayer in the forest, which everybody knows and loves.",
+      "sentence_audio": 150
      }
     ]
    },
    "b": {
     "dominant": "ɛ",
-    "share": 0.4,
-    "n": 10,
+    "share": 0.43,
+    "n": 7,
     "variants": [
      [
       "ɛ",
-      4
+      3
      ],
      [
       "ɚ",
-      2
+      1
      ],
      [
       "eɪ",
@@ -1970,12 +2026,12 @@
       "word": "octogenarian",
       "heard": "ɛ",
       "word_ipa": "ɑːktədʒᵻnɛɹi",
-      "clip_id": "1e47bad4a2",
+      "clip_id": "1e47bad4a2:S1",
       "start": 55.24,
       "end": 56.02,
-      "audio": 51,
-      "sentence": "he's an octogenarian and i'll be one next year god spares",
-      "sentence_audio": 52
+      "audio": 53,
+      "sentence": "Frank just turned He's an octogenarian.",
+      "sentence_audio": 54
      }
     ]
    },
@@ -1987,91 +2043,47 @@
    "label": "CURE",
    "keywords": "cure, poor, tour",
    "reference": "ʊ",
-   "differs": true,
-   "confidence": "medium",
+   "differs": false,
+   "confidence": "low",
    "a": {
-    "dominant": "oʊ",
-    "share": 0.3,
-    "n": 10,
+    "dominant": "ɔːɹ",
+    "share": 0.6,
+    "n": 5,
     "variants": [
      [
-      "oʊ",
+      "ɔɹ",
       3
      ],
      [
       "i",
-      2
+      1
      ],
      [
-      "ɔɹ",
-      2
-     ],
-     [
-      "∅",
+      "oʊ",
       1
      ]
     ],
     "examples": [
      {
-      "word": "your",
-      "heard": "oʊ",
-      "word_ipa": "tjoʊ",
-      "clip_id": "c20b4beb43",
-      "start": 45.92,
-      "end": 46.56,
-      "audio": 127,
-      "sentence": "what you said about john because your sort of medicine wasn't john's sort of medicine i mean he was a laboratory worker and it's very good that he was out to facilitate your",
-      "sentence_audio": 128,
-      "voice_ipa": "jˈoʊ",
-      "voice_audio": 129
-     },
-     {
-      "word": "pure",
-      "heard": "uː",
-      "word_ipa": "dpuː",
-      "clip_id": "ccd1866fec",
-      "start": 61.27,
-      "end": 63.35,
-      "audio": 130,
-      "sentence": "so i actually did pure maths for pay level and applied maths pay level after only one year in the th form then did a term of",
-      "sentence_audio": 131,
-      "voice_ipa": "pjˈuː",
-      "voice_audio": 132
-     },
-     {
-      "word": "tournament",
-      "heard": "∅",
-      "word_ipa": "dʒtoʊn",
-      "clip_id": "1f0973ee2e",
-      "start": 64.02,
-      "end": 64.42,
-      "audio": 133,
-      "sentence": "nancy boys they are quite clever inventing that massive computing machine shut up right back to work everyone oh and don't forget tomorrow night is the first round of the interheart bridge tournament",
-      "sentence_audio": 134,
-      "voice_ipa": "tˈɔːnəmənt",
-      "voice_audio": 135
+      "word": "you're",
+      "heard": "ɔːɹ",
+      "word_ipa": "jɔːɹ",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 88.9,
+      "end": 89.3,
+      "audio": 151,
+      "sentence": "You're clearly musical.",
+      "sentence_audio": 152
      }
     ]
    },
    "b": {
     "dominant": "ɔːɹ",
-    "share": 0.4,
-    "n": 5,
+    "share": 1.0,
+    "n": 1,
     "variants": [
      [
       "ɔɹ",
-      2
-     ],
-     [
-      "oɹ",
-      1
-     ],
-     [
-      "yɜ",
-      1
-     ],
-     [
-      "u",
       1
      ]
     ],
@@ -2080,52 +2092,16 @@
       "word": "sure",
       "heard": "ɔːɹ",
       "word_ipa": "ʃɔːɹ",
-      "clip_id": "1e47bad4a2",
+      "clip_id": "1e47bad4a2:S1",
       "start": 88.14,
       "end": 88.34,
-      "audio": 136,
-      "sentence": "and although fabian lived only a half a block away from me i never knew him because i'm sure as you know nick",
-      "sentence_audio": 137,
-      "voice_ipa": "ʃˈɔːɹ",
-      "voice_audio": 138
-     },
-     {
-      "word": "your",
-      "heard": "ɔːɹ",
-      "word_ipa": "ndjɔːɹ",
-      "clip_id": "7c31946021",
-      "start": 73.3,
-      "end": 73.42,
-      "audio": 139,
-      "sentence": "are living in the moment aren't you i am in the moment i'm gonna tell you this well you're not fully in the moment you've taken the moment a few steps in your project i plan",
-      "sentence_audio": 140,
-      "voice_ipa": "jˈɔːɹ",
-      "voice_audio": 141
-     },
-     {
-      "word": "you're",
-      "heard": "yɜ",
-      "word_ipa": "jyɜʐ",
-      "clip_id": "3d9ee53af0",
-      "start": 67.91,
-      "end": 68.09,
-      "audio": 142,
-      "sentence": "was kind of a bad sign that they led up a little bit and they didn't they didn't really push the penguins as much as i thought they could have late but didn't matter they just rebounded great so yeah you're right",
-      "sentence_audio": 143,
-      "voice_ipa": "jˈyɜɹ",
-      "voice_audio": 144
+      "audio": 153,
+      "sentence": "And although Fabian lived only a half a block away from me, I never knew him because I'm sure as you know, Nick, you know,",
+      "sentence_audio": 36
      }
     ]
    },
-   "synth": {
-    "word": "cure",
-    "a_ipa": "kjˈoʊ",
-    "b_ipa": "kjˈɔːɹ",
-    "a_audio": 145,
-    "b_audio": 146,
-    "a_phrase": 147,
-    "b_phrase": 148
-   }
+   "synth": null
   },
   {
    "kind": "feature",
@@ -2137,113 +2113,113 @@
    "confidence": "high",
    "a": {
     "dominant": "∅",
-    "share": 0.68,
-    "n": 117,
+    "share": 0.64,
+    "n": 53,
     "variants": [
      [
       "∅",
-      79
+      34
      ],
      [
       "ɹ",
-      38
+      19
      ]
     ],
     "examples": [
      {
-      "word": "pure",
+      "word": "prayer",
       "heard": "∅",
-      "word_ipa": "dpuː",
-      "clip_id": "ccd1866fec",
-      "start": 61.27,
-      "end": 63.35,
-      "audio": 130,
-      "sentence": "so i actually did pure maths for pay level and applied maths pay level after only one year in the th form then did a term of",
-      "sentence_audio": 131,
-      "voice_ipa": "pjˈɔː",
-      "voice_audio": 149
+      "word_ipa": "pɹɛ",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 32.34,
+      "end": 33.1,
+      "audio": 149,
+      "sentence": "I never heard it, apart from the prayer in the forest, which everybody knows and loves.",
+      "sentence_audio": 150,
+      "voice_ipa": "pɹˈeə",
+      "voice_audio": 154
      },
      {
-      "word": "george",
+      "word": "your",
       "heard": "∅",
-      "word_ipa": "əmdʒoʊ",
-      "clip_id": "c20b4beb43",
-      "start": 10.36,
-      "end": 12.4,
-      "audio": 150,
-      "sentence": "helpful and i was very pleased to have him around obviously there were others left over from george pickering's",
-      "sentence_audio": 151,
-      "voice_ipa": "dʒˈɔːdʒ",
-      "voice_audio": 152
+      "word_ipa": "tjoʊ",
+      "clip_id": "c20b4beb43:S2",
+      "start": 45.92,
+      "end": 46.56,
+      "audio": 155,
+      "sentence": "I mean what you said about John, because your sort of medicine wasn't John's sort of medicine, I mean he was a laboratory worker, and it's very good that he was out to facilitate your sort of supplies.",
+      "sentence_audio": 48,
+      "voice_ipa": "jˈɔː",
+      "voice_audio": 156
      },
      {
-      "word": "history",
+      "word": "uniform",
       "heard": "∅",
-      "word_ipa": "hɪhɪs",
-      "clip_id": "ccd1866fec",
-      "start": 40.27,
-      "end": 42.19,
-      "audio": 4,
-      "sentence": "my sister heard who was two years ahead of me she'd gone to cambridge to do history",
-      "sentence_audio": 5,
-      "voice_ipa": "hˈɪstəɹɪ",
-      "voice_audio": 153
+      "word_ipa": "juːnɪf",
+      "clip_id": "1f0973ee2e:S1",
+      "start": 23.7,
+      "end": 24.28,
+      "audio": 157,
+      "sentence": "Five pair of underpants, one uniform, X -dain removed, three Deutschmarks.",
+      "sentence_audio": 100,
+      "voice_ipa": "jˈuːnɪfˌɔːm",
+      "voice_audio": 158
      }
     ]
    },
    "b": {
     "dominant": "ɹ",
-    "share": 0.56,
-    "n": 105,
+    "share": 0.64,
+    "n": 66,
     "variants": [
      [
       "ɹ",
-      59
+      42
      ],
      [
       "∅",
-      46
+      24
      ]
     ],
     "examples": [
      {
+      "word": "robber",
+      "heard": "ɹ",
+      "word_ipa": "dhəɹɛfənsahahahahaðɛɾɪzɡɹeɪvɹɑːbɚɹ",
+      "clip_id": "feeb54a1c6:S1",
+      "start": 79.2,
+      "end": 83.8,
+      "audio": 50,
+      "sentence": "This grey robber",
+      "sentence_audio": 51,
+      "voice_ipa": "ɹˈɑːbɚ",
+      "voice_audio": 52
+     },
+     {
       "word": "for",
       "heard": "ɹ",
       "word_ipa": "twʌnɾituːfɚ",
-      "clip_id": "1e47bad4a2",
+      "clip_id": "1e47bad4a2:S1",
       "start": 23.16,
       "end": 23.88,
-      "audio": 154,
-      "sentence": "for god's sake but you know just you know going back you know just playing blockball stickball buck buck",
-      "sentence_audio": 55,
+      "audio": 159,
+      "sentence": "And we're booked till yeah, for God's sake.",
+      "sentence_audio": 160,
       "voice_ipa": "fˈɔːɹ",
-      "voice_audio": 155
+      "voice_audio": 161
      },
      {
       "word": "morphs",
       "heard": "ɹ",
       "word_ipa": "tmɔːɹfs",
-      "clip_id": "51dfcb6d18",
+      "clip_id": "51dfcb6d18:S1",
       "start": 46.64,
       "end": 47.34,
-      "audio": 120,
-      "sentence": "and that morphs into seven years of this homeless man rich texting me about once a month food question mark",
+      "audio": 119,
+      "sentence": "And that morphs into seven years of this homeless man Rich texting me about once a month food question mark.",
       "sentence_audio": 15,
       "voice_ipa": "mˈɔːɹfz",
-      "voice_audio": 156
-     },
-     {
-      "word": "cleaners",
-      "heard": "ɹ",
-      "word_ipa": "kliːnɚz",
-      "clip_id": "1e47bad4a2",
-      "start": 78.0,
-      "end": 78.54,
-      "audio": 157,
-      "sentence": "so on so forth frankie had a club on th and jackson called the frat and then it moved to broad and porter right above bambi's cleaners",
-      "sentence_audio": 158,
-      "voice_ipa": "klˈiːnɚz",
-      "voice_audio": 159
+      "voice_audio": 120
      }
     ]
    },
@@ -2251,10 +2227,10 @@
     "word": "car",
     "a_ipa": "kˈɑː",
     "b_ipa": "kˈɑːɹ",
-    "a_audio": 160,
-    "b_audio": 161,
-    "a_phrase": 162,
-    "b_phrase": 163
+    "a_audio": 162,
+    "b_audio": 163,
+    "a_phrase": 164,
+    "b_phrase": 165
    }
   },
   {
@@ -2263,21 +2239,13 @@
    "label": "T between vowels",
    "keywords": "water, better, city",
    "reference": "ɾ",
-   "differs": false,
+   "differs": true,
    "confidence": "medium",
    "a": {
-    "dominant": "ɾ",
-    "share": 0.46,
-    "n": 13,
+    "dominant": "t",
+    "share": 0.5,
+    "n": 4,
     "variants": [
-     [
-      "ɾ",
-      6
-     ],
-     [
-      "∅",
-      4
-     ],
      [
       "t",
       2
@@ -2285,34 +2253,66 @@
      [
       "f",
       1
+     ],
+     [
+      "ɾ",
+      1
      ]
     ],
     "examples": [
      {
-      "word": "naughty",
+      "word": "gretel",
+      "heard": "t",
+      "word_ipa": "ɡɹɛtəl",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 13.6,
+      "end": 13.88,
+      "audio": 166,
+      "sentence": "And my agent phoned me and said, you've been asked to do Hansel and Gretel.",
+      "sentence_audio": 167,
+      "voice_ipa": "ɡɹˈɛtəl",
+      "voice_audio": 168
+     },
+     {
+      "word": "that'll",
+      "heard": "t",
+      "word_ipa": "ðætəlb",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 42.12,
+      "end": 42.38,
+      "audio": 169,
+      "sentence": "And when I hear the speaking bit, that'll be me.",
+      "sentence_audio": 170,
+      "voice_ipa": "ðˈætəl",
+      "voice_audio": 171
+     },
+     {
+      "word": "started",
       "heard": "ɾ",
-      "word_ipa": "inoʊɾ",
-      "clip_id": "1f0973ee2e",
-      "start": 50.52,
-      "end": 51.08,
-      "audio": 68,
-      "sentence": "well let's say a human doesn't travel still it's very naughty of hut six to waste our time they're a bunch of stucco public school nancy boys they are quite clever inventing that massive",
-      "sentence_audio": 69
+      "word_ipa": "stɑːɹɾᵻ",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 83.88,
+      "end": 84.3,
+      "audio": 109,
+      "sentence": "See, he sat at the piano and I started to sing and he stopped and he said, ah, now.",
+      "sentence_audio": 110,
+      "voice_ipa": "stˈɑːɾɪd",
+      "voice_audio": 172
      }
     ]
    },
    "b": {
     "dominant": "ɾ",
-    "share": 0.75,
-    "n": 16,
+    "share": 0.73,
+    "n": 11,
     "variants": [
      [
       "ɾ",
-      12
+      8
      ],
      [
       "∅",
-      4
+      3
      ]
     ],
     "examples": [
@@ -2320,16 +2320,52 @@
       "word": "hospitals",
       "heard": "ɾ",
       "word_ipa": "ɹənzhɑːspɪɾəl",
-      "clip_id": "1e47bad4a2",
+      "clip_id": "1e47bad4a2:S1",
       "start": 68.28,
       "end": 68.92,
-      "audio": 57,
-      "sentence": "and he played trumpet i played drums and we used to do shows for uso veterans hospitals so on so forth frankie had a club on th and jackson called the",
-      "sentence_audio": 58
+      "audio": 173,
+      "sentence": "And we used to do shows for USO, veterans hospitals, so on, so forth.",
+      "sentence_audio": 92,
+      "voice_ipa": "hˈɑːspɪɾəlz",
+      "voice_audio": 174
+     },
+     {
+      "word": "monitors",
+      "heard": "ɾ",
+      "word_ipa": "mɑːnᵻɾɚ",
+      "clip_id": "51dfcb6d18:S1",
+      "start": 60.58,
+      "end": 61.1,
+      "audio": 175,
+      "sentence": "And I'll get these texts at our high rise in Connecticut surrounded by this cave of monitors.",
+      "sentence_audio": 176,
+      "voice_ipa": "mˈɑːnɪɾɚz",
+      "voice_audio": 177
+     },
+     {
+      "word": "connecticut",
+      "heard": "ɾ",
+      "word_ipa": "nkənɛɾɪk",
+      "clip_id": "51dfcb6d18:S1",
+      "start": 58.22,
+      "end": 58.68,
+      "audio": 178,
+      "sentence": "And I'll get these texts at our high rise in Connecticut surrounded by this cave of monitors.",
+      "sentence_audio": 176,
+      "voice_ipa": "kənˈɛɾɪkət",
+      "voice_audio": 179
      }
     ]
    },
-   "synth": null
+   "synth": {
+    "word": "water",
+    "a_ipa": "wˈɔːtɐ",
+    "b_ipa": "wˈɔːɾɚ",
+    "a_audio": 180,
+    "b_audio": 181,
+    "a_phrase": 182,
+    "b_phrase": 183
+   }
   },
   {
    "kind": "feature",
@@ -2341,24 +2377,24 @@
    "confidence": "medium",
    "a": {
     "dominant": "∅",
-    "share": 0.47,
-    "n": 70,
+    "share": 0.39,
+    "n": 38,
     "variants": [
      [
       "∅",
-      33
+      15
      ],
      [
       "t",
-      22
+      12
      ],
      [
       "ɾ",
-      5
+      3
      ],
      [
       "w",
-      3
+      2
      ]
     ],
     "examples": [
@@ -2366,11 +2402,11 @@
       "word": "not",
       "heard": "∅",
       "word_ipa": "tnɔ",
-      "clip_id": "bf4b98ac6f",
+      "clip_id": "bf4b98ac6f:S1",
       "start": 59.3,
       "end": 60.18,
       "audio": 42,
-      "sentence": "so i phoned up and i said look i'm awfully sorry you're quite wrong i mean i do sing a bit yes i do but not an opera i mean and the other thing is not an easy opera to learn",
+      "sentence": "Yes, I do, but not an opera.",
       "sentence_audio": 43
      }
     ]
@@ -2378,23 +2414,23 @@
    "b": {
     "dominant": "∅",
     "share": 0.55,
-    "n": 102,
+    "n": 56,
     "variants": [
      [
       "∅",
-      56
+      31
      ],
      [
       "t",
-      23
-     ],
-     [
-      "ɾ",
       14
      ],
      [
-      "w",
-      4
+      "ɾ",
+      8
+     ],
+     [
+      "n",
+      1
      ]
     ],
     "examples": [
@@ -2402,12 +2438,12 @@
       "word": "that",
       "heard": "∅",
       "word_ipa": "ðæ",
-      "clip_id": "7c31946021",
+      "clip_id": "7c31946021:S1",
       "start": 38.58,
       "end": 39.58,
-      "audio": 164,
-      "sentence": "a significant portion of the city it wouldn't just be the backup quarterback we've never seen that might be good it would be the backup quarterback that we did see that",
-      "sentence_audio": 165
+      "audio": 18,
+      "sentence": "It would be the backup quarterback that we did see that was good that had the most outrageous Thanksgiving comeback of all time as the backup.",
+      "sentence_audio": 19
      }
     ]
    },
@@ -2423,48 +2459,40 @@
    "confidence": "high",
    "a": {
     "dominant": "∅",
-    "share": 0.65,
-    "n": 17,
+    "share": 0.57,
+    "n": 7,
     "variants": [
      [
       "∅",
-      11
+      4
      ],
      [
       "ŋ",
-      5
-     ],
-     [
-      "n",
-      1
+      3
      ]
     ],
     "examples": [
      {
-      "word": "computing",
+      "word": "singing",
       "heard": "∅",
-      "word_ipa": "vkəmpjuːɾ",
-      "clip_id": "1f0973ee2e",
-      "start": 57.66,
-      "end": 58.14,
-      "audio": 166,
-      "sentence": "let's say a human doesn't travel still it's very naughty of hut six to waste our time they're a bunch of stucco public school nancy boys they are quite clever inventing that massive computing",
-      "sentence_audio": 167
+      "word_ipa": "zsɪŋɪ",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 28.42,
+      "end": 28.82,
+      "audio": 184,
+      "sentence": "They sent the tape and it turned out to be Elizabeth Schwarzkopf, plus a few others, singing the opera, which I didn't know at all.",
+      "sentence_audio": 185
      }
     ]
    },
    "b": {
     "dominant": "∅",
-    "share": 0.96,
-    "n": 24,
+    "share": 1.0,
+    "n": 21,
     "variants": [
      [
       "∅",
-      23
-     ],
-     [
-      "n",
-      1
+      21
      ]
     ],
     "examples": [
@@ -2472,11 +2500,11 @@
       "word": "texting",
       "heard": "∅",
       "word_ipa": "tɛkst",
-      "clip_id": "51dfcb6d18",
+      "clip_id": "51dfcb6d18:S1",
       "start": 50.72,
       "end": 51.78,
       "audio": 14,
-      "sentence": "and that morphs into seven years of this homeless man rich texting me about once a month food question mark",
+      "sentence": "And that morphs into seven years of this homeless man Rich texting me about once a month food question mark.",
       "sentence_audio": 15
      }
     ]
@@ -2489,64 +2517,88 @@
    "label": "L after a vowel",
    "keywords": "feel, old, school",
    "reference": "l",
-   "differs": false,
-   "confidence": "high",
+   "differs": true,
+   "confidence": "medium",
    "a": {
-    "dominant": "∅",
-    "share": 0.59,
-    "n": 56,
+    "dominant": "l",
+    "share": 0.43,
+    "n": 23,
     "variants": [
      [
-      "∅",
-      33
-     ],
-     [
       "l",
-      17
+      10
      ],
      [
-      "h",
-      1
+      "∅",
+      9
      ],
      [
       "t",
+      1
+     ],
+     [
+      "b",
       1
      ]
     ],
     "examples": [
      {
-      "word": "statistical",
-      "heard": "∅",
-      "word_ipa": "stətɪstɪkəl",
-      "clip_id": "c20b4beb43",
-      "start": 84.58,
-      "end": 85.72,
-      "audio": 168,
-      "sentence": "you a good start with john and richard dole had been there i think no well richard certainly the mrc statistical",
-      "sentence_audio": 169
+      "word": "hansel",
+      "heard": "l",
+      "word_ipa": "hænsəllə",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 12.96,
+      "end": 13.5,
+      "audio": 186,
+      "sentence": "And my agent phoned me and said, you've been asked to do Hansel and Gretel.",
+      "sentence_audio": 167,
+      "voice_ipa": "hˈænsəl",
+      "voice_audio": 187
+     },
+     {
+      "word": "else",
+      "heard": "l",
+      "word_ipa": "iɛl",
+      "clip_id": "bf4b98ac6f:S1",
+      "start": 53.14,
+      "end": 53.46,
+      "audio": 188,
+      "sentence": "They think I'm somebody else.",
+      "sentence_audio": 189,
+      "voice_ipa": "ˈɛls",
+      "voice_audio": 190
+     },
+     {
+      "word": "world",
+      "heard": "l",
+      "word_ipa": "ɹɪŋwɜːl",
+      "clip_id": "176049922b:S2",
+      "start": 18.72,
+      "end": 18.98,
+      "audio": 191,
+      "sentence": "we covered Bletchley Park's support of the bomber campaign during World War II.",
+      "sentence_audio": 9,
+      "voice_ipa": "wˈɜːld",
+      "voice_audio": 192
      }
     ]
    },
    "b": {
     "dominant": "∅",
-    "share": 0.5,
-    "n": 50,
+    "share": 0.53,
+    "n": 30,
     "variants": [
      [
       "∅",
-      25
+      16
      ],
      [
       "l",
-      20
+      12
      ],
      [
       "ð",
       2
-     ],
-     [
-      "ɡ",
-      1
      ]
     ],
     "examples": [
@@ -2554,16 +2606,52 @@
       "word": "untenable",
       "heard": "∅",
       "word_ipa": "nʌntɛnəbəl",
-      "clip_id": "7c31946021",
+      "clip_id": "7c31946021:S1",
       "start": 17.16,
       "end": 17.84,
-      "audio": 170,
-      "sentence": "of cinderella story joe milton coming into training camp next year with jaylen hertz is an untenable",
-      "sentence_audio": 171
+      "audio": 193,
+      "sentence": "of Cinderella Story Joe Milton coming into training camp next year with Jaylen Hertz is an untenable",
+      "sentence_audio": 194,
+      "voice_ipa": "ʌntˈɛnəbə",
+      "voice_audio": 195
+     },
+     {
+      "word": "hospitals",
+      "heard": "∅",
+      "word_ipa": "ɹənzhɑːspɪɾəl",
+      "clip_id": "1e47bad4a2:S1",
+      "start": 68.28,
+      "end": 68.92,
+      "audio": 173,
+      "sentence": "And we used to do shows for USO, veterans hospitals, so on, so forth.",
+      "sentence_audio": 92,
+      "voice_ipa": "hˈɑːspɪɾəz",
+      "voice_audio": 196
+     },
+     {
+      "word": "stickball",
+      "heard": "∅",
+      "word_ipa": "tɪkbɔ",
+      "clip_id": "1e47bad4a2:S1",
+      "start": 29.9,
+      "end": 30.46,
+      "audio": 197,
+      "sentence": "But, you know, just, you know, going back, you know, just playing blockball, stickball, buck, buck, you know, you know, you know, all of the games we played back then.",
+      "sentence_audio": 57,
+      "voice_ipa": "stˈɪkbɔː",
+      "voice_audio": 198
      }
     ]
    },
-   "synth": null
+   "synth": {
+    "word": "feel",
+    "a_ipa": "fˈiːl",
+    "b_ipa": "fˈiː",
+    "a_audio": 199,
+    "b_audio": 200,
+    "a_phrase": 201,
+    "b_phrase": 202
+   }
   },
   {
    "kind": "feature",
@@ -2575,23 +2663,19 @@
    "confidence": "high",
    "a": {
     "dominant": "ð",
-    "share": 0.67,
-    "n": 99,
+    "share": 0.81,
+    "n": 48,
     "variants": [
      [
       "ð",
-      66
+      39
      ],
      [
       "θ",
-      15
+      7
      ],
      [
       "∅",
-      8
-     ],
-     [
-      "p",
       2
      ]
     ],
@@ -2600,31 +2684,31 @@
       "word": "the",
       "heard": "ð",
       "word_ipa": "ɪŋðɪ",
-      "clip_id": "bf4b98ac6f",
+      "clip_id": "bf4b98ac6f:S1",
       "start": 28.82,
       "end": 29.68,
-      "audio": 172,
-      "sentence": "plus a few others singing the opera which i didn't know at all i never heard it apart from the prayer in the forest which everybody knows and loves anyway",
-      "sentence_audio": 126
+      "audio": 203,
+      "sentence": "They sent the tape and it turned out to be Elizabeth Schwarzkopf, plus a few others, singing the opera, which I didn't know at all.",
+      "sentence_audio": 185
      }
     ]
    },
    "b": {
     "dominant": "ð",
-    "share": 0.71,
-    "n": 107,
+    "share": 0.68,
+    "n": 69,
     "variants": [
      [
       "ð",
-      76
+      47
      ],
      [
       "θ",
-      10
+      11
      ],
      [
       "∅",
-      7
+      5
      ],
      [
       "t",
@@ -2636,19 +2720,19 @@
       "word": "that",
       "heard": "ð",
       "word_ipa": "ðæ",
-      "clip_id": "7c31946021",
+      "clip_id": "7c31946021:S1",
       "start": 38.58,
       "end": 39.58,
-      "audio": 164,
-      "sentence": "a significant portion of the city it wouldn't just be the backup quarterback we've never seen that might be good it would be the backup quarterback that we did see that",
-      "sentence_audio": 165
+      "audio": 18,
+      "sentence": "It would be the backup quarterback that we did see that was good that had the most outrageous Thanksgiving comeback of all time as the backup.",
+      "sentence_audio": 19
      }
     ]
    },
    "synth": null
   }
  ],
- "audio": 173,
+ "audio": 11,
  "notes": [
   "Words and timings come from Whisper speech recognition. The IPA is what the computer's listening model (wav2vec2, facebook/wav2vec2-lv-60-espeak-cv-ft) heard in the audio, not dictionary pronunciation, so it captures the accent but also makes mistakes, especially on fast or noisy speech and on vowels it was never trained to tell apart (it hears Philadelphia's fronted GOAT and MOUTH vowels as American ones).",
   "Words are sorted into groups that share a vowel, each named after one of its words (Wells lexical sets: BATH, GOAT, and so on), by comparing American and British dictionary pronunciations. Only stressed vowels count. Each side shows the sound heard most often; the bar shows how consistent it was.",
