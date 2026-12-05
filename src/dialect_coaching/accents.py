@@ -31,7 +31,9 @@ from dialect_coaching.analyze import ClipAnalysis
 
 SEED = Path(__file__).resolve().parents[2] / "web" / "seed_data" / "accent_profiles.json"
 ALPHA = 2.0        # smoothing weight toward the pooled average
-SHARPNESS = 12.0   # scales the per-token log-likelihood before softmax
+MIN_KEY_N = 5      # a sound is used only when every measured baseline has this many examples
+SHARPNESS = 12.0
+CLIP = 1.0         # largest log-likelihood ratio one sound can contribute   # scales the per-token log-likelihood before softmax
 
 
 def _norm(h: str) -> str:
@@ -272,6 +274,22 @@ class Classifier:
                     for k in _keys(s):
                         bg[k][_norm(s.actual)] += 1
         self.bg = {k: (v, sum(v.values())) for k, v in bg.items()}
+        # Measured baselines are compared on equal terms: per sound, every
+        # baseline gets the same weight of evidence (the smallest one's count)
+        # and the same prior (the baselines pooled, each counted equally).
+        # Without this, a small baseline (4 Philadelphia readers) is shrunk
+        # toward the average and wins by being average, and baselines read
+        # aloud are judged against conversation rather than against each other.
+        meas = [b for b in baselines if b.kind == "measured"]
+        self.eq: dict[str, tuple[float, dict[str, float]]] = {}
+        if len(meas) >= 2:
+            for k in set.intersection(*(set(b.dist) for b in meas)):
+                ns = [sum(b.dist[k].values()) for b in meas]
+                if min(ns) < MIN_KEY_N:
+                    continue
+                vocab = set().union(*(b.dist[k] for b in meas))
+                prior = {h: (sum(b.dist[k].get(h, 0) / n for b, n in zip(meas, ns)) / len(meas)) for h in vocab}
+                self.eq[k] = (float(min(ns)), prior)
 
     def _p_bg(self, k: str, h: str) -> float:
         c, n = self.bg.get(k, (Counter(), 0))
@@ -285,8 +303,21 @@ class Classifier:
         if b.kind == "textbook":  # pattern probabilities, the rest of the mass follows the average
             covered = b.mass.get(k, 0.0)
             return d.get(h, 0.0) + (1 - covered) * pb if h in d else max((1 - covered) * pb, 1e-4)
+        if k in self.eq:
+            return self._p_eq(b, k, h)
         n = sum(d.values())
         return (d.get(h, 0) + ALPHA * pb) / (n + ALPHA)
+
+    def _prior(self, k: str, h: str) -> float:
+        n_eff, prior = self.eq[k]
+        v = len(prior) + 1
+        return (prior.get(h, 0.0) * n_eff + 0.5) / (n_eff + 0.5 * v)
+
+    def _p_eq(self, b: Baseline, k: str, h: str) -> float:
+        n_eff, _ = self.eq[k]
+        d = b.dist[k]
+        f = d.get(h, 0) / sum(d.values())
+        return (f * n_eff + ALPHA * self._prior(k, h)) / (n_eff + ALPHA)
 
     def classify(self, words, min_tokens: int = 15) -> dict:
         obs = [(k, _norm(s.actual), s) for w in words for s in w.slots for k in [f"{s.kind}:{s.key}", f"ref:{s.ref.replace('ː', '')}"]]
@@ -301,7 +332,16 @@ class Classifier:
                 # textbook ones read reference-phone keys
                 if (b.kind == "textbook") != k.startswith("ref:"):
                     continue
-                v = math.log(self._p(b, k, h)) - math.log(self._p_bg(k, h))
+                if self.eq and b.kind == "measured":
+                    if k not in self.eq:
+                        continue  # a sound some baseline has too few examples of
+                    if h == "∅" and (s.kind == "vowel" or s.key == "TH"):
+                        continue  # a vowel or th the recognizer missed: noise, not accent
+                    # one sound can only move the verdict so far, so a rare
+                    # recognition slip cannot outweigh the clear habits
+                    v = max(-CLIP, min(CLIP, math.log(self._p_eq(b, k, h)) - math.log(self._prior(k, h))))
+                else:
+                    v = math.log(self._p(b, k, h)) - math.log(self._p_bg(k, h))
                 ll[b.name] += v
                 per_key[f"{s.kind}:{s.key}"][b.name] += v
         z = {n: SHARPNESS * v / max(n_tok, 1) for n, v in ll.items()}

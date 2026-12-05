@@ -228,6 +228,10 @@ def realign(
             continue
         a = ClipAnalysis.load(p)
         if a.timing == "ctc" and not force:
+            from dialect_coaching.analyze import snap_letters
+            p.write_text(snap_letters(a).to_json())  # cheap: letters onto phone boundaries
+            continue
+        if a.timing == "ctc+snap" and not force:
             continue
         a = _realign(a, log=lambda m: console.print(f"[dim]{m}[/dim]"))
         p.write_text(a.to_json())

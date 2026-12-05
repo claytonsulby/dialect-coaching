@@ -108,7 +108,11 @@ def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: p
             log(f"[{side}] skip {c.title[:60]}: only {len(a.words)} words of speech")
             continue
         retimed = False
-        if a.timing != "ctc" and cfg.get("align", True):
+        if a.timing == "ctc":  # aligned before letters were snapped to phones
+            from dialect_coaching.analyze import snap_letters
+            a = snap_letters(a)
+            aj.write_text(a.to_json())
+        if not (a.timing or "").startswith("ctc") and cfg.get("align", True):
             # analysed before forced alignment: exact word boundaries, then
             # re-label speakers word by word with the new times
             try:

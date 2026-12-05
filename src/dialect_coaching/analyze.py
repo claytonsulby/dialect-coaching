@@ -321,9 +321,10 @@ def analyze_clip(path: str | Path, clip_id: str, label: str, whisper_size: str =
                         ref_us=rus, ref_gb=rgb, actual="".join(units), slots=slots,
                         letters=w.get("letters"), phones=word_phones(frames, w["start"], w["end"])))
 
-    return punctuate(ClipAnalysis(clip_id=clip_id, audio_path=str(path), label=label, duration=duration,
+    clip = punctuate(ClipAnalysis(clip_id=clip_id, audio_path=str(path), label=label, duration=duration,
                                   text=" ".join(w["word"] for w in words), words=out, source=source or {},
                                   language="en", language_prob=round(lang_p, 3), timing=timing))
+    return snap_letters(clip) if timing else clip
 
 
 def word_phones(frames: list[tuple[float, str]], start: float, end: float) -> list:
@@ -337,6 +338,28 @@ def word_phones(frames: list[tuple[float, str]], start: float, end: float) -> li
         b = inside[i + 1][0] if i + 1 < len(inside) else end
         out.append([u, round(a, 3), round(max(b, a + 0.02), 3)])
     return out
+
+
+def snap_letters(clip: ClipAnalysis, tol: float = 0.08) -> ClipAnalysis:
+    """Line letter boundaries up with phone boundaries. The letter aligner
+    marks each letter by a short spike, so a letter's start can trail its
+    sound (the "o" of "going" began 70 ms into the vowel); the phone model's
+    boundaries are closer to where sounds change. Each inner letter boundary
+    moves to the nearest phone boundary within `tol` seconds."""
+    for w in clip.words:
+        if not w.letters or not w.phones or len(w.letters) < 2:
+            continue
+        bounds = sorted({round(p[1], 3) for p in w.phones[1:]})
+        if not bounds:
+            continue
+        for j in range(1, len(w.letters)):
+            t = w.letters[j][0]
+            near = min(bounds, key=lambda b: abs(b - t))
+            if abs(near - t) <= tol and w.letters[j - 1][0] < near < w.letters[j][1]:
+                w.letters[j][0] = near
+                w.letters[j - 1][1] = near
+    clip.timing = "ctc+snap"
+    return clip
 
 
 def realign(clip: ClipAnalysis, min_prob: float = 0.5, log=print) -> ClipAnalysis:
@@ -374,7 +397,7 @@ def realign(clip: ClipAnalysis, min_prob: float = 0.5, log=print) -> ClipAnalysi
         idx = [w for w in clip.words if w.speaker == sp["id"]]
         if idx:
             sp.update(seconds=round(sum(w.end - w.start for w in idx), 1), start=idx[0].start, end=idx[-1].end)
-    clip.timing = "ctc"
+    snap_letters(clip)
     log(f"[align] {clip.clip_id}: {moved} of {len(clip.words)} words re-timed by more than 0.05 s")
     return clip
 
