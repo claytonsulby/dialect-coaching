@@ -10,20 +10,28 @@
       "Oxford Women in Computing: An Oral History",
       "Bletchley Park",
       "Desert Island Discs: Archive 1981-1985",
-      "Sir William Dunn School of Pathology Oral Histories",
-      "Ri Science Podcast",
-      "The Rest Is History"
+      "Sir William Dunn School of Pathology Oral Histories"
     ],
-    "sources": ["podcast", "archive", "commons"],
-    "max_candidates": 14,
-    "keep": 3,
+    "sources": [
+      "podcast",
+      "archive"
+    ],
+    "max_candidates": 10,
+    "keep": 4,
     "start": 120,
-    "duration": 90
+    "duration": 90,
+    "exclude": [
+      "Clive James",
+      "Siamon Gordon",
+      "dida-gregory-peck",
+      "Placido Domingo",
+      "Alan Watt",
+      "Mancom"
+    ]
   },
   "b": {
     "label": "Philadelphian",
     "profile": "Philadelphia",
-    "place": "Philadelphia",
     "extra_terms": [
       "94WIP Morning Show",
       "The What's Happening Delco Podcast",
@@ -34,9 +42,11 @@
       "Talking Philly Sports With Matty B",
       "South Philadelphia oral history"
     ],
-    "sources": ["podcast", "archive", "loc"],
-    "max_candidates": 16,
-    "keep": 3,
+    "sources": [
+      "podcast"
+    ],
+    "max_candidates": 6,
+    "keep": 4,
     "start": 300,
     "duration": 90
   }
