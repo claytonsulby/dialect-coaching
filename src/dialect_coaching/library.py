@@ -357,7 +357,9 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
                     "dict": expect[k].most_common(1)[0][0]} for k, c in sorted(heard.items(), key=lambda kv: -sum(kv[1].values()))}
         clips.append({
             "id": cid, "label": a.get("searched_as") or a["label"], "language": a.get("language"), "audio": f"audio/{cid}.mp3", "duration": a["duration"],
-            "source": {k: src.get(k, "") for k in ("title", "url", "license", "why")},
+            "source": {**{k: src.get(k, "") for k in ("title", "url", "license", "why")},
+                       **({"reference": src["reference"]} if src.get("reference") else {})},
+            **({"reference": src["reference"]} if src.get("reference") else {}),
             "status": status, "in_report": status == "used",
             "target": target, "ranking": scores[:4],
             "sets": sets,
@@ -380,6 +382,18 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
                 acc["runner_up"] = alias.get(acc["runner_up"], acc["runner_up"])
             for x in sp["accent_scores"]:
                 x["label"] = alias.get(x["label"], x["label"])
+    def ali(label):
+        """A textbook accent name under the coach's own label, when it is one she searched for."""
+        if not label:
+            return label
+        for lab, prof in searched_profile.items():
+            if prof and (prof.lower() in label.lower() or label.lower() in prof.lower()):
+                return lab
+        return alias.get(label, label)
+    for c in clips:
+        if c.get("reference"):   # labelled samples from accent sites (Speech Accent Archive)
+            c["label"] = ali(c["label"])
+            c["reference"] = {**c["reference"], "accent": ali(c["reference"].get("accent"))}
     found = Counter(sp["accent"]["label"] for c in clips for sp in c["speakers"] if sp.get("accent"))
     accent_list = [l for l in searched_profile if any(c["label"] == l for c in clips)] + [l for l, _ in found.most_common() if l not in searched_profile]
     baselines = []
@@ -411,6 +425,15 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
     rep = Path(report) if report else work / "report.html"
     if embed_report(rep, out / "report.html", work / "comparison.json"):
         data["report"] = {"file": "report.html", "title": config.get("title") or "Accent report"}
+    rc_file = work / "reference_check.json"
+    if rc_file.exists():
+        rc = json.loads(rc_file.read_text())
+        for x in rc.get("speakers", []):
+            for k in ("true", "predicted", "best_guess"):
+                x[k] = ali(x.get(k))
+        rc["accents"] = {ali(k): {**v, "confused_with": {ali(a): n for a, n in (v.get("confused_with") or {}).items()}}
+                         for k, v in (rc.get("accents") or {}).items()}
+        data["reference_check"] = rc
     data["synth"] = synth_files(work, out, synth_requests(work, data, searched_profile))
     if data["synth"]:
         data["synth_accents"] = json.loads((work / "synth" / "index.json").read_text()).get("_accents") or {}

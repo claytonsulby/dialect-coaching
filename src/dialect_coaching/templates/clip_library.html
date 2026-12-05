@@ -342,7 +342,7 @@ const sampleRow = c => {
   const t = bestTarget(c), arch = isArch(c);
   return `<div class="cl${arch ? ' hidden-c' : ''}" data-open="sample-${esc(c.id)}" data-ctx="clip" data-id="${esc(c.id)}" tabindex="0">
     <div>${editMode ? `<input class="ttl" data-etitle="${esc(c.id)}" value="${esc(titleOf(c))}" aria-label="Sample title">` : `<div class="t">${esc(titleOf(c))}${ref(c)}</div>`}
-      <div class="m">${accChip(c)}${ssChip(c)}${langChip(c.language)}${spAccSummary(c)}${multi(c) ? `<span>${c.speakers.length} speakers</span>` : ''}<span class="mono">${fmt(c.duration)}</span>${edits[c.id]?.note ? `<span>${esc(edits[c.id].note.slice(0, 80))}</span>` : ''}</div></div>
+      <div class="m">${accChip(c)}${refChip(c)}${ssChip(c)}${langChip(c.language)}${spAccSummary(c)}${multi(c) ? `<span>${c.speakers.length} speakers</span>` : ''}<span class="mono">${fmt(c.duration)}</span>${edits[c.id]?.note ? `<span>${esc(edits[c.id].note.slice(0, 80))}</span>` : ''}</div></div>
     <div class="r">${t ? `<span class="meter" style="--c:${accVar(c)}"><i style="width:${pct(t.score)}"></i></span><span class="mono" title="How well the best speaker matches ${esc(c.searched)}">${pct(t.score)}</span>` : ''}${editMode ? `<button class="btn ghost sm icon" type="button" data-ctxbtn="clip" data-id="${esc(c.id)}" aria-label="Actions">${I('more')}</button>` : ''}</div></div>`;
 };
 const accOptions = (sel = '') => `<option value="">No accent yet</option>${accentList().map(a => `<option ${a.label === sel ? 'selected' : ''}>${esc(a.label)}</option>`).join('')}`;
@@ -424,7 +424,7 @@ const pageClip = r => {
   const e = edits[c.id] || {}, t = bestTarget(c);
   const head = `${crumbs([['Samples', 'samples'], [titleOf(c)]])}
   <div class="hdr"><div class="spread">${editMode ? `<input class="title" data-etitle="${esc(c.id)}" value="${esc(titleOf(c))}" aria-label="Sample title">` : `<h1 class="title">${esc(titleOf(c))}${ref(c)}</h1>`}${editBtn()}</div>
-  <div class="row">${accChip(c)}${ssChip(c)}${langChip(c.language)}${t ? `<span class="badge">${pct(t.score)} match${multi(c) ? ', best speaker' : ''}</span>` : ''}${multi(c) ? `<span class="badge">${c.speakers.length} speakers</span>` : ''}<span class="badge mono">${fmt(c.duration)}</span></div>
+  <div class="row">${accChip(c)}${refChip(c)}${ssChip(c)}${langChip(c.language)}${t ? `<span class="badge">${pct(t.score)} match${multi(c) ? ', best speaker' : ''}</span>` : ''}${multi(c) ? `<span class="badge">${c.speakers.length} speakers</span>` : ''}<span class="badge mono">${fmt(c.duration)}</span></div>
   ${editMode ? `<textarea class="note-in" data-enote="${esc(c.id)}" placeholder="Notes on this clip">${esc(e.note || '')}</textarea>` : e.note ? `<p class="note">${esc(e.note)}</p>` : ''}</div>
   <nav class="subnav"><a href="#sample-${esc(c.id)}" ${r.tab === 'transcript' ? 'aria-current="page"' : ''}>Transcript <span class="ct">${c.words.length} words</span></a><a href="#sample-${esc(c.id)}-analysis" ${r.tab === 'analysis' ? 'aria-current="page"' : ''}>Analysis</a></nav>`;
   if (r.tab === 'analysis') return head + analysis(c);
@@ -487,7 +487,8 @@ const allSources = () => { const out = L.sources.map(x => ({...x, ...(srcEd['n' 
   Object.entries(srcEd).filter(([k, v]) => k[0] === 'u').sort((p, q) => (p[1].at || 0) - (q[1].at || 0)).forEach(([k, v]) => out.push({clips: [], ...v, id: k, n: ++n, custom: true}));
   return out.filter(x => !x.deleted); };
 const srcByN = n => allSources().find(x => x.n === n);
-const srcTags = sx => { const t = new Map(); (sx.clips || []).forEach(id => { const c = clipById(id); if (!c || isDel(c)) return; if (c.label) t.set(c.label, 'tag'); (c.speakers || []).forEach(x => { if (x.accent && !t.has(x.accent.label)) t.set(x.accent.label, 'speaker'); }); });
+const srcTags = sx => { const rf = (sx.clips || []).map(clipById).find(c => c?.reference); return (rf ? refChip(rf) : '') + srcTags0(sx); };
+const srcTags0 = sx => { const t = new Map(); (sx.clips || []).forEach(id => { const c = clipById(id); if (!c || isDel(c)) return; if (c.label) t.set(c.label, 'tag'); (c.speakers || []).forEach(x => { if (x.accent && !t.has(x.accent.label)) t.set(x.accent.label, 'speaker'); }); });
   return [...t].map(([l, k]) => `<a class="chip ${accClsL(l)}" href="#accent/${accSlug(l)}" title="${k === 'tag' ? 'A sample from here is tagged ' : 'A speaker here sounds '}${esc(l)}"><span class="dot"></span>${esc(l)}</a>`).join(''); };
 const srcItem = (sx, r) => !sx ? '' : `<div class="srcitem${r && r.n === sx.n ? ' flash' : ''}" id="src-${sx.n}" data-ctx="source" data-id="${esc(sx.id)}"><span class="n">[${sx.n}]</span><div>
     ${editMode ? `<div class="form" style="margin-bottom:6px"><label>Title<input data-srcf="title" data-sid="${esc(sx.id)}" value="${esc(sx.title || '')}"></label><label>Link<input data-srcf="url" data-sid="${esc(sx.id)}" value="${esc(sx.url || '')}"></label><label>Rights<input data-srcf="license" data-sid="${esc(sx.id)}" value="${esc(sx.license || '')}"></label><label>Note<input data-srcf="why" data-sid="${esc(sx.id)}" value="${esc(sx.why || '')}"></label><div class="row"><button class="btn sm" type="button" data-srcdel="${esc(sx.id)}">${I('trash')}Delete source</button></div></div>`
@@ -507,10 +508,17 @@ const pageSettings = () => `${crumbs([['Settings']])}<div><h1 class="title">Sett
   <section class="panel"><div class="panel-h"><h3>Transcripts</h3></div>
     <div class="li"><div class="t">Show the sounds heard (IPA) under words</div><label class="switch"><input type="checkbox" data-set="ipa" ${settings.ipa ? 'checked' : ''} aria-label="Show IPA"></label></div>
     <div class="li"><div class="t">Group transcripts by</div><select class="sel" data-set="group">${Object.entries(GN).map(([k, t]) => `<option value="${k}" ${settings.group === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div></section>`;
+// how well labelled reference speakers (e.g. Speech Accent Archive) come back to their own accent, each judged without itself
+const refCheck = label => { const A = L.reference_check?.accents || {}; const k = Object.keys(A).find(x => accName(x) === label); return k ? A[k] : null; };
+const refLine = label => { const r = refCheck(label); if (!r || !r.n) return '';
+  const miss = Object.entries(r.confused_with || {}).sort((a, b) => b[1] - a[1]).map(([l, n]) => `${n} went to ${accName(l)}`);
+  if (r.unclassified) miss.push(`${r.unclassified} too close to call`);
+  return `<span class="chip ${r.correct === r.n ? 'st-right' : r.correct / r.n >= .6 ? 'st-unsure' : 'st-wrong'}" title="Labelled recordings of this accent, each judged against the others"><span class="dot"></span>References: ${r.correct} of ${r.n} put back here</span>${miss.length ? `<span>${esc(miss.join(', '))}</span>` : ''}`; };
+const refChip = c => c.reference ? `<span class="badge" title="A labelled recording${c.reference.birthplace ? ' of a speaker from ' + esc(c.reference.birthplace) : ''}">Reference · ${esc(c.reference.site || 'labelled')}</span>` : '';
 const accRow = a => `<div class="cl" data-open="accent/${accSlug(a.label)}" data-ctx="accent" data-id="${esc(accSlug(a.label))}" tabindex="0"><div>
     ${editMode ? `<input class="ttl" data-accname="${esc(a.label)}" value="${esc(a.label)}" aria-label="Accent name">` : `<div class="t">${esc(a.label)}</div>`}
     <div class="m"><span class="chip ${accClsL(a.label)}"><span class="dot"></span>${a.searched ? 'Searched for' : a.custom ? 'Added by you' : 'Found along the way'}</span>
-    <span>${a.speakers ? `${a.speakers} speaker${a.speakers > 1 ? 's' : ''} in ${a.samples.size} sample${a.samples.size > 1 ? 's' : ''}` : 'No speakers yet'}</span>${a.tagged.size ? `<span>${a.tagged.size} sample${a.tagged.size > 1 ? 's' : ''} tagged</span>` : ''}${a.seconds ? `<span class="mono">${fmt(a.seconds)}</span>` : ''}${acc[accSlug(a.label)]?.note ? `<span>${esc(acc[accSlug(a.label)].note.slice(0, 80))}</span>` : ''}</div></div>
+    ${refLine(a.label)}<span>${a.speakers ? `${a.speakers} speaker${a.speakers > 1 ? 's' : ''} in ${a.samples.size} sample${a.samples.size > 1 ? 's' : ''}` : 'No speakers yet'}</span>${a.tagged.size ? `<span>${a.tagged.size} sample${a.tagged.size > 1 ? 's' : ''} tagged</span>` : ''}${a.seconds ? `<span class="mono">${fmt(a.seconds)}</span>` : ''}${acc[accSlug(a.label)]?.note ? `<span>${esc(acc[accSlug(a.label)].note.slice(0, 80))}</span>` : ''}</div></div>
     <div class="r">${editMode ? `<button class="btn ghost sm icon" type="button" data-ctxbtn="accent" data-id="${esc(accSlug(a.label))}" aria-label="Actions">${I('more')}</button>` : ''}</div></div>`;
 const pageAccents = () => {
   const list = accentList();
