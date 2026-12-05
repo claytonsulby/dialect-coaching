@@ -52,7 +52,10 @@ def substitute(ref_ipa: str, target: str, replacement: str) -> str:
         if i == k:
             if replacement in ("∅", ""):
                 continue
-            out.append(mark + replacement)
+            rep = replacement
+            if rep.endswith("ɹ") and i + 1 < len(toks) and toks[i + 1][0] == "ɹ":
+                rep = rep[:-1]  # the reference already has the r: don't double it (kjˈɔːɹɹ)
+            out.append(mark + rep)
         else:
             out.append(mark + u)
     return "".join(out)

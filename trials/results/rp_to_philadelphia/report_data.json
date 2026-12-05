@@ -138,28 +138,10 @@
       "word": "extremely",
       "heard": "iː",
       "word_ipa": "nkɛkstɹiː",
-      "audio": 0,
       "clip_id": "c20b4beb43",
       "start": 2.18,
-      "end": 3.22
-     },
-     {
-      "word": "mrc",
-      "heard": "iː",
-      "word_ipa": "ɛmɑːɹsiː",
-      "audio": 1,
-      "clip_id": "c20b4beb43",
-      "start": 83.34,
-      "end": 84.16
-     },
-     {
-      "word": "reason",
-      "heard": "iː",
-      "word_ipa": "nɹiːzə",
-      "audio": 2,
-      "clip_id": "c20b4beb43",
-      "start": 49.82,
-      "end": 50.6
+      "end": 3.22,
+      "audio": 0
      }
     ]
    },
@@ -190,28 +172,10 @@
       "word": "we",
       "heard": "iː",
       "word_ipa": "wiːɡ",
-      "audio": 3,
       "clip_id": "7c31946021",
       "start": 78.32,
-      "end": 79.44
-     },
-     {
-      "word": "th",
-      "heard": "iː",
-      "word_ipa": "nsɛvəntiːnθə",
-      "audio": 4,
-      "clip_id": "1e47bad4a2",
-      "start": 72.02,
-      "end": 72.76
-     },
-     {
-      "word": "he",
-      "heard": "iː",
-      "word_ipa": "mhiː",
-      "audio": 5,
-      "clip_id": "7c31946021",
-      "start": 26.06,
-      "end": 26.74
+      "end": 79.44,
+      "audio": 1
      }
     ]
    },
@@ -252,28 +216,10 @@
       "word": "history",
       "heard": "ɪ",
       "word_ipa": "hɪhɪs",
-      "audio": 6,
       "clip_id": "ccd1866fec",
       "start": 40.27,
-      "end": 42.19
-     },
-     {
-      "word": "statistical",
-      "heard": "ɪ",
-      "word_ipa": "stətɪstɪkəl",
-      "audio": 7,
-      "clip_id": "c20b4beb43",
-      "start": 84.58,
-      "end": 85.72
-     },
-     {
-      "word": "richard",
-      "heard": "ɪ",
-      "word_ipa": "lɹɪtʃɚ",
-      "audio": 8,
-      "clip_id": "c20b4beb43",
-      "start": 81.06,
-      "end": 82.1
+      "end": 42.19,
+      "audio": 2
      }
     ]
    },
@@ -304,28 +250,10 @@
       "word": "is",
       "heard": "ɪ",
       "word_ipa": "tsɪ",
-      "audio": 9,
       "clip_id": "7c31946021",
       "start": 15.24,
-      "end": 16.24
-     },
-     {
-      "word": "with",
-      "heard": "ɪ",
-      "word_ipa": "wɪ",
-      "audio": 10,
-      "clip_id": "7c31946021",
-      "start": 13.26,
-      "end": 14.1
-     },
-     {
-      "word": "it",
-      "heard": "ɪ",
-      "word_ipa": "ɪw",
-      "audio": 11,
-      "clip_id": "3d9ee53af0",
-      "start": 57.51,
-      "end": 58.25
+      "end": 16.24,
+      "audio": 3
      }
     ]
    },
@@ -366,28 +294,10 @@
       "word": "facilitate",
       "heard": "eɪ",
       "word_ipa": "fəsɪlᵻteɪ",
-      "audio": 12,
       "clip_id": "c20b4beb43",
       "start": 45.32,
-      "end": 45.92
-     },
-     {
-      "word": "frustration",
-      "heard": "eɪ",
-      "word_ipa": "fɹʌsttɹeɪʃ",
-      "audio": 13,
-      "clip_id": "ccd1866fec",
-      "start": 7.55,
-      "end": 8.11
-     },
-     {
-      "word": "baylin",
-      "heard": "eɪ",
-      "word_ipa": "ibeɪlɪ",
-      "audio": 14,
-      "clip_id": "c20b4beb43",
-      "start": 15.76,
-      "end": 16.28
+      "end": 45.92,
+      "audio": 4
      }
     ]
    },
@@ -418,28 +328,10 @@
       "word": "brain",
       "heard": "eɪ",
       "word_ipa": "əlɐbɹeɪ",
-      "audio": 15,
       "clip_id": "51dfcb6d18",
       "start": 78.24,
-      "end": 79.48
-     },
-     {
-      "word": "day",
-      "heard": "eɪ",
-      "word_ipa": "jɪtətbækɪnðədeɪ",
-      "audio": 16,
-      "clip_id": "1e47bad4a2",
-      "start": 9.24,
-      "end": 10.34
-     },
-     {
-      "word": "jaylen",
-      "heard": "eɪ",
-      "word_ipa": "ðdʒeɪlə",
-      "audio": 17,
-      "clip_id": "7c31946021",
-      "start": 14.1,
-      "end": 14.94
+      "end": 79.48,
+      "audio": 5
      }
     ]
    },
@@ -480,28 +372,10 @@
       "word": "mrc",
       "heard": "ɛ",
       "word_ipa": "ɛmɑːɹsiː",
-      "audio": 18,
       "clip_id": "c20b4beb43",
       "start": 83.34,
-      "end": 84.16
-     },
-     {
-      "word": "secondary",
-      "heard": "ɛ",
-      "word_ipa": "sɛkən",
-      "audio": 19,
-      "clip_id": "ccd1866fec",
-      "start": 12.15,
-      "end": 12.83
-     },
-     {
-      "word": "well",
-      "heard": "ɛ",
-      "word_ipa": "fɜːwɛ",
-      "audio": 20,
-      "clip_id": "c20b4beb43",
-      "start": 80.42,
-      "end": 81.06
+      "end": 84.16,
+      "audio": 6
      }
     ]
    },
@@ -532,28 +406,10 @@
       "word": "texting",
       "heard": "ɛ",
       "word_ipa": "tɛkst",
-      "audio": 21,
       "clip_id": "51dfcb6d18",
       "start": 50.72,
-      "end": 51.78
-     },
-     {
-      "word": "seven",
-      "heard": "ɛ",
-      "word_ipa": "uːsɛvə",
-      "audio": 22,
-      "clip_id": "51dfcb6d18",
-      "start": 47.8,
-      "end": 48.68
-     },
-     {
-      "word": "yeah",
-      "heard": "ɛ",
-      "word_ipa": "æjɛ",
-      "audio": 23,
-      "clip_id": "1e47bad4a2",
-      "start": 21.26,
-      "end": 21.94
+      "end": 51.78,
+      "audio": 7
      }
     ]
    },
@@ -594,28 +450,10 @@
       "word": "sang",
       "heard": "æ",
       "word_ipa": "isæ",
-      "audio": 24,
       "clip_id": "bf4b98ac6f",
       "start": 0.38,
-      "end": 1.62
-     },
-     {
-      "word": "and",
-      "heard": "æ",
-      "word_ipa": "æn",
-      "audio": 25,
-      "clip_id": "ccd1866fec",
-      "start": 24.99,
-      "end": 25.55
-     },
-     {
-      "word": "hansel",
-      "heard": "æ",
-      "word_ipa": "hænsəllə",
-      "audio": 26,
-      "clip_id": "bf4b98ac6f",
-      "start": 12.96,
-      "end": 13.5
+      "end": 1.62,
+      "audio": 8
      }
     ]
    },
@@ -646,28 +484,10 @@
       "word": "bambi's",
       "heard": "æ",
       "word_ipa": "vðəbænbizk",
-      "audio": 27,
       "clip_id": "1e47bad4a2",
       "start": 77.0,
-      "end": 78.0
-     },
-     {
-      "word": "that",
-      "heard": "æ",
-      "word_ipa": "ðæ",
-      "audio": 28,
-      "clip_id": "7c31946021",
-      "start": 38.58,
-      "end": 39.58
-     },
-     {
-      "word": "an",
-      "heard": "æ",
-      "word_ipa": "zæn",
-      "audio": 29,
-      "clip_id": "7c31946021",
-      "start": 16.24,
-      "end": 17.16
+      "end": 78.0,
+      "audio": 9
      }
     ]
    },
@@ -704,28 +524,37 @@
       "word": "laughter",
       "heard": "ɑː",
       "word_ipa": "lɑː",
-      "audio": 30,
       "clip_id": "bf4b98ac6f",
       "start": 47.82,
-      "end": 48.1
+      "end": 48.1,
+      "audio": 10,
+      "sentence": "and of course it wasn't at all what it was frightfully i wrote on the floor with laughter i really did i fell over and thought they've made some terrible mistake",
+      "sentence_audio": 11,
+      "voice_audio": 12
      },
      {
       "word": "asked",
       "heard": "ɑː",
       "word_ipa": "nɑːs",
-      "audio": 31,
       "clip_id": "bf4b98ac6f",
       "start": 12.22,
-      "end": 12.48
+      "end": 12.48,
+      "audio": 13,
+      "sentence": "and my agent phoned me and said you've been asked to do hansel and gretel and i said oh that's jolly good because i've never done a pantomime i never have and i thought that would be great and the witch",
+      "sentence_audio": 14,
+      "voice_audio": 15
      },
      {
       "word": "can't",
       "heard": "ɑː",
       "word_ipa": "kɑːntk",
-      "audio": 32,
       "clip_id": "1f0973ee2e",
       "start": 81.64,
-      "end": 81.88
+      "end": 81.88,
+      "audio": 16,
+      "sentence": "well until archie gets here you two have got to raise your game there's a war on if you can't get your end away now you might as well forget it mrs b i'm doing my best",
+      "sentence_audio": 17,
+      "voice_audio": 18
      }
     ]
    },
@@ -748,28 +577,37 @@
       "word": "afterwards",
       "heard": "æ",
       "word_ipa": "kæftɚw",
-      "audio": 33,
       "clip_id": "3d9ee53af0",
       "start": 56.75,
-      "end": 57.21
+      "end": 57.21,
+      "audio": 19,
+      "sentence": "before to be a little bit tired to be a team that should be a little bit fatigued or whatever so the flyers kind of led up in the game and then they came back afterwards",
+      "sentence_audio": 20,
+      "voice_audio": 21
      },
      {
       "word": "staff",
       "heard": "æ",
       "word_ipa": "ɪŋstæ",
-      "audio": 34,
       "clip_id": "3d9ee53af0",
       "start": 28.35,
-      "end": 28.71
+      "end": 28.71,
+      "audio": 22,
+      "sentence": "lucky goal i mean for as many as he scores this one is as fortunate as it gets just don't surrender get back so that's i think is if you're a coaching staff which",
+      "sentence_audio": 23,
+      "voice_audio": 24
      },
      {
       "word": "advantage",
       "heard": "æ",
       "word_ipa": "kədvænɪ",
-      "audio": 35,
       "clip_id": "3d9ee53af0",
       "start": 43.07,
-      "end": 43.41
+      "end": 43.41,
+      "audio": 25,
+      "sentence": "really when you look at it you know you had a pittsburgh team that they have a they were not a good start but they've got some soft spots to their lineup that you should be able to take advantage of",
+      "sentence_audio": 26,
+      "voice_audio": 27
      }
     ]
    },
@@ -777,8 +615,10 @@
     "word": "bath",
     "a_ipa": "bˈɑːθ",
     "b_ipa": "bˈæθ",
-    "a_audio": 36,
-    "b_audio": 37
+    "a_audio": 28,
+    "b_audio": 29,
+    "a_phrase": 30,
+    "b_phrase": 31
    }
   },
   {
@@ -816,28 +656,37 @@
       "word": "not",
       "heard": "ɔ",
       "word_ipa": "tnɔ",
-      "audio": 38,
       "clip_id": "bf4b98ac6f",
       "start": 59.3,
-      "end": 60.18
+      "end": 60.18,
+      "audio": 32,
+      "sentence": "so i phoned up and i said look i'm awfully sorry you're quite wrong i mean i do sing a bit yes i do but not an opera i mean and the other thing is not an easy opera to learn",
+      "sentence_audio": 33,
+      "voice_audio": 34
      },
      {
       "word": "john's",
       "heard": "ɔ",
       "word_ipa": "ndʒɔzənsɔː",
-      "audio": 39,
       "clip_id": "c20b4beb43",
       "start": 40.68,
-      "end": 41.14
+      "end": 41.14,
+      "audio": 35,
+      "sentence": "i mean what you said about john because your sort of medicine wasn't john's sort of medicine i mean he was a laboratory worker and it's very good that he was out to",
+      "sentence_audio": 36,
+      "voice_audio": 37
      },
      {
       "word": "holiday",
       "heard": "ɔ",
       "word_ipa": "ɪŋhɔlədeɪ",
-      "audio": 40,
       "clip_id": "1f0973ee2e",
       "start": 15.62,
-      "end": 16.08
+      "end": 16.08,
+      "audio": 38,
+      "sentence": "pfundprer unterhausen the unterhausen i think i went on a walking holiday there",
+      "sentence_audio": 39,
+      "voice_audio": 40
      }
     ]
    },
@@ -868,28 +717,37 @@
       "word": "octogenarian",
       "heard": "ɑː",
       "word_ipa": "ɑːktədʒᵻnɛɹi",
-      "audio": 41,
       "clip_id": "1e47bad4a2",
       "start": 55.24,
-      "end": 56.02
+      "end": 56.02,
+      "audio": 41,
+      "sentence": "he's an octogenarian and i'll be one next year god spares",
+      "sentence_audio": 42,
+      "voice_audio": 43
      },
      {
       "word": "blockball",
       "heard": "ɑː",
       "word_ipa": "ŋblɑːkbɔːl",
-      "audio": 42,
       "clip_id": "1e47bad4a2",
       "start": 28.96,
-      "end": 29.66
+      "end": 29.66,
+      "audio": 44,
+      "sentence": "for god's sake but you know just you know going back you know just playing blockball stickball buck buck",
+      "sentence_audio": 45,
+      "voice_audio": 46
      },
      {
       "word": "hospitals",
       "heard": "ɑː",
       "word_ipa": "ɹənzhɑːspɪɾəl",
-      "audio": 43,
       "clip_id": "1e47bad4a2",
       "start": 68.28,
-      "end": 68.92
+      "end": 68.92,
+      "audio": 47,
+      "sentence": "and he played trumpet i played drums and we used to do shows for uso veterans hospitals so on so forth frankie had a club on th and jackson called the",
+      "sentence_audio": 48,
+      "voice_audio": 49
      }
     ]
    },
@@ -897,8 +755,10 @@
     "word": "lot",
     "a_ipa": "lˈɔt",
     "b_ipa": "lˈɑːt",
-    "a_audio": 44,
-    "b_audio": 45
+    "a_audio": 50,
+    "b_audio": 51,
+    "a_phrase": 52,
+    "b_phrase": 53
    }
   },
   {
@@ -936,28 +796,10 @@
       "word": "songs",
       "heard": "ɔ",
       "word_ipa": "sɔŋ",
-      "audio": 46,
       "clip_id": "bf4b98ac6f",
       "start": 75.58,
-      "end": 76.0
-     },
-     {
-      "word": "forest",
-      "heard": "ɔː",
-      "word_ipa": "fɔːɹɪ",
-      "audio": 47,
-      "clip_id": "bf4b98ac6f",
-      "start": 33.98,
-      "end": 34.34
-     },
-     {
-      "word": "on",
-      "heard": "ɔ",
-      "word_ipa": "ɹɔ",
-      "audio": 48,
-      "clip_id": "1f0973ee2e",
-      "start": 80.58,
-      "end": 80.9
+      "end": 76.0,
+      "audio": 54
      }
     ]
    },
@@ -988,28 +830,10 @@
       "word": "long",
       "heard": "ɔ",
       "word_ipa": "lɔ",
-      "audio": 49,
       "clip_id": "7c31946021",
       "start": 79.7,
-      "end": 80.26
-     },
-     {
-      "word": "horrible",
-      "heard": "ɔː",
-      "word_ipa": "hɔːɹɪ",
-      "audio": 50,
-      "clip_id": "3d9ee53af0",
-      "start": 1.07,
-      "end": 1.41
-     },
-     {
-      "word": "on",
-      "heard": "ɔ",
-      "word_ipa": "ɹɔn",
-      "audio": 51,
-      "clip_id": "3d9ee53af0",
-      "start": 8.69,
-      "end": 8.91
+      "end": 80.26,
+      "audio": 55
      }
     ]
    },
@@ -1050,28 +874,37 @@
       "word": "naughty",
       "heard": "oʊ",
       "word_ipa": "inoʊɾ",
-      "audio": 52,
       "clip_id": "1f0973ee2e",
       "start": 50.52,
-      "end": 51.08
+      "end": 51.08,
+      "audio": 56,
+      "sentence": "well let's say a human doesn't travel still it's very naughty of hut six to waste our time they're a bunch of stucco public school nancy boys they are quite clever inventing that massive",
+      "sentence_audio": 57,
+      "voice_audio": 58
      },
      {
       "word": "called",
       "heard": "oʊ",
       "word_ipa": "ɚɪŋkoʊ",
-      "audio": 53,
       "clip_id": "ccd1866fec",
       "start": 73.75,
-      "end": 74.21
+      "end": 74.21,
+      "audio": 59,
+      "sentence": "did the oxford entrance and then did something called higher mathematics which apparently only a handful of people in the country did but i had to do something else so i ended up with three maths a levels",
+      "sentence_audio": 60,
+      "voice_audio": 61
      },
      {
       "word": "laundry",
       "heard": "oʊ",
       "word_ipa": "zloʊndɹ",
-      "audio": 54,
       "clip_id": "1f0973ee2e",
       "start": 27.96,
-      "end": 28.38
+      "end": 28.38,
+      "audio": 62,
+      "sentence": "it's his laundry bill",
+      "sentence_audio": 63,
+      "voice_audio": 64
      }
     ]
    },
@@ -1102,28 +935,37 @@
       "word": "called",
       "heard": "ɔː",
       "word_ipa": "sənkɔːl",
-      "audio": 55,
       "clip_id": "1e47bad4a2",
       "start": 73.22,
-      "end": 73.6
+      "end": 73.6,
+      "audio": 65,
+      "sentence": "and he played trumpet i played drums and we used to do shows for uso veterans hospitals so on so forth frankie had a club on th and jackson called the",
+      "sentence_audio": 48,
+      "voice_audio": 66
      },
      {
       "word": "all",
       "heard": "ɔː",
       "word_ipa": "zɔːl",
-      "audio": 56,
       "clip_id": "51dfcb6d18",
       "start": 77.42,
-      "end": 77.6
+      "end": 77.6,
+      "audio": 67,
+      "sentence": "i learned that he had horrible ocd in schizophrenia which explained why he walked backwards it was all from a single brain injury that he had i learned that he had horrible memory",
+      "sentence_audio": 68,
+      "voice_audio": 69
      },
      {
       "word": "walking",
       "heard": "ɑː",
       "word_ipa": "lwɑːkɪ",
-      "audio": 57,
       "clip_id": "51dfcb6d18",
       "start": 7.52,
-      "end": 8.3
+      "end": 8.3,
+      "audio": 70,
+      "sentence": "every single day on my commute to work i would be in a suit and tie and bumper to bumper traffic and there was rich just out my window walking backwards down the road",
+      "sentence_audio": 71,
+      "voice_audio": 72
      }
     ]
    },
@@ -1131,8 +973,10 @@
     "word": "thought",
     "a_ipa": "θˈoʊt",
     "b_ipa": "θˈɔːt",
-    "a_audio": 58,
-    "b_audio": 59
+    "a_audio": 73,
+    "b_audio": 74,
+    "a_phrase": 75,
+    "b_phrase": 76
    }
   },
   {
@@ -1170,28 +1014,10 @@
       "word": "because",
       "heard": "ʌ",
       "word_ipa": "bɑːpɪkʌ",
-      "audio": 60,
       "clip_id": "ccd1866fec",
       "start": 49.37,
-      "end": 50.41
-     },
-     {
-      "word": "underpants",
-      "heard": "ʌ",
-      "word_ipa": "ʌndɚpæ",
-      "audio": 61,
-      "clip_id": "1f0973ee2e",
-      "start": 19.12,
-      "end": 20.1
-     },
-     {
-      "word": "from",
-      "heard": "ʌ",
-      "word_ipa": "vɚfɹʌm",
-      "audio": 62,
-      "clip_id": "c20b4beb43",
-      "start": 52.24,
-      "end": 52.96
+      "end": 50.41,
+      "audio": 77
      }
     ]
    },
@@ -1222,28 +1048,10 @@
       "word": "but",
       "heard": "ʌ",
       "word_ipa": "bʌt",
-      "audio": 63,
       "clip_id": "3d9ee53af0",
       "start": 32.57,
-      "end": 33.67
-     },
-     {
-      "word": "lucky",
-      "heard": "ʌ",
-      "word_ipa": "dʒʌstlʌki",
-      "audio": 64,
-      "clip_id": "3d9ee53af0",
-      "start": 19.01,
-      "end": 20.03
-     },
-     {
-      "word": "coming",
-      "heard": "ʌ",
-      "word_ipa": "tənkʌmɪ",
-      "audio": 65,
-      "clip_id": "7c31946021",
-      "start": 10.28,
-      "end": 10.98
+      "end": 33.67,
+      "audio": 78
      }
     ]
    },
@@ -1284,28 +1092,10 @@
       "word": "nookie",
       "heard": "ʊ",
       "word_ipa": "nʊki",
-      "audio": 66,
       "clip_id": "1f0973ee2e",
       "start": 87.46,
-      "end": 87.78
-     },
-     {
-      "word": "good",
-      "heard": "ʊ",
-      "word_ipa": "iɡʊ",
-      "audio": 67,
-      "clip_id": "c20b4beb43",
-      "start": 44.12,
-      "end": 44.4
-     },
-     {
-      "word": "looked",
-      "heard": "ʊ",
-      "word_ipa": "iːlʊk",
-      "audio": 68,
-      "clip_id": "bf4b98ac6f",
-      "start": 78.5,
-      "end": 78.64
+      "end": 87.78,
+      "audio": 79
      }
     ]
    },
@@ -1336,28 +1126,10 @@
       "word": "wouldn't",
       "heard": "ʊ",
       "word_ipa": "wʊdən",
-      "audio": 69,
       "clip_id": "7c31946021",
       "start": 26.74,
-      "end": 27.24
-     },
-     {
-      "word": "push",
-      "heard": "ʊ",
-      "word_ipa": "ipʊʃ",
-      "audio": 70,
-      "clip_id": "3d9ee53af0",
-      "start": 62.23,
-      "end": 62.67
-     },
-     {
-      "word": "good",
-      "heard": "ʊ",
-      "word_ipa": "zɡʊ",
-      "audio": 71,
-      "clip_id": "7c31946021",
-      "start": 39.92,
-      "end": 40.32
+      "end": 27.24,
+      "audio": 80
      }
     ]
    },
@@ -1398,28 +1170,10 @@
       "word": "who",
       "heard": "uː",
       "word_ipa": "dhuː",
-      "audio": 72,
       "clip_id": "ccd1866fec",
       "start": 36.85,
-      "end": 37.47
-     },
-     {
-      "word": "uniform",
-      "heard": "uː",
-      "word_ipa": "juːnɪf",
-      "audio": 73,
-      "clip_id": "1f0973ee2e",
-      "start": 23.7,
-      "end": 24.28
-     },
-     {
-      "word": "two",
-      "heard": "uː",
-      "word_ipa": "tuː",
-      "audio": 74,
-      "clip_id": "bf4b98ac6f",
-      "start": 6.3,
-      "end": 6.88
+      "end": 37.47,
+      "audio": 81
      }
     ]
    },
@@ -1450,28 +1204,10 @@
       "word": "uso",
       "heard": "uː",
       "word_ipa": "juːwɛsoʊ",
-      "audio": 75,
       "clip_id": "1e47bad4a2",
       "start": 67.04,
-      "end": 67.82
-     },
-     {
-      "word": "food",
-      "heard": "uː",
-      "word_ipa": "θfuː",
-      "audio": 76,
-      "clip_id": "51dfcb6d18",
-      "start": 53.06,
-      "end": 53.76
-     },
-     {
-      "word": "use",
-      "heard": "uː",
-      "word_ipa": "ændðɛnjuː",
-      "audio": 77,
-      "clip_id": "3d9ee53af0",
-      "start": 87.51,
-      "end": 88.15
+      "end": 67.82,
+      "audio": 82
      }
     ]
    },
@@ -1512,28 +1248,10 @@
       "word": "no",
       "heard": "oʊ",
       "word_ipa": "noʊ",
-      "audio": 78,
       "clip_id": "c20b4beb43",
       "start": 79.42,
-      "end": 80.02
-     },
-     {
-      "word": "joke",
-      "heard": "oʊ",
-      "word_ipa": "kəldʒoʊ",
-      "audio": 79,
-      "clip_id": "1f0973ee2e",
-      "start": 32.94,
-      "end": 33.42
-     },
-     {
-      "word": "notable",
-      "heard": "oʊ",
-      "word_ipa": "zdnoʊɾᵻb",
-      "audio": 80,
-      "clip_id": "c20b4beb43",
-      "start": 14.62,
-      "end": 15.06
+      "end": 80.02,
+      "audio": 83
      }
     ]
    },
@@ -1564,28 +1282,10 @@
       "word": "know",
       "heard": "oʊ",
       "word_ipa": "wɔjuːnoʊ",
-      "audio": 81,
       "clip_id": "1e47bad4a2",
       "start": 33.9,
-      "end": 34.4
-     },
-     {
-      "word": "goaltender",
-      "heard": "oʊ",
-      "word_ipa": "ɡoʊltɛnd",
-      "audio": 82,
-      "clip_id": "3d9ee53af0",
-      "start": 2.31,
-      "end": 2.73
-     },
-     {
-      "word": "go",
-      "heard": "oʊ",
-      "word_ipa": "ɡoʊ",
-      "audio": 83,
-      "clip_id": "7c31946021",
-      "start": 80.7,
-      "end": 81.1
+      "end": 34.4,
+      "audio": 84
      }
     ]
    },
@@ -1626,28 +1326,10 @@
       "word": "higher",
       "heard": "aɪ",
       "word_ipa": "dhaɪ",
-      "audio": 84,
       "clip_id": "ccd1866fec",
       "start": 74.21,
-      "end": 75.51
-     },
-     {
-      "word": "i",
-      "heard": "aɪ",
-      "word_ipa": "aɪθ",
-      "audio": 85,
-      "clip_id": "bf4b98ac6f",
-      "start": 36.72,
-      "end": 38.02
-     },
-     {
-      "word": "why",
-      "heard": "aɪ",
-      "word_ipa": "ənvwaɪ",
-      "audio": 86,
-      "clip_id": "c20b4beb43",
-      "start": 50.6,
-      "end": 51.3
+      "end": 75.51,
+      "audio": 85
      }
     ]
    },
@@ -1678,28 +1360,10 @@
       "word": "i",
       "heard": "aɪ",
       "word_ipa": "saɪ",
-      "audio": 87,
       "clip_id": "7c31946021",
       "start": 83.54,
-      "end": 84.14
-     },
-     {
-      "word": "by",
-      "heard": "aɪ",
-      "word_ipa": "ɚbaɪ",
-      "audio": 88,
-      "clip_id": "7c31946021",
-      "start": 5.44,
-      "end": 5.98
-     },
-     {
-      "word": "rise",
-      "heard": "aɪ",
-      "word_ipa": "ɹaɪ",
-      "audio": 89,
-      "clip_id": "51dfcb6d18",
-      "start": 57.48,
-      "end": 57.94
+      "end": 84.14,
+      "audio": 86
      }
     ]
    },
@@ -1740,28 +1404,10 @@
       "word": "loyal",
       "heard": "oʊ",
       "word_ipa": "iloʊ",
-      "audio": 90,
       "clip_id": "c20b4beb43",
       "start": 68.14,
-      "end": 68.5
-     },
-     {
-      "word": "boys",
-      "heard": "oːɹ",
-      "word_ipa": "tboːɹ",
-      "audio": 91,
-      "clip_id": "ccd1866fec",
-      "start": 26.81,
-      "end": 27.97
-     },
-     {
-      "word": "deutschmarks",
-      "heard": "ɔ",
-      "word_ipa": "dɔtʃma",
-      "audio": 92,
-      "clip_id": "1f0973ee2e",
-      "start": 26.32,
-      "end": 26.78
+      "end": 68.5,
+      "audio": 87
      }
     ]
    },
@@ -1780,20 +1426,14 @@
       "word": "join",
       "heard": "oɪ",
       "word_ipa": "ddʒoɪ",
-      "audio": 93,
       "clip_id": "51dfcb6d18",
       "start": 42.48,
-      "end": 42.66
+      "end": 42.66,
+      "audio": 88
      }
     ]
    },
-   "synth": {
-    "word": "choice",
-    "a_ipa": "tʃˈoʊs",
-    "b_ipa": "tʃˈoɪs",
-    "a_audio": 94,
-    "b_audio": 95
-   }
+   "synth": null
   },
   {
    "kind": "vowel",
@@ -1830,28 +1470,10 @@
       "word": "now",
       "heard": "aʊ",
       "word_ipa": "huːɪznaʊ",
-      "audio": 96,
       "clip_id": "c20b4beb43",
       "start": 17.56,
-      "end": 18.2
-     },
-     {
-      "word": "outfit",
-      "heard": "aʊ",
-      "word_ipa": "aʊtfɪ",
-      "audio": 97,
-      "clip_id": "c20b4beb43",
-      "start": 88.02,
-      "end": 88.42
-     },
-     {
-      "word": "round",
-      "heard": "aʊ",
-      "word_ipa": "stɹaʊ",
-      "audio": 98,
-      "clip_id": "1f0973ee2e",
-      "start": 62.62,
-      "end": 62.98
+      "end": 18.2,
+      "audio": 89
      }
     ]
    },
@@ -1882,28 +1504,10 @@
       "word": "disallowed",
       "heard": "aʊ",
       "word_ipa": "tdɪsəlaʊdɡ",
-      "audio": 99,
       "clip_id": "3d9ee53af0",
       "start": 9.77,
-      "end": 10.47
-     },
-     {
-      "word": "rebounded",
-      "heard": "aʊ",
-      "word_ipa": "tɹiːbaʊndᵻd",
-      "audio": 100,
-      "clip_id": "3d9ee53af0",
-      "start": 66.45,
-      "end": 67.09
-     },
-     {
-      "word": "about",
-      "heard": "aʊ",
-      "word_ipa": "ɾᵻdəbaʊ",
-      "audio": 101,
-      "clip_id": "7c31946021",
-      "start": 89.42,
-      "end": 89.74
+      "end": 10.47,
+      "audio": 90
      }
     ]
    },
@@ -1944,28 +1548,10 @@
       "word": "worker",
       "heard": "ɜː",
       "word_ipa": "tɹiwɜːkɚ",
-      "audio": 102,
       "clip_id": "c20b4beb43",
       "start": 42.66,
-      "end": 43.22
-     },
-     {
-      "word": "university",
-      "heard": "ɜː",
-      "word_ipa": "mjuːnɪvɜː",
-      "audio": 103,
-      "clip_id": "c20b4beb43",
-      "start": 57.56,
-      "end": 58.04
-     },
-     {
-      "word": "certainly",
-      "heard": "ɜː",
-      "word_ipa": "tsɜːtən",
-      "audio": 104,
-      "clip_id": "c20b4beb43",
-      "start": 75.24,
-      "end": 75.64
+      "end": 43.22,
+      "audio": 91
      }
     ]
    },
@@ -1988,28 +1574,10 @@
       "word": "hertz",
       "heard": "ɜː",
       "word_ipa": "tshɜː",
-      "audio": 105,
       "clip_id": "7c31946021",
       "start": 19.4,
-      "end": 19.9
-     },
-     {
-      "word": "work",
-      "heard": "ɜː",
-      "word_ipa": "vwɜːk",
-      "audio": 106,
-      "clip_id": "51dfcb6d18",
-      "start": 64.58,
-      "end": 65.0
-     },
-     {
-      "word": "turned",
-      "heard": "ɜː",
-      "word_ipa": "stɜːn",
-      "audio": 107,
-      "clip_id": "1e47bad4a2",
-      "start": 54.08,
-      "end": 54.4
+      "end": 19.9,
+      "audio": 92
      }
     ]
    },
@@ -2042,28 +1610,10 @@
       "word": "mrc",
       "heard": "ɑːɹ",
       "word_ipa": "ɛmɑːɹsiː",
-      "audio": 108,
       "clip_id": "c20b4beb43",
       "start": 83.34,
-      "end": 84.16
-     },
-     {
-      "word": "started",
-      "heard": "ɑːɹ",
-      "word_ipa": "stɑːɹɾᵻ",
-      "audio": 109,
-      "clip_id": "bf4b98ac6f",
-      "start": 83.88,
-      "end": 84.3
-     },
-     {
-      "word": "start",
-      "heard": "ɑːɹ",
-      "word_ipa": "dstɑːɹ",
-      "audio": 110,
-      "clip_id": "c20b4beb43",
-      "start": 76.28,
-      "end": 76.66
+      "end": 84.16,
+      "audio": 6
      }
     ]
    },
@@ -2094,28 +1644,10 @@
       "word": "started",
       "heard": "ɑːɹ",
       "word_ipa": "wiːstɑːɹ",
-      "audio": 111,
       "clip_id": "1e47bad4a2",
       "start": 15.88,
-      "end": 16.38
-     },
-     {
-      "word": "starter",
-      "heard": "ɑːɹ",
-      "word_ipa": "dstɑːɹɾ",
-      "audio": 112,
-      "clip_id": "7c31946021",
-      "start": 4.98,
-      "end": 5.44
-     },
-     {
-      "word": "mark",
-      "heard": "ɑːɹ",
-      "word_ipa": "ənmɑːɹ",
-      "audio": 113,
-      "clip_id": "51dfcb6d18",
-      "start": 54.22,
-      "end": 54.54
+      "end": 16.38,
+      "audio": 93
      }
     ]
    },
@@ -2156,28 +1688,10 @@
       "word": "or",
       "heard": "ɔːɹ",
       "word_ipa": "nɔːɹ",
-      "audio": 114,
       "clip_id": "bf4b98ac6f",
       "start": 63.74,
-      "end": 64.44
-     },
-     {
-      "word": "before",
-      "heard": "ɔːɹ",
-      "word_ipa": "zbɪfɔːɹ",
-      "audio": 115,
-      "clip_id": "ccd1866fec",
-      "start": 27.97,
-      "end": 28.59
-     },
-     {
-      "word": "war",
-      "heard": "ɔːɹ",
-      "word_ipa": "wɔːɹ",
-      "audio": 116,
-      "clip_id": "1f0973ee2e",
-      "start": 80.26,
-      "end": 80.58
+      "end": 64.44,
+      "audio": 94
      }
     ]
    },
@@ -2208,28 +1722,10 @@
       "word": "morphs",
       "heard": "ɔːɹ",
       "word_ipa": "tmɔːɹfs",
-      "audio": 117,
       "clip_id": "51dfcb6d18",
       "start": 46.64,
-      "end": 47.34
-     },
-     {
-      "word": "story",
-      "heard": "ɔːɹ",
-      "word_ipa": "ɹɛləstɔːɹɹi",
-      "audio": 118,
-      "clip_id": "7c31946021",
-      "start": 9.14,
-      "end": 9.66
-     },
-     {
-      "word": "before",
-      "heard": "ɔːɹ",
-      "word_ipa": "tbᵻfɔːɹ",
-      "audio": 119,
-      "clip_id": "1e47bad4a2",
-      "start": 45.7,
-      "end": 46.2
+      "end": 47.34,
+      "audio": 95
      }
     ]
    },
@@ -2270,28 +1766,10 @@
       "word": "hear",
       "heard": "ɪ",
       "word_ipa": "hɪ",
-      "audio": 120,
       "clip_id": "bf4b98ac6f",
       "start": 40.2,
-      "end": 40.58
-     },
-     {
-      "word": "here",
-      "heard": "ɪ",
-      "word_ipa": "tshɪ",
-      "audio": 121,
-      "clip_id": "1f0973ee2e",
-      "start": 77.6,
-      "end": 77.8
-     },
-     {
-      "word": "clearly",
-      "heard": "ɪ",
-      "word_ipa": "klɪ",
-      "audio": 122,
-      "clip_id": "bf4b98ac6f",
-      "start": 89.3,
-      "end": 89.5
+      "end": 40.58,
+      "audio": 96
      }
     ]
    },
@@ -2322,28 +1800,10 @@
       "word": "here's",
       "heard": "ɪ",
       "word_ipa": "ɪzhɪz",
-      "audio": 123,
       "clip_id": "7c31946021",
       "start": 75.9,
-      "end": 76.38
-     },
-     {
-      "word": "year",
-      "heard": "ɪ",
-      "word_ipa": "ʃɪ",
-      "audio": 124,
-      "clip_id": "3d9ee53af0",
-      "start": 72.67,
-      "end": 72.93
-     },
-     {
-      "word": "here",
-      "heard": "ɪ",
-      "word_ipa": "pɪɹ",
-      "audio": 125,
-      "clip_id": "3d9ee53af0",
-      "start": 14.45,
-      "end": 14.67
+      "end": 76.38,
+      "audio": 97
      }
     ]
    },
@@ -2380,28 +1840,10 @@
       "word": "prayer",
       "heard": "ɛ",
       "word_ipa": "pɹɛ",
-      "audio": 126,
       "clip_id": "bf4b98ac6f",
       "start": 32.34,
-      "end": 33.1
-     },
-     {
-      "word": "very",
-      "heard": "ɛ",
-      "word_ipa": "vɛɹi",
-      "audio": 127,
-      "clip_id": "c20b4beb43",
-      "start": 32.84,
-      "end": 33.42
-     },
-     {
-      "word": "there",
-      "heard": "ɛ",
-      "word_ipa": "eɪðɛ",
-      "audio": 128,
-      "clip_id": "1f0973ee2e",
-      "start": 16.08,
-      "end": 16.44
+      "end": 33.1,
+      "audio": 98
      }
     ]
    },
@@ -2432,28 +1874,10 @@
       "word": "octogenarian",
       "heard": "ɛ",
       "word_ipa": "ɑːktədʒᵻnɛɹi",
-      "audio": 129,
       "clip_id": "1e47bad4a2",
       "start": 55.24,
-      "end": 56.02
-     },
-     {
-      "word": "there",
-      "heard": "ɛ",
-      "word_ipa": "ðɛ",
-      "audio": 130,
-      "clip_id": "7c31946021",
-      "start": 24.24,
-      "end": 24.5
-     },
-     {
-      "word": "spares",
-      "heard": "eɪ",
-      "word_ipa": "dspeɪ",
-      "audio": 131,
-      "clip_id": "1e47bad4a2",
-      "start": 57.76,
-      "end": 58.24
+      "end": 56.02,
+      "audio": 41
      }
     ]
    },
@@ -2494,28 +1918,37 @@
       "word": "your",
       "heard": "oʊ",
       "word_ipa": "tjoʊ",
-      "audio": 132,
       "clip_id": "c20b4beb43",
       "start": 45.92,
-      "end": 46.56
+      "end": 46.56,
+      "audio": 99,
+      "sentence": "what you said about john because your sort of medicine wasn't john's sort of medicine i mean he was a laboratory worker and it's very good that he was out to facilitate your",
+      "sentence_audio": 100,
+      "voice_audio": 101
      },
      {
       "word": "pure",
       "heard": "uː",
       "word_ipa": "dpuː",
-      "audio": 133,
       "clip_id": "ccd1866fec",
       "start": 61.27,
-      "end": 63.35
+      "end": 63.35,
+      "audio": 102,
+      "sentence": "so i actually did pure maths for pay level and applied maths pay level after only one year in the th form then did a term of",
+      "sentence_audio": 103,
+      "voice_audio": 104
      },
      {
       "word": "tournament",
       "heard": "∅",
       "word_ipa": "dʒtoʊn",
-      "audio": 134,
       "clip_id": "1f0973ee2e",
       "start": 64.02,
-      "end": 64.42
+      "end": 64.42,
+      "audio": 105,
+      "sentence": "nancy boys they are quite clever inventing that massive computing machine shut up right back to work everyone oh and don't forget tomorrow night is the first round of the interheart bridge tournament",
+      "sentence_audio": 106,
+      "voice_audio": 107
      }
     ]
    },
@@ -2546,37 +1979,48 @@
       "word": "sure",
       "heard": "ɔːɹ",
       "word_ipa": "ʃɔːɹ",
-      "audio": 135,
       "clip_id": "1e47bad4a2",
       "start": 88.14,
-      "end": 88.34
+      "end": 88.34,
+      "audio": 108,
+      "sentence": "and although fabian lived only a half a block away from me i never knew him because i'm sure as you know nick",
+      "sentence_audio": 109,
+      "voice_audio": 110
      },
      {
       "word": "your",
       "heard": "ɔːɹ",
       "word_ipa": "ndjɔːɹ",
-      "audio": 136,
       "clip_id": "7c31946021",
       "start": 73.3,
-      "end": 73.42
+      "end": 73.42,
+      "audio": 111,
+      "sentence": "are living in the moment aren't you i am in the moment i'm gonna tell you this well you're not fully in the moment you've taken the moment a few steps in your project i plan",
+      "sentence_audio": 112,
+      "voice_audio": 113
      },
      {
       "word": "you're",
       "heard": "yɜ",
       "word_ipa": "jyɜʐ",
-      "audio": 137,
       "clip_id": "3d9ee53af0",
       "start": 67.91,
-      "end": 68.09
+      "end": 68.09,
+      "audio": 114,
+      "sentence": "was kind of a bad sign that they led up a little bit and they didn't they didn't really push the penguins as much as i thought they could have late but didn't matter they just rebounded great so yeah you're right",
+      "sentence_audio": 115,
+      "voice_audio": 116
      }
     ]
    },
    "synth": {
     "word": "cure",
     "a_ipa": "kjˈoʊɹ",
-    "b_ipa": "kjˈɔːɹɹ",
-    "a_audio": 138,
-    "b_audio": 139
+    "b_ipa": "kjˈɔːɹ",
+    "a_audio": 117,
+    "b_audio": 118,
+    "a_phrase": 119,
+    "b_phrase": 120
    }
   },
   {
@@ -2606,28 +2050,37 @@
       "word": "pure",
       "heard": "∅",
       "word_ipa": "dpuː",
-      "audio": 140,
       "clip_id": "ccd1866fec",
       "start": 61.27,
-      "end": 63.35
+      "end": 63.35,
+      "audio": 102,
+      "sentence": "so i actually did pure maths for pay level and applied maths pay level after only one year in the th form then did a term of",
+      "sentence_audio": 103,
+      "voice_audio": 104
      },
      {
       "word": "george",
       "heard": "∅",
       "word_ipa": "əmdʒoʊ",
-      "audio": 141,
       "clip_id": "c20b4beb43",
       "start": 10.36,
-      "end": 12.4
+      "end": 12.4,
+      "audio": 121,
+      "sentence": "helpful and i was very pleased to have him around obviously there were others left over from george pickering's",
+      "sentence_audio": 122,
+      "voice_audio": 123
      },
      {
       "word": "history",
       "heard": "∅",
       "word_ipa": "hɪhɪs",
-      "audio": 142,
       "clip_id": "ccd1866fec",
       "start": 40.27,
-      "end": 42.19
+      "end": 42.19,
+      "audio": 2,
+      "sentence": "my sister heard who was two years ahead of me she'd gone to cambridge to do history",
+      "sentence_audio": 124,
+      "voice_audio": 125
      }
     ]
    },
@@ -2650,28 +2103,37 @@
       "word": "for",
       "heard": "ɹ",
       "word_ipa": "twʌnɾituːfɚ",
-      "audio": 143,
       "clip_id": "1e47bad4a2",
       "start": 23.16,
-      "end": 23.88
+      "end": 23.88,
+      "audio": 126,
+      "sentence": "for god's sake but you know just you know going back you know just playing blockball stickball buck buck",
+      "sentence_audio": 45,
+      "voice_audio": 127
      },
      {
       "word": "morphs",
       "heard": "ɹ",
       "word_ipa": "tmɔːɹfs",
-      "audio": 144,
       "clip_id": "51dfcb6d18",
       "start": 46.64,
-      "end": 47.34
+      "end": 47.34,
+      "audio": 95,
+      "sentence": "and that morphs into seven years of this homeless man rich texting me about once a month food question mark",
+      "sentence_audio": 128,
+      "voice_audio": 129
      },
      {
       "word": "cleaners",
       "heard": "ɹ",
       "word_ipa": "kliːnɚz",
-      "audio": 145,
       "clip_id": "1e47bad4a2",
       "start": 78.0,
-      "end": 78.54
+      "end": 78.54,
+      "audio": 130,
+      "sentence": "so on so forth frankie had a club on th and jackson called the frat and then it moved to broad and porter right above bambi's cleaners",
+      "sentence_audio": 131,
+      "voice_audio": 132
      }
     ]
    },
@@ -2679,8 +2141,10 @@
     "word": "car",
     "a_ipa": "kˈɑː",
     "b_ipa": "kˈɑːɹ",
-    "a_audio": 146,
-    "b_audio": 147
+    "a_audio": 133,
+    "b_audio": 134,
+    "a_phrase": 135,
+    "b_phrase": 136
    }
   },
   {
@@ -2718,28 +2182,10 @@
       "word": "naughty",
       "heard": "ɾ",
       "word_ipa": "inoʊɾ",
-      "audio": 148,
       "clip_id": "1f0973ee2e",
       "start": 50.52,
-      "end": 51.08
-     },
-     {
-      "word": "hospital",
-      "heard": "ɾ",
-      "word_ipa": "dʒhɑːspɪɾ",
-      "audio": 149,
-      "clip_id": "c20b4beb43",
-      "start": 58.46,
-      "end": 58.96
-     },
-     {
-      "word": "computing",
-      "heard": "ɾ",
-      "word_ipa": "vkəmpjuːɾ",
-      "audio": 150,
-      "clip_id": "1f0973ee2e",
-      "start": 57.66,
-      "end": 58.14
+      "end": 51.08,
+      "audio": 56
      }
     ]
    },
@@ -2762,28 +2208,10 @@
       "word": "hospitals",
       "heard": "ɾ",
       "word_ipa": "ɹənzhɑːspɪɾəl",
-      "audio": 151,
       "clip_id": "1e47bad4a2",
       "start": 68.28,
-      "end": 68.92
-     },
-     {
-      "word": "monitors",
-      "heard": "ɾ",
-      "word_ipa": "mɑːnᵻɾɚ",
-      "audio": 152,
-      "clip_id": "51dfcb6d18",
-      "start": 60.58,
-      "end": 61.1
-     },
-     {
-      "word": "connecticut",
-      "heard": "ɾ",
-      "word_ipa": "nkənɛɾɪk",
-      "audio": 153,
-      "clip_id": "51dfcb6d18",
-      "start": 58.22,
-      "end": 58.68
+      "end": 68.92,
+      "audio": 47
      }
     ]
    },
@@ -2824,28 +2252,10 @@
       "word": "not",
       "heard": "∅",
       "word_ipa": "tnɔ",
-      "audio": 154,
       "clip_id": "bf4b98ac6f",
       "start": 59.3,
-      "end": 60.18
-     },
-     {
-      "word": "it",
-      "heard": "∅",
-      "word_ipa": "hɪ",
-      "audio": 155,
-      "clip_id": "ccd1866fec",
-      "start": 44.37,
-      "end": 45.05
-     },
-     {
-      "word": "facilitate",
-      "heard": "∅",
-      "word_ipa": "fəsɪlᵻteɪ",
-      "audio": 156,
-      "clip_id": "c20b4beb43",
-      "start": 45.32,
-      "end": 45.92
+      "end": 60.18,
+      "audio": 32
      }
     ]
    },
@@ -2876,28 +2286,10 @@
       "word": "that",
       "heard": "∅",
       "word_ipa": "ðæ",
-      "audio": 157,
       "clip_id": "7c31946021",
       "start": 38.58,
-      "end": 39.58
-     },
-     {
-      "word": "get",
-      "heard": "∅",
-      "word_ipa": "ɡɪ",
-      "audio": 158,
-      "clip_id": "51dfcb6d18",
-      "start": 24.46,
-      "end": 25.24
-     },
-     {
-      "word": "tippet",
-      "heard": "∅",
-      "word_ipa": "ttʃepə",
-      "audio": 159,
-      "clip_id": "3d9ee53af0",
-      "start": 81.17,
-      "end": 81.65
+      "end": 39.58,
+      "audio": 137
      }
     ]
    },
@@ -2934,28 +2326,10 @@
       "word": "computing",
       "heard": "∅",
       "word_ipa": "vkəmpjuːɾ",
-      "audio": 160,
       "clip_id": "1f0973ee2e",
       "start": 57.66,
-      "end": 58.14
-     },
-     {
-      "word": "singing",
-      "heard": "∅",
-      "word_ipa": "zsɪŋɪ",
-      "audio": 161,
-      "clip_id": "bf4b98ac6f",
-      "start": 28.42,
-      "end": 28.82
-     },
-     {
-      "word": "walking",
-      "heard": "∅",
-      "word_ipa": "woːk",
-      "audio": 162,
-      "clip_id": "1f0973ee2e",
-      "start": 15.26,
-      "end": 15.62
+      "end": 58.14,
+      "audio": 138
      }
     ]
    },
@@ -2978,28 +2352,10 @@
       "word": "texting",
       "heard": "∅",
       "word_ipa": "tɛkst",
-      "audio": 163,
       "clip_id": "51dfcb6d18",
       "start": 50.72,
-      "end": 51.78
-     },
-     {
-      "word": "training",
-      "heard": "∅",
-      "word_ipa": "uːtɹeɪn",
-      "audio": 164,
-      "clip_id": "7c31946021",
-      "start": 11.64,
-      "end": 12.44
-     },
-     {
-      "word": "walking",
-      "heard": "∅",
-      "word_ipa": "lwɑːkɪ",
-      "audio": 165,
-      "clip_id": "51dfcb6d18",
-      "start": 7.52,
-      "end": 8.3
+      "end": 51.78,
+      "audio": 7
      }
     ]
    },
@@ -3040,28 +2396,10 @@
       "word": "statistical",
       "heard": "∅",
       "word_ipa": "stətɪstɪkəl",
-      "audio": 166,
       "clip_id": "c20b4beb43",
       "start": 84.58,
-      "end": 85.72
-     },
-     {
-      "word": "typical",
-      "heard": "∅",
-      "word_ipa": "nou5ɛmpi",
-      "audio": 167,
-      "clip_id": "ccd1866fec",
-      "start": 84.01,
-      "end": 85.09
-     },
-     {
-      "word": "well",
-      "heard": "∅",
-      "word_ipa": "fɜːwɛ",
-      "audio": 168,
-      "clip_id": "c20b4beb43",
-      "start": 80.42,
-      "end": 81.06
+      "end": 85.72,
+      "audio": 139
      }
     ]
    },
@@ -3092,28 +2430,10 @@
       "word": "untenable",
       "heard": "∅",
       "word_ipa": "nʌntɛnəbəl",
-      "audio": 169,
       "clip_id": "7c31946021",
       "start": 17.16,
-      "end": 17.84
-     },
-     {
-      "word": "hospitals",
-      "heard": "∅",
-      "word_ipa": "ɹənzhɑːspɪɾəl",
-      "audio": 170,
-      "clip_id": "1e47bad4a2",
-      "start": 68.28,
-      "end": 68.92
-     },
-     {
-      "word": "stickball",
-      "heard": "∅",
-      "word_ipa": "tɪkbɔ",
-      "audio": 171,
-      "clip_id": "1e47bad4a2",
-      "start": 29.9,
-      "end": 30.46
+      "end": 17.84,
+      "audio": 140
      }
     ]
    },
@@ -3154,28 +2474,10 @@
       "word": "the",
       "heard": "ð",
       "word_ipa": "ɪŋðɪ",
-      "audio": 172,
       "clip_id": "bf4b98ac6f",
       "start": 28.82,
-      "end": 29.68
-     },
-     {
-      "word": "that's",
-      "heard": "ð",
-      "word_ipa": "nðæts",
-      "audio": 173,
-      "clip_id": "c20b4beb43",
-      "start": 54.62,
-      "end": 55.1
-     },
-     {
-      "word": "others",
-      "heard": "ð",
-      "word_ipa": "ʌðɚ",
-      "audio": 174,
-      "clip_id": "c20b4beb43",
-      "start": 8.5,
-      "end": 8.94
+      "end": 29.68,
+      "audio": 141
      }
     ]
    },
@@ -3206,39 +2508,23 @@
       "word": "that",
       "heard": "ð",
       "word_ipa": "ðæ",
-      "audio": 175,
       "clip_id": "7c31946021",
       "start": 38.58,
-      "end": 39.58
-     },
-     {
-      "word": "they",
-      "heard": "ð",
-      "word_ipa": "tðeɪh",
-      "audio": 176,
-      "clip_id": "3d9ee53af0",
-      "start": 36.77,
-      "end": 37.51
-     },
-     {
-      "word": "they've",
-      "heard": "ð",
-      "word_ipa": "ðeɪvɡ",
-      "audio": 177,
-      "clip_id": "3d9ee53af0",
-      "start": 38.85,
-      "end": 39.43
+      "end": 39.58,
+      "audio": 137
      }
     ]
    },
    "synth": null
   }
  ],
- "audio": "<178 clips>",
+ "audio": 142,
  "notes": [
-  "Words and timings come from Whisper speech recognition. The IPA is what the wav2vec2 phoneme model (facebook/wav2vec2-lv-60-espeak-cv-ft) heard in the audio, not dictionary pronunciation, so it captures the accent but also makes mistakes, especially on fast or noisy speech and on vowels it was never trained to distinguish.",
-  "Words are filed into Wells lexical sets by comparing espeak-ng's General American and RP dictionary pronunciations. Only stressed vowels are counted. Each side's IPA is its most common realisation; the bar shows how consistent it was.",
-  "Confidence: high means at least 6 tokens on each side and a majority realisation on both; medium means at least 2; low means fewer. Treat low rows as leads to listen for, not findings.",
-  "Synthetic playback uses espeak-ng from IPA, with only the one sound swapped in the keyword. It is robotic by design and cannot render every accent vowel exactly; multi-part vowels are spelled as glides."
- ]
+  "Words and timings come from Whisper speech recognition. The IPA is what the computer's listening model (wav2vec2, facebook/wav2vec2-lv-60-espeak-cv-ft) heard in the audio, not dictionary pronunciation, so it captures the accent but also makes mistakes, especially on fast or noisy speech and on vowels it was never trained to tell apart (it hears Philadelphia's fronted GOAT and MOUTH vowels as American ones).",
+  "Words are sorted into groups that share a vowel, each named after one of its words (Wells lexical sets: BATH, GOAT, and so on), by comparing American and British dictionary pronunciations. Only stressed vowels count. Each side shows the sound heard most often; the bar shows how consistent it was.",
+  "How sure: Solid means at least 6 examples on each side with one sound heard most of the time on both; Fair means at least 2; Thin means fewer, so listen before trusting it.",
+  "Synthetic playback speaks IPA with Kokoro, a free natural-sounding neural voice (British voice for a British accent, American otherwise), falling back to espeak-ng if Kokoro is not installed. It says the keyword with only the one sound swapped, the same word in a short phrase, and each example word as the phoneme model heard it. Kokoro only knows standard English sounds, so a vowel outside them (for example Philadelphia [ɛʊ]) is spelled as a glide between its parts.",
+  "Rows with low confidence get no change card or synthetic audio: the model may have misheard them. They are listed as sounds to listen for."
+ ],
+ "voice_engine": "kokoro"
 }
