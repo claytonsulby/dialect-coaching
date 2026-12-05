@@ -239,3 +239,23 @@ def test_forced_alignment_viterbi_and_words(monkeypatch=None):
     ws = list(align._windows(spans, 50.0, max_s=20))
     assert ws[0][0] == 0 and ws[-1][1] == 50.0 and ws[-1][3] == 100
     assert all(x[1] == y[0] for x, y in zip(ws, ws[1:]))
+
+
+def test_reference_leave_one_out_check():
+    import json
+    from pathlib import Path
+    from dialect_coaching.pipeline import classify_all
+    work = Path(tempfile.mkdtemp())
+    (work / "analysis").mkdir()
+    samples = []
+    for i in range(3):
+        for name, voice, tr, acc in (("rp", "en-gb-x-rp", None, "RP"), ("us", "en-us", lambda x: x, "GA")):
+            c = make_clip(f"ref_{name}{i}", voice, tr, work)
+            c.source = {"reference": {"accent": acc, "site": "test", "url": "", "birthplace": ""}}
+            c.language = "en"
+            aj = work / "analysis" / f"{c.clip_id}.json"
+            aj.write_text(c.to_json())
+            samples.append((c, aj))
+    classify_all(samples, work, log=lambda *a: None)
+    chk = json.loads((work / "reference_check.json").read_text())
+    assert chk["overall"]["n"] == 6 and chk["overall"]["correct"] >= 5, chk["accents"]
