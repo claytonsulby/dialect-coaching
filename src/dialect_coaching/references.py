@@ -8,13 +8,14 @@ second, each speaker's detail page fetched once and cached, and audio
 downloaded only for the few speakers a reference set needs.
 
 A reference set is {"accent", "source": "saa", "birthplace": regex, "limit"}
-(trials/references.json). Each chosen speaker becomes an ordinary analysis,
-work/analysis/ref_saa<id>.json, with source.reference = {accent, site, url,
-birthplace}, so the library can show it as a Reference sample.
+(trials/references.json). Each chosen speaker becomes an analysis in work/eval/references/ (kept out
+of work/analysis/, which feeds the library: references are only for
+building baselines and checking the classifier), with source.reference =
+{accent, site, url, birthplace}.
 
 The check (reference_check in classify_all): each reference speaker is
 classified against baselines built WITHOUT that speaker (leave one out), and
-work/reference_check.json records per accent how many were put back in the
+work/eval/reference_check.json records per accent how many were put back in the
 right accent.
 """
 from __future__ import annotations
@@ -31,6 +32,24 @@ from dialect_coaching.clips import fetch_window
 SAA_SITE = "Speech Accent Archive"
 SAA_LICENSE = "Speech Accent Archive (George Mason University), for research and teaching"
 DELAY_S = 1.0
+
+
+def ref_dir(work: Path) -> Path:
+    return Path(work) / "eval" / "references"
+
+
+def reference_paths(work: Path) -> list[Path]:
+    """Reference analyses; older runs kept them in work/analysis, so move those."""
+    work = Path(work)
+    d = ref_dir(work)
+    for old in sorted((work / "analysis").glob("ref_*.json")):
+        d.mkdir(parents=True, exist_ok=True)
+        old.rename(d / old.name)
+    old_chk = work / "reference_check.json"
+    if old_chk.exists():
+        (work / "eval").mkdir(parents=True, exist_ok=True)
+        old_chk.rename(work / "eval" / "reference_check.json")
+    return sorted(d.glob("*.json")) if d.exists() else []
 
 
 def is_reference(clip: ClipAnalysis) -> bool:
@@ -92,7 +111,7 @@ def fetch_references(work: str | Path, sets: list[dict], whisper: str = "small",
             if n >= rs.get("limit", 6):
                 break
             sid = f"ref_saa{d['speaker_id']}"
-            aj = work / "analysis" / f"{sid}.json"
+            aj = ref_dir(work) / f"{sid}.json"
             if not aj.exists():
                 try:
                     time.sleep(DELAY_S)

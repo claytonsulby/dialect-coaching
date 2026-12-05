@@ -188,7 +188,8 @@ def run(config: dict, work: str | Path, whisper: str = "small", log=lambda *a: p
     b, sb = gather_side("b", config["b"], work, whisper, log, samples)
     # samples the coach added in the library are classified alongside
     have = {x.clip_id for x, _ in samples}
-    for aj in sorted((work / "analysis").glob("ref_*.json")):
+    from dialect_coaching.references import reference_paths
+    for aj in reference_paths(work):
         if aj.stem not in have:
             samples.append((ClipAnalysis.load(aj), aj))
     for qid in queued_sample_ids(work):
@@ -286,10 +287,12 @@ def classify_all(samples: list, work: Path, log=print) -> dict:
     if refs:
         from dialect_coaching.references import check_summary
         chk = check_summary(refs)
-        (work / "reference_check.json").write_text(json.dumps(chk, ensure_ascii=False, indent=1))
+        (work / "eval").mkdir(parents=True, exist_ok=True)
+        (work / "eval" / "reference_check.json").write_text(json.dumps(chk, ensure_ascii=False, indent=1))
         log(f"[reference] check: {chk['overall']['correct']}/{chk['overall']['n']} reference speakers put back "
             "in their own accent; " + ", ".join(f"{k} {v['correct']}/{v['n']}" for k, v in chk["accents"].items()))
-    idx = accents_index([a for a, _ in samples], bls)
+    # the library gets real samples only; references stay in work/eval
+    idx = accents_index([a for a, _ in samples if not is_reference(a)], bls)
     (work / "accents.json").write_text(json.dumps(idx, ensure_ascii=False, indent=1))
     log(f"[accent] baselines: {len(measured)} measured, {len(bls) - len(measured)} textbook")
     return idx
@@ -424,7 +427,15 @@ def process_queue(work: str | Path, whisper: str = "small", log=lambda *a: print
         results[qid] = res
         rp.write_text(json.dumps(list(results.values()), ensure_ascii=False, indent=1))
     if classify:
-        samples = [(ClipAnalysis.load(p), p) for p in sorted((work / "analysis").glob("*.json"))]
+        samples = all_samples(work)
         classify_all(samples, work, log)
     rp.write_text(json.dumps(list(results.values()), ensure_ascii=False, indent=1))
     return list(results.values())
+
+
+def all_samples(work: Path) -> list[tuple[ClipAnalysis, Path]]:
+    """Library samples (work/analysis) plus reference recordings (work/eval/references)."""
+    from dialect_coaching.references import reference_paths
+    work = Path(work)
+    refs = reference_paths(work)
+    return [(ClipAnalysis.load(p), p) for p in sorted((work / "analysis").glob("*.json")) + refs]

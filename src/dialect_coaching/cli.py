@@ -180,7 +180,8 @@ def classify(
     """Label every speaker in work/analysis with their own accent; writes work/accents.json."""
     from dialect_coaching.analyze import ClipAnalysis
     from dialect_coaching.pipeline import classify_all
-    samples = [(ClipAnalysis.load(p), p) for p in sorted((work / "analysis").glob("*.json"))]
+    from dialect_coaching.pipeline import all_samples
+    samples = all_samples(work)
     classify_all(samples, work, log=lambda m: console.print(f"[dim]{m}[/dim]"))
 
 
@@ -244,7 +245,7 @@ def references(
     whisper: Annotated[str, typer.Option("--whisper")] = "small",
 ):
     """Add labelled reference recordings from accent sites (Speech Accent
-    Archive) as samples, then reclassify and write work/reference_check.json:
+    Archive) as samples, then reclassify and write work/eval/reference_check.json:
     how often the classifier puts each reference speaker back in its own accent."""
     import json as _json
     from dialect_coaching.analyze import ClipAnalysis
@@ -252,9 +253,10 @@ def references(
     from dialect_coaching.references import fetch_references
     log = lambda m: console.print(f"[dim]{m}[/dim]")  # noqa: E731
     fetch_references(work, _json.loads(sets.read_text()), whisper, log)
-    samples = [(ClipAnalysis.load(p), p) for p in sorted((work / "analysis").glob("*.json")) if ":" not in p.stem]
+    from dialect_coaching.pipeline import all_samples
+    samples = [(a, p) for a, p in all_samples(work) if ":" not in p.stem]
     classify_all(samples, work, log)
-    chk = work / "reference_check.json"
+    chk = work / "eval" / "reference_check.json"
     if chk.exists():
         d = _json.loads(chk.read_text())
         for k, v in d["accents"].items():

@@ -257,5 +257,5 @@ def test_reference_leave_one_out_check():
             aj.write_text(c.to_json())
             samples.append((c, aj))
     classify_all(samples, work, log=lambda *a: None)
-    chk = json.loads((work / "reference_check.json").read_text())
+    chk = json.loads((work / "eval" / "reference_check.json").read_text())
     assert chk["overall"]["n"] == 6 and chk["overall"]["correct"] >= 5, chk["accents"]

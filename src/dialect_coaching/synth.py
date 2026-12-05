@@ -154,7 +154,8 @@ def make_requests(work: Path, accents: list[str], words: list[str] | None = None
 
 
 def load_samples(work: Path) -> list[ClipAnalysis]:
-    return [ClipAnalysis.load(p) for p in sorted((Path(work) / "analysis").glob("*.json")) if ":" not in p.stem]
+    from dialect_coaching.pipeline import all_samples  # references help voice their accents
+    return [a for a, p in all_samples(Path(work)) if ":" not in p.stem]
 
 
 def build(work: str | Path, requests: list[dict] | None = None, speed: float = 0.9, log=print) -> dict:
