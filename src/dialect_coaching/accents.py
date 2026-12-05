@@ -114,7 +114,12 @@ def baseline_from_speech_accent_archive(name: str, birthplace: str, work: Path, 
 
     langs = [u for u, n in saa._get_language_list() if n.strip().lower() == "english"]
     members = []
-    for detail in saa._get_speakers_for_language(langs[0]) if langs else []:
+    listing = saa._list_samples(langs[0]) if langs else []
+    # the listing already names each speaker's birthplace: only open the matches
+    candidates = [u for u, summary in listing if re.search(birthplace, summary, re.I)] if listing else \
+        (saa._get_speakers_for_language(langs[0]) if langs else [])
+    log(f"[baseline {name}] {len(candidates)} Speech Accent Archive English speakers born in /{birthplace}/")
+    for detail in candidates:
         if len(members) >= limit:
             break
         try:

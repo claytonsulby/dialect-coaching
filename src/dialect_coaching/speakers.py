@@ -147,7 +147,8 @@ def _embed(model, audio: np.ndarray) -> np.ndarray:
     return e / (np.linalg.norm(e) + 1e-9)
 
 
-def _labels_ecapa(clip: ClipAnalysis, threshold: float, min_share: float, margin: float = 0.08) -> None:
+def _labels_ecapa(clip: ClipAnalysis, threshold: float, min_share: float, margin: float = 0.08,
+                  short_margin: float = 0.12, pause: float = 0.3) -> None:
     """No-token fallback: cluster ~3 s chunks, then re-check every word on its
     own 1.2 s window against each speaker's average voice, so a one-word
     interjection ("Here!") inside another person's chunk is caught."""
@@ -167,17 +168,41 @@ def _labels_ecapa(clip: ClipAnalysis, threshold: float, min_share: float, margin
         E = np.stack(embs)
         cent = {f"S{c + 1}": E[labels == c].mean(0) for c in set(labels)}
         cent = {k: v / np.linalg.norm(v) for k, v in cent.items()}
-        for w in words:
+        for i, w in enumerate(words):
             mid = (w.start + w.end) / 2
-            a, b = int(max(0, mid - 0.6) * SR), int((mid + 0.6) * SR)
-            if b - a < int(0.8 * SR):
+            # The window stays inside this word's run of speech: it never crosses a
+            # pause, so a lone "Here." between two pauses is judged on its own voice
+            # and not on the neighbour's words around it.
+            lo, hi = i, i
+            while lo > 0 and words[lo].start - words[lo - 1].end < pause and mid - words[lo - 1].start <= 0.6:
+                lo -= 1
+            while hi + 1 < len(words) and words[hi + 1].start - words[hi].end < pause and words[hi + 1].end - mid <= 0.6:
+                hi += 1
+            a_t = max(words[lo].start, mid - 0.6)
+            b_t = min(words[hi].end, mid + 0.6)
+            if b_t - a_t < 0.3:
                 continue
-            # keep the window inside this word's neighbourhood: trim to the gap before/after
-            e = _embed(model, audio[a:b])
+            e = _embed(model, audio[int(a_t * SR):int(b_t * SR)])
             sims = {k: float(e @ v) for k, v in cent.items()}
             best = max(sims, key=sims.get)
-            if w.speaker and best != w.speaker and sims[best] - sims.get(w.speaker, -1) > margin:
+            need = margin if b_t - a_t >= 0.8 else short_margin  # short windows are noisier
+            if w.speaker is None:
+                # Too short to sit in any chunk (a lone "Here."). Its neighbours would
+                # claim it, so it goes to another voice only when that voice beats the
+                # neighbour's by the margin; otherwise the neighbour keeps it.
+                near = next((words[j].speaker for j in list(range(i - 1, -1, -1)) + list(range(i + 1, len(words)))
+                             if words[j].speaker), None)
+                if near is None or sims[best] - sims.get(near, -1) > need:
+                    w.speaker = best
+            elif best != w.speaker and sims[best] - sims.get(w.speaker, -1) > need:
                 w.speaker = best
+        # a one-word flip in the middle of continuous speech (no pause either side)
+        # is noise, not a turn: real interjections are set off by pauses
+        for i in range(1, len(words) - 1):
+            p, w, n = words[i - 1], words[i], words[i + 1]
+            if (w.speaker != p.speaker and p.speaker == n.speaker
+                    and w.start - p.end < pause and n.start - w.end < pause):
+                w.speaker = p.speaker
 
 
 def label_speakers(clip: ClipAnalysis, threshold: float = 0.6, min_share: float = 0.08,
