@@ -467,7 +467,7 @@ const setupPlayer = () => {
   const c = ctxClip();
   $('player').hidden = !c;
   if (!c) { if (!audio.paused) audio.pause(); return; }
-  if (!pc || pc.id !== c.id) { pc = c; stop(); audio.src = c.audio; audio.playbackRate = settings.speed; sel = null; curW = -1; loadPeaks(c); }
+  if (!pc || pc.id !== c.id) { document.querySelectorAll('.w.on').forEach(el => el.classList.remove('on')); pc = c; stop(); audio.src = c.audio; audio.playbackRate = settings.speed; sel = null; curW = -1; loadPeaks(c); }
   if (R.page === 'savedclip') { const x = savedById(R.id); if (x) { sel = {s: x.s, e: x.e, saved: x.id}; if (audio.paused) audio.currentTime = x.s; } }
   else if (sel && sel.saved) sel = null;
   $('back').setAttribute('aria-label', `Back ${settings.skip} seconds`); $('fwd').setAttribute('aria-label', `Forward ${settings.skip} seconds`);
@@ -489,7 +489,7 @@ const tick = () => {
     while (lo <= hi) { const m = (lo + hi) >> 1; if (pc.words[m].s <= t) { k = m; lo = m + 1; } else hi = m - 1; }
     if (k >= 0 && t > pc.words[k].e + 0.35) k = -1;
     if (audio.paused) k = -1;
-    if (k !== curW) { document.querySelectorAll('.w.on,.wchip.on').forEach(el => el.classList.remove('on')); curW = k; if (k >= 0) document.querySelectorAll(`[data-wi="${k}"]`).forEach(el => el.classList.add('on')); }
+    if (k !== curW) { document.querySelectorAll('.w.on,.wchip.on').forEach(el => el.classList.remove('on')); curW = k; if (k >= 0) (scopeEl?.isConnected ? scopeEl : document).querySelectorAll(R.page === 'accent' ? `[data-cid="${pc.id}"] [data-wi="${k}"]` : `[data-wi="${k}"]`).forEach(el => el.classList.add('on')); }
     if (!sel) showTime();
   }
   drawWave();
@@ -689,10 +689,12 @@ const copy = t => navigator.clipboard?.writeText(t).then(() => toast('Copied', n
 const playSaved = x => { if (!x) return; if (R.page !== 'savedclip' || R.id !== x.id) { go('clip-' + x.id); setTimeout(() => play(x.s - 0.04, x.e + 0.08), 120); } else { queue = []; play(x.s - 0.04, x.e + 0.08); } };
 
 // ---------- events
+let scopeEl = null; // the group the coach clicked in: a word shown under several headings is lit only there
 const follow = t => { if (R.page !== 'accent') return; const ce = t.closest('[data-cid]'); if (ce && ce.dataset.cid !== act) { act = ce.dataset.cid; setupPlayer(); } };
 document.addEventListener('click', e => {
   const t = e.target; let b;
   if (!t.closest('a[href],[data-stmenu],[data-menu]')) follow(t);
+  if (t.closest('#tx')) scopeEl = t.closest('.grp') || null;
   if ((b = t.closest('[data-onlysp]'))) { e.preventDefault(); keepSp = b.dataset.onlysp; keepSet = view.tx.set; go(b.getAttribute('href').slice(1)); return; }
   if ((b = t.closest('[data-onlyset]'))) { e.preventDefault(); keepSet = b.dataset.onlyset; keepSp = view.tx.sp; if (location.hash === b.getAttribute('href')) { view.tx.set = keepSet; keepSet = keepSp = null; rerenderTx(); } else go(b.getAttribute('href').slice(1)); return; }
   if (t.closest('a[href]')) return;
