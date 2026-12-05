@@ -122,11 +122,34 @@ def _get_w2v():
     return _w2v
 
 
-def detect_language(audio: np.ndarray, whisper_size: str = "small") -> tuple[str, float]:
-    """Whisper's built-in language ID on (up to) the first 30 s of speech."""
+def detect_language(audio: np.ndarray, whisper_size: str = "small", windows: int = 3) -> tuple[str, float]:
+    """Whisper's language ID, averaged over up to `windows` 30 s windows spread
+    across the clip. One window is not enough: on British speech Whisper small
+    often says Welsh (Hut 33's first 30 s: cy 0.78, en 0.14; its last: en 0.98)."""
+    from collections import defaultdict
     model = _get_whisper(whisper_size)
-    _, info = model.transcribe(audio[: 30 * SR], language=None, vad_filter=True)  # lazy: no decoding happens
-    return info.language, float(info.language_probability)
+    win = 30 * SR
+    n = max(1, min(windows, int(np.ceil(len(audio) / win))))
+    starts = [0] if n == 1 else [int(i * (len(audio) - win) / (n - 1)) for i in range(n)]
+    probs: dict[str, float] = defaultdict(float)
+    used = 0
+    for a in starts:
+        seg = audio[max(0, a):max(0, a) + win]
+        if len(seg) < SR:
+            continue
+        _, info = model.transcribe(seg, language=None, vad_filter=True)  # lazy: no decoding happens
+        for lang, p in (info.all_language_probs or [(info.language, info.language_probability)]):
+            probs[lang] += p
+        used += 1
+    if not used:
+        return "en", 0.0
+    probs = {k: v / used for k, v in probs.items()}
+    lang = max(probs, key=probs.get)
+    # Welsh vs English is Whisper's best-known confusion on British voices: with
+    # real English evidence in the mix, call it English
+    if lang == "cy" and probs.get("en", 0) >= 0.2:
+        lang = "en"
+    return lang, float(probs[lang])
 
 
 def transcribe_words(path: Path, whisper_size: str = "small", language: str | None = None) -> tuple[list[dict], float]:
