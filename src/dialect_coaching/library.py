@@ -58,6 +58,7 @@ def score_profile(words: list[dict], profile: dict) -> float:
     return round(sum(obs) / len(obs), 2) if obs else 0.0
 
 
+PARA_PAUSE = 1.5  # seconds of silence that start a new paragraph
 SENT_END = (".", "?", "!", "…")
 
 
@@ -113,13 +114,9 @@ def transcript(text: str, words: list[dict]) -> tuple[list[dict], list[dict], li
         x.pop("_sn", None)
         if x.get("sp") is None:
             x.pop("sp", None)
-    paras, since = [0], 0
-    for k in range(1, len(sents)):
-        gap = sents[k]["s"] - sents[k - 1]["e"]
-        since += 1
-        if sents[k].get("sp") != sents[k - 1].get("sp") or gap > 1.5 or since >= 6:
-            paras.append(k)
-            since = 0
+    # paragraphs: only where a long pause falls at the end of a sentence, as a
+    # writer would break; speaker changes stay inline (the page colours them)
+    paras = [0] + [k for k in range(1, len(sents)) if sents[k]["s"] - sents[k - 1]["e"] > PARA_PAUSE]
     return out, sents, paras
 
 

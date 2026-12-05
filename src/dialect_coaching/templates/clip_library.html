@@ -38,22 +38,30 @@ textarea.note-in{width:100%;max-width:900px;min-height:64px;border:1px solid var
 /* transcript */
 .tx{font-size:clamp(18px,1.9vw,21px);line-height:1.75;max-width:78ch}
 .tx p{margin:0 0 1.05em}
-.tx .spk{display:block;font:600 12px/1.2 var(--sans);color:var(--mfg);margin:0 0 4px}
-.w{cursor:pointer;border-radius:4px;padding:1px 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.w:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)}
-.w.on{background:color-mix(in srgb,var(--fg) 14%,transparent);box-shadow:inset 0 -2px 0 var(--fg)}
-.w.find{box-shadow:inset 0 -3px 0 var(--c,var(--a))}
-.w.hit{background:var(--st-y-bg)}
-.w.mk{background:color-mix(in srgb,var(--hc) 42%,transparent)}
+.w{cursor:pointer;border-radius:3px;padding:1px 0;color:var(--spc,inherit);box-decoration-break:clone;-webkit-box-decoration-break:clone;text-decoration-thickness:2px;text-underline-offset:5px}
+.w:hover{background:color-mix(in srgb,var(--fg) 7%,transparent)}
+.w.mk,.g.mk{background:color-mix(in srgb,var(--hc) 40%,transparent)}
+.w.mk{border-radius:0}
+.g{padding:1px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.w.find{font-weight:600;text-decoration:underline dotted;text-decoration-thickness:1.5px}
+.w.hit{outline:1.5px solid var(--ring);outline-offset:1px}
+.w.on{text-decoration:underline solid;text-decoration-color:currentColor;text-decoration-thickness:2.5px}
+.sp1{--spc:var(--sp1)}.sp2{--spc:var(--sp2)}.sp3{--spc:var(--sp3)}.sp4{--spc:var(--sp4)}.sp5{--spc:var(--sp5)}.sp6{--spc:var(--sp6)}
+:root{--sp1:var(--fg);--sp2:#1d6fa8;--sp3:#b4451f;--sp4:#2f7d4f;--sp5:#8a4fbf;--sp6:#a2731b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--sp2:#7fb6e6;--sp3:#f39a76;--sp4:#7ccf9c;--sp5:#c6a2f0;--sp6:#e6c06a}}
+:root[data-theme=dark]{--sp2:#7fb6e6;--sp3:#f39a76;--sp4:#7ccf9c;--sp5:#c6a2f0;--sp6:#e6c06a}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px;font-size:12.5px;color:var(--mfg)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%;background:var(--spc)}
 .ipa-on .w{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.3;margin:0 0 8px}
 .w small{display:none;font:400 13.5px/1.2 var(--ipa);color:var(--mfg)}
 .ipa-on .w small{display:block}
-.sents{display:grid}
-.sent{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--border);font-size:17px;line-height:1.6}
-.sent:last-child{border-bottom:0}
-.grp{display:grid;gap:10px}
-.grp+.grp{margin-top:22px}
-.grp h3{margin:0;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grp{display:grid;gap:6px}
+.grp+.grp{margin-top:18px}
+.grp h3{margin:0;font:600 12.5px/1.3 var(--sans);color:var(--mfg);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grp h3 b{color:var(--fg);font-weight:600}
+.grp h3 .btn.icon{width:24px;height:24px}
+.grp .tx p:last-child{margin-bottom:0}
 .wchips{display:flex;flex-wrap:wrap;gap:6px}
 .wchip{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--border);border-radius:6px;background:var(--card);padding:4px 9px;cursor:pointer;font-size:14px}
 .wchip:hover{background:var(--muted)}
@@ -156,12 +164,13 @@ const PIPE = {used: 'Used in the report', dropped: 'Left out by hand', extra: 'F
 const RATES = [0.5, 0.6, 0.75, 0.9, 1, 1.25, 1.5];
 const SORTN = {match: 'Best match', low: 'Weakest match', title: 'Title', accent: 'Accent', status: 'Status', words: 'Most words', speakers: 'Most speakers'};
 const SSORTN = {new: 'Newest', old: 'Oldest', name: 'Name', clip: 'Source clip', len: 'Longest'};
-const GN = {para: 'Paragraphs', sentence: 'Sentences', speaker: 'Speakers', sound: 'Sounds'};
+const GN = {none: 'None', sentence: 'Sentences', speaker: 'Speakers', sound: 'Sounds'};
 const ls = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
 
 let L = null, db = null, dl = null;
 let saved = [], status = {}, edits = {};
-let settings = Object.assign({keep: true, ipa: false, speed: 1, skip: 5, group: 'para'}, ls.get('cl.settings', {}));
+let settings = Object.assign({keep: true, ipa: false, speed: 1, skip: 5, group: 'none'}, ls.get('cl.settings', {}));
+if (!GN[settings.group]) settings.group = 'none';
 let editMode = false;
 const view = {clips: {q: '', sort: 'match', acc: [], st: [], rep: 'any', hidden: false}, saved: {q: '', sort: 'new', col: [], acc: []}, tx: {q: '', group: null, set: '', sp: '', ipa: null}};
 
@@ -237,28 +246,32 @@ const pageClips = () => {
 };
 
 // transcript, shared by the clip and saved-clip pages
-const wordSpan = (c, i) => { const w = c.words[i]; return `${!w.j ? ' ' : ''}<span class="w" data-wi="${i}">${esc(w.w)}<small>${esc(w.ipa ? '[' + w.ipa + ']' : '·')}</small></span>`; };
+const spIdx = (c, sp) => sp == null ? 0 : (c.speakers || []).findIndex(x => x.id === sp) + 1;
+const wordSpan = (c, i) => { const w = c.words[i], k = multi(c) ? spIdx(c, w.sp) : 0; return `${!w.j && i ? '<span class="g"> </span>' : ''}<span class="w${k ? ' sp' + Math.min(k, 6) : ''}" data-wi="${i}">${esc(w.w)}<small>${esc(w.ipa ? '[' + w.ipa + ']' : '·')}</small></span>`; };
 const spans = (c, a, b) => { let h = ''; for (let i = a; i <= b; i++) h += wordSpan(c, i); return h; };
+// One way of showing text everywhere: flowing paragraphs, breaking only at long pauses.
+// Grouping only splits the text under small headings; it never changes how the words look.
+const flow = (c, list) => { const out = []; let cur = null, prev = -2;
+  list.forEach(s => { if (!cur || c.paras.includes(s.k) || s.k !== prev + 1) { cur = []; out.push(cur); } cur.push(s); prev = s.k; });
+  return out.map(p => `<p>${p.map(s => spans(c, s.a, s.b)).join('')}</p>`).join(''); };
+const legend = c => multi(c) ? `<div class="legend">${c.speakers.map((x, k) => `<span class="sp${Math.min(k + 1, 6)}"><i></i>${esc(spName(c, x.id))}</span>`).join('')}</div>` : '';
+const grp = (head, body, play = '') => `<section class="grp"><h3>${head}${play}</h3><div class="tx">${body}</div></section>`;
 const renderTx = c => {
   const t = view.tx, g = t.group || settings.group;
   const sents = c.sentences.map((s, k) => ({...s, k})).filter(s => !t.sp || s.sp === t.sp);
-  const hasSet = s => !t.set || c.words.slice(s.a, s.b + 1).some(w => w.sets.includes(t.set));
-  const paraHtml = list => { const out = []; let cur = null; list.forEach(s => { if (!cur || c.paras.includes(s.k) || cur.sp !== s.sp) { cur = {sp: s.sp, ss: []}; out.push(cur); } cur.ss.push(s); });
-    return out.map(p => `<p>${multi(c) ? `<span class="spk">${esc(spName(c, p.sp))}</span>` : ''}${p.ss.map(s => spans(c, s.a, s.b)).join('')}</p>`).join(''); };
+  const hasSet = (s, k = t.set) => !k || c.words.slice(s.a, s.b + 1).some(w => w.sets.includes(k));
+  const pbtn = (attr, label) => `<button class="btn ghost sm icon" type="button" ${attr} aria-label="${esc(label)}">${I('play')}</button>`;
   const none = '<p class="small">Nothing matches these filters.</p>';
-  if (g === 'sentence') return `<div class="sents">${sents.filter(hasSet).map(s => `<div class="sent"><button class="btn ghost sm icon" type="button" data-psent="${s.k}" aria-label="Play sentence">${I('play')}</button><div>${multi(c) ? `<span class="small">${esc(spName(c, s.sp))} · </span>` : ''}${spans(c, s.a, s.b)}</div></div>`).join('') || none}</div>`;
-  if (g === 'speaker') {
-    if (!(c.speakers || []).length) return `<p class="small">Speakers in this clip have not been told apart yet.</p><div class="tx">${paraHtml(sents.filter(hasSet))}</div>`;
-    return c.speakers.filter(x => !t.sp || x.id === t.sp).map(x => { const ss = sents.filter(s => s.sp === x.id && hasSet(s)); return ss.length ? `<section class="grp"><h3>${esc(spName(c, x.id))} <span class="small">${ss.length} sentences</span>${statusChip(c.id + ':' + x.id)}</h3><div class="tx">${paraHtml(ss)}</div></section>` : ''; }).join('') || none;
-  }
-  if (g === 'sound') {
-    return Object.keys(c.sets).filter(k => !t.set || k === t.set).map(k => {
-      const idx = []; c.words.forEach((w, i) => { if (w.sets.includes(k) && (!t.sp || w.sp === t.sp)) idx.push(i); }); const st = c.sets[k];
-      return idx.length ? `<section class="grp"><h3>${esc(setName(k))} <span class="small">${idx.length} heard, mostly <span class="ipa">[${esc(st.heard)}]</span>, dictionary <span class="ipa">[${esc(st.dict)}]</span></span><button class="btn sm" type="button" data-pset="${esc(k)}">${I('play')}Play all</button></h3>
-        <div class="wchips">${idx.map(i => `<button class="wchip" type="button" data-wi="${i}">${esc(c.words[i].w.replace(/[.,?!;:"…]/g, ''))}<span class="ipa">[${esc(c.words[i].ipa)}]</span></button>`).join('')}</div></section>` : '';
-    }).join('') || none;
-  }
-  return `<div class="tx">${paraHtml(sents.filter(hasSet)) || none}</div>`;
+  let body;
+  if (g === 'sentence') body = sents.filter(s => hasSet(s)).map(s => grp(`<b>Sentence ${s.k + 1}</b><span>${fmt(s.s)}</span>${multi(c) ? `<span>${esc(spName(c, s.sp))}</span>` : ''}`, `<p>${spans(c, s.a, s.b)}</p>`, pbtn(`data-psent="${s.k}"`, 'Play sentence'))).join('');
+  else if (g === 'speaker' && (c.speakers || []).length) body = c.speakers.filter(x => !t.sp || x.id === t.sp).map(x => {
+      const ss = sents.filter(s => s.sp === x.id && hasSet(s)); if (!ss.length) return '';
+      return grp(`<b class="sp${Math.min(spIdx(c, x.id), 6)}" style="color:var(--spc)">${esc(spName(c, x.id))}</b><span>${ss.length} sentences</span>${statusChip(c.id + ':' + x.id)}`, flow(c, ss), pbtn(`data-sphear="${esc(x.id)}"`, 'Hear this speaker')); }).join('');
+  else if (g === 'sound') body = Object.keys(c.sets).filter(k => !t.set || k === t.set).map(k => {
+      const ss = sents.filter(s => hasSet(s, k)), st = c.sets[k]; if (!ss.length) return '';
+      return grp(`<b>${esc(setName(k))}</b><span>${st.n} heard, mostly <span class="ipa">[${esc(st.heard)}]</span>, dictionary <span class="ipa">[${esc(st.dict)}]</span></span>`, flow(c, ss).replace(/<p>/g, `<p data-gset="${esc(k)}">`), pbtn(`data-pset="${esc(k)}"`, 'Play every word with this sound')); }).join('');
+  else body = `<div class="tx">${flow(c, sents.filter(s => hasSet(s)))}</div>`;
+  return legend(c) + (body || none);
 };
 const txToolbar = c => {
   const t = view.tx, g = t.group || settings.group;
@@ -464,11 +477,17 @@ const paintTx = () => {
   const marks = R.page === 'clip' ? saved.filter(x => x.clip === c.id) : [];
   $('tx').querySelectorAll('.w').forEach(el => {
     const w = c.words[+el.dataset.wi];
-    el.classList.toggle('find', !!t.set && w.sets.includes(t.set));
+    const gs = el.closest("[data-gset]")?.dataset.gset || t.set;
+    el.classList.toggle('find', !!gs && w.sets.includes(gs));
     el.classList.toggle('hit', !!q && w.w.toLowerCase().replace(/[^\w'’-]/g, '').startsWith(q));
     const m = marks.find(x => w.s >= x.s - 0.02 && w.e <= x.e + 0.02);
     el.classList.toggle('mk', !!m);
     if (m) { el.style.setProperty('--hc', `var(${HL[m.color] || HL[0]})`); el.title = 'Saved: ' + m.name; } else { el.style.removeProperty('--hc'); el.removeAttribute('title'); }
+  });
+  // carry a saved clip's highlight across the spaces inside it
+  $('tx').querySelectorAll('.g').forEach(g => {
+    const a = g.previousElementSibling, b = g.nextElementSibling, on = a?.classList.contains('mk') && b?.classList.contains('mk') && a.title === b.title;
+    g.classList.toggle('mk', !!on); if (on) g.style.setProperty('--hc', a.style.getPropertyValue('--hc')); else g.style.removeProperty('--hc');
   });
   $('tx').style.setProperty('--c', accVar(c));
 };
