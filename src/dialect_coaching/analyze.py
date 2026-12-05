@@ -99,7 +99,7 @@ def _get_w2v():
         import torch  # noqa: F401
         from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
         proc = Wav2Vec2Processor.from_pretrained(PHONE_MODEL)
-        model = Wav2Vec2ForCTC.from_pretrained(PHONE_MODEL)
+        model = Wav2Vec2ForCTC.from_pretrained(PHONE_MODEL, use_safetensors=True)  # torch<2.6 cannot torch.load .bin
         model.eval()
         _w2v = (proc, model)
     return _w2v
