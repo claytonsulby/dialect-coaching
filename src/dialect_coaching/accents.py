@@ -139,6 +139,48 @@ def baseline_from_speech_accent_archive(name: str, birthplace: str, work: Path, 
     return measured_baseline(name, members, f"Speech Accent Archive, {len(members)} speakers born in {birthplace}")
 
 
+def add_into(base: Baseline, extra: Baseline) -> Baseline:
+    """Pool a second measured baseline into one of the same accent."""
+    for k, d in extra.dist.items():
+        tgt = base.dist.setdefault(k, {})
+        for h, n in d.items():
+            tgt[h] = tgt.get(h, 0) + n
+    base.speakers += extra.speakers
+    base.tokens += extra.tokens
+    base.source = f"{base.source}; {extra.source}"
+    return base
+
+
+def apply_corrections(samples: list[ClipAnalysis], corrections: dict) -> list[dict]:
+    """Apply the coach's edits from the clip library (corrections.json:
+    {"samples": {id: {accent, speaker_of_word, speaker_accent, names, ...}}}).
+    Her word-to-speaker moves override the diarizer, her sample tag replaces
+    "searched as", and her speaker accents are returned as trusted tags."""
+    from dialect_coaching.speakers import resummarise
+    tags = []
+    by_id = {c.clip_id: c for c in samples}
+    for sid, ed in (corrections.get("samples") or {}).items():
+        c = by_id.get(sid)
+        if not c or not ed:
+            continue
+        moves = ed.get("speaker_of_word") or {}
+        for i, sp in moves.items():
+            i = int(i)
+            if 0 <= i < len(c.words):
+                c.words[i].speaker = sp
+        if moves or ed.get("names"):
+            resummarise(c)
+            for sp in c.speakers:
+                if (ed.get("names") or {}).get(sp["id"]):
+                    sp["name"] = ed["names"][sp["id"]]
+        if ed.get("accent"):
+            c.searched_as = ed["accent"]
+        for spk, acc in (ed.get("speaker_accent") or {}).items():
+            if acc:
+                tags.append({"sample_id": sid, "speaker": spk, "accent": acc})
+    return tags
+
+
 def save_baselines(bs: list[Baseline], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps([b.to_json() for b in bs], ensure_ascii=False, indent=1))

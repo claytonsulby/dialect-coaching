@@ -194,6 +194,25 @@ def classify_all(samples: list, work: Path, log=print) -> dict:
             for sp in a.speakers:
                 sp["language"] = langs.get(sp["id"])
     measured = load_baselines(work / "baselines.json")
+    # the coach's own corrections and "right" verdicts are the most trusted tags
+    from dialect_coaching.accents import add_into, apply_corrections, baselines_from_tags
+    tags = []
+    if (work / "corrections.json").exists():
+        tags += apply_corrections([a for a, _ in samples], json.loads((work / "corrections.json").read_text()))
+    if (work / "tags.json").exists():
+        tags += json.loads((work / "tags.json").read_text())
+    if tags:
+        seen, uniq = set(), []
+        for t in tags:
+            key = (t["sample_id"], t.get("speaker"), t["accent"])
+            if key not in seen:
+                seen.add(key)
+                uniq.append(t)
+        by_name = {b.name: b for b in measured}
+        for tb in baselines_from_tags(uniq, {a.clip_id: a for a, _ in samples}, "tagged by the coach"):
+            by_name[tb.name] = add_into(by_name[tb.name], tb) if tb.name in by_name else tb
+        measured = list(by_name.values())
+        log(f"[accent] {len(uniq)} coach-tagged speakers added to baselines")
     bls = merge(measured, textbook_baselines())
     clf = Classifier(bls, [a for a, _ in samples])
     for a, aj in samples:
