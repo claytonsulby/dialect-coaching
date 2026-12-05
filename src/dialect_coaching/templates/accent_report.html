@@ -75,6 +75,10 @@ summary{cursor:pointer;font:500 16px "Inter Tight",sans-serif;min-height:44px;di
 @media(max-width:600px){table{font-size:14px}th,td{padding:7px 4px}.ipa{font-size:18px}.side{grid-template-columns:1fr}.hide-s{display:none}}
 @media(prefers-reduced-motion:no-preference){.mv{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1s ease-out forwards}}
 @keyframes draw{to{stroke-dashoffset:0}}
+.loader textarea{width:100%;font:15px/1.4 ui-monospace,monospace;margin:12px 0;padding:10px;border:1.5px solid var(--rule);border-radius:8px;background:var(--panel);color:var(--ink)}
+.drop{display:flex;align-items:center;gap:12px;min-height:88px;margin-top:14px;padding:16px;border:2px dashed var(--rule);border-radius:10px;cursor:pointer}
+.drop.over{border-color:var(--a)}
+body.empty>header,body.empty>section:not(.loader){display:none}
 </style>
 </head>
 <body>
@@ -109,14 +113,27 @@ summary{cursor:pointer;font:500 16px "Inter Tight",sans-serif;min-height:44px;di
   <details><summary>How this was made, and what to trust</summary><div id="notes" class="small"></div></details>
 </div></section>
 
+<section class="band loader" id="loader" hidden><div class="wrap">
+  <h2>Open an accent report</h2>
+  <p class="small">This page is the empty report viewer. Drop a <code>report_data.json</code> (from <code>dialect-coaching trial</code> or <code>compare</code>) here, choose it, or paste its JSON. Nothing leaves your browser.</p>
+  <label class="drop" id="drop"><input type="file" id="file" accept=".json,application/json"> <span>Choose or drop a JSON file</span></label>
+  <textarea id="paste" rows="6" placeholder="…or paste the JSON here"></textarea>
+  <button class="play" id="pasteGo" type="button">Show report</button>
+  <p class="small" id="loadErr" role="alert"></p>
+</div></section>
+
 <script type="application/json" id="report-data">__DATA__</script>
 <script>
 {
-const D = JSON.parse(document.getElementById('report-data').textContent);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ipa = s => s === '∅' ? '∅' : '[' + esc(s) + ']';
 const pct = x => Math.round(x * 100) + '%';
 
+const show = D => {
+document.body.classList.remove('empty');
+document.getElementById('loader').hidden = true;
+if (!Array.isArray(D.audio)) D.audio = [];
+document.title = D.title;
 document.getElementById('title').textContent = D.title;
 document.getElementById('lede').innerHTML = `<span class="a">${esc(D.label_a)}</span> to <span class="b">${esc(D.label_b)}</span>. ${esc(D.subtitle || '')}`;
 const S = D.summary;
@@ -131,7 +148,7 @@ document.getElementById('legend').innerHTML = `<span><i class="key" style="backg
 // ---------- audio
 const player = new Audio();
 let current = null;
-const btn = (idx, side, label) => idx == null ? '' : `<button class="play ${side}" data-au="${idx}" aria-label="Play ${esc(label)}">${esc(label)}</button>`;
+const btn = (idx, side, label) => idx == null || D.audio[idx] == null ? '' : `<button class="play ${side}" data-au="${idx}" aria-label="Play ${esc(label)}">${esc(label)}</button>`;
 document.addEventListener('click', e => {
   const b = e.target.closest('button.play');
   if (!b) return;
@@ -223,6 +240,28 @@ const draw = () => {
 };
 const ro = new ResizeObserver(draw);
 ro.observe(svg);
+};
+
+// ---------- load: embedded data, or the empty viewer
+const err = document.getElementById('loadErr');
+const tryShow = text => {
+  try { const D = JSON.parse(text); if (!D || !Array.isArray(D.rows)) throw new Error('No "rows" list: this is not report data.'); show(D); }
+  catch (e) { err.textContent = 'Could not read that: ' + e.message; }
+};
+let embedded = null;
+try { embedded = JSON.parse(document.getElementById('report-data').textContent); } catch (e) {}
+if (embedded && Array.isArray(embedded.rows)) show(embedded);
+else {
+  document.body.classList.add('empty');
+  document.getElementById('loader').hidden = false;
+  const drop = document.getElementById('drop');
+  const readFile = f => f && f.text().then(tryShow);
+  document.getElementById('file').addEventListener('change', e => readFile(e.target.files[0]));
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); readFile(e.dataTransfer.files[0]); });
+  document.getElementById('pasteGo').addEventListener('click', () => tryShow(document.getElementById('paste').value));
+}
 }
 </script>
 </body>

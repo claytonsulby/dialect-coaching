@@ -51,6 +51,13 @@ Feature keys: R_AFTER_VOWEL, T_BETWEEN_VOWELS, FINAL_T, ING, L_AFTER_VOWEL, TH.
 - The vowel chart places a vowel by its first IPA symbol; anything not on the
   chart (consonants, ∅) is left off the chart but stays in the table.
 
+## Reusing instead of republishing
+
+To show a report without publishing a new page, open the published Accent
+report viewer (see the accent-visuals skill) and drop the run's
+`report_data.json` into it. That file has no audio; only a published report
+page plays clips. For a vowel chart on its own, use the Vowel move chart.
+
 ## Changing the look
 
 Edit the template, not generated pages, then regenerate. Keep: Gentium Book

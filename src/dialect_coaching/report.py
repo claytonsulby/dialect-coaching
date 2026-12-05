@@ -104,3 +104,13 @@ def build_report_data(comp: Comparison, clips: dict[str, ClipAnalysis], title: s
         "generated": dt.date.today().isoformat(), "summary": summary, "clips": clip_meta,
         "rows": rows, "audio": audio, "notes": notes or DEFAULT_NOTES,
     }
+
+
+def render_viewer(out: str | Path, title: str = "Accent report viewer") -> Path:
+    """The template with no data: an empty viewer that opens any report_data.json
+    dropped or pasted into it. Publish it once and reuse it for every report."""
+    html = TEMPLATE.read_text().replace("__TITLE__", title)
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html)
+    return out
