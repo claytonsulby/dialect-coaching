@@ -392,6 +392,8 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
             if prof and (prof.lower() in label.lower() or label.lower() in prof.lower()):
                 return lab
         return alias.get(label, label)
+    # labelled reference recordings only test the classifier; they stay out of the coach's app
+    clips = [c for c in clips if not c.get("reference")]
     for c in clips:
         for sp in c["speakers"]:
             if sp.get("best_guess"):
@@ -430,16 +432,7 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
     rep = Path(report) if report else work / "report.html"
     if embed_report(rep, out / "report.html", work / "comparison.json"):
         data["report"] = {"file": "report.html", "title": config.get("title") or "Accent report"}
-    rc_file = work / "reference_check.json"
-    if rc_file.exists():
-        rc = json.loads(rc_file.read_text())
-        for x in rc.get("speakers", []):
-            for k in ("true", "predicted", "best_guess"):
-                x[k] = ali(x.get(k))
-        rc["accents"] = {ali(k): {**v, "confused_with": {ali(a): n for a, n in (v.get("confused_with") or {}).items()}}
-                         for k, v in (rc.get("accents") or {}).items()}
-        data["reference_check"] = rc
-    data["baselines"] = [{**b, "label": ali(b.get("label"))} for b in data.get("baselines") or []]
+    data.pop("baselines", None)
     data["synth"] = synth_files(work, out, synth_requests(work, data, searched_profile))
     if data["synth"]:
         data["synth_accents"] = json.loads((work / "synth" / "index.json").read_text()).get("_accents") or {}
