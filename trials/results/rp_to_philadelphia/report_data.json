@@ -20,6 +20,7 @@
    "url": "https://podcasts.ox.ac.uk/martin-vessey",
    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
    "why": "Podcast: found by 'Recollecting Oxford Medicine: Oral Histories'",
+   "speaker": null,
    "duration": 90.0,
    "words": 208,
    "match": 0.35
@@ -31,6 +32,7 @@
    "url": "https://archive.org/details/hut-33-bbc-radio-sitcom-completed-serie-1-bbc-radio-drama",
    "license": "See item page for rights",
    "why": "Internet Archive: found by 'Bletchley Park'",
+   "speaker": null,
    "duration": 90.0,
    "words": 238,
    "match": 0.34
@@ -42,6 +44,7 @@
    "url": "http://www.bbc.co.uk/programmes/p009mmxg",
    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
    "why": "Podcast: found by 'Desert Island Discs: Archive 1981-1985'",
+   "speaker": null,
    "duration": 90.0,
    "words": 302,
    "match": 0.26
@@ -53,6 +56,7 @@
    "url": "https://podcasts.ox.ac.uk/interview-jennifer-scott-professor-mathematics-university-reading-and-individual-merit-research",
    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
    "why": "Podcast: found by 'Oxford Women in Computing: An Oral History'",
+   "speaker": null,
    "duration": 90.0,
    "words": 219,
    "match": 0.24
@@ -64,6 +68,7 @@
    "url": "https://podcasters.spotify.com/pod/show/yo-south-philly/episodes/Yo--South-Philly--Bobby-Rydell-e10032f",
    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
    "why": "Podcast: found by 'YO! SOUTH PHILLY!'",
+   "speaker": null,
    "duration": 90.0,
    "words": 248,
    "match": 0.11
@@ -75,6 +80,7 @@
    "url": "https://podcasters.spotify.com/pod/show/whatshappeningdelco/episodes/Chasing-Rich---Nick-Schwartz---Episode-230-e3t1ssh",
    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
    "why": "Podcast: found by 'The What's Happening Delco Podcast'",
+   "speaker": null,
    "duration": 90.0,
    "words": 294,
    "match": 0.09
@@ -86,6 +92,7 @@
    "url": "https://podcasts.apple.com/us/podcast/south-philly-sauce-a-philadelphia-flyers-podcast/id1711278966?uo=4",
    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
    "why": "Podcast: found by 'South Philly Sauce Flyers'",
+   "speaker": null,
    "duration": 90.0,
    "words": 317,
    "match": 0.09
@@ -97,6 +104,7 @@
    "url": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9144864_2026-12-05-075304&playerDisplay-logoType=Audacy",
    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
    "why": "Podcast: found by '94WIP Morning Show'",
+   "speaker": null,
    "duration": 90.0,
    "words": 258,
    "match": 0.07
@@ -550,6 +558,7 @@
       "audio": 20,
       "sentence": "and of course it wasn't at all what it was frightfully i wrote on the floor with laughter i really did i fell over and thought they've made some terrible mistake",
       "sentence_audio": 21,
+      "voice_ipa": "lˈɑːftɐ",
       "voice_audio": 22
      },
      {
@@ -562,6 +571,7 @@
       "audio": 23,
       "sentence": "and my agent phoned me and said you've been asked to do hansel and gretel and i said oh that's jolly good because i've never done a pantomime i never have and i thought that would be great and the witch",
       "sentence_audio": 24,
+      "voice_ipa": "ˈɑːskt",
       "voice_audio": 25
      },
      {
@@ -574,6 +584,7 @@
       "audio": 26,
       "sentence": "well until archie gets here you two have got to raise your game there's a war on if you can't get your end away now you might as well forget it mrs b i'm doing my best",
       "sentence_audio": 27,
+      "voice_ipa": "kˈɑːnt",
       "voice_audio": 28
      }
     ]
@@ -603,6 +614,7 @@
       "audio": 29,
       "sentence": "before to be a little bit tired to be a team that should be a little bit fatigued or whatever so the flyers kind of led up in the game and then they came back afterwards",
       "sentence_audio": 30,
+      "voice_ipa": "ˈæftɚwɚdz",
       "voice_audio": 31
      },
      {
@@ -615,6 +627,7 @@
       "audio": 32,
       "sentence": "lucky goal i mean for as many as he scores this one is as fortunate as it gets just don't surrender get back so that's i think is if you're a coaching staff which",
       "sentence_audio": 33,
+      "voice_ipa": "stˈæf",
       "voice_audio": 34
      },
      {
@@ -627,6 +640,7 @@
       "audio": 35,
       "sentence": "really when you look at it you know you had a pittsburgh team that they have a they were not a good start but they've got some soft spots to their lineup that you should be able to take advantage of",
       "sentence_audio": 36,
+      "voice_ipa": "ɐdvˈæntɪdʒ",
       "voice_audio": 37
      }
     ]
@@ -682,6 +696,7 @@
       "audio": 42,
       "sentence": "so i phoned up and i said look i'm awfully sorry you're quite wrong i mean i do sing a bit yes i do but not an opera i mean and the other thing is not an easy opera to learn",
       "sentence_audio": 43,
+      "voice_ipa": "nˈɔt",
       "voice_audio": 44
      },
      {
@@ -694,6 +709,7 @@
       "audio": 45,
       "sentence": "i mean what you said about john because your sort of medicine wasn't john's sort of medicine i mean he was a laboratory worker and it's very good that he was out to",
       "sentence_audio": 46,
+      "voice_ipa": "dʒˈɔnz",
       "voice_audio": 47
      },
      {
@@ -706,6 +722,7 @@
       "audio": 48,
       "sentence": "pfundprer unterhausen the unterhausen i think i went on a walking holiday there",
       "sentence_audio": 49,
+      "voice_ipa": "hˈɔlɪdˌeɪ",
       "voice_audio": 50
      }
     ]
@@ -743,6 +760,7 @@
       "audio": 51,
       "sentence": "he's an octogenarian and i'll be one next year god spares",
       "sentence_audio": 52,
+      "voice_ipa": "ˌɑːktədʒənˈɛɹiən",
       "voice_audio": 53
      },
      {
@@ -755,6 +773,7 @@
       "audio": 54,
       "sentence": "for god's sake but you know just you know going back you know just playing blockball stickball buck buck",
       "sentence_audio": 55,
+      "voice_ipa": "blˈɑːkbɔːl",
       "voice_audio": 56
      },
      {
@@ -767,6 +786,7 @@
       "audio": 57,
       "sentence": "and he played trumpet i played drums and we used to do shows for uso veterans hospitals so on so forth frankie had a club on th and jackson called the",
       "sentence_audio": 58,
+      "voice_ipa": "hˈɑːspɪɾəlz",
       "voice_audio": 59
      }
     ]
@@ -904,6 +924,7 @@
       "audio": 68,
       "sentence": "well let's say a human doesn't travel still it's very naughty of hut six to waste our time they're a bunch of stucco public school nancy boys they are quite clever inventing that massive",
       "sentence_audio": 69,
+      "voice_ipa": "nˈoʊtɪ",
       "voice_audio": 70
      },
      {
@@ -916,6 +937,7 @@
       "audio": 71,
       "sentence": "did the oxford entrance and then did something called higher mathematics which apparently only a handful of people in the country did but i had to do something else so i ended up with three maths a levels",
       "sentence_audio": 72,
+      "voice_ipa": "kˈoʊld",
       "voice_audio": 73
      },
      {
@@ -928,6 +950,7 @@
       "audio": 74,
       "sentence": "it's his laundry bill",
       "sentence_audio": 75,
+      "voice_ipa": "lˈoʊndɹɪ",
       "voice_audio": 76
      }
     ]
@@ -965,6 +988,7 @@
       "audio": 77,
       "sentence": "and he played trumpet i played drums and we used to do shows for uso veterans hospitals so on so forth frankie had a club on th and jackson called the",
       "sentence_audio": 58,
+      "voice_ipa": "kˈɔːld",
       "voice_audio": 78
      },
      {
@@ -977,6 +1001,7 @@
       "audio": 79,
       "sentence": "i learned that he had horrible ocd in schizophrenia which explained why he walked backwards it was all from a single brain injury that he had i learned that he had horrible memory",
       "sentence_audio": 11,
+      "voice_ipa": "ˈɔːl",
       "voice_audio": 80
      },
      {
@@ -989,6 +1014,7 @@
       "audio": 81,
       "sentence": "every single day on my commute to work i would be in a suit and tie and bumper to bumper traffic and there was rich just out my window walking backwards down the road",
       "sentence_audio": 82,
+      "voice_ipa": "wˈɑːkɪŋ",
       "voice_audio": 83
      }
     ]
@@ -1996,6 +2022,7 @@
       "audio": 127,
       "sentence": "what you said about john because your sort of medicine wasn't john's sort of medicine i mean he was a laboratory worker and it's very good that he was out to facilitate your",
       "sentence_audio": 128,
+      "voice_ipa": "jˈoʊ",
       "voice_audio": 129
      },
      {
@@ -2008,6 +2035,7 @@
       "audio": 130,
       "sentence": "so i actually did pure maths for pay level and applied maths pay level after only one year in the th form then did a term of",
       "sentence_audio": 131,
+      "voice_ipa": "pjˈuː",
       "voice_audio": 132
      },
      {
@@ -2020,6 +2048,7 @@
       "audio": 133,
       "sentence": "nancy boys they are quite clever inventing that massive computing machine shut up right back to work everyone oh and don't forget tomorrow night is the first round of the interheart bridge tournament",
       "sentence_audio": 134,
+      "voice_ipa": "tˈɔːnəmənt",
       "voice_audio": 135
      }
     ]
@@ -2057,6 +2086,7 @@
       "audio": 136,
       "sentence": "and although fabian lived only a half a block away from me i never knew him because i'm sure as you know nick",
       "sentence_audio": 137,
+      "voice_ipa": "ʃˈɔːɹ",
       "voice_audio": 138
      },
      {
@@ -2069,6 +2099,7 @@
       "audio": 139,
       "sentence": "are living in the moment aren't you i am in the moment i'm gonna tell you this well you're not fully in the moment you've taken the moment a few steps in your project i plan",
       "sentence_audio": 140,
+      "voice_ipa": "jˈɔːɹ",
       "voice_audio": 141
      },
      {
@@ -2081,13 +2112,14 @@
       "audio": 142,
       "sentence": "was kind of a bad sign that they led up a little bit and they didn't they didn't really push the penguins as much as i thought they could have late but didn't matter they just rebounded great so yeah you're right",
       "sentence_audio": 143,
+      "voice_ipa": "jˈyɜɹ",
       "voice_audio": 144
      }
     ]
    },
    "synth": {
     "word": "cure",
-    "a_ipa": "kjˈoʊɹ",
+    "a_ipa": "kjˈoʊ",
     "b_ipa": "kjˈɔːɹ",
     "a_audio": 145,
     "b_audio": 146,
@@ -2128,7 +2160,8 @@
       "audio": 130,
       "sentence": "so i actually did pure maths for pay level and applied maths pay level after only one year in the th form then did a term of",
       "sentence_audio": 131,
-      "voice_audio": 132
+      "voice_ipa": "pjˈɔː",
+      "voice_audio": 149
      },
      {
       "word": "george",
@@ -2137,10 +2170,11 @@
       "clip_id": "c20b4beb43",
       "start": 10.36,
       "end": 12.4,
-      "audio": 149,
+      "audio": 150,
       "sentence": "helpful and i was very pleased to have him around obviously there were others left over from george pickering's",
-      "sentence_audio": 150,
-      "voice_audio": 151
+      "sentence_audio": 151,
+      "voice_ipa": "dʒˈɔːdʒ",
+      "voice_audio": 152
      },
      {
       "word": "history",
@@ -2152,7 +2186,8 @@
       "audio": 4,
       "sentence": "my sister heard who was two years ahead of me she'd gone to cambridge to do history",
       "sentence_audio": 5,
-      "voice_audio": 152
+      "voice_ipa": "hˈɪstəɹɪ",
+      "voice_audio": 153
      }
     ]
    },
@@ -2178,10 +2213,11 @@
       "clip_id": "1e47bad4a2",
       "start": 23.16,
       "end": 23.88,
-      "audio": 153,
+      "audio": 154,
       "sentence": "for god's sake but you know just you know going back you know just playing blockball stickball buck buck",
       "sentence_audio": 55,
-      "voice_audio": 154
+      "voice_ipa": "fˈɔːɹ",
+      "voice_audio": 155
      },
      {
       "word": "morphs",
@@ -2193,7 +2229,8 @@
       "audio": 120,
       "sentence": "and that morphs into seven years of this homeless man rich texting me about once a month food question mark",
       "sentence_audio": 15,
-      "voice_audio": 155
+      "voice_ipa": "mˈɔːɹfz",
+      "voice_audio": 156
      },
      {
       "word": "cleaners",
@@ -2202,10 +2239,11 @@
       "clip_id": "1e47bad4a2",
       "start": 78.0,
       "end": 78.54,
-      "audio": 156,
+      "audio": 157,
       "sentence": "so on so forth frankie had a club on th and jackson called the frat and then it moved to broad and porter right above bambi's cleaners",
-      "sentence_audio": 157,
-      "voice_audio": 158
+      "sentence_audio": 158,
+      "voice_ipa": "klˈiːnɚz",
+      "voice_audio": 159
      }
     ]
    },
@@ -2213,10 +2251,10 @@
     "word": "car",
     "a_ipa": "kˈɑː",
     "b_ipa": "kˈɑːɹ",
-    "a_audio": 159,
-    "b_audio": 160,
-    "a_phrase": 161,
-    "b_phrase": 162
+    "a_audio": 160,
+    "b_audio": 161,
+    "a_phrase": 162,
+    "b_phrase": 163
    }
   },
   {
@@ -2367,9 +2405,9 @@
       "clip_id": "7c31946021",
       "start": 38.58,
       "end": 39.58,
-      "audio": 163,
+      "audio": 164,
       "sentence": "a significant portion of the city it wouldn't just be the backup quarterback we've never seen that might be good it would be the backup quarterback that we did see that",
-      "sentence_audio": 164
+      "sentence_audio": 165
      }
     ]
    },
@@ -2409,9 +2447,9 @@
       "clip_id": "1f0973ee2e",
       "start": 57.66,
       "end": 58.14,
-      "audio": 165,
+      "audio": 166,
       "sentence": "let's say a human doesn't travel still it's very naughty of hut six to waste our time they're a bunch of stucco public school nancy boys they are quite clever inventing that massive computing",
-      "sentence_audio": 166
+      "sentence_audio": 167
      }
     ]
    },
@@ -2483,9 +2521,9 @@
       "clip_id": "c20b4beb43",
       "start": 84.58,
       "end": 85.72,
-      "audio": 167,
+      "audio": 168,
       "sentence": "you a good start with john and richard dole had been there i think no well richard certainly the mrc statistical",
-      "sentence_audio": 168
+      "sentence_audio": 169
      }
     ]
    },
@@ -2519,9 +2557,9 @@
       "clip_id": "7c31946021",
       "start": 17.16,
       "end": 17.84,
-      "audio": 169,
+      "audio": 170,
       "sentence": "of cinderella story joe milton coming into training camp next year with jaylen hertz is an untenable",
-      "sentence_audio": 170
+      "sentence_audio": 171
      }
     ]
    },
@@ -2565,7 +2603,7 @@
       "clip_id": "bf4b98ac6f",
       "start": 28.82,
       "end": 29.68,
-      "audio": 171,
+      "audio": 172,
       "sentence": "plus a few others singing the opera which i didn't know at all i never heard it apart from the prayer in the forest which everybody knows and loves anyway",
       "sentence_audio": 126
      }
@@ -2601,16 +2639,16 @@
       "clip_id": "7c31946021",
       "start": 38.58,
       "end": 39.58,
-      "audio": 163,
+      "audio": 164,
       "sentence": "a significant portion of the city it wouldn't just be the backup quarterback we've never seen that might be good it would be the backup quarterback that we did see that",
-      "sentence_audio": 164
+      "sentence_audio": 165
      }
     ]
    },
    "synth": null
   }
  ],
- "audio": 172,
+ "audio": 173,
  "notes": [
   "Words and timings come from Whisper speech recognition. The IPA is what the computer's listening model (wav2vec2, facebook/wav2vec2-lv-60-espeak-cv-ft) heard in the audio, not dictionary pronunciation, so it captures the accent but also makes mistakes, especially on fast or noisy speech and on vowels it was never trained to tell apart (it hears Philadelphia's fronted GOAT and MOUTH vowels as American ones).",
   "Words are sorted into groups that share a vowel, each named after one of its words (Wells lexical sets: BATH, GOAT, and so on), by comparing American and British dictionary pronunciations. Only stressed vowels count. Each side shows the sound heard most often; the bar shows how consistent it was.",
