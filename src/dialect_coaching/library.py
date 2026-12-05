@@ -317,7 +317,7 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
         c["ref"] = refs[key]
     data = {
         "sources": sources,
-        "title": title or config.get("title") or "Clip library",
+        "title": title or "Accent library",
         "generated": dt.date.today().isoformat(),
         "accents": [l for l in searched_profile if any(c["label"] == l for c in clips)]
                    + sorted({c["label"] for c in clips} - set(searched_profile)),

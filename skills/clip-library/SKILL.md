@@ -3,7 +3,7 @@ name: clip-library
 description: Build or refresh a dialect coach's accent clip library page (lyrics-style transcripts, click a word to hear it, highlight to save clips, accent match per clip) from found and analysed clips.
 ---
 
-# Accent clip library (goal 1)
+# Accent library (goal 1)
 
 The place a coach listens to freshly found and classified clips. One page per
 clip set: a list of clips with accent, match score and source; the chosen
@@ -92,8 +92,28 @@ These live in the page's database (shared docs, readable by Claude):
   `{v: right|unsure|wrong, accent: <label judged>, at}`. "right" speakers are
   trusted tags: export them as `[{sample_id, speaker, accent}]` for
   `dialect-coaching baseline --tags tags.json --name <accent>`.
-- collection `edits`: doc id = clip id, `{title, note, hidden, names}`.
+- collection `edits`: doc id = sample id, `{title, note, names, stage
+  (inbox|reviewing|keep|archived; legacy hidden = archived), deleted,
+  accent (manual sample tag; null = no accent; absent = searched label),
+  speaker_of_word {word index: speaker id} (overrides the diarizer),
+  speaker_accent {speaker id: accent label} (trusted tags, same as "right")}`.
+- collection `accents`: doc id = slug, `{label, name, note, custom, deleted}`
+  (renames and deletions of accents, plus accents the coach added).
+- collection `queue`: doc id = `q<time>`, `{url, title, accent, note,
+  source_id, state: queued|processing|done|failed, message, at}`: samples the
+  coach asked for by URL. They wait for the Mac pipeline.
+- collection `sources`: `u<time>` = source the coach added, `n<k>` = edit of
+  built-in source k: `{title, url, note, accents, deleted}`.
 - doc `settings/app`: `{keep, skip, speed, ipa, group}`.
+
+### Sending corrections to the pipeline
+
+`db_list` each collection and write `WORKDIR/corrections.json` as
+`{"samples": {<edits docs by id>}, "accents": {<accents docs>},
+"queue": [{id, url, title, accent, ...queue docs}]}`. Then on the Mac run
+`dialect-coaching process-queue -w WORKDIR` (or MCP `process_queue`) and the
+trial run. Copy `state` and `message` from `WORKDIR/queue_results.json`
+back into the `queue` docs with `db_write`, then rebuild and republish.
 Without the database (signed out) the page keeps them in that browser only.
 When the page is shared with the coach, she needs Contributor access or
 above to save there.
