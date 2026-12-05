@@ -1,0 +1,3 @@
+# report.html embeds audio excerpts from BBC/commercial podcasts; regenerate locally
+# with: dialect-coaching trial trials/rp_to_philadelphia.json -w data/trial
+report.html

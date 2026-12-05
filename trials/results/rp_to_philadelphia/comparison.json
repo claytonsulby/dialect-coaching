@@ -1,0 +1,3014 @@
+{
+ "label_a": "Posh British (RP)",
+ "label_b": "Philadelphian",
+ "clips_a": [
+  {
+   "clip_id": "c20b4beb43",
+   "label": "Posh British (RP)",
+   "duration": 90.0,
+   "source": {
+    "title": "Recollecting Oxford Medicine: Oral Histories: Martin Vessey",
+    "url": "https://podcasts.ox.ac.uk/martin-vessey",
+    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
+    "why": "Podcast: found by 'Recollecting Oxford Medicine: Oral Histories'",
+    "audio_url": "https://media.podcasts.ox.ac.uk/bodlib/medical_oral_histories/bodlib-moh-ROM-interview-4Jun2014-Martin-Vessey.mp3"
+   },
+   "words": 208
+  },
+  {
+   "clip_id": "1f0973ee2e",
+   "label": "Posh British (RP)",
+   "duration": 90.0,
+   "source": {
+    "title": "Hut 33 -Comedy set at Bletchley Park",
+    "url": "https://archive.org/details/hut-33-bbc-radio-sitcom-completed-serie-1-bbc-radio-drama",
+    "license": "See item page for rights",
+    "why": "Internet Archive: found by 'Bletchley Park'",
+    "audio_url": "https://archive.org/download/hut-33-bbc-radio-sitcom-completed-serie-1-bbc-radio-drama/Hut%2033%20Bbc%20Radio%20Sitcom%20Completed%20Serie%201%20%20Bbc%20Radio%20Drama.mp3"
+   },
+   "words": 238
+  },
+  {
+   "clip_id": "bf4b98ac6f",
+   "label": "Posh British (RP)",
+   "duration": 90.0,
+   "source": {
+    "title": "Desert Island Discs: Archive 1981-1985: Sheila Steafel",
+    "url": "http://www.bbc.co.uk/programmes/p009mmxg",
+    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
+    "why": "Podcast: found by 'Desert Island Discs: Archive 1981-1985'",
+    "audio_url": "http://open.live.bbc.co.uk/mediaselector/6/redir/version/2.0/mediaset/audio-nondrm-download-rss/proto/http/vpid/p02ppblv.mp3"
+   },
+   "words": 302
+  },
+  {
+   "clip_id": "ccd1866fec",
+   "label": "Posh British (RP)",
+   "duration": 90.0,
+   "source": {
+    "title": "Oxford Women in Computing: An Oral History: Interview with Jennifer Scott, Professor of Mathematics at University of Reading, and Individual Merit Research Fellow at the Rutherford Appleton Laboratory",
+    "url": "https://podcasts.ox.ac.uk/interview-jennifer-scott-professor-mathematics-university-reading-and-individual-merit-research",
+    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
+    "why": "Podcast: found by 'Oxford Women in Computing: An Oral History'",
+    "audio_url": "https://media.podcasts.ox.ac.uk/bodlib/women_in_computing/2018-07-05-bodlib-owc-scott-14.mp3"
+   },
+   "words": 219
+  }
+ ],
+ "clips_b": [
+  {
+   "clip_id": "1e47bad4a2",
+   "label": "Philadelphian",
+   "duration": 90.0,
+   "source": {
+    "title": "YO! SOUTH PHILLY!: Yo! South Philly! Bobby Rydell",
+    "url": "https://podcasters.spotify.com/pod/show/yo-south-philly/episodes/Yo--South-Philly--Bobby-Rydell-e10032f",
+    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
+    "why": "Podcast: found by 'YO! SOUTH PHILLY!'",
+    "audio_url": "https://anchor.fm/s/554d7a88/podcast/play/32557583/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2021-3-30%2Fefdffe60-7153-be71-d407-3b216d2d3131.mp3"
+   },
+   "words": 248
+  },
+  {
+   "clip_id": "51dfcb6d18",
+   "label": "Philadelphian",
+   "duration": 90.0,
+   "source": {
+    "title": "The What's Happening Delco Podcast: Chasing Rich - Nick Schwartz - Episode 230",
+    "url": "https://podcasters.spotify.com/pod/show/whatshappeningdelco/episodes/Chasing-Rich---Nick-Schwartz---Episode-230-e3t1ssh",
+    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
+    "why": "Podcast: found by 'The What's Happening Delco Podcast'",
+    "audio_url": "https://anchor.fm/s/92a54474/podcast/play/130134353/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-26%2F74fe06e6-b37f-10d5-20cd-bceeadc0d8cf.mp3"
+   },
+   "words": 294
+  },
+  {
+   "clip_id": "3d9ee53af0",
+   "label": "Philadelphian",
+   "duration": 90.0,
+   "source": {
+    "title": "South Philly Sauce: A Philadelphia Flyers Podcast: Snapshot: A Pleasant Surprise",
+    "url": "https://podcasts.apple.com/us/podcast/south-philly-sauce-a-philadelphia-flyers-podcast/id1711278966?uo=4",
+    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
+    "why": "Podcast: found by 'South Philly Sauce Flyers'",
+    "audio_url": "https://traffic.megaphone.fm/CAD5563753008.mp3"
+   },
+   "words": 317
+  },
+  {
+   "clip_id": "7c31946021",
+   "label": "Philadelphian",
+   "duration": 90.0,
+   "source": {
+    "title": "94WIP Morning Show with Joe DeCamara and Jon Ritchie: Best of Eagles on 94WIP: More Reaction to Joe Milton's INCREDIBLE Game vs the Cowboys",
+    "url": "https://player.amperwavepodcasting.com?feed-link=https%3A%2F%2Frss.amperwave.net%2Fv2%2Fepisode%2F9144864_2026-12-05-075304&playerDisplay-logoType=Audacy",
+    "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
+    "why": "Podcast: found by '94WIP Morning Show'",
+    "audio_url": "https://pscrb.fm/rss/p/serve.castfire.com/audio/9144864/9144864_2026-12-05-075304.128.mp3?rssID=3533"
+   },
+   "words": 258
+  }
+ ],
+ "rows": [
+  {
+   "kind": "vowel",
+   "key": "FLEECE",
+   "label": "FLEECE",
+   "keywords": "fleece, see, me",
+   "reference": "iː",
+   "a": {
+    "n": 61,
+    "dominant": "iː",
+    "share": 0.84,
+    "variants": [
+     [
+      "i",
+      51
+     ],
+     [
+      "ɪ",
+      6
+     ],
+     [
+      "eɪ",
+      2
+     ],
+     [
+      "ɛ",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "extremely",
+      "clip_id": "c20b4beb43",
+      "start": 2.18,
+      "end": 3.22,
+      "heard": "iː",
+      "word_ipa": "nkɛkstɹiː"
+     },
+     {
+      "word": "mrc",
+      "clip_id": "c20b4beb43",
+      "start": 83.34,
+      "end": 84.16,
+      "heard": "iː",
+      "word_ipa": "ɛmɑːɹsiː"
+     },
+     {
+      "word": "reason",
+      "clip_id": "c20b4beb43",
+      "start": 49.82,
+      "end": 50.6,
+      "heard": "iː",
+      "word_ipa": "nɹiːzə"
+     }
+    ]
+   },
+   "b": {
+    "n": 70,
+    "dominant": "iː",
+    "share": 0.84,
+    "variants": [
+     [
+      "i",
+      59
+     ],
+     [
+      "∅",
+      4
+     ],
+     [
+      "ɪ",
+      3
+     ],
+     [
+      "iɪ",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "we",
+      "clip_id": "7c31946021",
+      "start": 78.32,
+      "end": 79.44,
+      "heard": "iː",
+      "word_ipa": "wiːɡ"
+     },
+     {
+      "word": "th",
+      "clip_id": "1e47bad4a2",
+      "start": 72.02,
+      "end": 72.76,
+      "heard": "iː",
+      "word_ipa": "nsɛvəntiːnθə"
+     },
+     {
+      "word": "he",
+      "clip_id": "7c31946021",
+      "start": 26.06,
+      "end": 26.74,
+      "heard": "iː",
+      "word_ipa": "mhiː"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  },
+  {
+   "kind": "vowel",
+   "key": "KIT",
+   "label": "KIT",
+   "keywords": "kit, bit, sit",
+   "reference": "ɪ",
+   "a": {
+    "n": 115,
+    "dominant": "ɪ",
+    "share": 0.83,
+    "variants": [
+     [
+      "ɪ",
+      96
+     ],
+     [
+      "eɪ",
+      5
+     ],
+     [
+      "∅",
+      4
+     ],
+     [
+      "i",
+      3
+     ]
+    ],
+    "examples": [
+     {
+      "word": "history",
+      "clip_id": "ccd1866fec",
+      "start": 40.27,
+      "end": 42.19,
+      "heard": "ɪ",
+      "word_ipa": "hɪhɪs"
+     },
+     {
+      "word": "statistical",
+      "clip_id": "c20b4beb43",
+      "start": 84.58,
+      "end": 85.72,
+      "heard": "ɪ",
+      "word_ipa": "stətɪstɪkəl"
+     },
+     {
+      "word": "richard",
+      "clip_id": "c20b4beb43",
+      "start": 81.06,
+      "end": 82.1,
+      "heard": "ɪ",
+      "word_ipa": "lɹɪtʃɚ"
+     }
+    ]
+   },
+   "b": {
+    "n": 121,
+    "dominant": "ɪ",
+    "share": 0.86,
+    "variants": [
+     [
+      "ɪ",
+      104
+     ],
+     [
+      "∅",
+      4
+     ],
+     [
+      "iɪ",
+      3
+     ],
+     [
+      "ə",
+      3
+     ]
+    ],
+    "examples": [
+     {
+      "word": "is",
+      "clip_id": "7c31946021",
+      "start": 15.24,
+      "end": 16.24,
+      "heard": "ɪ",
+      "word_ipa": "tsɪ"
+     },
+     {
+      "word": "with",
+      "clip_id": "7c31946021",
+      "start": 13.26,
+      "end": 14.1,
+      "heard": "ɪ",
+      "word_ipa": "wɪ"
+     },
+     {
+      "word": "it",
+      "clip_id": "3d9ee53af0",
+      "start": 57.51,
+      "end": 58.25,
+      "heard": "ɪ",
+      "word_ipa": "ɪw"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  },
+  {
+   "kind": "vowel",
+   "key": "FACE",
+   "label": "FACE",
+   "keywords": "face, day, make",
+   "reference": "eɪ",
+   "a": {
+    "n": 60,
+    "dominant": "eɪ",
+    "share": 0.55,
+    "variants": [
+     [
+      "eɪ",
+      33
+     ],
+     [
+      "ɐ",
+      11
+     ],
+     [
+      "ə",
+      6
+     ],
+     [
+      "ɪ",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "facilitate",
+      "clip_id": "c20b4beb43",
+      "start": 45.32,
+      "end": 45.92,
+      "heard": "eɪ",
+      "word_ipa": "fəsɪlᵻteɪ"
+     },
+     {
+      "word": "frustration",
+      "clip_id": "ccd1866fec",
+      "start": 7.55,
+      "end": 8.11,
+      "heard": "eɪ",
+      "word_ipa": "fɹʌsttɹeɪʃ"
+     },
+     {
+      "word": "baylin",
+      "clip_id": "c20b4beb43",
+      "start": 15.76,
+      "end": 16.28,
+      "heard": "eɪ",
+      "word_ipa": "ibeɪlɪ"
+     }
+    ]
+   },
+   "b": {
+    "n": 99,
+    "dominant": "eɪ",
+    "share": 0.71,
+    "variants": [
+     [
+      "eɪ",
+      70
+     ],
+     [
+      "ɐ",
+      16
+     ],
+     [
+      "ɪ",
+      3
+     ],
+     [
+      "ə",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "brain",
+      "clip_id": "51dfcb6d18",
+      "start": 78.24,
+      "end": 79.48,
+      "heard": "eɪ",
+      "word_ipa": "əlɐbɹeɪ"
+     },
+     {
+      "word": "day",
+      "clip_id": "1e47bad4a2",
+      "start": 9.24,
+      "end": 10.34,
+      "heard": "eɪ",
+      "word_ipa": "jɪtətbækɪnðədeɪ"
+     },
+     {
+      "word": "jaylen",
+      "clip_id": "7c31946021",
+      "start": 14.1,
+      "end": 14.94,
+      "heard": "eɪ",
+      "word_ipa": "ðdʒeɪlə"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  },
+  {
+   "kind": "vowel",
+   "key": "DRESS",
+   "label": "DRESS",
+   "keywords": "dress, bed, said",
+   "reference": "ɛ",
+   "a": {
+    "n": 70,
+    "dominant": "ɛ",
+    "share": 0.79,
+    "variants": [
+     [
+      "ɛ",
+      55
+     ],
+     [
+      "∅",
+      5
+     ],
+     [
+      "e",
+      2
+     ],
+     [
+      "æ",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "mrc",
+      "clip_id": "c20b4beb43",
+      "start": 83.34,
+      "end": 84.16,
+      "heard": "ɛ",
+      "word_ipa": "ɛmɑːɹsiː"
+     },
+     {
+      "word": "secondary",
+      "clip_id": "ccd1866fec",
+      "start": 12.15,
+      "end": 12.83,
+      "heard": "ɛ",
+      "word_ipa": "sɛkən"
+     },
+     {
+      "word": "well",
+      "clip_id": "c20b4beb43",
+      "start": 80.42,
+      "end": 81.06,
+      "heard": "ɛ",
+      "word_ipa": "fɜːwɛ"
+     }
+    ]
+   },
+   "b": {
+    "n": 74,
+    "dominant": "ɛ",
+    "share": 0.68,
+    "variants": [
+     [
+      "ɛ",
+      50
+     ],
+     [
+      "æ",
+      7
+     ],
+     [
+      "∅",
+      7
+     ],
+     [
+      "ɪ",
+      4
+     ]
+    ],
+    "examples": [
+     {
+      "word": "texting",
+      "clip_id": "51dfcb6d18",
+      "start": 50.72,
+      "end": 51.78,
+      "heard": "ɛ",
+      "word_ipa": "tɛkst"
+     },
+     {
+      "word": "seven",
+      "clip_id": "51dfcb6d18",
+      "start": 47.8,
+      "end": 48.68,
+      "heard": "ɛ",
+      "word_ipa": "uːsɛvə"
+     },
+     {
+      "word": "yeah",
+      "clip_id": "1e47bad4a2",
+      "start": 21.26,
+      "end": 21.94,
+      "heard": "ɛ",
+      "word_ipa": "æjɛ"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  },
+  {
+   "kind": "vowel",
+   "key": "TRAP",
+   "label": "TRAP",
+   "keywords": "trap, cat, man",
+   "reference": "æ",
+   "a": {
+    "n": 104,
+    "dominant": "æ",
+    "share": 0.6,
+    "variants": [
+     [
+      "æ",
+      62
+     ],
+     [
+      "ə",
+      14
+     ],
+     [
+      "∅",
+      6
+     ],
+     [
+      "a",
+      4
+     ]
+    ],
+    "examples": [
+     {
+      "word": "sang",
+      "clip_id": "bf4b98ac6f",
+      "start": 0.38,
+      "end": 1.62,
+      "heard": "æ",
+      "word_ipa": "isæ"
+     },
+     {
+      "word": "and",
+      "clip_id": "ccd1866fec",
+      "start": 24.99,
+      "end": 25.55,
+      "heard": "æ",
+      "word_ipa": "æn"
+     },
+     {
+      "word": "hansel",
+      "clip_id": "bf4b98ac6f",
+      "start": 12.96,
+      "end": 13.5,
+      "heard": "æ",
+      "word_ipa": "hænsəllə"
+     }
+    ]
+   },
+   "b": {
+    "n": 138,
+    "dominant": "æ",
+    "share": 0.68,
+    "variants": [
+     [
+      "æ",
+      94
+     ],
+     [
+      "∅",
+      9
+     ],
+     [
+      "ɐ",
+      8
+     ],
+     [
+      "ɪ",
+      7
+     ]
+    ],
+    "examples": [
+     {
+      "word": "bambi's",
+      "clip_id": "1e47bad4a2",
+      "start": 77.0,
+      "end": 78.0,
+      "heard": "æ",
+      "word_ipa": "vðəbænbizk"
+     },
+     {
+      "word": "that",
+      "clip_id": "7c31946021",
+      "start": 38.58,
+      "end": 39.58,
+      "heard": "æ",
+      "word_ipa": "ðæ"
+     },
+     {
+      "word": "an",
+      "clip_id": "7c31946021",
+      "start": 16.24,
+      "end": 17.16,
+      "heard": "æ",
+      "word_ipa": "zæn"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  },
+  {
+   "kind": "vowel",
+   "key": "BATH",
+   "label": "BATH",
+   "keywords": "bath, ask, dance",
+   "reference": "æ",
+   "a": {
+    "n": 8,
+    "dominant": "ɑː",
+    "share": 0.62,
+    "variants": [
+     [
+      "ɑ",
+      5
+     ],
+     [
+      "æ",
+      2
+     ],
+     [
+      "ɪ",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "laughter",
+      "clip_id": "bf4b98ac6f",
+      "start": 47.82,
+      "end": 48.1,
+      "heard": "ɑː",
+      "word_ipa": "lɑː"
+     },
+     {
+      "word": "asked",
+      "clip_id": "bf4b98ac6f",
+      "start": 12.22,
+      "end": 12.48,
+      "heard": "ɑː",
+      "word_ipa": "nɑːs"
+     },
+     {
+      "word": "can't",
+      "clip_id": "1f0973ee2e",
+      "start": 81.64,
+      "end": 81.88,
+      "heard": "ɑː",
+      "word_ipa": "kɑːntk"
+     }
+    ]
+   },
+   "b": {
+    "n": 6,
+    "dominant": "æ",
+    "share": 0.83,
+    "variants": [
+     [
+      "æ",
+      5
+     ],
+     [
+      "eɪ",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "afterwards",
+      "clip_id": "3d9ee53af0",
+      "start": 56.75,
+      "end": 57.21,
+      "heard": "æ",
+      "word_ipa": "kæftɚw"
+     },
+     {
+      "word": "staff",
+      "clip_id": "3d9ee53af0",
+      "start": 28.35,
+      "end": 28.71,
+      "heard": "æ",
+      "word_ipa": "ɪŋstæ"
+     },
+     {
+      "word": "advantage",
+      "clip_id": "3d9ee53af0",
+      "start": 43.07,
+      "end": 43.41,
+      "heard": "æ",
+      "word_ipa": "kədvænɪ"
+     }
+    ]
+   },
+   "differs": true,
+   "confidence": "high"
+  },
+  {
+   "kind": "vowel",
+   "key": "LOT",
+   "label": "LOT",
+   "keywords": "lot, stop, job",
+   "reference": "ɑː",
+   "a": {
+    "n": 36,
+    "dominant": "ɔ",
+    "share": 0.42,
+    "variants": [
+     [
+      "ɔ",
+      15
+     ],
+     [
+      "ɑ",
+      8
+     ],
+     [
+      "∅",
+      5
+     ],
+     [
+      "oʊ",
+      3
+     ]
+    ],
+    "examples": [
+     {
+      "word": "not",
+      "clip_id": "bf4b98ac6f",
+      "start": 59.3,
+      "end": 60.18,
+      "heard": "ɔ",
+      "word_ipa": "tnɔ"
+     },
+     {
+      "word": "john's",
+      "clip_id": "c20b4beb43",
+      "start": 40.68,
+      "end": 41.14,
+      "heard": "ɔ",
+      "word_ipa": "ndʒɔzənsɔː"
+     },
+     {
+      "word": "holiday",
+      "clip_id": "1f0973ee2e",
+      "start": 15.62,
+      "end": 16.08,
+      "heard": "ɔ",
+      "word_ipa": "ɪŋhɔlədeɪ"
+     }
+    ]
+   },
+   "b": {
+    "n": 24,
+    "dominant": "ɑː",
+    "share": 0.79,
+    "variants": [
+     [
+      "ɑ",
+      19
+     ],
+     [
+      "æ",
+      2
+     ],
+     [
+      "a",
+      1
+     ],
+     [
+      "ʌ",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "octogenarian",
+      "clip_id": "1e47bad4a2",
+      "start": 55.24,
+      "end": 56.02,
+      "heard": "ɑː",
+      "word_ipa": "ɑːktədʒᵻnɛɹi"
+     },
+     {
+      "word": "blockball",
+      "clip_id": "1e47bad4a2",
+      "start": 28.96,
+      "end": 29.66,
+      "heard": "ɑː",
+      "word_ipa": "ŋblɑːkbɔːl"
+     },
+     {
+      "word": "hospitals",
+      "clip_id": "1e47bad4a2",
+      "start": 68.28,
+      "end": 68.92,
+      "heard": "ɑː",
+      "word_ipa": "ɹənzhɑːspɪɾəl"
+     }
+    ]
+   },
+   "differs": true,
+   "confidence": "medium"
+  },
+  {
+   "kind": "vowel",
+   "key": "CLOTH",
+   "label": "CLOTH",
+   "keywords": "cloth, off, cough",
+   "reference": "ɔ",
+   "a": {
+    "n": 10,
+    "dominant": "ɔ",
+    "share": 0.7,
+    "variants": [
+     [
+      "ɔ",
+      7
+     ],
+     [
+      "oʊ",
+      1
+     ],
+     [
+      "ɑ",
+      1
+     ],
+     [
+      "ʌ",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "songs",
+      "clip_id": "bf4b98ac6f",
+      "start": 75.58,
+      "end": 76.0,
+      "heard": "ɔ",
+      "word_ipa": "sɔŋ"
+     },
+     {
+      "word": "forest",
+      "clip_id": "bf4b98ac6f",
+      "start": 33.98,
+      "end": 34.34,
+      "heard": "ɔː",
+      "word_ipa": "fɔːɹɪ"
+     },
+     {
+      "word": "on",
+      "clip_id": "1f0973ee2e",
+      "start": 80.58,
+      "end": 80.9,
+      "heard": "ɔ",
+      "word_ipa": "ɹɔ"
+     }
+    ]
+   },
+   "b": {
+    "n": 25,
+    "dominant": "ɔ",
+    "share": 0.44,
+    "variants": [
+     [
+      "ɔ",
+      11
+     ],
+     [
+      "ʌ",
+      4
+     ],
+     [
+      "ɑ",
+      4
+     ],
+     [
+      "ɔɹ",
+      3
+     ]
+    ],
+    "examples": [
+     {
+      "word": "long",
+      "clip_id": "7c31946021",
+      "start": 79.7,
+      "end": 80.26,
+      "heard": "ɔ",
+      "word_ipa": "lɔ"
+     },
+     {
+      "word": "horrible",
+      "clip_id": "3d9ee53af0",
+      "start": 1.07,
+      "end": 1.41,
+      "heard": "ɔː",
+      "word_ipa": "hɔːɹɪ"
+     },
+     {
+      "word": "on",
+      "clip_id": "3d9ee53af0",
+      "start": 8.69,
+      "end": 8.91,
+      "heard": "ɔ",
+      "word_ipa": "ɹɔn"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "medium"
+  },
+  {
+   "kind": "vowel",
+   "key": "THOUGHT",
+   "label": "THOUGHT",
+   "keywords": "thought, talk, water",
+   "reference": "ɔː",
+   "a": {
+    "n": 14,
+    "dominant": "oʊ",
+    "share": 0.5,
+    "variants": [
+     [
+      "oʊ",
+      7
+     ],
+     [
+      "o",
+      2
+     ],
+     [
+      "ɔ",
+      1
+     ],
+     [
+      "∅",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "naughty",
+      "clip_id": "1f0973ee2e",
+      "start": 50.52,
+      "end": 51.08,
+      "heard": "oʊ",
+      "word_ipa": "inoʊɾ"
+     },
+     {
+      "word": "called",
+      "clip_id": "ccd1866fec",
+      "start": 73.75,
+      "end": 74.21,
+      "heard": "oʊ",
+      "word_ipa": "ɚɪŋkoʊ"
+     },
+     {
+      "word": "laundry",
+      "clip_id": "1f0973ee2e",
+      "start": 27.96,
+      "end": 28.38,
+      "heard": "oʊ",
+      "word_ipa": "zloʊndɹ"
+     }
+    ]
+   },
+   "b": {
+    "n": 13,
+    "dominant": "ɔː",
+    "share": 0.38,
+    "variants": [
+     [
+      "ɔ",
+      5
+     ],
+     [
+      "ɑ",
+      3
+     ],
+     [
+      "∅",
+      2
+     ],
+     [
+      "uɔ",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "called",
+      "clip_id": "1e47bad4a2",
+      "start": 73.22,
+      "end": 73.6,
+      "heard": "ɔː",
+      "word_ipa": "sənkɔːl"
+     },
+     {
+      "word": "all",
+      "clip_id": "51dfcb6d18",
+      "start": 77.42,
+      "end": 77.6,
+      "heard": "ɔː",
+      "word_ipa": "zɔːl"
+     },
+     {
+      "word": "walking",
+      "clip_id": "51dfcb6d18",
+      "start": 7.52,
+      "end": 8.3,
+      "heard": "ɑː",
+      "word_ipa": "lwɑːkɪ"
+     }
+    ]
+   },
+   "differs": true,
+   "confidence": "medium"
+  },
+  {
+   "kind": "vowel",
+   "key": "STRUT",
+   "label": "STRUT",
+   "keywords": "strut, cup, love",
+   "reference": "ʌ",
+   "a": {
+    "n": 97,
+    "dominant": "ʌ",
+    "share": 0.68,
+    "variants": [
+     [
+      "ʌ",
+      66
+     ],
+     [
+      "ə",
+      8
+     ],
+     [
+      "a",
+      7
+     ],
+     [
+      "∅",
+      3
+     ]
+    ],
+    "examples": [
+     {
+      "word": "because",
+      "clip_id": "ccd1866fec",
+      "start": 49.37,
+      "end": 50.41,
+      "heard": "ʌ",
+      "word_ipa": "bɑːpɪkʌ"
+     },
+     {
+      "word": "underpants",
+      "clip_id": "1f0973ee2e",
+      "start": 19.12,
+      "end": 20.1,
+      "heard": "ʌ",
+      "word_ipa": "ʌndɚpæ"
+     },
+     {
+      "word": "from",
+      "clip_id": "c20b4beb43",
+      "start": 52.24,
+      "end": 52.96,
+      "heard": "ʌ",
+      "word_ipa": "vɚfɹʌm"
+     }
+    ]
+   },
+   "b": {
+    "n": 104,
+    "dominant": "ʌ",
+    "share": 0.77,
+    "variants": [
+     [
+      "ʌ",
+      80
+     ],
+     [
+      "ə",
+      8
+     ],
+     [
+      "ɪ",
+      5
+     ],
+     [
+      "∅",
+      4
+     ]
+    ],
+    "examples": [
+     {
+      "word": "but",
+      "clip_id": "3d9ee53af0",
+      "start": 32.57,
+      "end": 33.67,
+      "heard": "ʌ",
+      "word_ipa": "bʌt"
+     },
+     {
+      "word": "lucky",
+      "clip_id": "3d9ee53af0",
+      "start": 19.01,
+      "end": 20.03,
+      "heard": "ʌ",
+      "word_ipa": "dʒʌstlʌki"
+     },
+     {
+      "word": "coming",
+      "clip_id": "7c31946021",
+      "start": 10.28,
+      "end": 10.98,
+      "heard": "ʌ",
+      "word_ipa": "tənkʌmɪ"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  },
+  {
+   "kind": "vowel",
+   "key": "FOOT",
+   "label": "FOOT",
+   "keywords": "foot, good, put",
+   "reference": "ʊ",
+   "a": {
+    "n": 11,
+    "dominant": "ʊ",
+    "share": 0.55,
+    "variants": [
+     [
+      "ʊ",
+      6
+     ],
+     [
+      "ʌ",
+      1
+     ],
+     [
+      "ɜ",
+      1
+     ],
+     [
+      "u",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "nookie",
+      "clip_id": "1f0973ee2e",
+      "start": 87.46,
+      "end": 87.78,
+      "heard": "ʊ",
+      "word_ipa": "nʊki"
+     },
+     {
+      "word": "good",
+      "clip_id": "c20b4beb43",
+      "start": 44.12,
+      "end": 44.4,
+      "heard": "ʊ",
+      "word_ipa": "iɡʊ"
+     },
+     {
+      "word": "looked",
+      "clip_id": "bf4b98ac6f",
+      "start": 78.5,
+      "end": 78.64,
+      "heard": "ʊ",
+      "word_ipa": "iːlʊk"
+     }
+    ]
+   },
+   "b": {
+    "n": 25,
+    "dominant": "ʊ",
+    "share": 0.76,
+    "variants": [
+     [
+      "ʊ",
+      19
+     ],
+     [
+      "əl",
+      3
+     ],
+     [
+      "u",
+      2
+     ],
+     [
+      "ə",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "wouldn't",
+      "clip_id": "7c31946021",
+      "start": 26.74,
+      "end": 27.24,
+      "heard": "ʊ",
+      "word_ipa": "wʊdən"
+     },
+     {
+      "word": "push",
+      "clip_id": "3d9ee53af0",
+      "start": 62.23,
+      "end": 62.67,
+      "heard": "ʊ",
+      "word_ipa": "ipʊʃ"
+     },
+     {
+      "word": "good",
+      "clip_id": "7c31946021",
+      "start": 39.92,
+      "end": 40.32,
+      "heard": "ʊ",
+      "word_ipa": "zɡʊ"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  },
+  {
+   "kind": "vowel",
+   "key": "GOOSE",
+   "label": "GOOSE",
+   "keywords": "goose, too, school",
+   "reference": "uː",
+   "a": {
+    "n": 75,
+    "dominant": "uː",
+    "share": 0.56,
+    "variants": [
+     [
+      "u",
+      42
+     ],
+     [
+      "ə",
+      22
+     ],
+     [
+      "i",
+      4
+     ],
+     [
+      "eɪ",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "who",
+      "clip_id": "ccd1866fec",
+      "start": 36.85,
+      "end": 37.47,
+      "heard": "uː",
+      "word_ipa": "dhuː"
+     },
+     {
+      "word": "uniform",
+      "clip_id": "1f0973ee2e",
+      "start": 23.7,
+      "end": 24.28,
+      "heard": "uː",
+      "word_ipa": "juːnɪf"
+     },
+     {
+      "word": "two",
+      "clip_id": "bf4b98ac6f",
+      "start": 6.3,
+      "end": 6.88,
+      "heard": "uː",
+      "word_ipa": "tuː"
+     }
+    ]
+   },
+   "b": {
+    "n": 74,
+    "dominant": "uː",
+    "share": 0.45,
+    "variants": [
+     [
+      "u",
+      33
+     ],
+     [
+      "ə",
+      20
+     ],
+     [
+      "i",
+      8
+     ],
+     [
+      "∅",
+      4
+     ]
+    ],
+    "examples": [
+     {
+      "word": "uso",
+      "clip_id": "1e47bad4a2",
+      "start": 67.04,
+      "end": 67.82,
+      "heard": "uː",
+      "word_ipa": "juːwɛsoʊ"
+     },
+     {
+      "word": "food",
+      "clip_id": "51dfcb6d18",
+      "start": 53.06,
+      "end": 53.76,
+      "heard": "uː",
+      "word_ipa": "θfuː"
+     },
+     {
+      "word": "use",
+      "clip_id": "3d9ee53af0",
+      "start": 87.51,
+      "end": 88.15,
+      "heard": "uː",
+      "word_ipa": "ændðɛnjuː"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "medium"
+  },
+  {
+   "kind": "vowel",
+   "key": "GOAT",
+   "label": "GOAT",
+   "keywords": "goat, go, home",
+   "reference": "oʊ",
+   "a": {
+    "n": 40,
+    "dominant": "oʊ",
+    "share": 0.6,
+    "variants": [
+     [
+      "oʊ",
+      24
+     ],
+     [
+      "∅",
+      3
+     ],
+     [
+      "ʌ",
+      2
+     ],
+     [
+      "aʊ",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "no",
+      "clip_id": "c20b4beb43",
+      "start": 79.42,
+      "end": 80.02,
+      "heard": "oʊ",
+      "word_ipa": "noʊ"
+     },
+     {
+      "word": "joke",
+      "clip_id": "1f0973ee2e",
+      "start": 32.94,
+      "end": 33.42,
+      "heard": "oʊ",
+      "word_ipa": "kəldʒoʊ"
+     },
+     {
+      "word": "notable",
+      "clip_id": "c20b4beb43",
+      "start": 14.62,
+      "end": 15.06,
+      "heard": "oʊ",
+      "word_ipa": "zdnoʊɾᵻb"
+     }
+    ]
+   },
+   "b": {
+    "n": 68,
+    "dominant": "oʊ",
+    "share": 0.69,
+    "variants": [
+     [
+      "oʊ",
+      47
+     ],
+     [
+      "ɔ",
+      6
+     ],
+     [
+      "ʌ",
+      2
+     ],
+     [
+      "aʊ",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "know",
+      "clip_id": "1e47bad4a2",
+      "start": 33.9,
+      "end": 34.4,
+      "heard": "oʊ",
+      "word_ipa": "wɔjuːnoʊ"
+     },
+     {
+      "word": "goaltender",
+      "clip_id": "3d9ee53af0",
+      "start": 2.31,
+      "end": 2.73,
+      "heard": "oʊ",
+      "word_ipa": "ɡoʊltɛnd"
+     },
+     {
+      "word": "go",
+      "clip_id": "7c31946021",
+      "start": 80.7,
+      "end": 81.1,
+      "heard": "oʊ",
+      "word_ipa": "ɡoʊ"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  },
+  {
+   "kind": "vowel",
+   "key": "PRICE",
+   "label": "PRICE",
+   "keywords": "price, time, right",
+   "reference": "aɪ",
+   "a": {
+    "n": 77,
+    "dominant": "aɪ",
+    "share": 0.79,
+    "variants": [
+     [
+      "aɪ",
+      61
+     ],
+     [
+      "ɑ",
+      3
+     ],
+     [
+      "ɑɹ",
+      2
+     ],
+     [
+      "æ",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "higher",
+      "clip_id": "ccd1866fec",
+      "start": 74.21,
+      "end": 75.51,
+      "heard": "aɪ",
+      "word_ipa": "dhaɪ"
+     },
+     {
+      "word": "i",
+      "clip_id": "bf4b98ac6f",
+      "start": 36.72,
+      "end": 38.02,
+      "heard": "aɪ",
+      "word_ipa": "aɪθ"
+     },
+     {
+      "word": "why",
+      "clip_id": "c20b4beb43",
+      "start": 50.6,
+      "end": 51.3,
+      "heard": "aɪ",
+      "word_ipa": "ənvwaɪ"
+     }
+    ]
+   },
+   "b": {
+    "n": 78,
+    "dominant": "aɪ",
+    "share": 0.76,
+    "variants": [
+     [
+      "aɪ",
+      59
+     ],
+     [
+      "aʊ",
+      4
+     ],
+     [
+      "æ",
+      3
+     ],
+     [
+      "ɑ",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "i",
+      "clip_id": "7c31946021",
+      "start": 83.54,
+      "end": 84.14,
+      "heard": "aɪ",
+      "word_ipa": "saɪ"
+     },
+     {
+      "word": "by",
+      "clip_id": "7c31946021",
+      "start": 5.44,
+      "end": 5.98,
+      "heard": "aɪ",
+      "word_ipa": "ɚbaɪ"
+     },
+     {
+      "word": "rise",
+      "clip_id": "51dfcb6d18",
+      "start": 57.48,
+      "end": 57.94,
+      "heard": "aɪ",
+      "word_ipa": "ɹaɪ"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  },
+  {
+   "kind": "vowel",
+   "key": "CHOICE",
+   "label": "CHOICE",
+   "keywords": "choice, boy, noise",
+   "reference": "ɔɪ",
+   "a": {
+    "n": 4,
+    "dominant": "oʊ",
+    "share": 0.25,
+    "variants": [
+     [
+      "oʊ",
+      1
+     ],
+     [
+      "oɪ",
+      1
+     ],
+     [
+      "ɔ",
+      1
+     ],
+     [
+      "oɹ",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "loyal",
+      "clip_id": "c20b4beb43",
+      "start": 68.14,
+      "end": 68.5,
+      "heard": "oʊ",
+      "word_ipa": "iloʊ"
+     },
+     {
+      "word": "boys",
+      "clip_id": "ccd1866fec",
+      "start": 26.81,
+      "end": 27.97,
+      "heard": "oːɹ",
+      "word_ipa": "tboːɹ"
+     },
+     {
+      "word": "deutschmarks",
+      "clip_id": "1f0973ee2e",
+      "start": 26.32,
+      "end": 26.78,
+      "heard": "ɔ",
+      "word_ipa": "dɔtʃma"
+     }
+    ]
+   },
+   "b": {
+    "n": 1,
+    "dominant": "oɪ",
+    "share": 1.0,
+    "variants": [
+     [
+      "oɪ",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "join",
+      "clip_id": "51dfcb6d18",
+      "start": 42.48,
+      "end": 42.66,
+      "heard": "oɪ",
+      "word_ipa": "ddʒoɪ"
+     }
+    ]
+   },
+   "differs": true,
+   "confidence": "low"
+  },
+  {
+   "kind": "vowel",
+   "key": "MOUTH",
+   "label": "MOUTH",
+   "keywords": "mouth, now, down",
+   "reference": "aʊ",
+   "a": {
+    "n": 16,
+    "dominant": "aʊ",
+    "share": 0.56,
+    "variants": [
+     [
+      "aʊ",
+      9
+     ],
+     [
+      "ɑ",
+      2
+     ],
+     [
+      "ɚ",
+      1
+     ],
+     [
+      "æ",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "now",
+      "clip_id": "c20b4beb43",
+      "start": 17.56,
+      "end": 18.2,
+      "heard": "aʊ",
+      "word_ipa": "huːɪznaʊ"
+     },
+     {
+      "word": "outfit",
+      "clip_id": "c20b4beb43",
+      "start": 88.02,
+      "end": 88.42,
+      "heard": "aʊ",
+      "word_ipa": "aʊtfɪ"
+     },
+     {
+      "word": "round",
+      "clip_id": "1f0973ee2e",
+      "start": 62.62,
+      "end": 62.98,
+      "heard": "aʊ",
+      "word_ipa": "stɹaʊ"
+     }
+    ]
+   },
+   "b": {
+    "n": 22,
+    "dominant": "aʊ",
+    "share": 0.86,
+    "variants": [
+     [
+      "aʊ",
+      19
+     ],
+     [
+      "ɪ",
+      1
+     ],
+     [
+      "ɑɹ",
+      1
+     ],
+     [
+      "ɑ",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "disallowed",
+      "clip_id": "3d9ee53af0",
+      "start": 9.77,
+      "end": 10.47,
+      "heard": "aʊ",
+      "word_ipa": "tdɪsəlaʊdɡ"
+     },
+     {
+      "word": "rebounded",
+      "clip_id": "3d9ee53af0",
+      "start": 66.45,
+      "end": 67.09,
+      "heard": "aʊ",
+      "word_ipa": "tɹiːbaʊndᵻd"
+     },
+     {
+      "word": "about",
+      "clip_id": "7c31946021",
+      "start": 89.42,
+      "end": 89.74,
+      "heard": "aʊ",
+      "word_ipa": "ɾᵻdəbaʊ"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  },
+  {
+   "kind": "vowel",
+   "key": "NURSE",
+   "label": "NURSE",
+   "keywords": "nurse, work, bird",
+   "reference": "ɜː",
+   "a": {
+    "n": 27,
+    "dominant": "ɜː",
+    "share": 0.63,
+    "variants": [
+     [
+      "ɜ",
+      17
+     ],
+     [
+      "ɚ",
+      4
+     ],
+     [
+      "ʌ",
+      2
+     ],
+     [
+      "ə",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "worker",
+      "clip_id": "c20b4beb43",
+      "start": 42.66,
+      "end": 43.22,
+      "heard": "ɜː",
+      "word_ipa": "tɹiwɜːkɚ"
+     },
+     {
+      "word": "university",
+      "clip_id": "c20b4beb43",
+      "start": 57.56,
+      "end": 58.04,
+      "heard": "ɜː",
+      "word_ipa": "mjuːnɪvɜː"
+     },
+     {
+      "word": "certainly",
+      "clip_id": "c20b4beb43",
+      "start": 75.24,
+      "end": 75.64,
+      "heard": "ɜː",
+      "word_ipa": "tsɜːtən"
+     }
+    ]
+   },
+   "b": {
+    "n": 13,
+    "dominant": "ɜː",
+    "share": 0.92,
+    "variants": [
+     [
+      "ɜ",
+      12
+     ],
+     [
+      "ɚ",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "hertz",
+      "clip_id": "7c31946021",
+      "start": 19.4,
+      "end": 19.9,
+      "heard": "ɜː",
+      "word_ipa": "tshɜː"
+     },
+     {
+      "word": "work",
+      "clip_id": "51dfcb6d18",
+      "start": 64.58,
+      "end": 65.0,
+      "heard": "ɜː",
+      "word_ipa": "vwɜːk"
+     },
+     {
+      "word": "turned",
+      "clip_id": "1e47bad4a2",
+      "start": 54.08,
+      "end": 54.4,
+      "heard": "ɜː",
+      "word_ipa": "stɜːn"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  },
+  {
+   "kind": "vowel",
+   "key": "START",
+   "label": "START",
+   "keywords": "start, car, heart",
+   "reference": "ɑː",
+   "a": {
+    "n": 8,
+    "dominant": "ɑːɹ",
+    "share": 0.75,
+    "variants": [
+     [
+      "ɑɹ",
+      6
+     ],
+     [
+      "ɑ",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "mrc",
+      "clip_id": "c20b4beb43",
+      "start": 83.34,
+      "end": 84.16,
+      "heard": "ɑːɹ",
+      "word_ipa": "ɛmɑːɹsiː"
+     },
+     {
+      "word": "started",
+      "clip_id": "bf4b98ac6f",
+      "start": 83.88,
+      "end": 84.3,
+      "heard": "ɑːɹ",
+      "word_ipa": "stɑːɹɾᵻ"
+     },
+     {
+      "word": "start",
+      "clip_id": "c20b4beb43",
+      "start": 76.28,
+      "end": 76.66,
+      "heard": "ɑːɹ",
+      "word_ipa": "dstɑːɹ"
+     }
+    ]
+   },
+   "b": {
+    "n": 10,
+    "dominant": "ɑːɹ",
+    "share": 0.7,
+    "variants": [
+     [
+      "ɑɹ",
+      7
+     ],
+     [
+      "ɑ",
+      1
+     ],
+     [
+      "u",
+      1
+     ],
+     [
+      "ə",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "started",
+      "clip_id": "1e47bad4a2",
+      "start": 15.88,
+      "end": 16.38,
+      "heard": "ɑːɹ",
+      "word_ipa": "wiːstɑːɹ"
+     },
+     {
+      "word": "starter",
+      "clip_id": "7c31946021",
+      "start": 4.98,
+      "end": 5.44,
+      "heard": "ɑːɹ",
+      "word_ipa": "dstɑːɹɾ"
+     },
+     {
+      "word": "mark",
+      "clip_id": "51dfcb6d18",
+      "start": 54.22,
+      "end": 54.54,
+      "heard": "ɑːɹ",
+      "word_ipa": "ənmɑːɹ"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  },
+  {
+   "kind": "vowel",
+   "key": "NORTH",
+   "label": "NORTH",
+   "keywords": "north, for, war",
+   "reference": "ɔː",
+   "a": {
+    "n": 20,
+    "dominant": "ɔːɹ",
+    "share": 0.2,
+    "variants": [
+     [
+      "ɔɹ",
+      4
+     ],
+     [
+      "∅",
+      3
+     ],
+     [
+      "oʊ",
+      3
+     ],
+     [
+      "ɔ",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "or",
+      "clip_id": "bf4b98ac6f",
+      "start": 63.74,
+      "end": 64.44,
+      "heard": "ɔːɹ",
+      "word_ipa": "nɔːɹ"
+     },
+     {
+      "word": "before",
+      "clip_id": "ccd1866fec",
+      "start": 27.97,
+      "end": 28.59,
+      "heard": "ɔːɹ",
+      "word_ipa": "zbɪfɔːɹ"
+     },
+     {
+      "word": "war",
+      "clip_id": "1f0973ee2e",
+      "start": 80.26,
+      "end": 80.58,
+      "heard": "ɔːɹ",
+      "word_ipa": "wɔːɹ"
+     }
+    ]
+   },
+   "b": {
+    "n": 27,
+    "dominant": "ɔːɹ",
+    "share": 0.48,
+    "variants": [
+     [
+      "ɔɹ",
+      13
+     ],
+     [
+      "ɜ",
+      4
+     ],
+     [
+      "oɹ",
+      3
+     ],
+     [
+      "ɚ",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "morphs",
+      "clip_id": "51dfcb6d18",
+      "start": 46.64,
+      "end": 47.34,
+      "heard": "ɔːɹ",
+      "word_ipa": "tmɔːɹfs"
+     },
+     {
+      "word": "story",
+      "clip_id": "7c31946021",
+      "start": 9.14,
+      "end": 9.66,
+      "heard": "ɔːɹ",
+      "word_ipa": "ɹɛləstɔːɹɹi"
+     },
+     {
+      "word": "before",
+      "clip_id": "1e47bad4a2",
+      "start": 45.7,
+      "end": 46.2,
+      "heard": "ɔːɹ",
+      "word_ipa": "tbᵻfɔːɹ"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "medium"
+  },
+  {
+   "kind": "vowel",
+   "key": "NEAR",
+   "label": "NEAR",
+   "keywords": "near, here, year",
+   "reference": "ɪ",
+   "a": {
+    "n": 8,
+    "dominant": "ɪ",
+    "share": 0.38,
+    "variants": [
+     [
+      "ɪ",
+      3
+     ],
+     [
+      "ɜ",
+      3
+     ],
+     [
+      "a",
+      1
+     ],
+     [
+      "ɪɹ",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "hear",
+      "clip_id": "bf4b98ac6f",
+      "start": 40.2,
+      "end": 40.58,
+      "heard": "ɪ",
+      "word_ipa": "hɪ"
+     },
+     {
+      "word": "here",
+      "clip_id": "1f0973ee2e",
+      "start": 77.6,
+      "end": 77.8,
+      "heard": "ɪ",
+      "word_ipa": "tshɪ"
+     },
+     {
+      "word": "clearly",
+      "clip_id": "bf4b98ac6f",
+      "start": 89.3,
+      "end": 89.5,
+      "heard": "ɪ",
+      "word_ipa": "klɪ"
+     }
+    ]
+   },
+   "b": {
+    "n": 18,
+    "dominant": "ɪ",
+    "share": 0.28,
+    "variants": [
+     [
+      "ɪ",
+      5
+     ],
+     [
+      "ɪɹ",
+      5
+     ],
+     [
+      "ɜ",
+      4
+     ],
+     [
+      "i",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "here's",
+      "clip_id": "7c31946021",
+      "start": 75.9,
+      "end": 76.38,
+      "heard": "ɪ",
+      "word_ipa": "ɪzhɪz"
+     },
+     {
+      "word": "year",
+      "clip_id": "3d9ee53af0",
+      "start": 72.67,
+      "end": 72.93,
+      "heard": "ɪ",
+      "word_ipa": "ʃɪ"
+     },
+     {
+      "word": "here",
+      "clip_id": "3d9ee53af0",
+      "start": 14.45,
+      "end": 14.67,
+      "heard": "ɪ",
+      "word_ipa": "pɪɹ"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "medium"
+  },
+  {
+   "kind": "vowel",
+   "key": "SQUARE",
+   "label": "SQUARE",
+   "keywords": "square, there, care",
+   "reference": "ɛ",
+   "a": {
+    "n": 22,
+    "dominant": "ɛ",
+    "share": 0.77,
+    "variants": [
+     [
+      "ɛ",
+      17
+     ],
+     [
+      "æ",
+      3
+     ],
+     [
+      "eɪ",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "prayer",
+      "clip_id": "bf4b98ac6f",
+      "start": 32.34,
+      "end": 33.1,
+      "heard": "ɛ",
+      "word_ipa": "pɹɛ"
+     },
+     {
+      "word": "very",
+      "clip_id": "c20b4beb43",
+      "start": 32.84,
+      "end": 33.42,
+      "heard": "ɛ",
+      "word_ipa": "vɛɹi"
+     },
+     {
+      "word": "there",
+      "clip_id": "1f0973ee2e",
+      "start": 16.08,
+      "end": 16.44,
+      "heard": "ɛ",
+      "word_ipa": "eɪðɛ"
+     }
+    ]
+   },
+   "b": {
+    "n": 10,
+    "dominant": "ɛ",
+    "share": 0.4,
+    "variants": [
+     [
+      "ɛ",
+      4
+     ],
+     [
+      "ɚ",
+      2
+     ],
+     [
+      "eɪ",
+      1
+     ],
+     [
+      "ə",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "octogenarian",
+      "clip_id": "1e47bad4a2",
+      "start": 55.24,
+      "end": 56.02,
+      "heard": "ɛ",
+      "word_ipa": "ɑːktədʒᵻnɛɹi"
+     },
+     {
+      "word": "there",
+      "clip_id": "7c31946021",
+      "start": 24.24,
+      "end": 24.5,
+      "heard": "ɛ",
+      "word_ipa": "ðɛ"
+     },
+     {
+      "word": "spares",
+      "clip_id": "1e47bad4a2",
+      "start": 57.76,
+      "end": 58.24,
+      "heard": "eɪ",
+      "word_ipa": "dspeɪ"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "medium"
+  },
+  {
+   "kind": "vowel",
+   "key": "CURE",
+   "label": "CURE",
+   "keywords": "cure, poor, tour",
+   "reference": "ʊ",
+   "a": {
+    "n": 10,
+    "dominant": "oʊ",
+    "share": 0.3,
+    "variants": [
+     [
+      "oʊ",
+      3
+     ],
+     [
+      "i",
+      2
+     ],
+     [
+      "ɔɹ",
+      2
+     ],
+     [
+      "∅",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "your",
+      "clip_id": "c20b4beb43",
+      "start": 45.92,
+      "end": 46.56,
+      "heard": "oʊ",
+      "word_ipa": "tjoʊ"
+     },
+     {
+      "word": "pure",
+      "clip_id": "ccd1866fec",
+      "start": 61.27,
+      "end": 63.35,
+      "heard": "uː",
+      "word_ipa": "dpuː"
+     },
+     {
+      "word": "tournament",
+      "clip_id": "1f0973ee2e",
+      "start": 64.02,
+      "end": 64.42,
+      "heard": "∅",
+      "word_ipa": "dʒtoʊn"
+     }
+    ]
+   },
+   "b": {
+    "n": 5,
+    "dominant": "ɔːɹ",
+    "share": 0.4,
+    "variants": [
+     [
+      "ɔɹ",
+      2
+     ],
+     [
+      "oɹ",
+      1
+     ],
+     [
+      "yɜ",
+      1
+     ],
+     [
+      "u",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "sure",
+      "clip_id": "1e47bad4a2",
+      "start": 88.14,
+      "end": 88.34,
+      "heard": "ɔːɹ",
+      "word_ipa": "ʃɔːɹ"
+     },
+     {
+      "word": "your",
+      "clip_id": "7c31946021",
+      "start": 73.3,
+      "end": 73.42,
+      "heard": "ɔːɹ",
+      "word_ipa": "ndjɔːɹ"
+     },
+     {
+      "word": "you're",
+      "clip_id": "3d9ee53af0",
+      "start": 67.91,
+      "end": 68.09,
+      "heard": "yɜ",
+      "word_ipa": "jyɜʐ"
+     }
+    ]
+   },
+   "differs": true,
+   "confidence": "medium"
+  },
+  {
+   "kind": "feature",
+   "key": "R_AFTER_VOWEL",
+   "label": "R after a vowel",
+   "keywords": "car, water, more",
+   "reference": "ɹ",
+   "a": {
+    "n": 117,
+    "dominant": "∅",
+    "share": 0.68,
+    "variants": [
+     [
+      "∅",
+      79
+     ],
+     [
+      "ɹ",
+      38
+     ]
+    ],
+    "examples": [
+     {
+      "word": "pure",
+      "clip_id": "ccd1866fec",
+      "start": 61.27,
+      "end": 63.35,
+      "heard": "∅",
+      "word_ipa": "dpuː"
+     },
+     {
+      "word": "george",
+      "clip_id": "c20b4beb43",
+      "start": 10.36,
+      "end": 12.4,
+      "heard": "∅",
+      "word_ipa": "əmdʒoʊ"
+     },
+     {
+      "word": "history",
+      "clip_id": "ccd1866fec",
+      "start": 40.27,
+      "end": 42.19,
+      "heard": "∅",
+      "word_ipa": "hɪhɪs"
+     }
+    ]
+   },
+   "b": {
+    "n": 105,
+    "dominant": "ɹ",
+    "share": 0.56,
+    "variants": [
+     [
+      "ɹ",
+      59
+     ],
+     [
+      "∅",
+      46
+     ]
+    ],
+    "examples": [
+     {
+      "word": "for",
+      "clip_id": "1e47bad4a2",
+      "start": 23.16,
+      "end": 23.88,
+      "heard": "ɹ",
+      "word_ipa": "twʌnɾituːfɚ"
+     },
+     {
+      "word": "morphs",
+      "clip_id": "51dfcb6d18",
+      "start": 46.64,
+      "end": 47.34,
+      "heard": "ɹ",
+      "word_ipa": "tmɔːɹfs"
+     },
+     {
+      "word": "cleaners",
+      "clip_id": "1e47bad4a2",
+      "start": 78.0,
+      "end": 78.54,
+      "heard": "ɹ",
+      "word_ipa": "kliːnɚz"
+     }
+    ]
+   },
+   "differs": true,
+   "confidence": "high"
+  },
+  {
+   "kind": "feature",
+   "key": "T_BETWEEN_VOWELS",
+   "label": "T between vowels",
+   "keywords": "water, better, city",
+   "reference": "ɾ",
+   "a": {
+    "n": 13,
+    "dominant": "ɾ",
+    "share": 0.46,
+    "variants": [
+     [
+      "ɾ",
+      6
+     ],
+     [
+      "∅",
+      4
+     ],
+     [
+      "t",
+      2
+     ],
+     [
+      "f",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "naughty",
+      "clip_id": "1f0973ee2e",
+      "start": 50.52,
+      "end": 51.08,
+      "heard": "ɾ",
+      "word_ipa": "inoʊɾ"
+     },
+     {
+      "word": "hospital",
+      "clip_id": "c20b4beb43",
+      "start": 58.46,
+      "end": 58.96,
+      "heard": "ɾ",
+      "word_ipa": "dʒhɑːspɪɾ"
+     },
+     {
+      "word": "computing",
+      "clip_id": "1f0973ee2e",
+      "start": 57.66,
+      "end": 58.14,
+      "heard": "ɾ",
+      "word_ipa": "vkəmpjuːɾ"
+     }
+    ]
+   },
+   "b": {
+    "n": 16,
+    "dominant": "ɾ",
+    "share": 0.75,
+    "variants": [
+     [
+      "ɾ",
+      12
+     ],
+     [
+      "∅",
+      4
+     ]
+    ],
+    "examples": [
+     {
+      "word": "hospitals",
+      "clip_id": "1e47bad4a2",
+      "start": 68.28,
+      "end": 68.92,
+      "heard": "ɾ",
+      "word_ipa": "ɹənzhɑːspɪɾəl"
+     },
+     {
+      "word": "monitors",
+      "clip_id": "51dfcb6d18",
+      "start": 60.58,
+      "end": 61.1,
+      "heard": "ɾ",
+      "word_ipa": "mɑːnᵻɾɚ"
+     },
+     {
+      "word": "connecticut",
+      "clip_id": "51dfcb6d18",
+      "start": 58.22,
+      "end": 58.68,
+      "heard": "ɾ",
+      "word_ipa": "nkənɛɾɪk"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "medium"
+  },
+  {
+   "kind": "feature",
+   "key": "FINAL_T",
+   "label": "T at the end of a word",
+   "keywords": "that, right, what",
+   "reference": "t",
+   "a": {
+    "n": 70,
+    "dominant": "∅",
+    "share": 0.47,
+    "variants": [
+     [
+      "∅",
+      33
+     ],
+     [
+      "t",
+      22
+     ],
+     [
+      "ɾ",
+      5
+     ],
+     [
+      "w",
+      3
+     ]
+    ],
+    "examples": [
+     {
+      "word": "not",
+      "clip_id": "bf4b98ac6f",
+      "start": 59.3,
+      "end": 60.18,
+      "heard": "∅",
+      "word_ipa": "tnɔ"
+     },
+     {
+      "word": "it",
+      "clip_id": "ccd1866fec",
+      "start": 44.37,
+      "end": 45.05,
+      "heard": "∅",
+      "word_ipa": "hɪ"
+     },
+     {
+      "word": "facilitate",
+      "clip_id": "c20b4beb43",
+      "start": 45.32,
+      "end": 45.92,
+      "heard": "∅",
+      "word_ipa": "fəsɪlᵻteɪ"
+     }
+    ]
+   },
+   "b": {
+    "n": 102,
+    "dominant": "∅",
+    "share": 0.55,
+    "variants": [
+     [
+      "∅",
+      56
+     ],
+     [
+      "t",
+      23
+     ],
+     [
+      "ɾ",
+      14
+     ],
+     [
+      "w",
+      4
+     ]
+    ],
+    "examples": [
+     {
+      "word": "that",
+      "clip_id": "7c31946021",
+      "start": 38.58,
+      "end": 39.58,
+      "heard": "∅",
+      "word_ipa": "ðæ"
+     },
+     {
+      "word": "get",
+      "clip_id": "51dfcb6d18",
+      "start": 24.46,
+      "end": 25.24,
+      "heard": "∅",
+      "word_ipa": "ɡɪ"
+     },
+     {
+      "word": "tippet",
+      "clip_id": "3d9ee53af0",
+      "start": 81.17,
+      "end": 81.65,
+      "heard": "∅",
+      "word_ipa": "ttʃepə"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "medium"
+  },
+  {
+   "kind": "feature",
+   "key": "ING",
+   "label": "-ING endings",
+   "keywords": "going, thinking",
+   "reference": "ŋ",
+   "a": {
+    "n": 17,
+    "dominant": "∅",
+    "share": 0.65,
+    "variants": [
+     [
+      "∅",
+      11
+     ],
+     [
+      "ŋ",
+      5
+     ],
+     [
+      "n",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "computing",
+      "clip_id": "1f0973ee2e",
+      "start": 57.66,
+      "end": 58.14,
+      "heard": "∅",
+      "word_ipa": "vkəmpjuːɾ"
+     },
+     {
+      "word": "singing",
+      "clip_id": "bf4b98ac6f",
+      "start": 28.42,
+      "end": 28.82,
+      "heard": "∅",
+      "word_ipa": "zsɪŋɪ"
+     },
+     {
+      "word": "walking",
+      "clip_id": "1f0973ee2e",
+      "start": 15.26,
+      "end": 15.62,
+      "heard": "∅",
+      "word_ipa": "woːk"
+     }
+    ]
+   },
+   "b": {
+    "n": 24,
+    "dominant": "∅",
+    "share": 0.96,
+    "variants": [
+     [
+      "∅",
+      23
+     ],
+     [
+      "n",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "texting",
+      "clip_id": "51dfcb6d18",
+      "start": 50.72,
+      "end": 51.78,
+      "heard": "∅",
+      "word_ipa": "tɛkst"
+     },
+     {
+      "word": "training",
+      "clip_id": "7c31946021",
+      "start": 11.64,
+      "end": 12.44,
+      "heard": "∅",
+      "word_ipa": "uːtɹeɪn"
+     },
+     {
+      "word": "walking",
+      "clip_id": "51dfcb6d18",
+      "start": 7.52,
+      "end": 8.3,
+      "heard": "∅",
+      "word_ipa": "lwɑːkɪ"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  },
+  {
+   "kind": "feature",
+   "key": "L_AFTER_VOWEL",
+   "label": "L after a vowel",
+   "keywords": "feel, old, school",
+   "reference": "l",
+   "a": {
+    "n": 56,
+    "dominant": "∅",
+    "share": 0.59,
+    "variants": [
+     [
+      "∅",
+      33
+     ],
+     [
+      "l",
+      17
+     ],
+     [
+      "h",
+      1
+     ],
+     [
+      "t",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "statistical",
+      "clip_id": "c20b4beb43",
+      "start": 84.58,
+      "end": 85.72,
+      "heard": "∅",
+      "word_ipa": "stətɪstɪkəl"
+     },
+     {
+      "word": "typical",
+      "clip_id": "ccd1866fec",
+      "start": 84.01,
+      "end": 85.09,
+      "heard": "∅",
+      "word_ipa": "nou5ɛmpi"
+     },
+     {
+      "word": "well",
+      "clip_id": "c20b4beb43",
+      "start": 80.42,
+      "end": 81.06,
+      "heard": "∅",
+      "word_ipa": "fɜːwɛ"
+     }
+    ]
+   },
+   "b": {
+    "n": 50,
+    "dominant": "∅",
+    "share": 0.5,
+    "variants": [
+     [
+      "∅",
+      25
+     ],
+     [
+      "l",
+      20
+     ],
+     [
+      "ð",
+      2
+     ],
+     [
+      "ɡ",
+      1
+     ]
+    ],
+    "examples": [
+     {
+      "word": "untenable",
+      "clip_id": "7c31946021",
+      "start": 17.16,
+      "end": 17.84,
+      "heard": "∅",
+      "word_ipa": "nʌntɛnəbəl"
+     },
+     {
+      "word": "hospitals",
+      "clip_id": "1e47bad4a2",
+      "start": 68.28,
+      "end": 68.92,
+      "heard": "∅",
+      "word_ipa": "ɹənzhɑːspɪɾəl"
+     },
+     {
+      "word": "stickball",
+      "clip_id": "1e47bad4a2",
+      "start": 29.9,
+      "end": 30.46,
+      "heard": "∅",
+      "word_ipa": "tɪkbɔ"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  },
+  {
+   "kind": "feature",
+   "key": "TH",
+   "label": "TH sounds",
+   "keywords": "think, this, with",
+   "reference": "ð",
+   "a": {
+    "n": 99,
+    "dominant": "ð",
+    "share": 0.67,
+    "variants": [
+     [
+      "ð",
+      66
+     ],
+     [
+      "θ",
+      15
+     ],
+     [
+      "∅",
+      8
+     ],
+     [
+      "p",
+      2
+     ]
+    ],
+    "examples": [
+     {
+      "word": "the",
+      "clip_id": "bf4b98ac6f",
+      "start": 28.82,
+      "end": 29.68,
+      "heard": "ð",
+      "word_ipa": "ɪŋðɪ"
+     },
+     {
+      "word": "that's",
+      "clip_id": "c20b4beb43",
+      "start": 54.62,
+      "end": 55.1,
+      "heard": "ð",
+      "word_ipa": "nðæts"
+     },
+     {
+      "word": "others",
+      "clip_id": "c20b4beb43",
+      "start": 8.5,
+      "end": 8.94,
+      "heard": "ð",
+      "word_ipa": "ʌðɚ"
+     }
+    ]
+   },
+   "b": {
+    "n": 107,
+    "dominant": "ð",
+    "share": 0.71,
+    "variants": [
+     [
+      "ð",
+      76
+     ],
+     [
+      "θ",
+      10
+     ],
+     [
+      "∅",
+      7
+     ],
+     [
+      "t",
+      4
+     ]
+    ],
+    "examples": [
+     {
+      "word": "that",
+      "clip_id": "7c31946021",
+      "start": 38.58,
+      "end": 39.58,
+      "heard": "ð",
+      "word_ipa": "ðæ"
+     },
+     {
+      "word": "they",
+      "clip_id": "3d9ee53af0",
+      "start": 36.77,
+      "end": 37.51,
+      "heard": "ð",
+      "word_ipa": "tðeɪh"
+     },
+     {
+      "word": "they've",
+      "clip_id": "3d9ee53af0",
+      "start": 38.85,
+      "end": 39.43,
+      "heard": "ð",
+      "word_ipa": "ðeɪvɡ"
+     }
+    ]
+   },
+   "differs": false,
+   "confidence": "high"
+  }
+ ]
+}
