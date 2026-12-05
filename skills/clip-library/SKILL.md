@@ -106,6 +106,17 @@ These live in the page's database (shared docs, readable by Claude):
   built-in source k: `{title, url, note, accents, deleted}`.
 - doc `settings/app`: `{keep, skip, speed, ipa, group}`.
 
+### Compare page and the computer voice
+
+`#compare` replaces the Report tab (the written report stays at `#report`).
+Columns are accents (each can be narrowed to one speaker), each followed by a
+computer-voice column; rows are sounds, words or sentences, worked out in the
+browser from each word's `v` ([set, heard] pairs). Deep link:
+`#compare?a=Label1|Label2&sp=Label=<sample>:<speaker>&rows=words&q=water`.
+Every build writes `WORKDIR/synth_requests.json`; on the Mac run
+`dialect-coaching synth -w WORKDIR` (MCP `synth_accents`), then rebuild:
+`synth/<key>.mp3` is copied next to the page and the cells fill in.
+
 ### Sending corrections to the pipeline
 
 `db_list` each collection and write `WORKDIR/corrections.json` as

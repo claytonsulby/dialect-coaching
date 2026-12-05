@@ -107,6 +107,34 @@ textarea.note-in{width:100%;max-width:900px;min-height:64px;border:1px solid var
 iframe.rep{width:100%;height:calc(100vh - 150px);min-height:600px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
 .quote{font-size:19px;line-height:1.7;max-width:70ch;border-left:4px solid var(--hc);padding:4px 0 4px 16px}
 @media (max-width:720px){.pl{grid-template-columns:auto minmax(0,1fr)}.pl .side{grid-column:1/-1;justify-content:space-between}.cl{grid-template-columns:minmax(0,1fr)}.cl .r{justify-content:flex-start}.tx{font-size:18px}.page{padding-bottom:170px}}
+/* compare */
+.cmpctl{display:flex;flex-direction:column;gap:12px}
+.cmpctl .cols{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.colpick{display:flex;gap:6px;align-items:center;border:1px solid var(--border);border-radius:8px;padding:5px 6px 5px 8px}
+.colpick .chip{border:0;padding:0;background:none;font-weight:600}
+.colpick .chip button{border:0;background:none;color:var(--mfg);cursor:pointer;padding:0 0 0 4px;display:inline-flex}
+.colpick .chip button .i{width:13px;height:13px}
+.colpick .sel{max-width:240px}
+.dot{display:inline-block}
+th .dot{width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mfg)}
+.key{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.fig .cmpchart{width:100%;height:auto;max-height:400px;display:block;margin:0 auto}
+.cmpwrap{overflow-x:auto}
+table.cmp th[scope=row]{font-weight:500;min-width:120px;max-width:260px}
+table.cmp th[scope=row] .t{font-weight:600;color:var(--fg)}
+table.cmp th.sent{font-weight:400;color:var(--fg);font-size:13.5px;white-space:normal;min-width:240px}
+table.cmp td{vertical-align:top;min-width:130px}
+table.cmp .syn{background:var(--muted)}
+table.cmp th.syn .small{font-weight:400}
+table.cmp tr.diff th[scope=row] .t::after{content:"changes";margin-left:6px;font-size:11px;font-weight:500;color:var(--b-fg);background:var(--b-soft);padding:1px 6px;border-radius:9px}
+table.cmp .heard{font-size:15px;margin-bottom:4px}
+table.cmp .exs{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.cp{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border:1px solid var(--border);border-radius:13px;background:var(--bg);font-size:13px;cursor:pointer;color:var(--fg)}
+.cp .i{width:11px;height:11px;fill:currentColor}
+.cp:hover{border-color:var(--ring)}
+.cp.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.muted{color:var(--mfg)}
 </style>
 </head>
 <body>
@@ -190,7 +218,7 @@ let saved = [], status = {}, edits = {}, acc = {}, queued = [], srcEd = {};
 let settings = Object.assign({keep: true, ipa: false, speed: 1, skip: 5, group: 'none'}, ls.get('cl.settings', {}));
 if (!GN[settings.group]) settings.group = 'none';
 let editMode = false, act = null, colourSp = true;
-const view = {add: null, clips: {q: '', sort: 'match', acc: [], sacc: [], st: [], stg: [], rep: 'any', hidden: false}, saved: {q: '', sort: 'new', col: [], acc: [], stg: []}, tx: {q: '', group: null, set: '', sp: '', acc: '', ipa: null}, ag: null, ast: []};
+const view = {add: null, clips: {q: '', sort: 'match', acc: [], sacc: [], st: [], stg: [], rep: 'any', hidden: false}, saved: {q: '', sort: 'new', col: [], acc: [], stg: []}, tx: {q: '', group: null, set: '', sp: '', acc: '', ipa: null}, ag: null, ast: [], cmp: {cols: null, sp: {}, rows: 'sounds', synth: null, q: '', show: 'diff', more: 0}};
 const STG = [['inbox', 'Inbox'], ['reviewing', 'Reviewing'], ['keep', 'Keep'], ['archived', 'Archived']], STGC = {inbox: 'st-new', reviewing: 'st-info', keep: 'st-right', archived: 'st-new'};
 const stgName = k => (STG.find(x => x[0] === k) || STG[0])[1];
 const GA = {sample: 'Sample', speaker: 'Speakers', sentence: 'Sentences', sound: 'Sounds', none: 'None'};
@@ -281,13 +309,14 @@ const route = () => {
   if ((m = h.match(/^(?:clip|saved)-([a-z0-9]+)(?:-(analysis))?$/))) return L && clipById(m[1]) ? {page: 'clip', id: m[1], tab: m[2] || 'transcript'} : {page: 'savedclip', id: m[1]};
   if ((m = h.match(/^accent\/([^/]+)(?:\/(\w+))?$/)) || (m = h.match(/^accent-(.+)$/))) return {page: 'accent', id: decodeURIComponent(m[1]), tab: m[2] || 'transcripts'};
   if ((m = h.match(/^source-(\d+)$/))) return {page: 'sources', n: +m[1]};
+  if ((m = h.match(/^compare(?:\?(.*))?$/))) return {page: 'compare', qs: m[1] || ''};
   const P = {samples: 'clips', clips: 'saved', saved: 'saved', accents: 'accents', sources: 'sources', report: 'report', settings: 'settings'};
   return {page: P[h] || 'clips'};
 };
-const NAV = [['accents', 'Accents', 'globe'], ['samples', 'Samples', 'list'], ['clips', 'Clips', 'bookmark'], ['report', 'Report', 'file'], ['sources', 'Sources', 'book'], ['settings', 'Settings', 'sliders']];
+const NAV = [['accents', 'Accents', 'globe'], ['samples', 'Samples', 'list'], ['clips', 'Clips', 'bookmark'], ['compare', 'Compare', 'layers'], ['sources', 'Sources', 'book'], ['settings', 'Settings', 'sliders']];
 const renderNav = r => {
-  const cur = {clip: 'samples', clips: 'samples', saved: 'clips', savedclip: 'clips', accent: 'accents'}[r.page] || r.page;
-  $('nav').innerHTML = NAV.filter(([k]) => k !== 'report' || L.report).map(([k, t, ic]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ''}>${I(ic)}${t}${k === 'clips' && saved.length ? ` <span class="small mono">${saved.length}</span>` : ''}</a>`).join('');
+  const cur = {clip: 'samples', clips: 'samples', saved: 'clips', savedclip: 'clips', accent: 'accents', report: 'compare'}[r.page] || r.page;
+  $('nav').innerHTML = NAV.map(([k, t, ic]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ''}>${I(ic)}${t}${k === 'clips' && saved.length ? ` <span class="small mono">${saved.length}</span>` : ''}</a>`).join('');
 };
 const crumbs = items => `<div class="crumbs">${items.map(([t, h], i) => (i ? '<span class="sep">/</span>' : '') + (h ? `<a href="#${h}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`)).join('')}</div>`;
 const editBtn = () => `<button class="btn" type="button" data-act="edit" aria-pressed="${editMode}">${I('pencil')}${editMode ? 'Done' : 'Edit'}</button>`;
@@ -548,6 +577,134 @@ const pageAccent = r => {
 };
 const pageMissing = (msg = 'That page is not here.') => `${crumbs([['Samples', 'samples'], ['Not found']])}<div class="panel empty">${esc(msg)}</div>`;
 
+// ---------- compare: accents as columns (each with a synthetic-voice column), sounds, words or sentences as rows
+const CMPC = ['var(--a)', 'var(--b)', '#0d9488', '#9333ea', '#ca8a04', '#db2777'];
+const synthText = t => String(t || '').toLowerCase().replace(/’/g, "'").replace(/^[^\p{L}\p{N}_']+|[^\p{L}\p{N}_']+$/gu, '').replace(/\s+/g, ' ').trim();
+const synthOf = (label, text) => (L.synth || {})[label + '|' + synthText(text)];
+const cmpCols = () => { const have = accentList().map(a => a.label); let c = (view.cmp.cols || []).filter(l => have.includes(l));
+  if (!c.length) { c = L.accents.filter(l => have.includes(l)).slice(0, 2); if (c.length < 2) c = c.concat(accentList().sort((a, b) => b.speakers - a.speakers).map(a => a.label).filter(l => !c.includes(l)).slice(0, 2 - c.length)); }
+  return (view.cmp.cols = c); };
+const ownWord = (w, sid) => (w.sp || 'S1') === sid;
+const cmpPool = label => {
+  const pick = view.cmp.sp[label], live = L.clips.filter(c => !isDel(c) && !isArch(c));
+  if (pick) { const [cid, sid] = pick.split(':'), c = clipById(cid); return {list: c ? [{c, sid}] : [], via: 'speaker'}; }
+  let list = live.flatMap(c => (c.speakers || []).filter(x => x.accent?.label === label && !x.excluded).map(x => ({c, sid: x.id})));
+  if (list.length) return {list, via: 'heard'};
+  list = live.filter(c => c.label === label).flatMap(c => (c.speakers?.length ? c.speakers : [{id: 'S1'}]).filter(x => !x.excluded).map(x => ({c, sid: x.id})));
+  return {list, via: 'tagged'};
+};
+const cmpStats = label => {
+  const sets = {}, words = {}, sents = [], P = cmpPool(label);
+  P.list.forEach(({c, sid}) => {
+    c.words.forEach((w, i) => { if (!ownWord(w, sid)) return;
+      const t = synthText(w.w); if (t && /^[\p{L}']+$/u.test(t)) (words[t] = words[t] || []).push({c, i});
+      (w.v || []).forEach(([k, h]) => { const s = sets[k] = sets[k] || {n: 0, h: {}, ex: {}}; s.n++; s.h[h] = (s.h[h] || 0) + 1; (s.ex[h] = s.ex[h] || []).push({c, i}); }); });
+    c.sentences.forEach(s => { if ((s.sp || 'S1') === sid) sents.push({c, s}); });
+  });
+  Object.values(sets).forEach(s => { const [h, n] = Object.entries(s.h).sort((a, b) => b[1] - a[1])[0]; s.dom = h; s.share = n / s.n; });
+  return {sets, words, sents, via: P.via, n: P.list.length};
+};
+// the best real example of a list of word occurrences: the commonest word, said for long enough to hear
+const bestEx = (list, k = 2) => { const f = {}; list.forEach(x => { const t = synthText(x.c.words[x.i].w); f[t] = (f[t] || 0) + 1; });
+  const seen = new Set();
+  return list.slice().sort((a, b) => { const ta = synthText(a.c.words[a.i].w), tb = synthText(b.c.words[b.i].w), da = a.c.words[a.i].e - a.c.words[a.i].s, db = b.c.words[b.i].e - b.c.words[b.i].s;
+    return (f[tb] - f[ta]) || ((db >= .25) - (da >= .25)) || db - da; }).filter(x => { const t = synthText(x.c.words[x.i].w); if (seen.has(t)) return false; seen.add(t); return true; }).slice(0, k); };
+const heardTxt = h => h === '∅' ? 'dropped' : '[' + h + ']';
+const cpBtn = (src, s, e, label, title = '') => `<button class="cp" type="button" data-cp="${esc(src)}|${s ?? ''}|${e ?? ''}" title="${esc(title || 'Play')}">${I('play')}<span>${esc(label)}</span></button>`;
+const wordBtn = ({c, i}) => { const w = c.words[i]; return cpBtn(c.audio, w.s - 0.05, w.e + 0.07, synthText(w.w), `${titleOf(c)} · ${spName(c, w.sp || 'S1') || 'Speaker'} · ${fmt(w.s)}`) + ref(c); };
+const synthCell = (label, texts) => { const t = texts.find(x => synthOf(label, x)) ?? texts[0]; const y = t != null && synthOf(label, t);
+  return y ? `${cpBtn(y.f, null, null, t, 'Computer voice in ' + label)}${y.ipa ? `<div class="mono small">/${esc(y.ipa)}/</div>` : ''}` : t != null ? `<span class="small muted" title="The computer voice has not said this yet. It is made on your Mac on the next run.">${esc(t.length > 40 ? t.slice(0, 40) + '…' : t)} · not made yet</span>` : ''; };
+const cmpHead = cols => `<tr><th>${{sounds: 'Sound', words: 'Word', sentences: 'Sentence'}[view.cmp.rows]}</th>${cols.map((l, k) => `<th><span class="dot" style="background:${CMPC[k % CMPC.length]}"></span>${esc(l)}</th>${view.cmp.synth ? `<th class="syn" title="${esc((L.synth_accents || {})[l]?.method || 'A computer voice saying it the way this accent would')}">${esc(l)}<div class="small">computer voice</div></th>` : ''}`).join('')}</tr>`;
+const cmpRows = (cols, S) => {
+  const v = view.cmp, q = synthText(v.q), lim = 40 + v.more;
+  if (v.rows === 'sounds') {
+    const keys = Object.keys(L.set_names).filter(k => cols.some((l, j) => S[j].sets[k]));
+    let rows = keys.map(k => { const doms = cols.map((l, j) => S[j].sets[k]?.n >= 3 ? S[j].sets[k].dom : null).filter(Boolean); return {k, diff: new Set(doms).size > 1, enough: doms.length > 1}; });
+    if (v.show === 'diff') rows = rows.filter(r => r.diff); if (v.show === 'same') rows = rows.filter(r => r.enough && !r.diff);
+    if (q) rows = rows.filter(r => setName(r.k).toLowerCase().includes(q));
+    return rows.map(({k, diff}) => { const ex0 = cols.map((l, j) => S[j].sets[k] ? bestEx(S[j].sets[k].ex[S[j].sets[k].dom], 2) : []);
+      const keyw = (L.set_names[k].match(/\(([^)]*)\)/) || [, ''])[1].split(',').map(x => x.trim()).filter(Boolean);
+      const texts = [...ex0.flat().map(x => synthText(x.c.words[x.i].w)), ...keyw];
+      return `<tr class="${diff ? 'diff' : ''}"><th scope="row"><div class="t">${esc(setName(k).split(' (')[0])}</div><div class="small">${esc(keyw.join(', ') || setName(k))}</div></th>${cols.map((l, j) => { const s = S[j].sets[k];
+        return `<td>${s ? `<div class="heard mono" title="Heard ${s.h[s.dom]} of ${s.n} times">${esc(heardTxt(s.dom))} <span class="small">${pct(s.share)} of ${s.n}</span></div><div class="exs">${ex0[j].map(wordBtn).join('')}</div>` : '<span class="small muted">No examples</span>'}</td>${v.synth ? `<td class="syn">${synthCell(l, texts)}</td>` : ''}`; }).join('')}</tr>`; }).join('') + '';
+  }
+  if (v.rows === 'words') {
+    const all = new Set(S.flatMap(s => Object.keys(s.words)));
+    let rows = [...all].filter(t => cols.length < 2 ? true : S.every(s => s.words[t])).map(t => ({t, n: Math.min(...S.map(s => s.words[t]?.length || 0)) || S.reduce((a, s) => a + (s.words[t]?.length || 0), 0)}));
+    if (q) rows = rows.filter(r => r.t.includes(q));
+    rows.sort((a, b) => b.n - a.n || a.t.localeCompare(b.t));
+    view.cmp._total = rows.length;
+    return rows.slice(0, lim).map(({t}) => `<tr><th scope="row"><div class="t">${esc(t)}</div></th>${cols.map((l, j) => { const occ = S[j].words[t] || [], ex = bestEx(occ, 1)[0], w = ex && ex.c.words[ex.i];
+      return `<td>${ex ? `${wordBtn(ex)}<div class="mono small">[${esc(w.ipa)}]${occ.length > 1 ? ` · said ${occ.length} times` : ''}</div>` : '<span class="small muted">Not said</span>'}</td>${v.synth ? `<td class="syn">${synthCell(l, [t])}</td>` : ''}`; }).join('')}</tr>`).join('');
+  }
+  const per = cols.map((l, j) => S[j].sents.map(x => ({j, ...x, t: wordsText(x.c, x.s.a, x.s.b)})).filter(r => r.s.b > r.s.a));
+  let rows = []; for (let k = 0; per.some(x => x[k]); k++) per.forEach(x => x[k] && rows.push(x[k]));  // take turns, so every accent shows
+  if (q) rows = rows.filter(r => synthText(r.t).includes(q));
+  view.cmp._total = rows.length;
+  return rows.slice(0, lim).map(r => `<tr><th scope="row" class="sent">${esc(r.t)}</th>${cols.map((l, j) => `<td>${j === r.j ? cpBtn(r.c.audio, r.s.s - 0.04, r.s.e + 0.06, fmt(r.s.s), `${titleOf(r.c)} · ${spName(r.c, r.s.sp || 'S1') || 'Speaker'}`) + ref(r.c) + `<div class="small">${esc(spName(r.c, r.s.sp || 'S1') || 'Speaker')}</div>` : ''}</td>${v.synth ? `<td class="syn">${synthCell(l, [r.t])}</td>` : ''}`).join('')}</tr>`).join('');
+};
+const cmpChart = (cols, S) => {
+  const POS = {i:[0,0],y:[.02,0],'ɪ':[.2,.16],e:[.07,.33],'ø':[.1,.33],'ɛ':[.15,.64],'œ':[.18,.64],'æ':[.2,.85],a:[.12,1],'ɨ':[.5,0],'ʉ':[.56,0],'ᵻ':[.45,.16],'ɘ':[.5,.33],'ɵ':[.56,.36],'ə':[.52,.5],'ɚ':[.56,.5],'ɝ':[.56,.6],'ɜ':[.48,.64],'ɞ':[.56,.66],'ɐ':[.54,.85],u:[1,0],'ɯ':[.94,0],'ʊ':[.8,.16],o:[1,.33],'ɤ':[.94,.33],'ɔ':[1,.64],'ʌ':[.88,.66],'ɑ':[.92,1],'ɒ':[1,.98]};
+  const vow = s => [...String(s)].filter(c => POS[c]);
+  const W = 720, H = 380, m = {l: 70, r: 40, t: 24, b: 24}, w = W - m.l - m.r, h = H - m.t - m.b;
+  const Pt = ([x, y]) => [m.l + w * (y * .42 + x * (1 - y * .42)), m.t + h * y];
+  let g = `<path d="M${[[0,0],[1,0],[1,1],[0,1]].map(Pt).map(p => p.join(',')).join('L')}Z" fill="none" stroke="var(--ring)" stroke-width="1.5"/>`;
+  [.33, .64].forEach(y => { const a = Pt([0, y]), b = Pt([1, y]); g += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--border)"/>`; });
+  [['close', 0], ['open-mid', .64], ['open', 1]].forEach(([t, y]) => { const p = Pt([0, y]); g += `<text x="${p[0] - 10}" y="${p[1] + 4}" text-anchor="end" font-size="12" fill="var(--mfg)">${t}</text>`; });
+  g += '<defs>' + cols.map((l, k) => `<marker id="cm${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${CMPC[k % CMPC.length]}"/></marker>`).join('') + '</defs>';
+  const used = []; let drawn = 0;
+  Object.keys(L.set_names).forEach(k => {
+    const pts = cols.map((l, j) => { const s = S[j].sets[k]; const vs = s && s.n >= 3 ? vow(s.dom) : []; return vs.length ? Pt(POS[vs[0]]) : null; });
+    const have = pts.filter(Boolean); if (!have.length) return;
+    const moves = have.length > 1 && have.some(p => Math.hypot(p[0] - have[0][0], p[1] - have[0][1]) > 12);
+    if (cols.length > 1 && !moves && view.cmp.show !== 'all') return;
+    drawn++;
+    pts.forEach((p, j) => { if (p) g += `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${CMPC[j % CMPC.length]}"><title>${esc(cols[j] + ': ' + setName(k).split(' (')[0] + ' ' + heardTxt(S[j].sets[k].dom))}</title></circle>`; });
+    const A = pts[0];
+    if (A) pts.slice(1).forEach((B, j) => { if (!B) return; const len = Math.hypot(B[0] - A[0], B[1] - A[1]); if (len < 12) return;
+      const ex = B[0] - (B[0] - A[0]) * 8 / len, ey = B[1] - (B[1] - A[1]) * 8 / len, mx = (A[0] + ex) / 2 + (ey - A[1]) * .15, my = (A[1] + ey) / 2 - (ex - A[0]) * .15;
+      g += `<path d="M${A[0]},${A[1]}Q${mx},${my} ${ex},${ey}" fill="none" stroke="${CMPC[(j + 1) % CMPC.length]}" stroke-width="1.5" marker-end="url(#cm${j + 1})"/>`; });
+    const L0 = pts.filter(Boolean).slice(-1)[0]; let lx = L0[0] + 9, ly = L0[1] - 9;
+    while (used.some(([x, y]) => Math.abs(x - lx) < 70 && Math.abs(y - ly) < 15)) ly += 15;
+    used.push([lx, ly]);
+    g += `<text x="${lx}" y="${ly}" font-size="12" font-weight="600" fill="var(--fg)">${esc(setName(k).split(' (')[0])}</text>`;
+  });
+  if (!drawn) g += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="var(--mfg)">No vowel moves with enough examples</text>`;
+  return `<svg class="cmpchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Vowel chart: where each accent says each vowel group">${g}</svg>`;
+};
+const spOptions = label => { const sel = view.cmp.sp[label] || '';
+  const opts = L.clips.filter(c => !isDel(c) && !isArch(c)).flatMap(c => (c.speakers || []).filter(x => x.accent?.label === label || c.label === label).map(x => [c.id + ':' + x.id, `${titleOf(c).slice(0, 48)} · ${spName(c, x.id) || 'Speaker'}`]));
+  if (sel && !opts.some(o => o[0] === sel)) { const [cid, sid] = sel.split(':'), c = clipById(cid); if (c) opts.unshift([sel, `${titleOf(c).slice(0, 48)} · ${spName(c, sid) || 'Speaker'}`]); }
+  return `<select class="sel" data-cmpsp="${esc(label)}" aria-label="Which speakers of ${esc(label)}"><option value="">All speakers</option>${opts.map(([k, t]) => `<option value="${esc(k)}" ${k === sel ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`; };
+const pageCompare = () => {
+  const v = view.cmp, cols = cmpCols(), S = cols.map(cmpStats);
+  const segB = (k, opts) => `<div class="seg" role="group">${opts.map(([val, t]) => `<button type="button" data-cmpseg="${k}" data-v="${val}" aria-pressed="${v[k] === val}">${t}</button>`).join('')}</div>`;
+  const notes = cols.map((l, j) => S[j].via === 'tagged' ? `${l}: no speaker is heard as this accent yet, so this column uses every speaker in samples tagged ${l}.` : !S[j].n ? `${l}: no speakers yet.` : '').filter(Boolean);
+  const body = cmpRows(cols, S), more = v.rows !== 'sounds' && (v._total || 0) > 40 + v.more;
+  return `${crumbs([['Compare']])}<div class="spread"><div><h1 class="title">Compare</h1><p class="desc">Hear the same sounds, words and sentences side by side. Each accent column plays real speech from your samples${v.synth ? '; the computer-voice column next to it says the same thing the way that accent would' : ''}. Narrow a column to one speaker to compare a single person.</p></div>${L.report ? `<a class="btn" href="#report">${I('file')}Written report</a>` : ''}</div>
+  <section class="panel"><div class="panel-b cmpctl">
+    <div class="cols">${cols.map((l, j) => `<div class="colpick"><span class="chip"><span class="dot" style="background:${CMPC[j % CMPC.length]}"></span>${esc(l)}${cols.length > 1 ? `<button type="button" data-cmprm="${esc(l)}" aria-label="Remove ${esc(l)}">${I('x')}</button>` : ''}</span>${spOptions(l)}</div>`).join('')}
+      <button class="btn sm" type="button" data-cmpadd>${I('plus')}Add accent</button></div>
+    <div class="toolbar">${segB('rows', [['sounds', 'Sounds'], ['words', 'Words'], ['sentences', 'Sentences']])}${v.rows === 'sounds' ? segB('show', [['diff', 'Changes'], ['all', 'All'], ['same', 'Same']]) : ''}
+      <label class="search">${I('search')}<input id="cmpq" value="${esc(v.q)}" placeholder="${v.rows === 'sounds' ? 'Find a sound' : v.rows === 'words' ? 'Find a word' : 'Find a sentence'}" aria-label="Find"></label>
+      <span class="grow"></span><label class="switch"><input type="checkbox" id="cmpSyn" ${v.synth ? 'checked' : ''}>Computer voice</label></div>
+    ${notes.length ? `<p class="small" style="margin:0">${notes.map(esc).join('<br>')}</p>` : ''}</div></section>
+  ${v.rows === 'sounds' ? `<section class="panel"><div class="panel-h"><h3>Where the vowels sit</h3><div class="legend">${cols.map((l, j) => `<span><i class="key" style="background:${CMPC[j % CMPC.length]}"></i>${esc(l)}</span>`).join('')}</div></div><div class="panel-b"><p class="small" style="margin:0 0 8px">Each dot is the vowel most often heard for a word group: front of the mouth on the left, tongue high at the top. Arrows run from ${esc(cols[0] || '')} to each other accent.${v.show === 'all' ? '' : ' Only groups that move are drawn.'}</p><div class="fig">${cmpChart(cols, S)}</div></div></section>` : ''}
+  <section class="panel cmpwrap"><table class="t cmp"><thead>${cmpHead(cols)}</thead><tbody>${body || `<tr><td colspan="${1 + cols.length * (v.synth ? 2 : 1)}" class="empty">${v.rows === 'words' && cols.length > 1 ? 'No word is said in every column yet.' : 'Nothing to compare yet.'}</td></tr>`}</tbody></table>
+  ${more ? `<div class="panel-b"><button class="btn" type="button" data-cmpmore>Show more (${(v._total || 0) - 40 - v.more} left)</button></div>` : ''}</section>`;
+};
+const cmpAudio = new Audio(); let cmpStop = null, cmpBtnOn = null;
+const cmpPlay = (b, src, s, e) => { cmpBtnOn?.classList.remove('on'); audio.pause(); cmpBtnOn = b; b.classList.add('on');
+  if (cmpAudio.getAttribute('src') !== src) cmpAudio.src = src; cmpAudio.playbackRate = settings.speed; cmpStop = e === '' ? null : +e;
+  const g = () => { cmpAudio.currentTime = s === '' ? 0 : Math.max(0, +s); cmpAudio.play().catch(() => {}); }; cmpAudio.readyState >= 1 ? g() : cmpAudio.addEventListener('loadedmetadata', g, {once: true}); };
+cmpAudio.addEventListener('timeupdate', () => { if (cmpStop != null && cmpAudio.currentTime >= cmpStop) cmpAudio.pause(); });
+const cmpTick = () => { if (cmpStop != null && !cmpAudio.paused && cmpAudio.currentTime >= cmpStop) cmpAudio.pause(); requestAnimationFrame(cmpTick); }; cmpTick();
+cmpAudio.addEventListener('pause', () => { cmpBtnOn?.classList.remove('on'); cmpBtnOn = null; });
+const cmpFromHash = qs => { const p = new URLSearchParams(qs); if (p.get('a')) view.cmp.cols = p.get('a').split('|'); if (p.get('sp')) { const [l, k] = p.get('sp').split('='); if (l && k) view.cmp.sp[l] = k; }
+  if (p.get('rows')) view.cmp.rows = p.get('rows'); if (p.has('q')) view.cmp.q = p.get('q'); };
+const compareSpeaker = (c, sid) => { const l = spOf(c, sid)?.accent?.label || c.label; if (!l) return toast('Give this speaker an accent first.');
+  const cols = cmpCols().filter(x => x !== l); view.cmp.cols = [l, ...cols].slice(0, Math.max(2, cols.length + 1)); view.cmp.sp[l] = c.id + ':' + sid; go('compare'); };
+
 // ---------- render
 let R = route();
 const render = () => {
@@ -557,8 +714,9 @@ const render = () => {
   if (prev.page !== R.page || prev.id !== R.id) { view.add = null; view.tx.set = keepSet || ''; view.tx.sp = keepSp || ''; view.tx.q = ''; view.tx.acc = ''; }
   keepSet = keepSp = null;
   applyAll();
+  if (R.page === 'compare') { if (R.qs) { cmpFromHash(R.qs); history.replaceState(null, '', '#compare'); } if (view.cmp.synth == null) view.cmp.synth = !!Object.keys(L.synth || {}).length; } else if (!cmpAudio.paused) cmpAudio.pause();
   renderNav(R);
-  const f = {accents: pageAccents, accent: pageAccent, clips: pageClips, clip: pageClip, saved: pageSaved, savedclip: pageSavedClip, sources: pageSources, report: pageReport, settings: pageSettings}[R.page] || pageClips;
+  const f = {accents: pageAccents, accent: pageAccent, clips: pageClips, clip: pageClip, saved: pageSaved, savedclip: pageSavedClip, sources: pageSources, report: pageReport, compare: pageCompare, settings: pageSettings}[R.page] || pageClips;
   $('page').innerHTML = f(R);
   setupPlayer(); paintTx();
   if (R.page === 'sources' && R.n) document.getElementById('src-' + R.n)?.scrollIntoView({block: 'center'});
@@ -776,7 +934,8 @@ const tagItems = c => [{h: 'This sample is'}, ...accentList().map(a => ({t: a.la
 const spAccItems = (c, sid) => { const x = spOf(c, sid), man = (edits[c.id]?.speaker_accent || {})[sid];
   return [{h: `${spName(c, sid) || 'Speaker'} is really`}, ...accentList().map(a => ({t: a.label, on: x?.accent?.label === a.label, run: () => setSpAcc(c, sid, a.label)})), newAccInput('sp:' + c.id + ':' + sid),
     ...(man ? ['-', {t: x?._auto ? `Use the computer's call (${accName(x._auto.label)})` : "Use the computer's call", icon: 'repeat', run: () => setSpAcc(c, sid, null)}] : []),
-    ...(x?.accent ? ['-', {t: `Open ${x.accent.label}`, icon: 'globe', run: () => go('accent/' + accSlug(x.accent.label))}] : [])]; };
+    ...(x?.accent ? ['-', {t: `Open ${x.accent.label}`, icon: 'globe', run: () => go('accent/' + accSlug(x.accent.label))}] : []),
+    ...(x?.accent || c.label ? [{t: 'Compare this speaker', icon: 'layers', run: () => compareSpeaker(c, sid)}] : [])]; };
 const setSpAcc = (c, sid, label) => { const m = {...(edits[c.id]?.speaker_accent || {})}; if (label) m[sid] = label; else delete m[sid]; putEdit(c.id, {speaker_accent: m}); if (label) toast(`${spName(c, sid) || 'Speaker'} is ${label}. Used as a trusted example next run.`, null); };
 const statusItems = key => [{h: 'Status'}, ...ST.map(([k, t]) => ({t, on: stOf(key) === k, dot: `var(--st-${STDOT[k]}-dot)`, run: () => setStatus(key, k)}))];
 const colourItems = x => HLN.map((n, i) => ({t: n, dot: `var(${HL[i]})`, on: x.color === i, run: () => putSaved({...x, color: i})}));
@@ -851,6 +1010,11 @@ document.addEventListener('click', e => {
   if ((b = t.closest('[data-onlysp]'))) { e.preventDefault(); keepSp = b.dataset.onlysp; keepSet = view.tx.set; go(b.getAttribute('href').slice(1)); return; }
   if ((b = t.closest('[data-onlyset]'))) { e.preventDefault(); keepSet = b.dataset.onlyset; keepSp = view.tx.sp; if (location.hash === b.getAttribute('href')) { view.tx.set = keepSet; keepSet = keepSp = null; rerenderTx(); } else go(b.getAttribute('href').slice(1)); return; }
   if (t.closest('a[href]')) return;
+  if ((b = t.closest('[data-cp]'))) { const [src, s0, e0] = b.dataset.cp.split('|'); if (cmpBtnOn === b && !cmpAudio.paused) return cmpAudio.pause(); return cmpPlay(b, src, s0, e0); }
+  if ((b = t.closest('[data-cmpseg]'))) { view.cmp[b.dataset.cmpseg] = b.dataset.v; view.cmp.more = 0; if (b.dataset.cmpseg === 'rows') view.cmp.q = ''; return render(); }
+  if ((b = t.closest('[data-cmprm]'))) { view.cmp.cols = cmpCols().filter(l => l !== b.dataset.cmprm); return render(); }
+  if ((b = t.closest('[data-cmpmore]'))) { view.cmp.more += 40; return render(); }
+  if ((b = t.closest('[data-cmpadd]'))) { e.stopPropagation(); const cols = cmpCols(); return showMenu([{h: 'Add a column'}, ...accentList().filter(a => !cols.includes(a.label)).map(a => ({t: a.label, run: () => { view.cmp.cols = [...cmpCols(), a.label]; render(); }}))], below(b)); }
   if ((b = t.closest('[data-menu]'))) return openMenu(b.dataset.menu, b);
   if ((b = t.closest('[data-tagmenu]'))) { e.stopPropagation(); const c = clipById(b.dataset.tagmenu); return c && showMenu(tagItems(c), below(b)); }
   if ((b = t.closest('[data-stgmenu]'))) { e.stopPropagation(); const k = b.dataset.stgmenu;
@@ -900,10 +1064,13 @@ let qT = 0;
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'q' || t.id === 'sq') { clearTimeout(qT); qT = setTimeout(() => { (t.id === 'q' ? view.clips : view.saved).q = t.value; const pos = t.selectionStart; render(); const n = $(t.id); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 200); }
+  if (t.id === 'cmpq') { clearTimeout(qT); qT = setTimeout(() => { view.cmp.q = t.value; view.cmp.more = 0; const pos = t.selectionStart; render(); const n = $('cmpq'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 250); }
   if (t.id === 'txq') { view.tx.q = t.value; paintTx(); $('tx').querySelector('.w.hit')?.scrollIntoView({block: 'center', behavior: 'smooth'}); }
 });
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.id === 'cmpSyn') { view.cmp.synth = t.checked; return render(); }
+  if (t.dataset.cmpsp != null) { view.cmp.sp[t.dataset.cmpsp] = t.value; if (!t.value) delete view.cmp.sp[t.dataset.cmpsp]; return render(); }
   if (t.id === 'ipaT') { view.tx.ipa = t.checked; $('tx').classList.toggle('ipa-on', t.checked); }
   if (t.dataset.set) { const k = t.dataset.set; settings[k] = t.type === 'checkbox' ? t.checked : (k === 'group' ? t.value : +t.value); if (k === 'speed') { audio.playbackRate = settings.speed; updateRate(); } if (k === 'ipa') view.tx.ipa = null; if (k === 'group') view.tx.group = null; putSettings(); }
   if (t.dataset.accname) { const old = t.dataset.accname, name = t.value.trim().slice(0, 80); if (name && name !== old) { const slug = accSlug(old); putAcc(slug, {label: acc[slug]?.label || old, name}); if (R.page === 'accent') go('accent/' + accSlug(name)); } }

@@ -16,6 +16,7 @@ folder must stay out of the public repo (see skills/clip-library).
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import re
 import shutil
@@ -86,7 +87,8 @@ def transcript(text: str, words: list[dict]) -> tuple[list[dict], list[dict], li
                     break
         out.append({"w": shown, "s": round(w["start"], 2), "e": round(w["end"], 2),
                     "ipa": w.get("actual", ""), "sets": [x["key"] for x in w["slots"]],
-                    "sp": w.get("speaker"), "_sn": w.get("sentence")})
+                    "sp": w.get("speaker"), "_sn": w.get("sentence"),
+                    **({"v": [[x["key"], x["actual"]] for x in w["slots"]]} if w["slots"] else {})})
     has_given = any(x["_sn"] is not None for x in out)
     punct = sum(x["w"].endswith(SENT_END) for x in out)
     sparse = punct < len(out) / 30
@@ -221,6 +223,81 @@ def embed_report(src: Path, out: Path, comparison: Path | None = None) -> bool:
     return True
 
 
+def synth_text(t: str) -> str:
+    """The text a synthetic clip is keyed by: lower case, straight quotes, no outer punctuation."""
+    t = t.lower().replace("\u2019", "'")
+    return re.sub(r"\s+", " ", re.sub(r"^[^\w']+|[^\w']+$", "", t)).strip()
+
+
+def synth_key(accent: str, text: str) -> str:
+    return hashlib.sha1(f"{accent}|{synth_text(text)}".encode()).hexdigest()[:12]
+
+
+SYNTH_SHARED_WORDS = 60
+SYNTH_MAX_SENTENCE_WORDS = 30
+
+
+def synth_requests(work: Path, data: dict, searched: dict) -> list[dict]:
+    """What the Compare page may ask the synthetic voice to say, written to WORKDIR/synth_requests.json.
+
+    Words: each sound's keywords, the commonest example word of each sound per accent, and the
+    words most shared between accents, in every accent. Sentences: those from samples in the
+    report, in the searched accents only, so the list stays a few thousand short renders at most.
+    """
+    accents = [a["label"] for a in data["accent_list"]]
+    by_acc: dict[str, Counter] = defaultdict(Counter)
+    per_set: dict[tuple, Counter] = defaultdict(Counter)
+    for c in data["clips"]:
+        lab = {sp["id"]: (sp.get("accent") or {}).get("label") for sp in c["speakers"]}
+        for w in c["words"]:
+            a, t = lab.get(w.get("sp")), synth_text(w["w"])
+            if not a or len(t) < 2 or not re.match(r"^[a-z']+$", t):
+                continue
+            by_acc[a][t] += 1
+            for k, _ in w.get("v", []):
+                per_set[(a, k)][t] += 1
+    words = {k.strip() for v in P.LEXICAL_SET_KEYWORDS.values() for k in v.split(",")}
+    words |= {cnt.most_common(1)[0][0] for cnt in per_set.values() if cnt}
+    shared = Counter({t: min(by_acc[a][t] for a in accents if by_acc[a][t]) for t in set().union(*by_acc.values())
+                      if sum(1 for a in accents if by_acc[a][t]) >= 2}) if by_acc else Counter()
+    words |= {t for t, _ in shared.most_common(SYNTH_SHARED_WORDS)}
+    reqs = [{"key": synth_key(a, t), "accent": a, "text": t, "kind": "word"} for a in accents for t in sorted(words)]
+    sents = []
+    for c in data["clips"]:
+        if c.get("status") != "used":
+            continue
+        for s in c["sentences"]:
+            if s["b"] - s["a"] < SYNTH_MAX_SENTENCE_WORDS:
+                sents.append(" ".join(w["w"] for w in c["words"][s["a"]:s["b"] + 1]))
+    for a in [l for l in searched if l in accents]:
+        reqs += [{"key": synth_key(a, t), "accent": a, "text": synth_text(t), "kind": "sentence"} for t in dict.fromkeys(sents)]
+    work.mkdir(parents=True, exist_ok=True)
+    (work / "synth_requests.json").write_text(json.dumps(reqs, ensure_ascii=False, indent=0))
+    return reqs
+
+
+def synth_files(work: Path, out: Path, reqs: list[dict]) -> dict:
+    """Copy rendered synthetic clips (WORKDIR/synth/<key>.mp3 + index.json) next to the page.
+
+    Returns {"<accent>|<text>": {"f": "synth/<key>.mp3", "ipa": ...}} for the Compare page.
+    """
+    idx_file = work / "synth" / "index.json"
+    if not idx_file.exists():
+        return {}
+    idx = json.loads(idx_file.read_text())
+    res = {}
+    for key, meta in idx.items():
+        if key.startswith("_"):
+            continue
+        src = work / "synth" / f"{key}.mp3"
+        if not src.exists():
+            continue
+        (out / "synth").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, out / "synth" / f"{key}.mp3")
+        res[f"{meta['accent']}|{synth_text(meta['text'])}"] = {"f": f"synth/{key}.mp3", "ipa": meta.get("ipa", "")}
+    return res
+
+
 def build(work: str | Path, out: str | Path, config: dict | None = None, title: str | None = None,
           report: str | Path | None = None) -> Path:
     """report: a finished report.html to include as the app's Report page
@@ -331,6 +408,9 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
     rep = Path(report) if report else work / "report.html"
     if embed_report(rep, out / "report.html", work / "comparison.json"):
         data["report"] = {"file": "report.html", "title": config.get("title") or "Accent report"}
+    data["synth"] = synth_files(work, out, synth_requests(work, data, searched_profile))
+    if data["synth"]:
+        data["synth_accents"] = json.loads((work / "synth" / "index.json").read_text()).get("_accents") or {}
     (out / "library.json").write_text(json.dumps(data, ensure_ascii=False))
     (out / "index.html").write_text(inline_ui(TEMPLATE.read_text()))
     return out
