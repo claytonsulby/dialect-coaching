@@ -49,6 +49,10 @@ def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: p
         found = find_candidates(cfg.get("place", ""), cfg.get("sources"), cfg.get("extra_terms"))
         log(f"[{side}] {len(found)} search hits")
         cands += found[: cfg.get("max_candidates", 12)]
+    # Hand-curated drop list: search hits whose speaker turned out not to have the
+    # target accent (e.g. an Australian guest on a British show). Matched on title or URL.
+    exclude = [x.lower() for x in cfg.get("exclude", [])]
+    cands = [c for c in cands if not any(x in c.title.lower() or x in c.url.lower() for x in exclude)]
     save_candidates(cands, work / f"candidates_{side}.json")
 
     profile = load_profile(cfg.get("profile"))
