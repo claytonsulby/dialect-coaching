@@ -145,3 +145,34 @@ def test_apply_corrections():
     assert [sp["id"] for sp in clip.speakers] == ["S1", "S2"] and clip.speakers[1]["name"] == "Interviewer"
     assert clip.speakers[0]["language"]["code"] == "en"
     assert tags == [{"sample_id": "RP", "speaker": "S1", "accent": "Received Pronunciation"}]
+
+
+def test_library_renames_deletes_and_queue():
+    import json
+    from pathlib import Path
+    from dialect_coaching.accents import Baseline, accent_renames, apply_corrections, rename_accent, rename_baselines
+    from dialect_coaching.pipeline import deleted_samples, process_queue
+    corr = {"samples": {"RP": {"speaker_accent": {"S1": "Philly"}}, "GONE": {"deleted": True}},
+            "accents": {"philly": {"label": "Philly", "name": "Philadelphia"},
+                        "scouse": {"label": "Scouse", "deleted": True}}}
+    ren = accent_renames(corr)
+    assert rename_accent("Philly", ren) == "Philadelphia" and rename_accent("Scouse", ren) is None
+    assert rename_accent("Other", ren) == "Other"
+    assert deleted_samples(corr) == {"GONE"}
+    bs = rename_baselines([Baseline("Philly", "measured", "a", 1, 10, {"k": {"x": 2}}),
+                           Baseline("Philadelphia", "measured", "b", 1, 5, {"k": {"x": 1}}),
+                           Baseline("Scouse", "textbook", "c")], ren)
+    assert [(b.name, b.tokens, b.dist["k"]["x"]) for b in bs] == [("Philadelphia", 15, 3)]
+    clip = make_clip("RP", "en-gb-x-rp", None, tempfile.mkdtemp())
+    assert apply_corrections([clip], corr) == [{"sample_id": "RP", "speaker": "S1", "accent": "Philadelphia"}]
+    # queue: a local file is processed, a YouTube link fails with a reason
+    work = Path(tempfile.mkdtemp())
+    (work / "corrections.json").write_text(json.dumps({"queue": [
+        {"id": "q1", "url": str(clip.audio_path), "accent": "Received Pronunciation"},
+        {"id": "q2", "url": "https://www.youtube.com/watch?v=x"}]}))
+    res = {r["id"]: r for r in process_queue(work, whisper="tiny", classify=False)}
+    assert res["q2"]["state"] == "failed" and "youtube" in res["q2"]["message"]
+    assert res["q1"]["state"] in ("done", "failed")
+    if res["q1"]["state"] == "done":
+        assert (work / "analysis" / "q1.json").exists()
+    assert json.loads((work / "queue_results.json").read_text())

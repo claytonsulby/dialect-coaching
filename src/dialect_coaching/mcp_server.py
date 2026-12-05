@@ -116,6 +116,15 @@ def run_trial(config_path: str, work_dir: str = "") -> str:
     return str(run(cfg, work_dir or WORK / Path(config_path).stem))
 
 
+@mcp.tool()
+def process_queue(work_dir: str, whisper: str = "small") -> list[dict]:
+    """Fetch, transcribe, label speakers and classify the samples queued in
+    work_dir/corrections.json (from the clip library). Returns per-item
+    {id, state: done|failed, message}, also saved to work_dir/queue_results.json."""
+    from dialect_coaching.pipeline import process_queue as _pq
+    return _pq(work_dir, whisper, log=lambda *a: None)
+
+
 def main():
     mcp.run()
 

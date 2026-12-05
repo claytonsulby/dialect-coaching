@@ -63,9 +63,13 @@ def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: p
     save_candidates(cands, work / f"candidates_{side}.json")
 
     profile = load_profile(cfg.get("profile"))
+    deleted = deleted_samples(load_corrections(work))
     analyses, scores = [], {}
     for c in cands:
         cid = clip_id_for(c.audio_url)
+        if cid in deleted:
+            log(f"[{side}] skip {c.title[:60]}: deleted by the coach")
+            continue
         wav = work / "audio" / f"{cid}.wav"
         aj = work / "analysis" / f"{cid}.json"
         try:
@@ -167,6 +171,12 @@ def run(config: dict, work: str | Path, whisper: str = "small", log=lambda *a: p
     samples: list = []
     a, sa = gather_side("a", config["a"], work, whisper, log, samples)
     b, sb = gather_side("b", config["b"], work, whisper, log, samples)
+    # samples the coach added in the library are classified alongside
+    have = {x.clip_id for x, _ in samples}
+    for qid in queued_sample_ids(work):
+        aj = work / "analysis" / f"{qid}.json"
+        if qid not in have and aj.exists():
+            samples.append((ClipAnalysis.load(aj), aj))
     classify_all(samples, work, log)
     if not a or not b:
         raise RuntimeError("Not enough usable clips on one side; see the log above.")
@@ -182,7 +192,15 @@ def run(config: dict, work: str | Path, whisper: str = "small", log=lambda *a: p
 def classify_all(samples: list, work: Path, log=print) -> dict:
     """Give every speaker in every sample their own accent label (see accents.py)
     and write work/accents.json for the library's Accents page."""
-    from dialect_coaching.accents import Classifier, accents_index, classify_sample, load_baselines, merge, textbook_baselines
+    from dialect_coaching.accents import (Classifier, accent_renames, accents_index, classify_sample, load_baselines,
+                                          merge, rename_baselines, textbook_baselines)
+    corrections = load_corrections(work)
+    gone = deleted_samples(corrections)
+    if gone:
+        n0 = len(samples)
+        samples[:] = [(a, aj) for a, aj in samples if a.clip_id.split(":")[0] not in gone]
+        log(f"[accent] {n0 - len(samples)} sample(s) deleted by the coach left out")
+    renames = accent_renames(corrections)
     for i, (a, aj) in enumerate(samples):
         if a.language is None:
             a = ensure_language(a, log=log)
@@ -197,12 +215,15 @@ def classify_all(samples: list, work: Path, log=print) -> dict:
     # the coach's own corrections and "right" verdicts are the most trusted tags
     from dialect_coaching.accents import add_into, apply_corrections, baselines_from_tags
     tags = []
-    if (work / "corrections.json").exists():
-        tags += apply_corrections([a for a, _ in samples], json.loads((work / "corrections.json").read_text()))
+    if corrections:
+        tags += apply_corrections([a for a, _ in samples], corrections)
     if (work / "tags.json").exists():
         tags += json.loads((work / "tags.json").read_text())
     if tags:
         seen, uniq = set(), []
+        from dialect_coaching.accents import rename_accent
+        tags = [{**t, "accent": rename_accent(t["accent"], renames)} for t in tags]
+        tags = [t for t in tags if t["accent"]]
         for t in tags:
             key = (t["sample_id"], t.get("speaker"), t["accent"])
             if key not in seen:
@@ -213,7 +234,9 @@ def classify_all(samples: list, work: Path, log=print) -> dict:
             by_name[tb.name] = add_into(by_name[tb.name], tb) if tb.name in by_name else tb
         measured = list(by_name.values())
         log(f"[accent] {len(uniq)} coach-tagged speakers added to baselines")
-    bls = merge(measured, textbook_baselines())
+    # her renamed accents carry their new name; deleted ones are not offered
+    measured = rename_baselines(measured, renames)
+    bls = merge(measured, rename_baselines(textbook_baselines(), renames))
     clf = Classifier(bls, [a for a, _ in samples])
     for a, aj in samples:
         classify_sample(a, clf)
@@ -241,3 +264,123 @@ def ensure_language(a: ClipAnalysis, whisper: str = "small", log=print) -> ClipA
         return b
     a.language, a.language_prob = "en", round(prob, 3)
     return a
+
+
+# ------------------------------------------------------------ library sync
+
+def load_corrections(work: Path) -> dict:
+    """work/corrections.json, written from the clip library:
+    {"samples": {id: {...edits, deleted}}, "accents": {slug: {label, name, note,
+    custom, deleted}}, "queue": [{id, url, title, accent, start, duration, state}]}."""
+    p = Path(work) / "corrections.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def deleted_samples(corrections: dict) -> set[str]:
+    from dialect_coaching.accents import deleted_samples as _d
+    return _d(corrections)
+
+
+def queued_sample_ids(work: Path) -> list[str]:
+    p = Path(work) / "queue_results.json"
+    if not p.exists():
+        return []
+    return [r["id"] for r in json.loads(p.read_text()) if r.get("state") == "done"]
+
+
+BLOCKED_HOSTS = ("youtube.com", "youtu.be", "tiktok.com", "instagram.com", "spotify.com")
+
+
+def resolve_audio_url(url: str) -> tuple[str, str]:
+    """Turn what the coach pasted into a direct audio URL. Accepts a direct
+    audio/video file, a web page with an <audio>/<source> or og:audio tag or a
+    linked .mp3/.m4a, or a podcast RSS feed (first episode). Returns
+    (audio_url, page_title)."""
+    import re
+    from urllib.parse import urljoin, urlparse
+    import requests
+    from dialect_coaching.clips import UA
+    if Path(url).exists():
+        return str(Path(url).resolve()), Path(url).stem
+    host = urlparse(url).netloc.lower()
+    if any(host == h or host.endswith("." + h) for h in BLOCKED_HOSTS):
+        raise ValueError(f"{host} audio can't be downloaded (its terms forbid it); "
+                         "paste a podcast, archive.org or other direct audio link instead")
+    r = requests.get(url, headers=UA, timeout=30, stream=True)
+    r.raise_for_status()
+    ctype = r.headers.get("content-type", "").split(";")[0].strip().lower()
+    if ctype.startswith(("audio/", "video/")) or ctype == "application/octet-stream":
+        r.close()
+        return r.url, Path(urlparse(r.url).path).stem
+    text = r.text[:2_000_000]
+    title = re.search(r"<title[^>]*>(.*?)</title>", text, re.S | re.I)
+    title = re.sub(r"\s+", " ", title.group(1)).strip() if title else url
+    if "xml" in ctype or text.lstrip().startswith("<?xml") or "<rss" in text[:500]:
+        m = re.search(r"<enclosure[^>]+url=[\"']([^\"']+)", text)
+        ep = re.search(r"<item>.*?<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", text, re.S)
+        if m:
+            return m.group(1).replace("&amp;", "&"), (ep.group(1).strip() if ep else title)
+    for pat in (r'<meta[^>]+property=["\']og:audio(?::url)?["\'][^>]+content=["\']([^"\']+)',
+                r'<(?:audio|source)[^>]+src=["\']([^"\']+)',
+                r'href=["\']([^"\']+\.(?:mp3|m4a|ogg|wav|flac|opus)(?:\?[^"\']*)?)["\']'):
+        m = re.search(pat, text, re.I)
+        if m:
+            return urljoin(r.url, m.group(1).replace("&amp;", "&")), title
+    raise ValueError("no audio found on that page; paste the direct audio or podcast link")
+
+
+def process_queue(work: str | Path, whisper: str = "small", log=lambda *a: print(*a, flush=True),
+                  classify: bool = True) -> list[dict]:
+    """Process samples the coach added in the library (corrections["queue"]):
+    fetch each URL, transcribe, find its language, label speakers, punctuate,
+    and save work/analysis/<id>.json; then classify every speaker. Writes
+    work/queue_results.json: [{id, state: done|failed, message, sample_id,
+    title, url}] for the library to copy back into its queue collection.
+    Items already done (in that file or with state done) are skipped."""
+    from dialect_coaching.analyze import punctuate
+    work = Path(work)
+    corrections = load_corrections(work)
+    rp = work / "queue_results.json"
+    results = {r["id"]: r for r in (json.loads(rp.read_text()) if rp.exists() else [])}
+    for item in corrections.get("queue") or []:
+        qid = item.get("id") or clip_id_for(item.get("url", ""))
+        if item.get("state") == "done" or results.get(qid, {}).get("state") == "done":
+            continue
+        url = item.get("url") or item.get("audio_url")
+        res = {"id": qid, "url": url, "sample_id": qid, "title": item.get("title") or ""}
+        try:
+            if not url:
+                raise ValueError("no link given")
+            audio, title = resolve_audio_url(item.get("audio_url") or url)
+            res["title"] = res["title"] or title
+            wav = work / "audio" / f"{qid}.wav"
+            fetch_window(audio, wav, float(item.get("start", 0)), float(item.get("duration", 180)))
+            label = item.get("accent") or "Unsorted"
+            a = analyze_clip(wav, qid, label, whisper_size=whisper,
+                             source={"title": res["title"], "url": url, "license": item.get("license", ""),
+                                     "why": "added by the coach", "audio_url": audio})
+            a.searched_as = item.get("accent") or None
+            if not a.words:
+                raise ValueError("no speech found in that stretch; try another start time")
+            if a.language == "en" and len(a.words) >= 20:
+                try:
+                    from dialect_coaching.speakers import label_speakers
+                    a = label_speakers(a)
+                except ImportError as e:
+                    log(f"[queue] {qid}: speaker separation unavailable ({e})")
+            a = punctuate(a)
+            aj = work / "analysis" / f"{qid}.json"
+            aj.parent.mkdir(parents=True, exist_ok=True)
+            aj.write_text(a.to_json())
+            res.update(state="done", message=(f"{len(a.words)} words, {len(a.speakers)} speaker(s)"
+                                              + ("" if a.language == "en" else f", in {a.language}: accent not classified")))
+        except Exception as e:  # report every failure back to the library
+            res.update(state="failed", message=str(e)[:300])
+        log(f"[queue] {qid}: {res['state']} {res['message']}")
+        results[qid] = res
+        rp.write_text(json.dumps(list(results.values()), ensure_ascii=False, indent=1))
+    if classify:
+        samples = [(ClipAnalysis.load(p), p) for p in sorted((work / "analysis").glob("*.json"))]
+        classify_all(samples, work, log)
+    rp.write_text(json.dumps(list(results.values()), ensure_ascii=False, indent=1))
+    return list(results.values())

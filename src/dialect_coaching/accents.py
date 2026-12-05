@@ -151,6 +151,54 @@ def add_into(base: Baseline, extra: Baseline) -> Baseline:
     return base
 
 
+def accent_renames(corrections: dict) -> dict[str, str | None]:
+    """The coach's accent edits (corrections["accents"], one per slug:
+    {label, name, note, custom, deleted}) as old label -> new name, or None
+    when she deleted the accent."""
+    out: dict[str, str | None] = {}
+    for slug, a in (corrections.get("accents") or {}).items():
+        if not a:
+            continue
+        label = a.get("label") or slug
+        out[label] = None if a.get("deleted") else (a.get("name") or label)
+    return out
+
+
+def rename_accent(label: str | None, renames: dict[str, str | None]) -> str | None:
+    """Follow renames (also chains, A -> B -> C); None if deleted."""
+    seen = set()
+    while label in renames and label not in seen:
+        seen.add(label)
+        new = renames[label]
+        if new is None or new == label:
+            return new
+        label = new
+    return label
+
+
+def deleted_samples(corrections: dict) -> set[str]:
+    """Sample ids the coach deleted in the library (edits/<id>.deleted)."""
+    return {sid for sid, ed in (corrections.get("samples") or {}).items() if ed and ed.get("deleted")}
+
+
+def rename_baselines(bs: list[Baseline], renames: dict[str, str | None]) -> list[Baseline]:
+    """Apply the coach's accent renames and deletions to baselines; baselines
+    that end up with the same name are pooled."""
+    out: dict[str, Baseline] = {}
+    for b in bs:
+        name = rename_accent(b.name, renames)
+        if name is None:
+            continue
+        b.name = name
+        if name not in out:
+            out[name] = b
+        elif out[name].kind == b.kind == "measured":
+            out[name] = add_into(out[name], b)
+        elif b.kind == "measured":  # a measured baseline beats a textbook one
+            out[name] = b
+    return list(out.values())
+
+
 def apply_corrections(samples: list[ClipAnalysis], corrections: dict) -> list[dict]:
     """Apply the coach's edits from the clip library (corrections.json:
     {"samples": {id: {accent, speaker_of_word, speaker_accent, names, ...}}}).
@@ -158,10 +206,11 @@ def apply_corrections(samples: list[ClipAnalysis], corrections: dict) -> list[di
     "searched as", and her speaker accents are returned as trusted tags."""
     from dialect_coaching.speakers import resummarise
     tags = []
+    renames = accent_renames(corrections)
     by_id = {c.clip_id: c for c in samples}
     for sid, ed in (corrections.get("samples") or {}).items():
         c = by_id.get(sid)
-        if not c or not ed:
+        if not c or not ed or ed.get("deleted"):
             continue
         moves = ed.get("speaker_of_word") or {}
         for i, sp in moves.items():
@@ -173,9 +222,10 @@ def apply_corrections(samples: list[ClipAnalysis], corrections: dict) -> list[di
             for sp in c.speakers:
                 if (ed.get("names") or {}).get(sp["id"]):
                     sp["name"] = ed["names"][sp["id"]]
-        if ed.get("accent"):
-            c.searched_as = ed["accent"]
+        if ed.get("accent") and rename_accent(ed["accent"], renames):
+            c.searched_as = rename_accent(ed["accent"], renames)
         for spk, acc in (ed.get("speaker_accent") or {}).items():
+            acc = rename_accent(acc, renames) if acc else None
             if acc:
                 tags.append({"sample_id": sid, "speaker": spk, "accent": acc})
     return tags

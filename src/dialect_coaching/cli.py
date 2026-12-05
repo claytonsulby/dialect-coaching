@@ -184,5 +184,18 @@ def classify(
     classify_all(samples, work, log=lambda m: console.print(f"[dim]{m}[/dim]"))
 
 
+@app.command("process-queue")
+def process_queue_cmd(
+    work: Annotated[Path, typer.Option("--work", "-w")] = Path("data/trial"),
+    whisper: Annotated[str, typer.Option("--whisper")] = "small",
+):
+    """Fetch and analyse the samples the coach added in the clip library
+    (corrections.json "queue"); writes work/queue_results.json."""
+    from dialect_coaching.pipeline import process_queue
+    res = process_queue(work, whisper, log=lambda m: console.print(f"[dim]{m}[/dim]"))
+    for r in res:
+        console.print(f"{r['state']:7} {r['id']}  {r['message']}")
+
+
 if __name__ == "__main__":
     app()
