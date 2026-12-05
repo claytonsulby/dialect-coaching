@@ -124,12 +124,13 @@ def _speak_azure(ipa: str, accent: str, speed: float) -> tuple[str, str]:
 
 
 def _speak_espeak(ipa: str, accent: str, speed: float) -> tuple[str, str]:
-    mnem = P.ipa_to_espeak(ipa)
+    # one [[...]] per word: a long run with no word breaks crashes espeak-ng
+    mnem = " ".join(f"[[{P.ipa_to_espeak(w)}]]" for w in ipa.split())
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
         wav = f.name
     try:
         subprocess.run(["espeak-ng", "-v", "en-gb-x-rp" if accent == "gb" else "en-us", "-s", str(int(150 * speed)),
-                        "-w", wav, f"[[{mnem}]]"], check=True, capture_output=True)
+                        "-w", wav, mnem], check=True, capture_output=True)
         return _mp3(Path(wav).read_bytes()), mnem
     finally:
         Path(wav).unlink(missing_ok=True)

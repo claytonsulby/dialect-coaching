@@ -176,3 +176,26 @@ def test_library_renames_deletes_and_queue():
     if res["q1"]["state"] == "done":
         assert (work / "analysis" / "q1.json").exists()
     assert json.loads((work / "queue_results.json").read_text())
+
+
+def test_synth_words_in_accents():
+    import json, os
+    from pathlib import Path
+    from dialect_coaching import synth
+    work = Path(tempfile.mkdtemp())
+    clips = [make_clip("RP", "en-gb-x-rp", None, work), make_clip("PHL", "en-us", lambda x: x, work)]
+    clips[0].searched_as, clips[1].searched_as = "Received Pronunciation", "Philadelphia"
+    (work / "analysis").mkdir()
+    for c in clips:
+        (work / "analysis" / f"{c.clip_id}.json").write_text(c.to_json())
+    os.environ["DIALECT_TTS"] = "espeak"
+    reqs = synth.make_requests(work, ["Received Pronunciation", "Philadelphia"], ["daughter", "car"], sentences=True)
+    idx = synth.build(work, reqs, log=lambda *a: None)
+    assert idx["_accents"]["Received Pronunciation"]["voice"] == "gb"
+    car = {a: idx[synth.request_key(a, "car")] for a in ("Received Pronunciation", "Philadelphia")}
+    assert "ɹ" not in car["Received Pronunciation"]["ipa"] and "ɹ" in car["Philadelphia"]["ipa"]
+    assert (work / "synth" / f"{synth.request_key('Philadelphia', 'car')}.mp3").exists()
+    assert any(v.get("kind") == "sentence" for v in idx.values())
+    # the library's own request file is read by default, and rendered keys are skipped
+    (work / "synth_requests.json").write_text(json.dumps(reqs[:1]))
+    assert synth.build(work, log=lambda *a: None).keys() == idx.keys()

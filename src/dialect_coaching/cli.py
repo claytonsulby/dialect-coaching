@@ -197,5 +197,21 @@ def process_queue_cmd(
         console.print(f"{r['state']:7} {r['id']}  {r['message']}")
 
 
+@app.command()
+def synth(
+    work: Annotated[Path, typer.Option("--work", "-w")] = Path("data/trial"),
+    accent: Annotated[list[str], typer.Option("--accent", "-a", help="Ad hoc: accent label; repeat for each")] = [],
+    word: Annotated[list[str], typer.Option("--word", help="Ad hoc: only these words")] = [],
+    sentences: Annotated[bool, typer.Option("--sentences")] = False,
+    limit: Annotated[int, typer.Option("--limit")] = 0,
+):
+    """Say each requested word or sentence in its accent with the computer voice.
+    Reads work/synth_requests.json (from the library build), or builds requests
+    from --accent; writes work/synth/<key>.mp3 and work/synth/index.json."""
+    from dialect_coaching.synth import build, make_requests
+    reqs = make_requests(work, accent, word or None, sentences, limit) if accent else None
+    build(work, reqs, log=lambda m: console.print(f"[dim]{m}[/dim]"))
+
+
 if __name__ == "__main__":
     app()
