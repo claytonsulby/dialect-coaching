@@ -133,7 +133,7 @@ def speaker_accent(meta: dict, scores: list[dict], words: int, seconds: float) -
     if isinstance(acc, dict) and (acc.get("label") or acc.get("name")):
         label = acc.get("label") or acc.get("name")
         if label.lower() == "unclassified":
-            return None
+            return None  # a weak call: the speaker's "unsure" note carries the best guess
         ru = acc.get("runner_up") or {}
         return {"label": label, "score": acc.get("score"), "confidence": CONF.get(acc.get("confidence"), "thin"),
                 "method": acc.get("method") or "baseline", "baseline": acc.get("baseline") or "",
@@ -145,6 +145,14 @@ def speaker_accent(meta: dict, scores: list[dict], words: int, seconds: float) -
     return {"label": scores[0]["name"], "score": scores[0]["score"], "confidence": "thin",
             "method": "checklist", "baseline": "textbook checklist (accent_profiles.json)",
             "runner_up": scores[1]["name"] if len(scores) > 1 else None}
+
+
+def _guess(acc) -> str | None:
+    """For an Unclassified speaker, the accent the computer leaned towards."""
+    if isinstance(acc, dict) and str(acc.get("label") or acc.get("name") or "").lower() == "unclassified":
+        g = acc.get("best_guess") or {}
+        return (g.get("label") or g.get("name")) if isinstance(g, dict) else g
+    return None
 
 
 def speakers_of(a: dict, profiles: list[dict], want: str | None) -> list[dict]:
@@ -166,7 +174,10 @@ def speakers_of(a: dict, profiles: list[dict], want: str | None) -> list[dict]:
                     "accent": speaker_accent(meta, scores, len(ws), meta.get("seconds") or sum(w["end"] - w["start"] for w in ws)),
                     "accent_scores": [{"label": x.get("label") or x.get("name"), "score": x.get("score")}
                                       for x in (meta.get("accent_scores") or meta.get("accents") or [])][:6],
-                    "evidence": meta.get("accent_evidence") or []})
+                    "evidence": meta.get("accent_evidence") or [],
+                    "language": (meta.get("language") or {}).get("code") if isinstance(meta.get("language"), dict) else meta.get("language"),
+                    "excluded": meta.get("excluded") or None,
+                    "best_guess": _guess(meta.get("accent"))})
     out.sort(key=lambda x: -x["words"])
     return out
 
@@ -265,7 +276,7 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
         sets = {k: {"n": sum(c.values()), "heard": c.most_common(1)[0][0], "share": round(c.most_common(1)[0][1] / sum(c.values()), 2),
                     "dict": expect[k].most_common(1)[0][0]} for k, c in sorted(heard.items(), key=lambda kv: -sum(kv[1].values()))}
         clips.append({
-            "id": cid, "label": a.get("searched_as") or a["label"], "audio": f"audio/{cid}.mp3", "duration": a["duration"],
+            "id": cid, "label": a.get("searched_as") or a["label"], "language": a.get("language"), "audio": f"audio/{cid}.mp3", "duration": a["duration"],
             "source": {k: src.get(k, "") for k in ("title", "url", "license", "why")},
             "status": status, "in_report": status == "used",
             "target": target, "ranking": scores[:4],

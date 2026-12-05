@@ -203,7 +203,11 @@ const accBySlug = slug => (L.accent_list || []).find(a => accSlug(a.label) === s
 const accClsL = l => { const i = L.accents.indexOf(l); return i === 0 ? 'acc-a' : i === 1 ? 'acc-b' : ''; };
 const CONFN = {solid: 'Solid', fair: 'Fair', thin: 'Rough'}, CONFC = {solid: 'st-right', fair: 'st-unsure', thin: 'st-new'};
 const accTitle = a => `${CONFN[a.confidence] || ''} call: ${a.method === 'checklist' ? "the textbook checklist of each accent's habits, so treat it as rough" : 'compared with ' + (a.baseline || 'tagged speakers')}${a.runner_up ? '. Next closest: ' + a.runner_up : ''}`;
-const spAccChip = x => x?.accent ? `<a class="chip ${accClsL(x.accent.label)}" href="#accent-${accSlug(x.accent.label)}" title="${esc(accTitle(x.accent))}"><span class="dot"></span>${esc(x.accent.label)}${x.accent.score != null ? ` · ${pct(x.accent.score)}` : ''}</a>` : '<span class="chip st-new"><span class="dot"></span>Not classified</span>';
+const LANGN = {en: 'English', es: 'Spanish', gl: 'Galician', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', pl: 'Polish', nl: 'Dutch', ca: 'Catalan'};
+const langName = c => LANGN[c] || String(c).toUpperCase();
+const langChip = code => code && code !== 'en' ? `<span class="badge" title="Accents are only classified in English">${esc(langName(code))}</span>` : '';
+const notAcc = x => x?.excluded ? (x.language && x.language !== 'en' ? `Speaks ${langName(x.language)}` : 'Left out') : x?.best_guess ? `Unsure, maybe ${x.best_guess}` : 'Not classified';
+const spAccChip = x => x?.accent ? `<a class="chip ${accClsL(x.accent.label)}" href="#accent-${accSlug(x.accent.label)}" title="${esc(accTitle(x.accent))}"><span class="dot"></span>${esc(x.accent.label)}${x.accent.score != null ? ` · ${pct(x.accent.score)}` : ''}</a>` : `<span class="chip st-new" title="${esc(x?.excluded || (x?.best_guess ? 'Too close to call' : 'Too little speech to judge'))}"><span class="dot"></span>${esc(notAcc(x))}</span>`;
 const confChip = x => x?.accent ? `<span class="chip ${CONFC[x.accent.confidence] || 'st-new'}" title="${esc(accTitle(x.accent))}"><span class="dot"></span>${CONFN[x.accent.confidence] || x.accent.confidence}</span>` : '';
 const speakersOf = label => L.clips.filter(c => !edits[c.id]?.hidden).flatMap(c => (c.speakers || []).filter(x => x.accent?.label === label).map(x => ({c, x})));
 const evText = e => `${setName(e.key).split(' (')[0]} heard as [${e.heard}] ${e.n} time${e.n === 1 ? '' : 's'}${e.favours ? ', like ' + e.favours : ''}`;
@@ -233,7 +237,7 @@ const accChip = (c, pre = '') => `<span class="chip ${accCls(c)}"><span class="d
 const ref = c => `<a class="ref" href="#source-${c.ref}" title="Source ${c.ref}: ${esc(c.source.title)}">${c.ref}</a>`;
 const fchips = list => list.length ? `<div class="fchips">${list.map(([k, val, t]) => `<span class="fchip">${esc(t)}<button type="button" data-unf="${k}" data-v="${esc(val)}" aria-label="Remove filter">${I('x')}</button></span>`).join('')}</div>` : '';
 
-const spAccSummary = c => { const n = {}; (c.speakers || []).forEach(x => { const l = x.accent?.label || 'Not classified'; n[l] = (n[l] || 0) + 1; });
+const spAccSummary = c => { const n = {}; (c.speakers || []).forEach(x => { const l = x.accent?.label || notAcc(x); n[l] = (n[l] || 0) + 1; });
   return Object.entries(n).map(([l, k]) => `<span title="Speakers the computer hears as ${esc(l)}">${k > 1 ? k + ' × ' : ''}${esc(l)}</span>`).join('<span>·</span>'); };
 // ---------- pages
 const pageClips = () => {
@@ -263,7 +267,7 @@ const pageClips = () => {
     const t = bestTarget(c), hid = edits[c.id]?.hidden;
     return `<div class="cl${hid ? ' hidden-c' : ''}" data-open="sample-${esc(c.id)}" data-ctx="clip" data-id="${esc(c.id)}" tabindex="0">
       <div>${editMode ? `<input class="ttl" data-etitle="${esc(c.id)}" value="${esc(titleOf(c))}" aria-label="Sample title">` : `<div class="t">${esc(titleOf(c))}${ref(c)}</div>`}
-        <div class="m">${accChip(c, 'Searched as ')}${spAccSummary(c)}${statusChip(c.id)}${c.in_report ? '<span class="badge">In report</span>' : ''}${hid ? '<span class="badge">Hidden</span>' : ''}${multi(c) ? `<span>${c.speakers.length} speakers</span>` : ''}<span class="mono">${fmt(c.duration)}</span>${edits[c.id]?.note ? `<span>${esc(edits[c.id].note.slice(0, 80))}</span>` : ''}</div></div>
+        <div class="m">${accChip(c, 'Searched as ')}${langChip(c.language)}${spAccSummary(c)}${statusChip(c.id)}${c.in_report ? '<span class="badge">In report</span>' : ''}${hid ? '<span class="badge">Hidden</span>' : ''}${multi(c) ? `<span>${c.speakers.length} speakers</span>` : ''}<span class="mono">${fmt(c.duration)}</span>${edits[c.id]?.note ? `<span>${esc(edits[c.id].note.slice(0, 80))}</span>` : ''}</div></div>
       <div class="r">${t ? `<span class="meter" style="--c:${accVar(c)}"><i style="width:${pct(t.score)}"></i></span><span class="mono">${pct(t.score)}</span>` : ''}${editMode ? `<button class="btn ghost sm icon" type="button" data-ctxbtn="clip" data-id="${esc(c.id)}" aria-label="Actions">${I('more')}</button>` : ''}</div></div>`;
   }).join('') || '<div class="empty">No samples match. Clear a filter or the search.</div>'}</div>
   <p class="small">The percentage is how well the best speaker matches the accent the sample was searched for. Each speaker's own accent is on the Accents page. The status is your call. Right-click a sample for more.</p>`;
@@ -311,7 +315,7 @@ const pageClip = r => {
   const e = edits[c.id] || {}, t = bestTarget(c);
   const head = `${crumbs([['Samples', 'samples'], [titleOf(c)]])}
   <div class="hdr"><div class="spread">${editMode ? `<input class="title" data-etitle="${esc(c.id)}" value="${esc(titleOf(c))}" aria-label="Sample title">` : `<h1 class="title">${esc(titleOf(c))}${ref(c)}</h1>`}${editBtn()}</div>
-  <div class="row">${accChip(c, 'Searched as ')}${statusChip(c.id)}${c.in_report ? '<span class="badge">In report</span>' : ''}${t ? `<span class="badge">${pct(t.score)} match${multi(c) ? ', best speaker' : ''}</span>` : ''}${multi(c) ? `<span class="badge">${c.speakers.length} speakers</span>` : ''}<span class="badge mono">${fmt(c.duration)}</span></div>
+  <div class="row">${accChip(c, 'Searched as ')}${langChip(c.language)}${statusChip(c.id)}${c.in_report ? '<span class="badge">In report</span>' : ''}${t ? `<span class="badge">${pct(t.score)} match${multi(c) ? ', best speaker' : ''}</span>` : ''}${multi(c) ? `<span class="badge">${c.speakers.length} speakers</span>` : ''}<span class="badge mono">${fmt(c.duration)}</span></div>
   ${editMode ? `<textarea class="note-in" data-enote="${esc(c.id)}" placeholder="Notes on this clip">${esc(e.note || '')}</textarea>` : e.note ? `<p class="note">${esc(e.note)}</p>` : ''}</div>
   <nav class="subnav"><a href="#sample-${esc(c.id)}" ${r.tab === 'transcript' ? 'aria-current="page"' : ''}>Transcript <span class="ct">${c.words.length} words</span></a><a href="#sample-${esc(c.id)}-analysis" ${r.tab === 'analysis' ? 'aria-current="page"' : ''}>Analysis</a></nav>`;
   if (r.tab === 'analysis') return head + analysis(c);
@@ -385,13 +389,15 @@ const pageSettings = () => `${crumbs([['Settings']])}<div><h1 class="title">Sett
     <div class="li"><div class="t">Group transcripts by</div><select class="sel" data-set="group">${Object.entries(GN).map(([k, t]) => `<option value="${k}" ${settings.group === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div></section>`;
 const pageAccents = () => {
   const list = L.accent_list || [];
-  const un = L.clips.reduce((n, c) => n + (c.speakers || []).filter(x => !x.accent).length, 0);
+  const un = L.clips.reduce((n, c) => n + (c.speakers || []).filter(x => !x.accent && !x.excluded).length, 0);
+  const other = L.clips.reduce((n, c) => n + (c.speakers || []).filter(x => x.excluded).length, 0);
   const rough = L.clips.some(c => (c.speakers || []).some(x => x.accent?.method === 'checklist'));
   return `${crumbs([['Accents']])}
   <div><h1 class="title">Accents</h1><p class="desc">Every speaker in every sample, sorted by the accent the computer hears in their own words. Open an accent to hear all of its speakers together. Set a speaker's status to confirm or correct the call: speakers you mark right become trusted examples for the next run.</p></div>
   <div class="panel">${list.map(a => { const sp = speakersOf(a.label), secs = sp.reduce((t, z) => t + (z.x.seconds || 0), 0), ok = sp.filter(z => stOf(z.c.id + ':' + z.x.id) === 'right').length;
     return `<div class="cl" data-open="accent-${accSlug(a.label)}" tabindex="0"><div><div class="t">${esc(a.label)}</div><div class="m"><span class="chip ${accClsL(a.label)}"><span class="dot"></span>${a.searched ? 'Searched for' : 'Found along the way'}</span><span>${sp.length ? `${sp.length} speaker${sp.length > 1 ? 's' : ''} in ${new Set(sp.map(z => z.c.id)).size} sample${new Set(sp.map(z => z.c.id)).size > 1 ? 's' : ''}` : 'No speakers heard as this yet'}</span>${sp.length ? `<span class="mono">${fmt(secs)}</span>` : ''}${ok ? `<span>${ok} confirmed by you</span>` : ''}</div></div><div class="r"></div></div>`; }).join('')}
-  ${un ? `<div class="cl" style="cursor:default"><div><div class="t">Not classified</div><div class="m"><span>${un} speaker${un > 1 ? 's' : ''} with too little speech to call</span></div></div><div></div></div>` : ''}</div>
+  ${un ? `<div class="cl" style="cursor:default"><div><div class="t">Not classified</div><div class="m"><span>${un} speaker${un > 1 ? 's' : ''} with too little speech, or too close to call</span></div></div><div></div></div>` : ''}
+  ${other ? `<div class="cl" style="cursor:default"><div><div class="t">Not in English</div><div class="m"><span>${other} speaker${other > 1 ? 's' : ''} left out: accents are only classified in English</span></div></div><div></div></div>` : ''}</div>
   ${(L.baselines || []).length ? `<section class="panel"><div class="panel-h"><h3>What each accent is compared with</h3></div>${L.baselines.map(b => `<div class="li"><div><div class="t">${esc(b.label)}</div><div class="m"><span>${esc(b.source || '')}</span>${b.speakers ? `<span>${b.speakers} speakers</span>` : ''}</div></div><div></div></div>`).join('')}</section>` : ''}
   ${rough ? '<p class="small">For now the calls come from a textbook checklist of each accent\'s habits, so they are rough (American accents especially). Calls compared with tagged speakers replace them on the next run.</p>' : ''}`;
 };
@@ -656,7 +662,8 @@ const openMenu = (name, el) => {
     ssort: () => [{h: 'Sort by'}, ...Object.entries(SSORTN).map(([k, n]) => ({t: n, on: s.sort === k, run: () => { s.sort = k; render(); }}))],
     group: () => R.page === 'accent' ? [{h: 'Group by'}, ...Object.entries(GA).map(([k, n]) => ({t: n, on: (view.ag || 'sample') === k, run: () => { view.ag = k; rerenderTx(); }}))]
       : [{h: 'Group by'}, ...Object.entries(GN).map(([k, n]) => ({t: n, on: (t.group || settings.group) === k, run: () => { t.group = k; rerenderTx(); }}))],
-    facc: () => [{h: 'Speakers who sound'}, {t: 'Any accent', on: !t.acc, run: () => { t.acc = ''; rerenderTx(); }}, '-', ...[...new Set((c.speakers || []).map(x => x.accent?.label).filter(Boolean))].map(l => ({t: l, on: t.acc === l, run: () => { t.acc = l; rerenderTx(); }}))],
+    facc: () => [{h: 'Speakers who sound'}, {t: 'Any accent', on: !t.acc, run: () => { t.acc = ''; rerenderTx(); }}, '-', ...[...new Set((c.speakers || []).map(x => x.accent?.label).filter(Boolean))].map(l => ({t: l, on: t.acc === l, run: () => { t.acc = l; rerenderTx(); }})),
+      ...((c.speakers || []).some(x => x.excluded) ? ['-', {h: (c.speakers || []).filter(x => x.excluded).map(x => `${spName(c, x.id)}: ${notAcc(x).toLowerCase()}`).join(', ')}] : [])],
     fst: () => [{h: "Speaker's status"}, ...ST.map(([k, n]) => ({t: n, dot: `var(--st-${STDOT[k]}-dot)`, on: view.ast.includes(k), run: () => { toggle(view.ast, k); rerenderTx(); }}))],
     fset: () => [{h: 'Filter by sound'}, {t: 'Any sound', on: !t.set, run: () => { t.set = ''; rerenderTx(); }}, '-', ...Object.entries(R.page === 'accent' ? accSets() : c.sets).map(([k, st]) => ({t: `${setName(k)} · ${st.n}`, on: t.set === k, run: () => { t.set = k; rerenderTx(); }}))],
     fsp: () => [{h: 'Filter by speaker'}, {t: 'Everyone', on: !t.sp, run: () => { t.sp = ''; rerenderTx(); }}, '-', ...c.speakers.map(x => ({t: `${spName(c, x.id)} · ${x.words} words`, on: t.sp === x.id, run: () => { t.sp = x.id; rerenderTx(); }}))],
