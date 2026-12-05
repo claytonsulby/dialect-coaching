@@ -7,29 +7,36 @@
  "words": [
   {
    "word": "oh",
-   "start": 0.0,
-   "end": 0.4,
+   "start": 0.243,
+   "end": 0.445,
    "prob": 0.631,
    "ref_us": "ˈoʊ",
    "ref_gb": "ˈəʊ",
-   "actual": "oʊ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOAT",
-     "ref": "oʊ",
-     "actual": "oʊ"
-    }
-   ]
+   "actual": "",
+   "slots": [],
+   "speaker": "S1",
+   "display": "Oh,",
+   "sentence": 0,
+   "letters": [
+    [
+     0.243,
+     0.323
+    ],
+    [
+     0.323,
+     0.445
+    ]
+   ],
+   "phones": []
   },
   {
    "word": "that",
-   "start": 0.78,
-   "end": 0.94,
+   "start": 0.788,
+   "end": 1.071,
    "prob": 0.986,
    "ref_us": "ðˈæt",
    "ref_gb": "ðˈæt",
-   "actual": "ðæ",
+   "actual": "ðætð",
    "slots": [
     {
      "kind": "feature",
@@ -47,18 +54,61 @@
      "kind": "feature",
      "key": "FINAL_T",
      "ref": "t",
-     "actual": "∅"
+     "actual": "t"
     }
+   ],
+   "speaker": "S1",
+   "display": "that,",
+   "sentence": 0,
+   "letters": [
+    [
+     0.788,
+     0.809
+    ],
+    [
+     0.809,
+     0.93
+    ],
+    [
+     0.93,
+     0.95
+    ],
+    [
+     0.95,
+     1.071
+    ]
+   ],
+   "phones": [
+    [
+     "ð",
+     0.788,
+     0.823
+    ],
+    [
+     "æ",
+     0.823,
+     0.983
+    ],
+    [
+     "t",
+     0.983,
+     1.063
+    ],
+    [
+     "ð",
+     1.063,
+     1.083
+    ]
    ]
   },
   {
    "word": "that",
-   "start": 0.98,
-   "end": 1.16,
+   "start": 1.071,
+   "end": 1.253,
    "prob": 0.997,
    "ref_us": "ðˈæt",
    "ref_gb": "ðˈæt",
-   "actual": "tðæ",
+   "actual": "ðætwʌ",
    "slots": [
     {
      "kind": "feature",
@@ -76,18 +126,66 @@
      "kind": "feature",
      "key": "FINAL_T",
      "ref": "t",
-     "actual": "∅"
+     "actual": "t"
     }
+   ],
+   "speaker": "S1",
+   "display": "that",
+   "sentence": 0,
+   "letters": [
+    [
+     1.071,
+     1.092
+    ],
+    [
+     1.092,
+     1.152
+    ],
+    [
+     1.152,
+     1.172
+    ],
+    [
+     1.172,
+     1.253
+    ]
+   ],
+   "phones": [
+    [
+     "ð",
+     1.071,
+     1.103
+    ],
+    [
+     "æ",
+     1.103,
+     1.183
+    ],
+    [
+     "t",
+     1.183,
+     1.223
+    ],
+    [
+     "w",
+     1.223,
+     1.263
+    ],
+    [
+     "ʌ",
+     1.263,
+     1.283
+    ]
    ]
   },
   {
    "word": "was",
-   "start": 1.16,
-   "end": 1.34,
+   "start": 1.253,
+   "end": 1.435,
    "prob": 0.999,
    "ref_us": "wˈʌz",
    "ref_gb": "wˈɒz",
-   "actual": "twʌz",
+   "actual": "ʌzɐ",
    "slots": [
     {
      "kind": "vowel",
@@ -95,33 +193,83 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 0,
+   "letters": [
+    [
+     1.253,
+     1.294
+    ],
+    [
+     1.294,
+     1.314
+    ],
+    [
+     1.314,
+     1.435
+    ]
+   ],
+   "phones": [
+    [
+     "ʌ",
+     1.253,
+     1.323
+    ],
+    [
+     "z",
+     1.323,
+     1.363
+    ],
+    [
+     "ɐ",
+     1.363,
+     1.435
+    ]
    ]
   },
   {
    "word": "a",
-   "start": 1.34,
-   "end": 1.5,
+   "start": 1.435,
+   "end": 1.557,
    "prob": 0.997,
    "ref_us": "ˈeɪ",
    "ref_gb": "ˈeɪ",
-   "actual": "zɐ",
+   "actual": "l",
    "slots": [
     {
      "kind": "vowel",
      "key": "FACE",
      "ref": "eɪ",
-     "actual": "ɐ"
+     "actual": "l"
     }
+   ],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 0,
+   "letters": [
+    [
+     1.435,
+     1.557
+    ]
+   ],
+   "phones": [
+    [
+     "l",
+     1.435,
+     1.557
+    ]
    ]
   },
   {
    "word": "lot",
-   "start": 1.5,
-   "end": 1.8,
+   "start": 1.557,
+   "end": 1.961,
    "prob": 0.999,
    "ref_us": "lˈɑːt",
    "ref_gb": "lˈɒt",
-   "actual": "lɑː",
+   "actual": "lɑːɾʌ",
    "slots": [
     {
      "kind": "vowel",
@@ -133,35 +281,94 @@
      "kind": "feature",
      "key": "FINAL_T",
      "ref": "t",
-     "actual": "∅"
+     "actual": "ɾ"
     }
+   ],
+   "speaker": "S1",
+   "display": "lot",
+   "sentence": 0,
+   "letters": [
+    [
+     1.557,
+     1.779
+    ],
+    [
+     1.779,
+     1.84
+    ],
+    [
+     1.84,
+     1.961
+    ]
+   ],
+   "phones": [
+    [
+     "l",
+     1.557,
+     1.603
+    ],
+    [
+     "ɑː",
+     1.603,
+     1.843
+    ],
+    [
+     "ɾ",
+     1.843,
+     1.883
+    ],
+    [
+     "ʌ",
+     1.883,
+     1.961
+    ]
    ]
   },
   {
    "word": "of",
-   "start": 1.8,
-   "end": 2.26,
+   "start": 2.021,
+   "end": 2.284,
    "prob": 0.997,
    "ref_us": "ˈʌv",
    "ref_gb": "ˈɒv",
-   "actual": "ɾʌ",
+   "actual": "v",
    "slots": [
     {
      "kind": "vowel",
      "key": "STRUT",
      "ref": "ʌ",
-     "actual": "ʌ"
+     "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "of,",
+   "sentence": 0,
+   "letters": [
+    [
+     2.021,
+     2.042
+    ],
+    [
+     2.042,
+     2.284
+    ]
+   ],
+   "phones": [
+    [
+     "v",
+     2.021,
+     2.284
+    ]
    ]
   },
   {
    "word": "as",
-   "start": 2.4,
-   "end": 2.5,
+   "start": 2.405,
+   "end": 2.525,
    "prob": 0.982,
    "ref_us": "ˈæz",
    "ref_gb": "ˈæz",
-   "actual": "z",
+   "actual": "zj",
    "slots": [
     {
      "kind": "vowel",
@@ -169,16 +376,41 @@
      "ref": "æ",
      "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "as",
+   "sentence": 0,
+   "letters": [
+    [
+     2.405,
+     2.445
+    ],
+    [
+     2.445,
+     2.525
+    ]
+   ],
+   "phones": [
+    [
+     "z",
+     2.405,
+     2.523
+    ],
+    [
+     "j",
+     2.523,
+     2.543
+    ]
    ]
   },
   {
    "word": "you",
-   "start": 2.5,
-   "end": 2.66,
+   "start": 2.525,
+   "end": 2.726,
    "prob": 0.999,
    "ref_us": "jˈuː",
    "ref_gb": "jˈuː",
-   "actual": "juː",
+   "actual": "juːs",
    "slots": [
     {
      "kind": "vowel",
@@ -186,16 +418,50 @@
      "ref": "uː",
      "actual": "uː"
     }
+   ],
+   "speaker": "S1",
+   "display": "you",
+   "sentence": 0,
+   "letters": [
+    [
+     2.525,
+     2.585
+    ],
+    [
+     2.585,
+     2.605
+    ],
+    [
+     2.605,
+     2.726
+    ]
+   ],
+   "phones": [
+    [
+     "j",
+     2.525,
+     2.563
+    ],
+    [
+     "uː",
+     2.563,
+     2.703
+    ],
+    [
+     "s",
+     2.703,
+     2.726
+    ]
    ]
   },
   {
    "word": "say",
-   "start": 2.66,
-   "end": 3.0,
+   "start": 2.766,
+   "end": 3.187,
    "prob": 0.996,
    "ref_us": "sˈeɪ",
    "ref_gb": "sˈeɪ",
-   "actual": "seɪ",
+   "actual": "eɪ",
    "slots": [
     {
      "kind": "vowel",
@@ -203,16 +469,40 @@
      "ref": "eɪ",
      "actual": "eɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "say,",
+   "sentence": 0,
+   "letters": [
+    [
+     2.766,
+     2.987
+    ],
+    [
+     2.987,
+     3.047
+    ],
+    [
+     3.047,
+     3.187
+    ]
+   ],
+   "phones": [
+    [
+     "eɪ",
+     2.766,
+     3.187
+    ]
    ]
   },
   {
    "word": "bad",
-   "start": 3.4,
-   "end": 3.72,
+   "start": 3.508,
+   "end": 3.789,
    "prob": 0.928,
    "ref_us": "bˈæd",
    "ref_gb": "bˈæd",
-   "actual": "bæd",
+   "actual": "bædl",
    "slots": [
     {
      "kind": "vowel",
@@ -220,16 +510,55 @@
      "ref": "æ",
      "actual": "æ"
     }
+   ],
+   "speaker": "S1",
+   "display": "bad",
+   "sentence": 0,
+   "letters": [
+    [
+     3.508,
+     3.608
+    ],
+    [
+     3.608,
+     3.689
+    ],
+    [
+     3.689,
+     3.789
+    ]
+   ],
+   "phones": [
+    [
+     "b",
+     3.508,
+     3.543
+    ],
+    [
+     "æ",
+     3.543,
+     3.723
+    ],
+    [
+     "d",
+     3.723,
+     3.783
+    ],
+    [
+     "l",
+     3.783,
+     3.803
+    ]
    ]
   },
   {
    "word": "latin",
-   "start": 3.72,
-   "end": 4.04,
+   "start": 3.789,
+   "end": 4.23,
    "prob": 0.912,
    "ref_us": "lˈætɪn",
    "ref_gb": "lˈætɪn",
-   "actual": "dlætə",
+   "actual": "lætən",
    "slots": [
     {
      "kind": "vowel",
@@ -237,16 +566,196 @@
      "ref": "æ",
      "actual": "æ"
     }
+   ],
+   "speaker": "S1",
+   "display": "Latin,",
+   "sentence": 0,
+   "letters": [
+    [
+     3.789,
+     3.889
+    ],
+    [
+     3.889,
+     3.969
+    ],
+    [
+     3.969,
+     4.05
+    ],
+    [
+     4.05,
+     4.09
+    ],
+    [
+     4.09,
+     4.23
+    ]
+   ],
+   "phones": [
+    [
+     "l",
+     3.789,
+     3.823
+    ],
+    [
+     "æ",
+     3.823,
+     3.983
+    ],
+    [
+     "t",
+     3.983,
+     4.043
+    ],
+    [
+     "ə",
+     4.043,
+     4.123
+    ],
+    [
+     "n",
+     4.123,
+     4.23
+    ]
    ]
   },
   {
    "word": "which",
-   "start": 4.62,
-   "end": 4.66,
+   "start": 4.471,
+   "end": 4.752,
    "prob": 0.991,
    "ref_us": "wˈɪtʃ",
    "ref_gb": "wˈɪtʃ",
-   "actual": "tʃ",
+   "actual": "wɪtʃw",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "which,",
+   "sentence": 0,
+   "letters": [
+    [
+     4.471,
+     4.491
+    ],
+    [
+     4.491,
+     4.571
+    ],
+    [
+     4.571,
+     4.591
+    ],
+    [
+     4.591,
+     4.611
+    ],
+    [
+     4.611,
+     4.752
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     4.471,
+     4.503
+    ],
+    [
+     "ɪ",
+     4.503,
+     4.643
+    ],
+    [
+     "tʃ",
+     4.643,
+     4.763
+    ],
+    [
+     "w",
+     4.763,
+     4.783
+    ]
+   ]
+  },
+  {
+   "word": "which",
+   "start": 4.772,
+   "end": 5.013,
+   "prob": 0.858,
+   "ref_us": "wˈɪtʃ",
+   "ref_gb": "wˈɪtʃ",
+   "actual": "wɪtʃɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "which",
+   "sentence": 0,
+   "letters": [
+    [
+     4.772,
+     4.792
+    ],
+    [
+     4.792,
+     4.852
+    ],
+    [
+     4.852,
+     4.872
+    ],
+    [
+     4.872,
+     4.892
+    ],
+    [
+     4.892,
+     5.013
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     4.772,
+     4.803
+    ],
+    [
+     "ɪ",
+     4.803,
+     4.903
+    ],
+    [
+     "tʃ",
+     4.903,
+     4.983
+    ],
+    [
+     "ɪ",
+     4.983,
+     5.013
+    ]
+   ]
+  },
+  {
+   "word": "in",
+   "start": 5.013,
+   "end": 5.133,
+   "prob": 0.901,
+   "ref_us": "ˈɪn",
+   "ref_gb": "ˈɪn",
+   "actual": "nɐ",
    "slots": [
     {
      "kind": "vowel",
@@ -254,67 +763,74 @@
      "ref": "ɪ",
      "actual": "∅"
     }
-   ]
-  },
-  {
-   "word": "which",
-   "start": 4.72,
-   "end": 4.92,
-   "prob": 0.858,
-   "ref_us": "wˈɪtʃ",
-   "ref_gb": "wˈɪtʃ",
-   "actual": "wɪtʃ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "ɪ"
-    }
-   ]
-  },
-  {
-   "word": "in",
-   "start": 4.92,
-   "end": 5.06,
-   "prob": 0.901,
-   "ref_us": "ˈɪn",
-   "ref_gb": "ˈɪn",
-   "actual": "tʃɪn",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "ɪ"
-    }
+   ],
+   "speaker": "S1",
+   "display": "in",
+   "sentence": 0,
+   "letters": [
+    [
+     5.013,
+     5.033
+    ],
+    [
+     5.033,
+     5.133
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     5.013,
+     5.083
+    ],
+    [
+     "ɐ",
+     5.083,
+     5.133
+    ]
    ]
   },
   {
    "word": "a",
-   "start": 5.06,
-   "end": 5.18,
+   "start": 5.133,
+   "end": 5.213,
    "prob": 0.996,
    "ref_us": "ˈeɪ",
    "ref_gb": "ˈeɪ",
-   "actual": "nɐw",
+   "actual": "w",
    "slots": [
     {
      "kind": "vowel",
      "key": "FACE",
      "ref": "eɪ",
-     "actual": "ɐ"
+     "actual": "w"
     }
+   ],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 0,
+   "letters": [
+    [
+     5.133,
+     5.213
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     5.133,
+     5.213
+    ]
    ]
   },
   {
    "word": "way",
-   "start": 5.18,
-   "end": 5.34,
+   "start": 5.213,
+   "end": 5.454,
    "prob": 0.999,
    "ref_us": "wˈeɪ",
    "ref_gb": "wˈeɪ",
-   "actual": "weɪ",
+   "actual": "eɪk",
    "slots": [
     {
      "kind": "vowel",
@@ -322,16 +838,45 @@
      "ref": "eɪ",
      "actual": "eɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "way",
+   "sentence": 0,
+   "letters": [
+    [
+     5.213,
+     5.293
+    ],
+    [
+     5.293,
+     5.334
+    ],
+    [
+     5.334,
+     5.454
+    ]
+   ],
+   "phones": [
+    [
+     "eɪ",
+     5.213,
+     5.463
+    ],
+    [
+     "k",
+     5.463,
+     5.483
+    ]
    ]
   },
   {
    "word": "could",
-   "start": 5.34,
-   "end": 5.58,
+   "start": 5.474,
+   "end": 5.755,
    "prob": 0.567,
    "ref_us": "kˈʊd",
    "ref_gb": "kˈʊd",
-   "actual": "kʌ",
+   "actual": "kʌdb",
    "slots": [
     {
      "kind": "vowel",
@@ -339,33 +884,87 @@
      "ref": "ʊ",
      "actual": "ʌ"
     }
+   ],
+   "speaker": "S1",
+   "display": "could",
+   "sentence": 0,
+   "letters": [
+    [
+     5.474,
+     5.514
+    ],
+    [
+     5.514,
+     5.574
+    ],
+    [
+     5.574,
+     5.594
+    ],
+    [
+     5.594,
+     5.634
+    ],
+    [
+     5.634,
+     5.755
+    ]
+   ],
+   "phones": [
+    [
+     "k",
+     5.474,
+     5.523
+    ],
+    [
+     "ʌ",
+     5.523,
+     5.623
+    ],
+    [
+     "d",
+     5.623,
+     5.723
+    ],
+    [
+     "b",
+     5.723,
+     5.755
+    ]
    ]
   },
   {
    "word": "be",
-   "start": 5.58,
-   "end": 5.96,
+   "start": 6.096,
+   "end": 6.236,
    "prob": 0.999,
    "ref_us": "bˈiː",
    "ref_gb": "bˈiː",
-   "actual": "dbiː",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FLEECE",
-     "ref": "iː",
-     "actual": "iː"
-    }
-   ]
+   "actual": "",
+   "slots": [],
+   "speaker": "S1",
+   "display": "be",
+   "sentence": 0,
+   "letters": [
+    [
+     6.096,
+     6.116
+    ],
+    [
+     6.116,
+     6.236
+    ]
+   ],
+   "phones": []
   },
   {
    "word": "harder",
-   "start": 5.96,
-   "end": 7.6,
+   "start": 7.381,
+   "end": 7.824,
    "prob": 0.921,
    "ref_us": "hˈɑːɹdɚ",
    "ref_gb": "hˈɑːdɐ",
-   "actual": "hɑːɹ",
+   "actual": "hɑːɹdɚ",
    "slots": [
     {
      "kind": "vowel",
@@ -383,24 +982,75 @@
      "kind": "feature",
      "key": "R_AFTER_VOWEL",
      "ref": "ɚ",
-     "actual": "∅"
+     "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "harder",
+   "sentence": 0,
+   "letters": [
+    [
+     7.381,
+     7.482
+    ],
+    [
+     7.482,
+     7.502
+    ],
+    [
+     7.502,
+     7.582
+    ],
+    [
+     7.582,
+     7.663
+    ],
+    [
+     7.663,
+     7.683
+    ],
+    [
+     7.683,
+     7.824
+    ]
+   ],
+   "phones": [
+    [
+     "h",
+     7.381,
+     7.441
+    ],
+    [
+     "ɑːɹ",
+     7.441,
+     7.581
+    ],
+    [
+     "d",
+     7.581,
+     7.641
+    ],
+    [
+     "ɚ",
+     7.641,
+     7.824
+    ]
    ]
   },
   {
    "word": "or",
-   "start": 7.6,
-   "end": 7.98,
+   "start": 7.944,
+   "end": 8.125,
    "prob": 0.989,
    "ref_us": "ˈɔːɹ",
    "ref_gb": "ˈɔː",
-   "actual": "ɚɔːɹ",
+   "actual": "ɹiː",
    "slots": [
     {
      "kind": "vowel",
      "key": "NORTH",
      "ref": "ɔː",
-     "actual": "ɚ"
+     "actual": "∅"
     },
     {
      "kind": "feature",
@@ -408,62 +1058,47 @@
      "ref": "ɹ",
      "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "or",
+   "sentence": 0,
+   "letters": [
+    [
+     7.944,
+     7.985
+    ],
+    [
+     7.985,
+     8.125
+    ]
+   ],
+   "phones": [
+    [
+     "ɹ",
+     7.944,
+     8.141
+    ],
+    [
+     "iː",
+     8.141,
+     8.161
+    ]
    ]
   },
   {
    "word": "easier",
-   "start": 7.98,
-   "end": 8.46,
+   "start": 8.166,
+   "end": 8.689,
    "prob": 0.998,
    "ref_us": "ˈiːziɚ",
    "ref_gb": "ˈiːzɪɐ",
-   "actual": "ɹiːzi",
+   "actual": "ziɚ",
    "slots": [
     {
      "kind": "vowel",
      "key": "FLEECE",
      "ref": "iː",
-     "actual": "iː"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɚ",
      "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "to",
-   "start": 8.46,
-   "end": 9.02,
-   "prob": 0.998,
-   "ref_us": "tˈuː",
-   "ref_gb": "tˈuː",
-   "actual": "ɚtə",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "ə"
-    }
-   ]
-  },
-  {
-   "word": "figure",
-   "start": 9.02,
-   "end": 10.82,
-   "prob": 0.956,
-   "ref_us": "fˈɪɡjɚ",
-   "ref_gb": "fˈɪɡɐ",
-   "actual": "fɪɡɚ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "ɪ"
     },
     {
      "kind": "feature",
@@ -471,125 +1106,62 @@
      "ref": "ɚ",
      "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "easier",
+   "sentence": 0,
+   "letters": [
+    [
+     8.166,
+     8.226
+    ],
+    [
+     8.226,
+     8.286
+    ],
+    [
+     8.286,
+     8.407
+    ],
+    [
+     8.407,
+     8.508
+    ],
+    [
+     8.508,
+     8.548
+    ],
+    [
+     8.548,
+     8.689
+    ]
+   ],
+   "phones": [
+    [
+     "z",
+     8.166,
+     8.361
+    ],
+    [
+     "i",
+     8.361,
+     8.501
+    ],
+    [
+     "ɚ",
+     8.501,
+     8.689
+    ]
    ]
   },
   {
-   "word": "out",
-   "start": 10.82,
-   "end": 11.06,
+   "word": "to",
+   "start": 8.789,
+   "end": 9.051,
    "prob": 0.998,
-   "ref_us": "ˈaʊt",
-   "ref_gb": "ˈaʊt",
-   "actual": "ɚɹaʊt",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "MOUTH",
-     "ref": "aʊ",
-     "actual": "aʊ"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "t"
-    }
-   ]
-  },
-  {
-   "word": "depending",
-   "start": 11.06,
-   "end": 11.36,
-   "prob": 0.726,
-   "ref_us": "dᵻpˈɛndɪŋ",
-   "ref_gb": "dɪpˈɛndɪŋ",
-   "actual": "tdᵻpɛ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "ɛ"
-    },
-    {
-     "kind": "feature",
-     "key": "ING",
-     "ref": "ŋ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "on",
-   "start": 11.36,
-   "end": 11.68,
-   "prob": 0.996,
-   "ref_us": "ˈɔn",
-   "ref_gb": "ˈɒn",
-   "actual": "ndɪŋɑː",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "CLOTH",
-     "ref": "ɔ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "what",
-   "start": 11.68,
-   "end": 11.98,
-   "prob": 0.998,
-   "ref_us": "wˈʌt",
-   "ref_gb": "wˈɒt",
-   "actual": "nwʌ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "ʌ"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "what",
-   "start": 12.26,
-   "end": 13.18,
-   "prob": 0.991,
-   "ref_us": "wˈʌt",
-   "ref_gb": "wˈɒt",
-   "actual": "wʌ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "ʌ"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "you",
-   "start": 13.18,
-   "end": 13.34,
-   "prob": 0.989,
-   "ref_us": "jˈuː",
-   "ref_gb": "jˈuː",
-   "actual": "ʌtjuː",
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "uː",
    "slots": [
     {
      "kind": "vowel",
@@ -597,507 +1169,42 @@
      "ref": "uː",
      "actual": "uː"
     }
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 0,
+   "letters": [
+    [
+     8.789,
+     8.93
+    ],
+    [
+     8.93,
+     9.051
+    ]
+   ],
+   "phones": [
+    [
+     "uː",
+     8.789,
+     9.051
+    ]
    ]
   },
   {
-   "word": "were",
-   "start": 13.34,
-   "end": 13.52,
-   "prob": 0.927,
-   "ref_us": "wˈɜː",
-   "ref_gb": "wˈɜː",
-   "actual": "wɜː",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NURSE",
-     "ref": "ɜː",
-     "actual": "ɜː"
-    }
-   ]
-  },
-  {
-   "word": "you",
-   "start": 13.62,
-   "end": 13.7,
-   "prob": 0.988,
-   "ref_us": "jˈuː",
-   "ref_gb": "jˈuː",
-   "actual": "ɪ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "ɪ"
-    }
-   ]
-  },
-  {
-   "word": "know",
-   "start": 13.7,
-   "end": 13.82,
-   "prob": 0.998,
-   "ref_us": "nˈoʊ",
-   "ref_gb": "nˈəʊ",
-   "actual": "nɚ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOAT",
-     "ref": "oʊ",
-     "actual": "ɚ"
-    }
-   ]
-  },
-  {
-   "word": "getting",
-   "start": 13.86,
-   "end": 14.08,
-   "prob": 0.997,
-   "ref_us": "ɡˈɛɾɪŋ",
-   "ref_gb": "ɡˈɛtɪŋ",
-   "actual": "ɡɛɾɪ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "ɛ"
-    },
-    {
-     "kind": "feature",
-     "key": "T_BETWEEN_VOWELS",
-     "ref": "ɾ",
-     "actual": "ɾ"
-    },
-    {
-     "kind": "feature",
-     "key": "ING",
-     "ref": "ŋ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "at",
-   "start": 14.08,
-   "end": 14.46,
-   "prob": 0.989,
-   "ref_us": "ˈæt",
-   "ref_gb": "ˈæt",
-   "actual": "ɪŋæ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "æ"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "but",
-   "start": 15.3,
-   "end": 15.6,
-   "prob": 0.981,
-   "ref_us": "bˈʌt",
-   "ref_gb": "bˈʌt",
-   "actual": "bʌ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "ʌ"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "yeah",
-   "start": 15.6,
-   "end": 16.14,
-   "prob": 0.57,
-   "ref_us": "jˈɛh",
-   "ref_gb": "jˈɛh",
-   "actual": "tjᵻ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "ᵻ"
-    }
-   ]
-  },
-  {
-   "word": "in",
-   "start": 16.26,
-   "end": 16.3,
-   "prob": 0.597,
-   "ref_us": "ˈɪn",
-   "ref_gb": "ˈɪn",
-   "actual": "dɛ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "any",
-   "start": 16.3,
-   "end": 16.44,
-   "prob": 0.979,
-   "ref_us": "ˈɛni",
-   "ref_gb": "ˈɛnɪ",
-   "actual": "ɛɾɪ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "ɛ"
-    }
-   ]
-  },
-  {
-   "word": "case",
-   "start": 16.44,
-   "end": 16.6,
-   "prob": 0.997,
-   "ref_us": "kˈeɪs",
-   "ref_gb": "kˈeɪs",
-   "actual": "kɪt",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "ɪ"
-    }
-   ]
-  },
-  {
-   "word": "so",
-   "start": 16.7,
-   "end": 16.84,
-   "prob": 0.972,
-   "ref_us": "sˈoʊ",
-   "ref_gb": "sˈəʊ",
-   "actual": "ɚts",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOAT",
-     "ref": "oʊ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "i",
-   "start": 16.84,
-   "end": 17.0,
-   "prob": 0.711,
-   "ref_us": "ˈaɪ",
-   "ref_gb": "ˈaɪ",
-   "actual": "oʊaɪ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "PRICE",
-     "ref": "aɪ",
-     "actual": "oʊaɪ"
-    }
-   ]
-  },
-  {
-   "word": "started",
-   "start": 17.0,
-   "end": 17.3,
-   "prob": 0.996,
-   "ref_us": "stˈɑːɹɾᵻd",
-   "ref_gb": "stˈɑːtɪd",
-   "actual": "stɑːɹɾ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "START",
-     "ref": "ɑː",
-     "actual": "ɑːɹ"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "ɹ"
-    },
-    {
-     "kind": "feature",
-     "key": "T_BETWEEN_VOWELS",
-     "ref": "ɾ",
-     "actual": "ɾ"
-    }
-   ]
-  },
-  {
-   "word": "there",
-   "start": 17.3,
-   "end": 17.78,
-   "prob": 0.993,
-   "ref_us": "ðˈɛɹ",
-   "ref_gb": "ðˈeə",
-   "actual": "ɾᵻdðæ",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "ð"
-    },
-    {
-     "kind": "vowel",
-     "key": "SQUARE",
-     "ref": "ɛ",
-     "actual": "æ"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "and",
-   "start": 17.78,
-   "end": 18.32,
-   "prob": 0.477,
-   "ref_us": "ˈænd",
-   "ref_gb": "ˈænd",
-   "actual": "æn",
-   "slots": []
-  },
-  {
-   "word": "then",
-   "start": 18.32,
-   "end": 18.48,
-   "prob": 0.999,
-   "ref_us": "ðˈɛn",
-   "ref_gb": "ðˈɛn",
-   "actual": "ðɛn",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "ð"
-    },
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "ɛ"
-    }
-   ]
-  },
-  {
-   "word": "for",
-   "start": 18.48,
-   "end": 19.0,
-   "prob": 0.961,
-   "ref_us": "fˈɔːɹ",
-   "ref_gb": "fˈɔː",
-   "actual": "nfɔːɹ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "ɔːɹ"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "ɹ"
-    }
-   ]
-  },
-  {
-   "word": "my",
-   "start": 19.0,
-   "end": 19.2,
-   "prob": 0.998,
-   "ref_us": "mˈaɪ",
-   "ref_gb": "mˈaɪ",
-   "actual": "maɪ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "PRICE",
-     "ref": "aɪ",
-     "actual": "aɪ"
-    }
-   ]
-  },
-  {
-   "word": "doctorate",
-   "start": 19.2,
-   "end": 19.78,
-   "prob": 0.988,
-   "ref_us": "dˈɑːktɚɹˌeɪt",
-   "ref_gb": "dˈɒktəɹˌeɪt",
-   "actual": "dɑːktɚ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "LOT",
-     "ref": "ɑː",
-     "actual": "ɑː"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɚ",
-     "actual": "ɹ"
-    },
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "∅"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "i",
-   "start": 19.78,
-   "end": 19.94,
-   "prob": 0.999,
-   "ref_us": "ˈaɪ",
-   "ref_gb": "ˈaɪ",
-   "actual": "aɪ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "PRICE",
-     "ref": "aɪ",
-     "actual": "aɪ"
-    }
-   ]
-  },
-  {
-   "word": "went",
-   "start": 19.94,
-   "end": 20.18,
-   "prob": 1.0,
-   "ref_us": "wˈɛnt",
-   "ref_gb": "wˈɛnt",
-   "actual": "wɛn",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "ɛ"
-    }
-   ]
-  },
-  {
-   "word": "into",
-   "start": 20.18,
-   "end": 20.76,
-   "prob": 0.998,
-   "ref_us": "ˈɪntʊ",
-   "ref_gb": "ˈɪntʊ",
-   "actual": "ntɪntuː",
+   "word": "figure",
+   "start": 10.617,
+   "end": 10.978,
+   "prob": 0.956,
+   "ref_us": "fˈɪɡjɚ",
+   "ref_gb": "fˈɪɡɐ",
+   "actual": "fɪɡɚɹaʊ",
    "slots": [
     {
      "kind": "vowel",
      "key": "KIT",
      "ref": "ɪ",
      "actual": "ɪ"
-    }
-   ]
-  },
-  {
-   "word": "church",
-   "start": 20.76,
-   "end": 21.92,
-   "prob": 0.879,
-   "ref_us": "tʃˈɜːtʃ",
-   "ref_gb": "tʃˈɜːtʃ",
-   "actual": "tʃɜː",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NURSE",
-     "ref": "ɜː",
-     "actual": "ɜː"
-    }
-   ]
-  },
-  {
-   "word": "court",
-   "start": 21.92,
-   "end": 22.18,
-   "prob": 0.96,
-   "ref_us": "kˈɔːɹt",
-   "ref_gb": "kˈɔːt",
-   "actual": "tʃkɔːɹ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "ɔːɹ"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "ɹ"
-    }
-   ]
-  },
-  {
-   "word": "records",
-   "start": 22.18,
-   "end": 22.56,
-   "prob": 0.997,
-   "ref_us": "ɹˈɛkɚdz",
-   "ref_gb": "ɹˈɛkɔːdz",
-   "actual": "tɹɛkɚ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "ɛ"
     },
     {
      "kind": "feature",
@@ -1105,153 +1212,83 @@
      "ref": "ɚ",
      "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "figure",
+   "sentence": 0,
+   "letters": [
+    [
+     10.617,
+     10.678
+    ],
+    [
+     10.678,
+     10.738
+    ],
+    [
+     10.738,
+     10.798
+    ],
+    [
+     10.798,
+     10.838
+    ],
+    [
+     10.838,
+     10.878
+    ],
+    [
+     10.878,
+     10.978
+    ]
+   ],
+   "phones": [
+    [
+     "f",
+     10.617,
+     10.657
+    ],
+    [
+     "ɪ",
+     10.657,
+     10.757
+    ],
+    [
+     "ɡ",
+     10.757,
+     10.797
+    ],
+    [
+     "ɚ",
+     10.797,
+     10.877
+    ],
+    [
+     "ɹ",
+     10.877,
+     10.937
+    ],
+    [
+     "aʊ",
+     10.937,
+     10.978
+    ]
    ]
   },
   {
-   "word": "and",
-   "start": 22.56,
-   "end": 23.06,
-   "prob": 0.989,
-   "ref_us": "ˈænd",
-   "ref_gb": "ˈænd",
-   "actual": "dzæn",
+   "word": "out",
+   "start": 10.978,
+   "end": 11.139,
+   "prob": 0.998,
+   "ref_us": "ˈaʊt",
+   "ref_gb": "ˈaʊt",
+   "actual": "tdᵻ",
    "slots": [
     {
      "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "æ"
-    }
-   ]
-  },
-  {
-   "word": "investigations",
-   "start": 23.06,
-   "end": 23.58,
-   "prob": 0.981,
-   "ref_us": "ɪnvˌɛstɪɡˈeɪʃənz",
-   "ref_gb": "ɪnvˌɛstɪɡˈeɪʃənz",
-   "actual": "ndɪnvɛstɪɡeɪ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "ɛ"
-    },
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "eɪ"
-    }
-   ]
-  },
-  {
-   "word": "of",
-   "start": 23.58,
-   "end": 24.1,
-   "prob": 0.816,
-   "ref_us": "ˈʌv",
-   "ref_gb": "ˈɒv",
-   "actual": "eɪʃənzʌv",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "ʌ"
-    }
-   ]
-  },
-  {
-   "word": "bigamy",
-   "start": 24.1,
-   "end": 24.56,
-   "prob": 0.837,
-   "ref_us": "bˈɪɡæmi",
-   "ref_gb": "bˈɪɡæmɪ",
-   "actual": "bɪɡəmi",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "ɪ"
-    }
-   ]
-  },
-  {
-   "word": "and",
-   "start": 24.56,
-   "end": 25.38,
-   "prob": 0.841,
-   "ref_us": "ˈænd",
-   "ref_gb": "ˈænd",
-   "actual": "æ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "æ"
-    }
-   ]
-  },
-  {
-   "word": "the",
-   "start": 25.38,
-   "end": 25.6,
-   "prob": 0.999,
-   "ref_us": "ðˈə",
-   "ref_gb": "ðˈə",
-   "actual": "ndðə",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "ð"
-    }
-   ]
-  },
-  {
-   "word": "testimony",
-   "start": 25.6,
-   "end": 26.04,
-   "prob": 1.0,
-   "ref_us": "tˈɛstᵻməni",
-   "ref_gb": "tˈɛstɪmənɪ",
-   "actual": "tɛstɪm",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "ɛ"
-    }
-   ]
-  },
-  {
-   "word": "that",
-   "start": 26.04,
-   "end": 26.36,
-   "prob": 0.999,
-   "ref_us": "ðˈæt",
-   "ref_gb": "ðˈæt",
-   "actual": "oʊniðæt",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "ð"
-    },
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "æ"
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "∅"
     },
     {
      "kind": "feature",
@@ -1259,492 +1296,661 @@
      "ref": "t",
      "actual": "t"
     }
+   ],
+   "speaker": "S1",
+   "display": "out",
+   "sentence": 0,
+   "letters": [
+    [
+     10.978,
+     10.999
+    ],
+    [
+     10.999,
+     11.059
+    ],
+    [
+     11.059,
+     11.139
+    ]
+   ],
+   "phones": [
+    [
+     "t",
+     10.978,
+     11.117
+    ],
+    [
+     "d",
+     11.117,
+     11.157
+    ],
+    [
+     "ᵻ",
+     11.157,
+     11.177
+    ]
    ]
   },
   {
-   "word": "was",
-   "start": 26.36,
-   "end": 26.52,
-   "prob": 1.0,
-   "ref_us": "wˈʌz",
-   "ref_gb": "wˈɒz",
-   "actual": "twʌz",
+   "word": "depending",
+   "start": 11.139,
+   "end": 11.64,
+   "prob": 0.726,
+   "ref_us": "dᵻpˈɛndɪŋ",
+   "ref_gb": "dɪpˈɛndɪŋ",
+   "actual": "ᵻpɛndɪŋɔ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "ŋ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "depending",
+   "sentence": 0,
+   "letters": [
+    [
+     11.139,
+     11.199
+    ],
+    [
+     11.199,
+     11.259
+    ],
+    [
+     11.259,
+     11.319
+    ],
+    [
+     11.319,
+     11.34
+    ],
+    [
+     11.34,
+     11.42
+    ],
+    [
+     11.42,
+     11.46
+    ],
+    [
+     11.46,
+     11.5
+    ],
+    [
+     11.5,
+     11.52
+    ],
+    [
+     11.52,
+     11.64
+    ]
+   ],
+   "phones": [
+    [
+     "ᵻ",
+     11.139,
+     11.257
+    ],
+    [
+     "p",
+     11.257,
+     11.317
+    ],
+    [
+     "ɛ",
+     11.317,
+     11.377
+    ],
+    [
+     "n",
+     11.377,
+     11.417
+    ],
+    [
+     "d",
+     11.417,
+     11.457
+    ],
+    [
+     "ɪ",
+     11.457,
+     11.537
+    ],
+    [
+     "ŋ",
+     11.537,
+     11.597
+    ],
+    [
+     "ɔ",
+     11.597,
+     11.64
+    ]
+   ]
+  },
+  {
+   "word": "on",
+   "start": 11.64,
+   "end": 11.781,
+   "prob": 0.996,
+   "ref_us": "ˈɔn",
+   "ref_gb": "ˈɒn",
+   "actual": "nw",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CLOTH",
+     "ref": "ɔ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "on",
+   "sentence": 0,
+   "letters": [
+    [
+     11.64,
+     11.661
+    ],
+    [
+     11.661,
+     11.781
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     11.64,
+     11.777
+    ],
+    [
+     "w",
+     11.777,
+     11.797
+    ]
+   ]
+  },
+  {
+   "word": "what",
+   "start": 11.801,
+   "end": 12.102,
+   "prob": 0.998,
+   "ref_us": "wˈʌt",
+   "ref_gb": "wˈɒt",
+   "actual": "ʌt",
    "slots": [
     {
      "kind": "vowel",
      "key": "STRUT",
      "ref": "ʌ",
      "actual": "ʌ"
-    }
-   ]
-  },
-  {
-   "word": "offered",
-   "start": 26.52,
-   "end": 26.86,
-   "prob": 0.999,
-   "ref_us": "ˈɔfɚd",
-   "ref_gb": "ˈɒfəd",
-   "actual": "zɑːfɚ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "CLOTH",
-     "ref": "ɔ",
-     "actual": "ɑː"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɚ",
-     "actual": "ɹ"
-    }
-   ]
-  },
-  {
-   "word": "in",
-   "start": 26.86,
-   "end": 27.24,
-   "prob": 0.978,
-   "ref_us": "ˈɪn",
-   "ref_gb": "ˈɪn",
-   "actual": "dɪn",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "ɪ"
-    }
-   ]
-  },
-  {
-   "word": "those",
-   "start": 27.24,
-   "end": 27.66,
-   "prob": 0.999,
-   "ref_us": "ðˈoʊz",
-   "ref_gb": "ðˈəʊz",
-   "actual": "ðoʊ",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "ð"
-    },
-    {
-     "kind": "vowel",
-     "key": "GOAT",
-     "ref": "oʊ",
-     "actual": "oʊ"
-    }
-   ]
-  },
-  {
-   "word": "cases",
-   "start": 27.66,
-   "end": 28.2,
-   "prob": 0.504,
-   "ref_us": "kˈeɪsᵻz",
-   "ref_gb": "kˈeɪsɪz",
-   "actual": "zkeɪsᵻ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "eɪ"
-    }
-   ]
-  },
-  {
-   "word": "in",
-   "start": 28.2,
-   "end": 29.1,
-   "prob": 0.989,
-   "ref_us": "ˈɪn",
-   "ref_gb": "ˈɪn",
-   "actual": "ᵻzɪn",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "ɪ"
-    }
-   ]
-  },
-  {
-   "word": "th",
-   "start": 29.1,
-   "end": 30.26,
-   "prob": 0.851,
-   "ref_us": "tˌiːˈeɪtʃ",
-   "ref_gb": "tˌiːˈeɪtʃ",
-   "actual": "fɪftiːnθsɛntʃɚɹi",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FLEECE",
-     "ref": "iː",
-     "actual": "iː"
-    },
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "ɛ"
-    }
-   ]
-  },
-  {
-   "word": "century",
-   "start": 30.26,
-   "end": 30.26,
-   "prob": 0.753,
-   "ref_us": "sˈɛntʃɚɹi",
-   "ref_gb": "sˈɛntʃəɹɪ",
-   "actual": "",
-   "slots": []
-  },
-  {
-   "word": "champaign",
-   "start": 30.26,
-   "end": 31.06,
-   "prob": 0.672,
-   "ref_us": "tʃæmpˈeɪn",
-   "ref_gb": "tʃæmpˈeɪn",
-   "actual": "ʃæmpeɪ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "eɪ"
-    }
-   ]
-  },
-  {
-   "word": "region",
-   "start": 31.06,
-   "end": 31.5,
-   "prob": 0.944,
-   "ref_us": "ɹˈiːdʒən",
-   "ref_gb": "ɹˈiːdʒən",
-   "actual": "nɹiːdʒə",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FLEECE",
-     "ref": "iː",
-     "actual": "iː"
-    }
-   ]
-  },
-  {
-   "word": "and",
-   "start": 32.5,
-   "end": 32.74,
-   "prob": 0.948,
-   "ref_us": "ˈænd",
-   "ref_gb": "ˈænd",
-   "actual": "ænð",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "æ"
-    }
-   ]
-  },
-  {
-   "word": "then",
-   "start": 32.74,
-   "end": 32.88,
-   "prob": 0.987,
-   "ref_us": "ðˈɛn",
-   "ref_gb": "ðˈɛn",
-   "actual": "ðɛn",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "ð"
-    },
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "ɛ"
-    }
-   ]
-  },
-  {
-   "word": "after",
-   "start": 32.88,
-   "end": 33.3,
-   "prob": 0.931,
-   "ref_us": "ˈæftɚ",
-   "ref_gb": "ˈɑːftɐ",
-   "actual": "næft",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "BATH",
-     "ref": "æ",
-     "actual": "æ"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɚ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "that",
-   "start": 33.3,
-   "end": 33.56,
-   "prob": 0.998,
-   "ref_us": "ðˈæt",
-   "ref_gb": "ðˈæt",
-   "actual": "tɚðæ",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "ð"
-    },
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "æ"
     },
     {
      "kind": "feature",
      "key": "FINAL_T",
      "ref": "t",
-     "actual": "∅"
+     "actual": "t"
     }
+   ],
+   "speaker": "S1",
+   "display": "what,",
+   "sentence": 0,
+   "letters": [
+    [
+     11.801,
+     11.821
+    ],
+    [
+     11.821,
+     11.941
+    ],
+    [
+     11.941,
+     11.982
+    ],
+    [
+     11.982,
+     12.102
+    ]
+   ],
+   "phones": [
+    [
+     "ʌ",
+     11.801,
+     12.037
+    ],
+    [
+     "t",
+     12.037,
+     12.102
+    ]
    ]
   },
   {
-   "word": "i",
-   "start": 33.7,
-   "end": 33.8,
-   "prob": 0.999,
-   "ref_us": "ˈaɪ",
-   "ref_gb": "ˈaɪ",
-   "actual": "aɪ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "PRICE",
-     "ref": "aɪ",
-     "actual": "aɪ"
-    }
-   ]
-  },
-  {
-   "word": "found",
-   "start": 33.8,
-   "end": 33.98,
-   "prob": 0.995,
-   "ref_us": "fˈaʊnd",
-   "ref_gb": "fˈaʊnd",
-   "actual": "faʊn",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "MOUTH",
-     "ref": "aʊ",
-     "actual": "aʊ"
-    }
-   ]
-  },
-  {
-   "word": "myself",
-   "start": 33.98,
-   "end": 34.38,
-   "prob": 0.998,
-   "ref_us": "maɪsˈɛlf",
-   "ref_gb": "maɪsˈɛlf",
-   "actual": "ndmaɪsɛl",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "ɛ"
-    },
-    {
-     "kind": "feature",
-     "key": "L_AFTER_VOWEL",
-     "ref": "l",
-     "actual": "l"
-    }
-   ]
-  },
-  {
-   "word": "just",
-   "start": 34.38,
-   "end": 34.66,
-   "prob": 0.945,
-   "ref_us": "dʒˈʌst",
-   "ref_gb": "dʒˈʌst",
-   "actual": "lfdʒʌs",
+   "word": "what",
+   "start": 13.127,
+   "end": 13.248,
+   "prob": 0.991,
+   "ref_us": "wˈʌt",
+   "ref_gb": "wˈɒt",
+   "actual": "wʌtj",
    "slots": [
     {
      "kind": "vowel",
      "key": "STRUT",
      "ref": "ʌ",
      "actual": "ʌ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
     }
+   ],
+   "speaker": "S1",
+   "display": "what",
+   "sentence": 0,
+   "letters": [
+    [
+     13.127,
+     13.147
+    ],
+    [
+     13.147,
+     13.187
+    ],
+    [
+     13.187,
+     13.208
+    ],
+    [
+     13.208,
+     13.248
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     13.127,
+     13.167
+    ],
+    [
+     "ʌ",
+     13.167,
+     13.227
+    ],
+    [
+     "t",
+     13.227,
+     13.247
+    ],
+    [
+     "j",
+     13.247,
+     13.267
+    ]
    ]
   },
   {
-   "word": "wanting",
-   "start": 34.66,
-   "end": 35.1,
+   "word": "you",
+   "start": 13.248,
+   "end": 13.409,
+   "prob": 0.989,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "juːwɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "you",
+   "sentence": 0,
+   "letters": [
+    [
+     13.248,
+     13.288
+    ],
+    [
+     13.288,
+     13.308
+    ],
+    [
+     13.308,
+     13.409
+    ]
+   ],
+   "phones": [
+    [
+     "j",
+     13.248,
+     13.287
+    ],
+    [
+     "uː",
+     13.287,
+     13.387
+    ],
+    [
+     "w",
+     13.387,
+     13.427
+    ],
+    [
+     "ɚ",
+     13.427,
+     13.447
+    ]
+   ]
+  },
+  {
+   "word": "were",
+   "start": 13.409,
+   "end": 13.61,
+   "prob": 0.927,
+   "ref_us": "wˈɜː",
+   "ref_gb": "wˈɜː",
+   "actual": "ɚɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "were,",
+   "sentence": 0,
+   "letters": [
+    [
+     13.409,
+     13.429
+    ],
+    [
+     13.429,
+     13.449
+    ],
+    [
+     13.449,
+     13.489
+    ],
+    [
+     13.489,
+     13.61
+    ]
+   ],
+   "phones": [
+    [
+     "ɚ",
+     13.409,
+     13.607
+    ],
+    [
+     "ɪ",
+     13.607,
+     13.627
+    ]
+   ]
+  },
+  {
+   "word": "you",
+   "start": 13.61,
+   "end": 13.751,
+   "prob": 0.988,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "ɪnɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ɚ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "you",
+   "sentence": 0,
+   "letters": [
+    [
+     13.61,
+     13.651
+    ],
+    [
+     13.651,
+     13.691
+    ],
+    [
+     13.691,
+     13.751
+    ]
+   ],
+   "phones": [
+    [
+     "ɪ",
+     13.61,
+     13.727
+    ],
+    [
+     "n",
+     13.727,
+     13.767
+    ],
+    [
+     "ɚ",
+     13.767,
+     13.787
+    ]
+   ]
+  },
+  {
+   "word": "know",
+   "start": 13.751,
+   "end": 13.933,
+   "prob": 0.998,
+   "ref_us": "nˈoʊ",
+   "ref_gb": "nˈəʊ",
+   "actual": "ɚɡ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "ɚ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "know,",
+   "sentence": 0,
+   "letters": [
+    [
+     13.751,
+     13.771
+    ],
+    [
+     13.771,
+     13.792
+    ],
+    [
+     13.792,
+     13.812
+    ],
+    [
+     13.812,
+     13.933
+    ]
+   ],
+   "phones": [
+    [
+     "ɚ",
+     13.751,
+     13.927
+    ],
+    [
+     "ɡ",
+     13.927,
+     13.947
+    ]
+   ]
+  },
+  {
+   "word": "getting",
+   "start": 13.933,
+   "end": 14.295,
    "prob": 0.997,
-   "ref_us": "wˈɔntɪŋ",
-   "ref_gb": "wˈɒntɪŋ",
-   "actual": "wʌntɪ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "CLOTH",
-     "ref": "ɔ",
-     "actual": "ʌ"
-    },
-    {
-     "kind": "feature",
-     "key": "ING",
-     "ref": "ŋ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "more",
-   "start": 35.1,
-   "end": 37.08,
-   "prob": 0.972,
-   "ref_us": "mˈɔːɹ",
-   "ref_gb": "mˈɔː",
-   "actual": "ɪmɔːɹ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "ɔːɹ"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "ɹ"
-    }
-   ]
-  },
-  {
-   "word": "wanting",
-   "start": 37.44,
-   "end": 39.04,
-   "prob": 0.879,
-   "ref_us": "wˈɔntɪŋ",
-   "ref_gb": "wˈɒntɪŋ",
-   "actual": "wʌntɪ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "CLOTH",
-     "ref": "ɔ",
-     "actual": "ʌ"
-    },
-    {
-     "kind": "feature",
-     "key": "ING",
-     "ref": "ŋ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "more",
-   "start": 39.04,
-   "end": 39.94,
-   "prob": 0.997,
-   "ref_us": "mˈɔːɹ",
-   "ref_gb": "mˈɔː",
-   "actual": "ɪŋmɔːɹ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "ɔːɹ"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "ɹ"
-    }
-   ]
-  },
-  {
-   "word": "more",
-   "start": 40.18,
-   "end": 40.64,
-   "prob": 0.996,
-   "ref_us": "mˈɔːɹ",
-   "ref_gb": "mˈɔː",
-   "actual": "mɔːɹ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "ɔːɹ"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "ɹ"
-    }
-   ]
-  },
-  {
-   "word": "testimony",
-   "start": 40.64,
-   "end": 41.26,
-   "prob": 0.991,
-   "ref_us": "tˈɛstᵻməni",
-   "ref_gb": "tˈɛstɪmənɪ",
-   "actual": "tɛstᵻm",
+   "ref_us": "ɡˈɛɾɪŋ",
+   "ref_gb": "ɡˈɛtɪŋ",
+   "actual": "ɡɛɾɪŋæ",
    "slots": [
     {
      "kind": "vowel",
      "key": "DRESS",
      "ref": "ɛ",
      "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "ɾ"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "ŋ"
     }
+   ],
+   "speaker": "S1",
+   "display": "getting",
+   "sentence": 0,
+   "letters": [
+    [
+     13.933,
+     13.993
+    ],
+    [
+     13.993,
+     14.013
+    ],
+    [
+     14.013,
+     14.073
+    ],
+    [
+     14.073,
+     14.114
+    ],
+    [
+     14.114,
+     14.134
+    ],
+    [
+     14.134,
+     14.174
+    ],
+    [
+     14.174,
+     14.295
+    ]
+   ],
+   "phones": [
+    [
+     "ɡ",
+     13.933,
+     13.987
+    ],
+    [
+     "ɛ",
+     13.987,
+     14.047
+    ],
+    [
+     "ɾ",
+     14.047,
+     14.087
+    ],
+    [
+     "ɪ",
+     14.087,
+     14.167
+    ],
+    [
+     "ŋ",
+     14.167,
+     14.287
+    ],
+    [
+     "æ",
+     14.287,
+     14.307
+    ]
+   ]
+  },
+  {
+   "word": "at",
+   "start": 14.396,
+   "end": 14.718,
+   "prob": 0.989,
+   "ref_us": "ˈæt",
+   "ref_gb": "ˈæt",
+   "actual": "t",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "∅"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S1",
+   "display": "at.",
+   "sentence": 0,
+   "letters": [
+    [
+     14.396,
+     14.557
+    ],
+    [
+     14.557,
+     14.718
+    ]
+   ],
+   "phones": [
+    [
+     "t",
+     14.396,
+     14.718
+    ]
    ]
   },
   {
    "word": "but",
-   "start": 42.02,
-   "end": 42.34,
-   "prob": 0.999,
+   "start": 15.322,
+   "end": 15.746,
+   "prob": 0.981,
    "ref_us": "bˈʌt",
    "ref_gb": "bˈʌt",
    "actual": "bʌt",
@@ -1761,22 +1967,2848 @@
      "ref": "t",
      "actual": "t"
     }
+   ],
+   "speaker": "S1",
+   "display": "But",
+   "sentence": 1,
+   "letters": [
+    [
+     15.322,
+     15.504
+    ],
+    [
+     15.504,
+     15.605
+    ],
+    [
+     15.605,
+     15.746
+    ]
+   ],
+   "phones": [
+    [
+     "b",
+     15.322,
+     15.387
+    ],
+    [
+     "ʌ",
+     15.387,
+     15.747
+    ],
+    [
+     "t",
+     15.747,
+     15.767
+    ]
    ]
   },
   {
-   "word": "also",
-   "start": 42.34,
-   "end": 42.82,
-   "prob": 0.999,
-   "ref_us": "ˈɔːlsoʊ",
-   "ref_gb": "ˈɔːlsəʊ",
-   "actual": "tɔːlsoʊ",
+   "word": "yeah",
+   "start": 16.028,
+   "end": 16.209,
+   "prob": 0.57,
+   "ref_us": "jˈɛh",
+   "ref_gb": "jˈɛh",
+   "actual": "ɪɪ",
    "slots": [
     {
      "kind": "vowel",
-     "key": "THOUGHT",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "yeah,",
+   "sentence": 1,
+   "letters": [
+    [
+     16.028,
+     16.068
+    ],
+    [
+     16.068,
+     16.088
+    ],
+    [
+     16.088,
+     16.129
+    ],
+    [
+     16.129,
+     16.209
+    ]
+   ],
+   "phones": [
+    [
+     "ɪ",
+     16.028,
+     16.167
+    ],
+    [
+     "ɪ",
+     16.167,
+     16.209
+    ]
+   ]
+  },
+  {
+   "word": "in",
+   "start": 16.209,
+   "end": 16.33,
+   "prob": 0.597,
+   "ref_us": "ˈɪn",
+   "ref_gb": "ˈɪn",
+   "actual": "dɛ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "in",
+   "sentence": 1,
+   "letters": [
+    [
+     16.209,
+     16.25
+    ],
+    [
+     16.25,
+     16.33
+    ]
+   ],
+   "phones": [
+    [
+     "d",
+     16.209,
+     16.307
+    ],
+    [
+     "ɛ",
+     16.307,
+     16.33
+    ]
+   ]
+  },
+  {
+   "word": "any",
+   "start": 16.33,
+   "end": 16.492,
+   "prob": 0.979,
+   "ref_us": "ˈɛni",
+   "ref_gb": "ˈɛnɪ",
+   "actual": "nikɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "any",
+   "sentence": 1,
+   "letters": [
+    [
+     16.33,
+     16.371
+    ],
+    [
+     16.371,
+     16.431
+    ],
+    [
+     16.431,
+     16.492
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     16.33,
+     16.387
+    ],
+    [
+     "i",
+     16.387,
+     16.467
+    ],
+    [
+     "k",
+     16.467,
+     16.507
+    ],
+    [
+     "ɪ",
+     16.507,
+     16.527
+    ]
+   ]
+  },
+  {
+   "word": "case",
+   "start": 16.492,
+   "end": 16.734,
+   "prob": 0.997,
+   "ref_us": "kˈeɪs",
+   "ref_gb": "kˈeɪs",
+   "actual": "ɪsɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "case,",
+   "sentence": 1,
+   "letters": [
+    [
+     16.492,
+     16.532
+    ],
+    [
+     16.532,
+     16.572
+    ],
+    [
+     16.572,
+     16.613
+    ],
+    [
+     16.613,
+     16.734
+    ]
+   ],
+   "phones": [
+    [
+     "ɪ",
+     16.492,
+     16.607
+    ],
+    [
+     "s",
+     16.607,
+     16.687
+    ],
+    [
+     "ɚ",
+     16.687,
+     16.734
+    ]
+   ]
+  },
+  {
+   "word": "so",
+   "start": 16.834,
+   "end": 16.996,
+   "prob": 0.972,
+   "ref_us": "sˈoʊ",
+   "ref_gb": "sˈəʊ",
+   "actual": "oʊaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊaɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "so",
+   "sentence": 1,
+   "letters": [
+    [
+     16.834,
+     16.875
+    ],
+    [
+     16.875,
+     16.996
+    ]
+   ],
+   "phones": [
+    [
+     "oʊ",
+     16.834,
+     16.947
+    ],
+    [
+     "aɪ",
+     16.947,
+     16.996
+    ]
+   ]
+  },
+  {
+   "word": "i",
+   "start": 16.996,
+   "end": 17.096,
+   "prob": 0.711,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "st",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 1,
+   "letters": [
+    [
+     16.996,
+     17.096
+    ]
+   ],
+   "phones": [
+    [
+     "s",
+     16.996,
+     17.107
+    ],
+    [
+     "t",
+     17.107,
+     17.127
+    ]
+   ]
+  },
+  {
+   "word": "started",
+   "start": 17.096,
+   "end": 17.5,
+   "prob": 0.996,
+   "ref_us": "stˈɑːɹɾᵻd",
+   "ref_gb": "stˈɑːtɪd",
+   "actual": "tɑːɹɾᵻdð",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "START",
+     "ref": "ɑː",
+     "actual": "ɑːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "ɾ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "started",
+   "sentence": 1,
+   "letters": [
+    [
+     17.096,
+     17.117
+    ],
+    [
+     17.117,
+     17.197
+    ],
+    [
+     17.197,
+     17.217
+    ],
+    [
+     17.217,
+     17.298
+    ],
+    [
+     17.298,
+     17.379
+    ],
+    [
+     17.379,
+     17.399
+    ],
+    [
+     17.399,
+     17.5
+    ]
+   ],
+   "phones": [
+    [
+     "t",
+     17.096,
+     17.167
+    ],
+    [
+     "ɑːɹ",
+     17.167,
+     17.307
+    ],
+    [
+     "ɾ",
+     17.307,
+     17.327
+    ],
+    [
+     "ᵻ",
+     17.327,
+     17.407
+    ],
+    [
+     "d",
+     17.407,
+     17.487
+    ],
+    [
+     "ð",
+     17.487,
+     17.507
+    ]
+   ]
+  },
+  {
+   "word": "there",
+   "start": 17.5,
+   "end": 18.044,
+   "prob": 0.993,
+   "ref_us": "ðˈɛɹ",
+   "ref_gb": "ðˈeə",
+   "actual": "ðɛ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "there",
+   "sentence": 1,
+   "letters": [
+    [
+     17.5,
+     17.54
+    ],
+    [
+     17.54,
+     17.661
+    ],
+    [
+     17.661,
+     17.701
+    ],
+    [
+     17.701,
+     17.762
+    ],
+    [
+     17.762,
+     18.044
+    ]
+   ],
+   "phones": [
+    [
+     "ð",
+     17.5,
+     17.547
+    ],
+    [
+     "ɛ",
+     17.547,
+     18.044
+    ]
+   ]
+  },
+  {
+   "word": "and",
+   "start": 18.225,
+   "end": 18.345,
+   "prob": 0.477,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "ænð",
+   "slots": [],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 1,
+   "letters": [
+    [
+     18.225,
+     18.245
+    ],
+    [
+     18.245,
+     18.265
+    ],
+    [
+     18.265,
+     18.345
+    ]
+   ],
+   "phones": [
+    [
+     "æ",
+     18.225,
+     18.287
+    ],
+    [
+     "n",
+     18.287,
+     18.327
+    ],
+    [
+     "ð",
+     18.327,
+     18.347
+    ]
+   ]
+  },
+  {
+   "word": "then",
+   "start": 18.345,
+   "end": 18.566,
+   "prob": 0.999,
+   "ref_us": "ðˈɛn",
+   "ref_gb": "ðˈɛn",
+   "actual": "ðɛn",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "then",
+   "sentence": 1,
+   "letters": [
+    [
+     18.345,
+     18.365
+    ],
+    [
+     18.365,
+     18.425
+    ],
+    [
+     18.425,
+     18.446
+    ],
+    [
+     18.446,
+     18.566
+    ]
+   ],
+   "phones": [
+    [
+     "ð",
+     18.345,
+     18.387
+    ],
+    [
+     "ɛ",
+     18.387,
+     18.487
+    ],
+    [
+     "n",
+     18.487,
+     18.566
+    ]
+   ]
+  },
+  {
+   "word": "for",
+   "start": 18.847,
+   "end": 19.108,
+   "prob": 0.961,
+   "ref_us": "fˈɔːɹ",
+   "ref_gb": "fˈɔː",
+   "actual": "fɔːɹmaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
      "ref": "ɔː",
-     "actual": "ɔː"
+     "actual": "ɔːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "for",
+   "sentence": 1,
+   "letters": [
+    [
+     18.847,
+     18.948
+    ],
+    [
+     18.948,
+     18.968
+    ],
+    [
+     18.968,
+     19.108
+    ]
+   ],
+   "phones": [
+    [
+     "f",
+     18.847,
+     18.927
+    ],
+    [
+     "ɔːɹ",
+     18.927,
+     19.067
+    ],
+    [
+     "m",
+     19.067,
+     19.127
+    ],
+    [
+     "aɪ",
+     19.127,
+     19.147
+    ]
+   ]
+  },
+  {
+   "word": "my",
+   "start": 19.108,
+   "end": 19.269,
+   "prob": 0.998,
+   "ref_us": "mˈaɪ",
+   "ref_gb": "mˈaɪ",
+   "actual": "aɪd",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "my",
+   "sentence": 1,
+   "letters": [
+    [
+     19.108,
+     19.169
+    ],
+    [
+     19.169,
+     19.269
+    ]
+   ],
+   "phones": [
+    [
+     "aɪ",
+     19.108,
+     19.267
+    ],
+    [
+     "d",
+     19.267,
+     19.287
+    ]
+   ]
+  },
+  {
+   "word": "doctorate",
+   "start": 19.269,
+   "end": 19.851,
+   "prob": 0.988,
+   "ref_us": "dˈɑːktɚɹˌeɪt",
+   "ref_gb": "dˈɒktəɹˌeɪt",
+   "actual": "dɑːktɚtaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɑː"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    },
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "∅"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S1",
+   "display": "doctorate,",
+   "sentence": 1,
+   "letters": [
+    [
+     19.269,
+     19.41
+    ],
+    [
+     19.41,
+     19.43
+    ],
+    [
+     19.43,
+     19.49
+    ],
+    [
+     19.49,
+     19.57
+    ],
+    [
+     19.57,
+     19.59
+    ],
+    [
+     19.59,
+     19.671
+    ],
+    [
+     19.671,
+     19.711
+    ],
+    [
+     19.711,
+     19.731
+    ],
+    [
+     19.731,
+     19.851
+    ]
+   ],
+   "phones": [
+    [
+     "d",
+     19.269,
+     19.327
+    ],
+    [
+     "ɑː",
+     19.327,
+     19.447
+    ],
+    [
+     "k",
+     19.447,
+     19.507
+    ],
+    [
+     "t",
+     19.507,
+     19.567
+    ],
+    [
+     "ɚ",
+     19.567,
+     19.747
+    ],
+    [
+     "t",
+     19.747,
+     19.827
+    ],
+    [
+     "aɪ",
+     19.827,
+     19.851
+    ]
+   ]
+  },
+  {
+   "word": "i",
+   "start": 19.912,
+   "end": 20.032,
+   "prob": 0.999,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "w",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "w"
+    }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 1,
+   "letters": [
+    [
+     19.912,
+     20.032
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     19.912,
+     20.032
+    ]
+   ]
+  },
+  {
+   "word": "went",
+   "start": 20.032,
+   "end": 20.313,
+   "prob": 1.0,
+   "ref_us": "wˈɛnt",
+   "ref_gb": "wˈɛnt",
+   "actual": "wɛntɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "went",
+   "sentence": 1,
+   "letters": [
+    [
+     20.032,
+     20.113
+    ],
+    [
+     20.113,
+     20.133
+    ],
+    [
+     20.133,
+     20.193
+    ],
+    [
+     20.193,
+     20.313
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     20.032,
+     20.087
+    ],
+    [
+     "ɛ",
+     20.087,
+     20.167
+    ],
+    [
+     "n",
+     20.167,
+     20.207
+    ],
+    [
+     "t",
+     20.207,
+     20.307
+    ],
+    [
+     "ɪ",
+     20.307,
+     20.327
+    ]
+   ]
+  },
+  {
+   "word": "into",
+   "start": 20.354,
+   "end": 21.076,
+   "prob": 0.998,
+   "ref_us": "ˈɪntʊ",
+   "ref_gb": "ˈɪntʊ",
+   "actual": "ntuː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "into",
+   "sentence": 1,
+   "letters": [
+    [
+     20.354,
+     20.374
+    ],
+    [
+     20.374,
+     20.554
+    ],
+    [
+     20.554,
+     20.815
+    ],
+    [
+     20.815,
+     21.076
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     20.354,
+     20.527
+    ],
+    [
+     "t",
+     20.527,
+     20.647
+    ],
+    [
+     "uː",
+     20.647,
+     21.076
+    ]
+   ]
+  },
+  {
+   "word": "church",
+   "start": 21.76,
+   "end": 22.062,
+   "prob": 0.879,
+   "ref_us": "tʃˈɜːtʃ",
+   "ref_gb": "tʃˈɜːtʃ",
+   "actual": "tʃɜːtʃk",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɜː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "church",
+   "sentence": 1,
+   "letters": [
+    [
+     21.76,
+     21.781
+    ],
+    [
+     21.781,
+     21.841
+    ],
+    [
+     21.841,
+     21.881
+    ],
+    [
+     21.881,
+     21.942
+    ],
+    [
+     21.942,
+     21.962
+    ],
+    [
+     21.962,
+     22.062
+    ]
+   ],
+   "phones": [
+    [
+     "tʃ",
+     21.76,
+     21.847
+    ],
+    [
+     "ɜː",
+     21.847,
+     21.967
+    ],
+    [
+     "tʃ",
+     21.967,
+     22.047
+    ],
+    [
+     "k",
+     22.047,
+     22.067
+    ]
+   ]
+  },
+  {
+   "word": "court",
+   "start": 22.062,
+   "end": 22.304,
+   "prob": 0.96,
+   "ref_us": "kˈɔːɹt",
+   "ref_gb": "kˈɔːt",
+   "actual": "kɔːɹtɹɛ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɔːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "court",
+   "sentence": 1,
+   "letters": [
+    [
+     22.062,
+     22.103
+    ],
+    [
+     22.103,
+     22.123
+    ],
+    [
+     22.123,
+     22.163
+    ],
+    [
+     22.163,
+     22.203
+    ],
+    [
+     22.203,
+     22.304
+    ]
+   ],
+   "phones": [
+    [
+     "k",
+     22.062,
+     22.107
+    ],
+    [
+     "ɔːɹ",
+     22.107,
+     22.227
+    ],
+    [
+     "t",
+     22.227,
+     22.267
+    ],
+    [
+     "ɹ",
+     22.267,
+     22.307
+    ],
+    [
+     "ɛ",
+     22.307,
+     22.327
+    ]
+   ]
+  },
+  {
+   "word": "records",
+   "start": 22.304,
+   "end": 22.908,
+   "prob": 0.997,
+   "ref_us": "ɹˈɛkɚdz",
+   "ref_gb": "ɹˈɛkɔːdz",
+   "actual": "ɛkɚdzæ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "records",
+   "sentence": 1,
+   "letters": [
+    [
+     22.304,
+     22.364
+    ],
+    [
+     22.364,
+     22.405
+    ],
+    [
+     22.405,
+     22.525
+    ],
+    [
+     22.525,
+     22.566
+    ],
+    [
+     22.566,
+     22.666
+    ],
+    [
+     22.666,
+     22.767
+    ],
+    [
+     22.767,
+     22.908
+    ]
+   ],
+   "phones": [
+    [
+     "ɛ",
+     22.304,
+     22.427
+    ],
+    [
+     "k",
+     22.427,
+     22.487
+    ],
+    [
+     "ɚ",
+     22.487,
+     22.767
+    ],
+    [
+     "d",
+     22.767,
+     22.787
+    ],
+    [
+     "z",
+     22.787,
+     22.927
+    ],
+    [
+     "æ",
+     22.927,
+     22.947
+    ]
+   ]
+  },
+  {
+   "word": "and",
+   "start": 22.988,
+   "end": 23.149,
+   "prob": 0.989,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "ndɪn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 1,
+   "letters": [
+    [
+     22.988,
+     23.008
+    ],
+    [
+     23.008,
+     23.049
+    ],
+    [
+     23.049,
+     23.149
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     22.988,
+     23.067
+    ],
+    [
+     "d",
+     23.067,
+     23.107
+    ],
+    [
+     "ɪ",
+     23.107,
+     23.147
+    ],
+    [
+     "n",
+     23.147,
+     23.167
+    ]
+   ]
+  },
+  {
+   "word": "investigations",
+   "start": 23.149,
+   "end": 23.995,
+   "prob": 0.981,
+   "ref_us": "ɪnvˌɛstɪɡˈeɪʃənz",
+   "ref_gb": "ɪnvˌɛstɪɡˈeɪʃənz",
+   "actual": "nvɛstɪɡeɪʃənzʌv",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "investigations",
+   "sentence": 1,
+   "letters": [
+    [
+     23.149,
+     23.17
+    ],
+    [
+     23.17,
+     23.23
+    ],
+    [
+     23.23,
+     23.29
+    ],
+    [
+     23.29,
+     23.31
+    ],
+    [
+     23.31,
+     23.391
+    ],
+    [
+     23.391,
+     23.471
+    ],
+    [
+     23.471,
+     23.512
+    ],
+    [
+     23.512,
+     23.633
+    ],
+    [
+     23.633,
+     23.693
+    ],
+    [
+     23.693,
+     23.753
+    ],
+    [
+     23.753,
+     23.794
+    ],
+    [
+     23.794,
+     23.814
+    ],
+    [
+     23.814,
+     23.894
+    ],
+    [
+     23.894,
+     23.995
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     23.149,
+     23.207
+    ],
+    [
+     "v",
+     23.207,
+     23.227
+    ],
+    [
+     "ɛ",
+     23.227,
+     23.327
+    ],
+    [
+     "s",
+     23.327,
+     23.407
+    ],
+    [
+     "t",
+     23.407,
+     23.447
+    ],
+    [
+     "ɪ",
+     23.447,
+     23.527
+    ],
+    [
+     "ɡ",
+     23.527,
+     23.567
+    ],
+    [
+     "eɪ",
+     23.567,
+     23.687
+    ],
+    [
+     "ʃ",
+     23.687,
+     23.767
+    ],
+    [
+     "ə",
+     23.767,
+     23.847
+    ],
+    [
+     "n",
+     23.847,
+     23.907
+    ],
+    [
+     "z",
+     23.907,
+     23.967
+    ],
+    [
+     "ʌ",
+     23.967,
+     24.007
+    ],
+    [
+     "v",
+     24.007,
+     24.027
+    ]
+   ]
+  },
+  {
+   "word": "of",
+   "start": 23.995,
+   "end": 24.136,
+   "prob": 0.816,
+   "ref_us": "ˈʌv",
+   "ref_gb": "ˈɒv",
+   "actual": "vb",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "of",
+   "sentence": 1,
+   "letters": [
+    [
+     23.995,
+     24.015
+    ],
+    [
+     24.015,
+     24.136
+    ]
+   ],
+   "phones": [
+    [
+     "v",
+     23.995,
+     24.127
+    ],
+    [
+     "b",
+     24.127,
+     24.147
+    ]
+   ]
+  },
+  {
+   "word": "bigamy",
+   "start": 24.156,
+   "end": 24.921,
+   "prob": 0.837,
+   "ref_us": "bˈɪɡæmi",
+   "ref_gb": "bˈɪɡæmɪ",
+   "actual": "ɪɡəmi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "bigamy",
+   "sentence": 1,
+   "letters": [
+    [
+     24.156,
+     24.216
+    ],
+    [
+     24.216,
+     24.297
+    ],
+    [
+     24.297,
+     24.377
+    ],
+    [
+     24.377,
+     24.478
+    ],
+    [
+     24.478,
+     24.74
+    ],
+    [
+     24.74,
+     24.921
+    ]
+   ],
+   "phones": [
+    [
+     "ɪ",
+     24.156,
+     24.287
+    ],
+    [
+     "ɡ",
+     24.287,
+     24.327
+    ],
+    [
+     "ə",
+     24.327,
+     24.427
+    ],
+    [
+     "m",
+     24.427,
+     24.487
+    ],
+    [
+     "i",
+     24.487,
+     24.921
+    ]
+   ]
+  },
+  {
+   "word": "and",
+   "start": 25.323,
+   "end": 25.523,
+   "prob": 0.841,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "ndð",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 1,
+   "letters": [
+    [
+     25.323,
+     25.343
+    ],
+    [
+     25.343,
+     25.403
+    ],
+    [
+     25.403,
+     25.523
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     25.323,
+     25.447
+    ],
+    [
+     "d",
+     25.447,
+     25.507
+    ],
+    [
+     "ð",
+     25.507,
+     25.527
+    ]
+   ]
+  },
+  {
+   "word": "the",
+   "start": 25.523,
+   "end": 25.664,
+   "prob": 0.999,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "ðət",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 1,
+   "letters": [
+    [
+     25.523,
+     25.544
+    ],
+    [
+     25.544,
+     25.584
+    ],
+    [
+     25.584,
+     25.664
+    ]
+   ],
+   "phones": [
+    [
+     "ð",
+     25.523,
+     25.547
+    ],
+    [
+     "ə",
+     25.547,
+     25.627
+    ],
+    [
+     "t",
+     25.627,
+     25.664
+    ]
+   ]
+  },
+  {
+   "word": "testimony",
+   "start": 25.664,
+   "end": 26.286,
+   "prob": 1.0,
+   "ref_us": "tˈɛstᵻməni",
+   "ref_gb": "tˈɛstɪmənɪ",
+   "actual": "ɛstɪmoʊnið",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "testimony",
+   "sentence": 1,
+   "letters": [
+    [
+     25.664,
+     25.744
+    ],
+    [
+     25.744,
+     25.805
+    ],
+    [
+     25.805,
+     25.865
+    ],
+    [
+     25.865,
+     25.945
+    ],
+    [
+     25.945,
+     26.005
+    ],
+    [
+     26.005,
+     26.066
+    ],
+    [
+     26.066,
+     26.126
+    ],
+    [
+     26.126,
+     26.206
+    ],
+    [
+     26.206,
+     26.286
+    ]
+   ],
+   "phones": [
+    [
+     "ɛ",
+     25.664,
+     25.807
+    ],
+    [
+     "s",
+     25.807,
+     25.887
+    ],
+    [
+     "t",
+     25.887,
+     25.927
+    ],
+    [
+     "ɪ",
+     25.927,
+     26.007
+    ],
+    [
+     "m",
+     26.007,
+     26.047
+    ],
+    [
+     "oʊ",
+     26.047,
+     26.147
+    ],
+    [
+     "n",
+     26.147,
+     26.187
+    ],
+    [
+     "i",
+     26.187,
+     26.287
+    ],
+    [
+     "ð",
+     26.287,
+     26.307
+    ]
+   ]
+  },
+  {
+   "word": "that",
+   "start": 26.286,
+   "end": 26.427,
+   "prob": 0.999,
+   "ref_us": "ðˈæt",
+   "ref_gb": "ðˈæt",
+   "actual": "ðætwʌ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S1",
+   "display": "that",
+   "sentence": 1,
+   "letters": [
+    [
+     26.286,
+     26.307
+    ],
+    [
+     26.307,
+     26.347
+    ],
+    [
+     26.347,
+     26.367
+    ],
+    [
+     26.367,
+     26.427
+    ]
+   ],
+   "phones": [
+    [
+     "ð",
+     26.286,
+     26.307
+    ],
+    [
+     "æ",
+     26.307,
+     26.367
+    ],
+    [
+     "t",
+     26.367,
+     26.407
+    ],
+    [
+     "w",
+     26.407,
+     26.427
+    ],
+    [
+     "ʌ",
+     26.427,
+     26.447
+    ]
+   ]
+  },
+  {
+   "word": "was",
+   "start": 26.427,
+   "end": 26.628,
+   "prob": 1.0,
+   "ref_us": "wˈʌz",
+   "ref_gb": "wˈɒz",
+   "actual": "wʌzɑː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 1,
+   "letters": [
+    [
+     26.427,
+     26.467
+    ],
+    [
+     26.467,
+     26.487
+    ],
+    [
+     26.487,
+     26.628
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     26.427,
+     26.447
+    ],
+    [
+     "ʌ",
+     26.427,
+     26.507
+    ],
+    [
+     "z",
+     26.507,
+     26.587
+    ],
+    [
+     "ɑː",
+     26.587,
+     26.628
+    ]
+   ]
+  },
+  {
+   "word": "offered",
+   "start": 26.648,
+   "end": 27.049,
+   "prob": 0.999,
+   "ref_us": "ˈɔfɚd",
+   "ref_gb": "ˈɒfəd",
+   "actual": "fɚdɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CLOTH",
+     "ref": "ɔ",
+     "actual": "∅"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "offered",
+   "sentence": 1,
+   "letters": [
+    [
+     26.648,
+     26.668
+    ],
+    [
+     26.668,
+     26.748
+    ],
+    [
+     26.748,
+     26.808
+    ],
+    [
+     26.808,
+     26.829
+    ],
+    [
+     26.829,
+     26.889
+    ],
+    [
+     26.889,
+     26.929
+    ],
+    [
+     26.929,
+     27.049
+    ]
+   ],
+   "phones": [
+    [
+     "f",
+     26.648,
+     26.807
+    ],
+    [
+     "ɚ",
+     26.807,
+     26.967
+    ],
+    [
+     "d",
+     26.967,
+     27.047
+    ],
+    [
+     "ɪ",
+     27.047,
+     27.067
+    ]
+   ]
+  },
+  {
+   "word": "in",
+   "start": 27.11,
+   "end": 27.25,
+   "prob": 0.978,
+   "ref_us": "ˈɪn",
+   "ref_gb": "ˈɪn",
+   "actual": "n",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "in",
+   "sentence": 1,
+   "letters": [
+    [
+     27.11,
+     27.13
+    ],
+    [
+     27.13,
+     27.25
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     27.11,
+     27.25
+    ]
+   ]
+  },
+  {
+   "word": "those",
+   "start": 27.451,
+   "end": 27.812,
+   "prob": 0.999,
+   "ref_us": "ðˈoʊz",
+   "ref_gb": "ðˈəʊz",
+   "actual": "ðoʊzk",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "those",
+   "sentence": 1,
+   "letters": [
+    [
+     27.451,
+     27.471
+    ],
+    [
+     27.471,
+     27.592
+    ],
+    [
+     27.592,
+     27.652
+    ],
+    [
+     27.652,
+     27.692
+    ],
+    [
+     27.692,
+     27.812
+    ]
+   ],
+   "phones": [
+    [
+     "ð",
+     27.451,
+     27.507
+    ],
+    [
+     "oʊ",
+     27.507,
+     27.707
+    ],
+    [
+     "z",
+     27.707,
+     27.807
+    ],
+    [
+     "k",
+     27.807,
+     27.827
+    ]
+   ]
+  },
+  {
+   "word": "cases",
+   "start": 27.832,
+   "end": 28.636,
+   "prob": 0.504,
+   "ref_us": "kˈeɪsᵻz",
+   "ref_gb": "kˈeɪsɪz",
+   "actual": "eɪsᵻz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "cases",
+   "sentence": 1,
+   "letters": [
+    [
+     27.832,
+     27.973
+    ],
+    [
+     27.973,
+     28.053
+    ],
+    [
+     28.053,
+     28.154
+    ],
+    [
+     28.154,
+     28.395
+    ],
+    [
+     28.395,
+     28.636
+    ]
+   ],
+   "phones": [
+    [
+     "eɪ",
+     27.832,
+     28.067
+    ],
+    [
+     "s",
+     28.067,
+     28.207
+    ],
+    [
+     "ᵻ",
+     28.207,
+     28.507
+    ],
+    [
+     "z",
+     28.507,
+     28.636
+    ]
+   ]
+  },
+  {
+   "word": "in",
+   "start": 28.896,
+   "end": 29.097,
+   "prob": 0.989,
+   "ref_us": "ˈɪn",
+   "ref_gb": "ˈɪn",
+   "actual": "n",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "in",
+   "sentence": 1,
+   "letters": [
+    [
+     28.896,
+     28.956
+    ],
+    [
+     28.956,
+     29.097
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     28.896,
+     29.097
+    ]
+   ]
+  },
+  {
+   "word": "th",
+   "start": 29.517,
+   "end": 29.818,
+   "prob": 0.851,
+   "ref_us": "tˌiːˈeɪtʃ",
+   "ref_gb": "tˌiːˈeɪtʃ",
+   "actual": "tiːnθs",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    },
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "θ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "15th",
+   "sentence": 1,
+   "letters": [
+    [
+     29.517,
+     29.717
+    ],
+    [
+     29.717,
+     29.818
+    ]
+   ],
+   "phones": [
+    [
+     "t",
+     29.517,
+     29.587
+    ],
+    [
+     "iː",
+     29.587,
+     29.667
+    ],
+    [
+     "n",
+     29.667,
+     29.727
+    ],
+    [
+     "θ",
+     29.727,
+     29.767
+    ],
+    [
+     "s",
+     29.767,
+     29.818
+    ]
+   ]
+  },
+  {
+   "word": "century",
+   "start": 29.818,
+   "end": 30.459,
+   "prob": 0.753,
+   "ref_us": "sˈɛntʃɚɹi",
+   "ref_gb": "sˈɛntʃəɹɪ",
+   "actual": "ɛntʃɚɹi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "century",
+   "sentence": 1,
+   "letters": [
+    [
+     29.818,
+     29.898
+    ],
+    [
+     29.898,
+     29.938
+    ],
+    [
+     29.938,
+     29.998
+    ],
+    [
+     29.998,
+     30.098
+    ],
+    [
+     30.098,
+     30.138
+    ],
+    [
+     30.138,
+     30.318
+    ],
+    [
+     30.318,
+     30.459
+    ]
+   ],
+   "phones": [
+    [
+     "ɛ",
+     29.818,
+     29.947
+    ],
+    [
+     "n",
+     29.947,
+     30.007
+    ],
+    [
+     "tʃ",
+     30.007,
+     30.107
+    ],
+    [
+     "ɚ",
+     30.107,
+     30.187
+    ],
+    [
+     "ɹ",
+     30.187,
+     30.227
+    ],
+    [
+     "i",
+     30.227,
+     30.459
+    ]
+   ]
+  },
+  {
+   "word": "champaign",
+   "start": 30.679,
+   "end": 31.22,
+   "prob": 0.672,
+   "ref_us": "tʃæmpˈeɪn",
+   "ref_gb": "tʃæmpˈeɪn",
+   "actual": "ʃæmpeɪnɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Champaign",
+   "sentence": 1,
+   "letters": [
+    [
+     30.679,
+     30.699
+    ],
+    [
+     30.699,
+     30.779
+    ],
+    [
+     30.779,
+     30.819
+    ],
+    [
+     30.819,
+     30.899
+    ],
+    [
+     30.899,
+     30.999
+    ],
+    [
+     30.999,
+     31.019
+    ],
+    [
+     31.019,
+     31.039
+    ],
+    [
+     31.039,
+     31.079
+    ],
+    [
+     31.079,
+     31.22
+    ]
+   ],
+   "phones": [
+    [
+     "ʃ",
+     30.679,
+     30.747
+    ],
+    [
+     "æ",
+     30.747,
+     30.827
+    ],
+    [
+     "m",
+     30.827,
+     30.887
+    ],
+    [
+     "p",
+     30.887,
+     30.987
+    ],
+    [
+     "eɪ",
+     30.987,
+     31.127
+    ],
+    [
+     "n",
+     31.127,
+     31.207
+    ],
+    [
+     "ɹ",
+     31.207,
+     31.227
+    ]
+   ]
+  },
+  {
+   "word": "region",
+   "start": 31.22,
+   "end": 31.78,
+   "prob": 0.944,
+   "ref_us": "ɹˈiːdʒən",
+   "ref_gb": "ɹˈiːdʒən",
+   "actual": "ɹiːdʒən",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "region.",
+   "sentence": 1,
+   "letters": [
+    [
+     31.22,
+     31.3
+    ],
+    [
+     31.3,
+     31.4
+    ],
+    [
+     31.4,
+     31.44
+    ],
+    [
+     31.44,
+     31.5
+    ],
+    [
+     31.5,
+     31.6
+    ],
+    [
+     31.6,
+     31.78
+    ]
+   ],
+   "phones": [
+    [
+     "ɹ",
+     31.22,
+     31.247
+    ],
+    [
+     "iː",
+     31.247,
+     31.407
+    ],
+    [
+     "dʒ",
+     31.407,
+     31.467
+    ],
+    [
+     "ə",
+     31.467,
+     31.587
+    ],
+    [
+     "n",
+     31.587,
+     31.78
+    ]
+   ]
+  },
+  {
+   "word": "and",
+   "start": 32.644,
+   "end": 32.765,
+   "prob": 0.948,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "ænð",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "And",
+   "sentence": 2,
+   "letters": [
+    [
+     32.644,
+     32.664
+    ],
+    [
+     32.664,
+     32.684
+    ],
+    [
+     32.684,
+     32.765
+    ]
+   ],
+   "phones": [
+    [
+     "æ",
+     32.644,
+     32.707
+    ],
+    [
+     "n",
+     32.707,
+     32.747
+    ],
+    [
+     "ð",
+     32.747,
+     32.767
+    ]
+   ]
+  },
+  {
+   "word": "then",
+   "start": 32.765,
+   "end": 32.986,
+   "prob": 0.987,
+   "ref_us": "ðˈɛn",
+   "ref_gb": "ðˈɛn",
+   "actual": "ðæn",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "then",
+   "sentence": 2,
+   "letters": [
+    [
+     32.765,
+     32.785
+    ],
+    [
+     32.785,
+     32.845
+    ],
+    [
+     32.845,
+     32.865
+    ],
+    [
+     32.865,
+     32.986
+    ]
+   ],
+   "phones": [
+    [
+     "ð",
+     32.765,
+     32.787
+    ],
+    [
+     "æ",
+     32.787,
+     32.887
+    ],
+    [
+     "n",
+     32.887,
+     32.986
+    ]
+   ]
+  },
+  {
+   "word": "after",
+   "start": 33.147,
+   "end": 33.429,
+   "prob": 0.931,
+   "ref_us": "ˈæftɚ",
+   "ref_gb": "ˈɑːftɐ",
+   "actual": "ftɚðð",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "BATH",
+     "ref": "æ",
+     "actual": "∅"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "after",
+   "sentence": 2,
+   "letters": [
+    [
+     33.147,
+     33.167
+    ],
+    [
+     33.167,
+     33.248
+    ],
+    [
+     33.248,
+     33.308
+    ],
+    [
+     33.308,
+     33.328
+    ],
+    [
+     33.328,
+     33.429
+    ]
+   ],
+   "phones": [
+    [
+     "f",
+     33.147,
+     33.267
+    ],
+    [
+     "t",
+     33.267,
+     33.307
+    ],
+    [
+     "ɚ",
+     33.307,
+     33.427
+    ],
+    [
+     "ð",
+     33.427,
+     33.447
+    ],
+    [
+     "ð",
+     33.429,
+     33.449
+    ]
+   ]
+  },
+  {
+   "word": "that",
+   "start": 33.429,
+   "end": 33.731,
+   "prob": 0.998,
+   "ref_us": "ðˈæt",
+   "ref_gb": "ðˈæt",
+   "actual": "ððæætaɪ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ææ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S1",
+   "display": "that,",
+   "sentence": 2,
+   "letters": [
+    [
+     33.429,
+     33.449
+    ],
+    [
+     33.449,
+     33.57
+    ],
+    [
+     33.57,
+     33.61
+    ],
+    [
+     33.61,
+     33.731
+    ]
+   ],
+   "phones": [
+    [
+     "ð",
+     33.429,
+     33.449
+    ],
+    [
+     "ð",
+     33.429,
+     33.467
+    ],
+    [
+     "æ",
+     33.467,
+     33.489
+    ],
+    [
+     "æ",
+     33.489,
+     33.649
+    ],
+    [
+     "t",
+     33.649,
+     33.709
+    ],
+    [
+     "aɪ",
+     33.709,
+     33.731
+    ]
+   ]
+  },
+  {
+   "word": "i",
+   "start": 33.731,
+   "end": 33.852,
+   "prob": 0.999,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "f",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "f"
+    }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 2,
+   "letters": [
+    [
+     33.731,
+     33.852
+    ]
+   ],
+   "phones": [
+    [
+     "f",
+     33.731,
+     33.852
+    ]
+   ]
+  },
+  {
+   "word": "found",
+   "start": 33.852,
+   "end": 34.093,
+   "prob": 0.995,
+   "ref_us": "fˈaʊnd",
+   "ref_gb": "fˈaʊnd",
+   "actual": "aʊndmaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "aʊ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "found",
+   "sentence": 2,
+   "letters": [
+    [
+     33.852,
+     33.912
+    ],
+    [
+     33.912,
+     33.932
+    ],
+    [
+     33.932,
+     33.972
+    ],
+    [
+     33.972,
+     34.013
+    ],
+    [
+     34.013,
+     34.093
+    ]
+   ],
+   "phones": [
+    [
+     "aʊ",
+     33.852,
+     33.989
+    ],
+    [
+     "n",
+     33.989,
+     34.009
+    ],
+    [
+     "d",
+     34.009,
+     34.049
+    ],
+    [
+     "m",
+     34.049,
+     34.089
+    ],
+    [
+     "aɪ",
+     34.089,
+     34.109
+    ]
+   ]
+  },
+  {
+   "word": "myself",
+   "start": 34.093,
+   "end": 34.536,
+   "prob": 0.998,
+   "ref_us": "maɪsˈɛlf",
+   "ref_gb": "maɪsˈɛlf",
+   "actual": "aɪsɛlfdʒ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
     },
     {
      "kind": "feature",
@@ -1784,12 +4816,216 @@
      "ref": "l",
      "actual": "l"
     }
+   ],
+   "speaker": "S1",
+   "display": "myself",
+   "sentence": 2,
+   "letters": [
+    [
+     34.093,
+     34.153
+    ],
+    [
+     34.153,
+     34.234
+    ],
+    [
+     34.234,
+     34.334
+    ],
+    [
+     34.334,
+     34.355
+    ],
+    [
+     34.355,
+     34.395
+    ],
+    [
+     34.395,
+     34.536
+    ]
+   ],
+   "phones": [
+    [
+     "aɪ",
+     34.093,
+     34.209
+    ],
+    [
+     "s",
+     34.209,
+     34.289
+    ],
+    [
+     "ɛ",
+     34.289,
+     34.369
+    ],
+    [
+     "l",
+     34.369,
+     34.429
+    ],
+    [
+     "f",
+     34.429,
+     34.509
+    ],
+    [
+     "dʒ",
+     34.509,
+     34.536
+    ]
+   ]
+  },
+  {
+   "word": "just",
+   "start": 34.536,
+   "end": 34.797,
+   "prob": 0.945,
+   "ref_us": "dʒˈʌst",
+   "ref_gb": "dʒˈʌst",
+   "actual": "ʌsbw",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "just",
+   "sentence": 2,
+   "letters": [
+    [
+     34.536,
+     34.616
+    ],
+    [
+     34.616,
+     34.636
+    ],
+    [
+     34.636,
+     34.677
+    ],
+    [
+     34.677,
+     34.797
+    ]
+   ],
+   "phones": [
+    [
+     "ʌ",
+     34.536,
+     34.629
+    ],
+    [
+     "s",
+     34.629,
+     34.749
+    ],
+    [
+     "b",
+     34.749,
+     34.789
+    ],
+    [
+     "w",
+     34.789,
+     34.809
+    ]
+   ]
+  },
+  {
+   "word": "wanting",
+   "start": 34.797,
+   "end": 35.602,
+   "prob": 0.997,
+   "ref_us": "wˈɔntɪŋ",
+   "ref_gb": "wˈɒntɪŋ",
+   "actual": "wʌntɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CLOTH",
+     "ref": "ɔ",
+     "actual": "ʌ"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "wanting",
+   "sentence": 2,
+   "letters": [
+    [
+     34.797,
+     34.918
+    ],
+    [
+     34.918,
+     34.938
+    ],
+    [
+     34.938,
+     35.019
+    ],
+    [
+     35.019,
+     35.2
+    ],
+    [
+     35.2,
+     35.381
+    ],
+    [
+     35.381,
+     35.482
+    ],
+    [
+     35.482,
+     35.602
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     34.797,
+     34.849
+    ],
+    [
+     "ʌ",
+     34.849,
+     34.949
+    ],
+    [
+     "n",
+     34.949,
+     35.009
+    ],
+    [
+     "t",
+     35.009,
+     35.109
+    ],
+    [
+     "ɪ",
+     35.109,
+     35.602
+    ]
    ]
   },
   {
    "word": "more",
-   "start": 42.82,
-   "end": 43.46,
+   "start": 36.768,
+   "end": 37.25,
    "prob": 0.972,
    "ref_us": "mˈɔːɹ",
    "ref_gb": "mˈɔː",
@@ -1807,16 +5043,137 @@
      "ref": "ɹ",
      "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "more,",
+   "sentence": 2,
+   "letters": [
+    [
+     36.768,
+     36.969
+    ],
+    [
+     36.969,
+     37.029
+    ],
+    [
+     37.029,
+     37.11
+    ],
+    [
+     37.11,
+     37.25
+    ]
+   ],
+   "phones": [
+    [
+     "m",
+     36.768,
+     36.848
+    ],
+    [
+     "ɔːɹ",
+     36.848,
+     37.25
+    ]
    ]
   },
   {
-   "word": "sources",
-   "start": 43.46,
-   "end": 44.48,
-   "prob": 0.989,
-   "ref_us": "sˈɔːɹsᵻz",
-   "ref_gb": "sˈɔːsɪz",
-   "actual": "sɔːɹs",
+   "word": "wanting",
+   "start": 38.696,
+   "end": 39.319,
+   "prob": 0.879,
+   "ref_us": "wˈɔntɪŋ",
+   "ref_gb": "wˈɒntɪŋ",
+   "actual": "wʌntɪŋ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CLOTH",
+     "ref": "ɔ",
+     "actual": "ʌ"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "ŋ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "wanting",
+   "sentence": 2,
+   "letters": [
+    [
+     38.696,
+     38.817
+    ],
+    [
+     38.817,
+     38.857
+    ],
+    [
+     38.857,
+     38.958
+    ],
+    [
+     38.958,
+     39.118
+    ],
+    [
+     39.118,
+     39.138
+    ],
+    [
+     39.138,
+     39.178
+    ],
+    [
+     39.178,
+     39.319
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     38.696,
+     38.756
+    ],
+    [
+     "ʌ",
+     38.756,
+     38.876
+    ],
+    [
+     "n",
+     38.876,
+     38.956
+    ],
+    [
+     "t",
+     38.956,
+     39.056
+    ],
+    [
+     "ɪ",
+     39.056,
+     39.196
+    ],
+    [
+     "ŋ",
+     39.196,
+     39.319
+    ]
+   ]
+  },
+  {
+   "word": "more",
+   "start": 39.56,
+   "end": 40.082,
+   "prob": 0.997,
+   "ref_us": "mˈɔːɹ",
+   "ref_gb": "mˈɔː",
+   "actual": "mɔːɹ",
    "slots": [
     {
      "kind": "vowel",
@@ -1830,16 +5187,472 @@
      "ref": "ɹ",
      "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "more,",
+   "sentence": 2,
+   "letters": [
+    [
+     39.56,
+     39.781
+    ],
+    [
+     39.781,
+     39.841
+    ],
+    [
+     39.841,
+     39.942
+    ],
+    [
+     39.942,
+     40.082
+    ]
+   ],
+   "phones": [
+    [
+     "m",
+     39.56,
+     39.636
+    ],
+    [
+     "ɔːɹ",
+     39.636,
+     40.082
+    ]
+   ]
+  },
+  {
+   "word": "more",
+   "start": 40.404,
+   "end": 40.826,
+   "prob": 0.996,
+   "ref_us": "mˈɔːɹ",
+   "ref_gb": "mˈɔː",
+   "actual": "mɔːɹt",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɔːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "more",
+   "sentence": 2,
+   "letters": [
+    [
+     40.404,
+     40.585
+    ],
+    [
+     40.585,
+     40.625
+    ],
+    [
+     40.625,
+     40.705
+    ],
+    [
+     40.705,
+     40.826
+    ]
+   ],
+   "phones": [
+    [
+     "m",
+     40.404,
+     40.496
+    ],
+    [
+     "ɔːɹ",
+     40.496,
+     40.796
+    ],
+    [
+     "t",
+     40.796,
+     40.826
+    ]
+   ]
+  },
+  {
+   "word": "testimony",
+   "start": 40.846,
+   "end": 41.81,
+   "prob": 0.991,
+   "ref_us": "tˈɛstᵻməni",
+   "ref_gb": "tˈɛstɪmənɪ",
+   "actual": "ɛstᵻmoʊni",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "testimony,",
+   "sentence": 2,
+   "letters": [
+    [
+     40.846,
+     40.966
+    ],
+    [
+     40.966,
+     41.006
+    ],
+    [
+     41.006,
+     41.107
+    ],
+    [
+     41.107,
+     41.187
+    ],
+    [
+     41.187,
+     41.268
+    ],
+    [
+     41.268,
+     41.368
+    ],
+    [
+     41.368,
+     41.428
+    ],
+    [
+     41.428,
+     41.669
+    ],
+    [
+     41.669,
+     41.81
+    ]
+   ],
+   "phones": [
+    [
+     "ɛ",
+     40.846,
+     41.016
+    ],
+    [
+     "s",
+     41.016,
+     41.116
+    ],
+    [
+     "t",
+     41.116,
+     41.156
+    ],
+    [
+     "ᵻ",
+     41.156,
+     41.256
+    ],
+    [
+     "m",
+     41.256,
+     41.316
+    ],
+    [
+     "oʊ",
+     41.316,
+     41.476
+    ],
+    [
+     "n",
+     41.476,
+     41.516
+    ],
+    [
+     "i",
+     41.516,
+     41.81
+    ]
+   ]
+  },
+  {
+   "word": "but",
+   "start": 42.231,
+   "end": 42.472,
+   "prob": 0.999,
+   "ref_us": "bˈʌt",
+   "ref_gb": "bˈʌt",
+   "actual": "bʌtɔː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S1",
+   "display": "but",
+   "sentence": 2,
+   "letters": [
+    [
+     42.231,
+     42.292
+    ],
+    [
+     42.292,
+     42.352
+    ],
+    [
+     42.352,
+     42.472
+    ]
+   ],
+   "phones": [
+    [
+     "b",
+     42.231,
+     42.276
+    ],
+    [
+     "ʌ",
+     42.276,
+     42.356
+    ],
+    [
+     "t",
+     42.356,
+     42.456
+    ],
+    [
+     "ɔː",
+     42.456,
+     42.476
+    ]
+   ]
+  },
+  {
+   "word": "also",
+   "start": 42.492,
+   "end": 42.893,
+   "prob": 0.999,
+   "ref_us": "ˈɔːlsoʊ",
+   "ref_gb": "ˈɔːlsəʊ",
+   "actual": "lsoʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "THOUGHT",
+     "ref": "ɔː",
+     "actual": "∅"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "l"
+    }
+   ],
+   "speaker": "S1",
+   "display": "also",
+   "sentence": 2,
+   "letters": [
+    [
+     42.492,
+     42.512
+    ],
+    [
+     42.512,
+     42.673
+    ],
+    [
+     42.673,
+     42.773
+    ],
+    [
+     42.773,
+     42.893
+    ]
+   ],
+   "phones": [
+    [
+     "l",
+     42.492,
+     42.636
+    ],
+    [
+     "s",
+     42.636,
+     42.756
+    ],
+    [
+     "oʊ",
+     42.756,
+     42.893
+    ]
+   ]
+  },
+  {
+   "word": "more",
+   "start": 43.174,
+   "end": 43.796,
+   "prob": 0.972,
+   "ref_us": "mˈɔːɹ",
+   "ref_gb": "mˈɔː",
+   "actual": "moʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "more",
+   "sentence": 2,
+   "letters": [
+    [
+     43.174,
+     43.415
+    ],
+    [
+     43.415,
+     43.515
+    ],
+    [
+     43.515,
+     43.636
+    ],
+    [
+     43.636,
+     43.796
+    ]
+   ],
+   "phones": [
+    [
+     "m",
+     43.174,
+     43.256
+    ],
+    [
+     "oʊ",
+     43.256,
+     43.796
+    ]
+   ]
+  },
+  {
+   "word": "sources",
+   "start": 44.177,
+   "end": 44.679,
+   "prob": 0.989,
+   "ref_us": "sˈɔːɹsᵻz",
+   "ref_gb": "sˈɔːsɪz",
+   "actual": "ɔːɹsᵻzð",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɔːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "sources",
+   "sentence": 2,
+   "letters": [
+    [
+     44.177,
+     44.278
+    ],
+    [
+     44.278,
+     44.298
+    ],
+    [
+     44.298,
+     44.338
+    ],
+    [
+     44.338,
+     44.418
+    ],
+    [
+     44.418,
+     44.498
+    ],
+    [
+     44.498,
+     44.558
+    ],
+    [
+     44.558,
+     44.679
+    ]
+   ],
+   "phones": [
+    [
+     "ɔːɹ",
+     44.177,
+     44.416
+    ],
+    [
+     "s",
+     44.416,
+     44.496
+    ],
+    [
+     "ᵻ",
+     44.496,
+     44.596
+    ],
+    [
+     "z",
+     44.596,
+     44.676
+    ],
+    [
+     "ð",
+     44.676,
+     44.696
+    ]
    ]
   },
   {
    "word": "that",
-   "start": 44.48,
-   "end": 44.76,
+   "start": 44.679,
+   "end": 44.819,
    "prob": 0.993,
    "ref_us": "ðˈæt",
    "ref_gb": "ðˈæt",
-   "actual": "ᵻzðæt",
+   "actual": "ðætwʌ",
    "slots": [
     {
      "kind": "feature",
@@ -1859,16 +5672,64 @@
      "ref": "t",
      "actual": "t"
     }
+   ],
+   "speaker": "S1",
+   "display": "that",
+   "sentence": 2,
+   "letters": [
+    [
+     44.679,
+     44.699
+    ],
+    [
+     44.699,
+     44.739
+    ],
+    [
+     44.739,
+     44.759
+    ],
+    [
+     44.759,
+     44.819
+    ]
+   ],
+   "phones": [
+    [
+     "ð",
+     44.679,
+     44.716
+    ],
+    [
+     "æ",
+     44.716,
+     44.776
+    ],
+    [
+     "t",
+     44.776,
+     44.816
+    ],
+    [
+     "w",
+     44.816,
+     44.836
+    ],
+    [
+     "ʌ",
+     44.836,
+     44.856
+    ]
    ]
   },
   {
    "word": "would",
-   "start": 44.76,
-   "end": 44.9,
+   "start": 44.819,
+   "end": 44.98,
    "prob": 0.994,
    "ref_us": "wˈʊd",
    "ref_gb": "wˈʊd",
-   "actual": "twʌd",
+   "actual": "wʌdɡɪ",
    "slots": [
     {
      "kind": "vowel",
@@ -1876,16 +5737,68 @@
      "ref": "ʊ",
      "actual": "ʌ"
     }
+   ],
+   "speaker": "S1",
+   "display": "would",
+   "sentence": 2,
+   "letters": [
+    [
+     44.819,
+     44.839
+    ],
+    [
+     44.839,
+     44.879
+    ],
+    [
+     44.879,
+     44.899
+    ],
+    [
+     44.899,
+     44.939
+    ],
+    [
+     44.939,
+     44.98
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     44.819,
+     44.839
+    ],
+    [
+     "ʌ",
+     44.836,
+     44.876
+    ],
+    [
+     "d",
+     44.876,
+     44.956
+    ],
+    [
+     "ɡ",
+     44.956,
+     44.996
+    ],
+    [
+     "ɪ",
+     44.996,
+     45.016
+    ]
    ]
   },
   {
    "word": "give",
-   "start": 44.9,
-   "end": 45.08,
+   "start": 44.98,
+   "end": 45.18,
    "prob": 0.999,
    "ref_us": "ɡˈɪv",
    "ref_gb": "ɡˈɪv",
-   "actual": "dɡɪv",
+   "actual": "ɪvmi",
    "slots": [
     {
      "kind": "vowel",
@@ -1893,39 +5806,107 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "give",
+   "sentence": 2,
+   "letters": [
+    [
+     44.98,
+     45.04
+    ],
+    [
+     45.04,
+     45.06
+    ],
+    [
+     45.06,
+     45.08
+    ],
+    [
+     45.08,
+     45.18
+    ]
+   ],
+   "phones": [
+    [
+     "ɪ",
+     44.98,
+     45.076
+    ],
+    [
+     "v",
+     45.076,
+     45.156
+    ],
+    [
+     "m",
+     45.156,
+     45.196
+    ],
+    [
+     "i",
+     45.196,
+     45.216
+    ]
    ]
   },
   {
    "word": "me",
-   "start": 45.08,
-   "end": 45.26,
+   "start": 45.18,
+   "end": 45.361,
    "prob": 0.998,
    "ref_us": "mˈiː",
    "ref_gb": "mˈiː",
-   "actual": "vmiː",
+   "actual": "im",
    "slots": [
     {
      "kind": "vowel",
      "key": "FLEECE",
      "ref": "iː",
-     "actual": "iː"
+     "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "me",
+   "sentence": 2,
+   "letters": [
+    [
+     45.18,
+     45.24
+    ],
+    [
+     45.24,
+     45.361
+    ]
+   ],
+   "phones": [
+    [
+     "i",
+     45.18,
+     45.376
+    ],
+    [
+     "m",
+     45.376,
+     45.396
+    ]
    ]
   },
   {
    "word": "more",
-   "start": 45.26,
-   "end": 45.56,
+   "start": 45.381,
+   "end": 45.682,
    "prob": 0.999,
    "ref_us": "mˈɔːɹ",
    "ref_gb": "mˈɔː",
-   "actual": "mɔːɹɹ",
+   "actual": "moʊɹʌ",
    "slots": [
     {
      "kind": "vowel",
      "key": "NORTH",
      "ref": "ɔː",
-     "actual": "ɔːɹ"
+     "actual": "oʊ"
     },
     {
      "kind": "feature",
@@ -1933,50 +5914,152 @@
      "ref": "ɹ",
      "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "more",
+   "sentence": 2,
+   "letters": [
+    [
+     45.381,
+     45.501
+    ],
+    [
+     45.501,
+     45.541
+    ],
+    [
+     45.541,
+     45.601
+    ],
+    [
+     45.601,
+     45.682
+    ]
+   ],
+   "phones": [
+    [
+     "m",
+     45.381,
+     45.436
+    ],
+    [
+     "oʊ",
+     45.436,
+     45.576
+    ],
+    [
+     "ɹ",
+     45.576,
+     45.636
+    ],
+    [
+     "ʌ",
+     45.636,
+     45.682
+    ]
    ]
   },
   {
    "word": "of",
-   "start": 45.56,
-   "end": 45.74,
+   "start": 45.682,
+   "end": 45.822,
    "prob": 0.999,
    "ref_us": "ˈʌv",
    "ref_gb": "ˈɒv",
-   "actual": "ɹʌv",
+   "actual": "vðə",
    "slots": [
     {
      "kind": "vowel",
      "key": "STRUT",
      "ref": "ʌ",
-     "actual": "ʌ"
+     "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "of",
+   "sentence": 2,
+   "letters": [
+    [
+     45.682,
+     45.702
+    ],
+    [
+     45.702,
+     45.822
+    ]
+   ],
+   "phones": [
+    [
+     "v",
+     45.682,
+     45.796
+    ],
+    [
+     "ð",
+     45.796,
+     45.816
+    ],
+    [
+     "ə",
+     45.816,
+     45.836
+    ]
    ]
   },
   {
    "word": "the",
-   "start": 45.74,
-   "end": 45.88,
+   "start": 45.822,
+   "end": 45.983,
    "prob": 0.999,
    "ref_us": "ðˈə",
    "ref_gb": "ðˈə",
-   "actual": "vðə",
+   "actual": "ək",
    "slots": [
     {
      "kind": "feature",
      "key": "TH",
      "ref": "ð",
-     "actual": "ð"
+     "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 2,
+   "letters": [
+    [
+     45.822,
+     45.842
+    ],
+    [
+     45.842,
+     45.862
+    ],
+    [
+     45.862,
+     45.983
+    ]
+   ],
+   "phones": [
+    [
+     "ə",
+     45.822,
+     45.956
+    ],
+    [
+     "k",
+     45.956,
+     45.983
+    ]
    ]
   },
   {
    "word": "context",
-   "start": 45.88,
-   "end": 46.58,
+   "start": 45.983,
+   "end": 46.765,
    "prob": 0.999,
    "ref_us": "kˈɑːntɛkst",
    "ref_gb": "kˈɒntɛkst",
-   "actual": "kɑːntɛk",
+   "actual": "ɑːntɛkst",
    "slots": [
     {
      "kind": "vowel",
@@ -1984,33 +6067,123 @@
      "ref": "ɑː",
      "actual": "ɑː"
     }
+   ],
+   "speaker": "S1",
+   "display": "context",
+   "sentence": 2,
+   "letters": [
+    [
+     45.983,
+     46.143
+    ],
+    [
+     46.143,
+     46.163
+    ],
+    [
+     46.163,
+     46.284
+    ],
+    [
+     46.284,
+     46.464
+    ],
+    [
+     46.464,
+     46.524
+    ],
+    [
+     46.524,
+     46.604
+    ],
+    [
+     46.604,
+     46.765
+    ]
+   ],
+   "phones": [
+    [
+     "ɑː",
+     45.983,
+     46.176
+    ],
+    [
+     "n",
+     46.176,
+     46.276
+    ],
+    [
+     "t",
+     46.276,
+     46.376
+    ],
+    [
+     "ɛ",
+     46.376,
+     46.556
+    ],
+    [
+     "k",
+     46.556,
+     46.616
+    ],
+    [
+     "s",
+     46.616,
+     46.756
+    ],
+    [
+     "t",
+     46.756,
+     46.776
+    ]
    ]
   },
   {
    "word": "of",
-   "start": 46.58,
-   "end": 47.2,
+   "start": 47.126,
+   "end": 47.266,
    "prob": 0.996,
    "ref_us": "ˈʌv",
    "ref_gb": "ˈɒv",
-   "actual": "kstʌ",
+   "actual": "v",
    "slots": [
     {
      "kind": "vowel",
      "key": "STRUT",
      "ref": "ʌ",
-     "actual": "ʌ"
+     "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "of",
+   "sentence": 2,
+   "letters": [
+    [
+     47.126,
+     47.146
+    ],
+    [
+     47.146,
+     47.266
+    ]
+   ],
+   "phones": [
+    [
+     "v",
+     47.126,
+     47.266
+    ]
    ]
   },
   {
    "word": "what",
-   "start": 47.2,
-   "end": 48.92,
+   "start": 48.808,
+   "end": 49.028,
    "prob": 0.963,
    "ref_us": "wˈʌt",
    "ref_gb": "wˈɒt",
-   "actual": "vwʌt",
+   "actual": "wʌtw",
    "slots": [
     {
      "kind": "vowel",
@@ -2024,16 +6197,59 @@
      "ref": "t",
      "actual": "t"
     }
+   ],
+   "speaker": "S1",
+   "display": "what",
+   "sentence": 2,
+   "letters": [
+    [
+     48.808,
+     48.828
+    ],
+    [
+     48.828,
+     48.888
+    ],
+    [
+     48.888,
+     48.928
+    ],
+    [
+     48.928,
+     49.028
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     48.808,
+     48.848
+    ],
+    [
+     "ʌ",
+     48.848,
+     48.948
+    ],
+    [
+     "t",
+     48.948,
+     49.008
+    ],
+    [
+     "w",
+     49.008,
+     49.028
+    ]
    ]
   },
   {
    "word": "was",
-   "start": 48.92,
-   "end": 49.14,
+   "start": 49.028,
+   "end": 49.208,
    "prob": 1.0,
    "ref_us": "wˈʌz",
    "ref_gb": "wˈɒz",
-   "actual": "twʌz",
+   "actual": "wʌzɡ",
    "slots": [
     {
      "kind": "vowel",
@@ -2041,16 +6257,55 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 2,
+   "letters": [
+    [
+     49.028,
+     49.068
+    ],
+    [
+     49.068,
+     49.108
+    ],
+    [
+     49.108,
+     49.208
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     49.028,
+     49.048
+    ],
+    [
+     "ʌ",
+     49.048,
+     49.128
+    ],
+    [
+     "z",
+     49.128,
+     49.208
+    ],
+    [
+     "ɡ",
+     49.208,
+     49.228
+    ]
    ]
   },
   {
    "word": "going",
-   "start": 49.14,
-   "end": 49.42,
+   "start": 49.208,
+   "end": 49.609,
    "prob": 1.0,
    "ref_us": "ɡˈoʊɪŋ",
    "ref_gb": "ɡˈəʊɪŋ",
-   "actual": "zɡoʊɪ",
+   "actual": "ɡoʊɪŋɑː",
    "slots": [
     {
      "kind": "vowel",
@@ -2062,35 +6317,112 @@
      "kind": "feature",
      "key": "ING",
      "ref": "ŋ",
-     "actual": "∅"
+     "actual": "ŋ"
     }
+   ],
+   "speaker": "S1",
+   "display": "going",
+   "sentence": 2,
+   "letters": [
+    [
+     49.208,
+     49.308
+    ],
+    [
+     49.308,
+     49.428
+    ],
+    [
+     49.428,
+     49.448
+    ],
+    [
+     49.448,
+     49.489
+    ],
+    [
+     49.489,
+     49.609
+    ]
+   ],
+   "phones": [
+    [
+     "ɡ",
+     49.208,
+     49.268
+    ],
+    [
+     "oʊ",
+     49.268,
+     49.408
+    ],
+    [
+     "ɪ",
+     49.408,
+     49.488
+    ],
+    [
+     "ŋ",
+     49.488,
+     49.608
+    ],
+    [
+     "ɑː",
+     49.608,
+     49.628
+    ]
    ]
   },
   {
    "word": "on",
-   "start": 49.42,
-   "end": 49.76,
+   "start": 49.729,
+   "end": 49.869,
    "prob": 0.999,
    "ref_us": "ˈɔn",
    "ref_gb": "ˈɒn",
-   "actual": "ɪŋɑː",
+   "actual": "nb",
    "slots": [
     {
      "kind": "vowel",
      "key": "CLOTH",
      "ref": "ɔ",
-     "actual": "ɪ"
+     "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "on",
+   "sentence": 2,
+   "letters": [
+    [
+     49.729,
+     49.749
+    ],
+    [
+     49.749,
+     49.869
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     49.729,
+     49.868
+    ],
+    [
+     "b",
+     49.868,
+     49.888
+    ]
    ]
   },
   {
    "word": "behind",
-   "start": 49.76,
-   "end": 50.1,
+   "start": 49.889,
+   "end": 50.35,
    "prob": 0.999,
    "ref_us": "bᵻhˈaɪnd",
    "ref_gb": "bɪhˈaɪnd",
-   "actual": "nbᵻhaɪ",
+   "actual": "ᵻhaɪndðə",
    "slots": [
     {
      "kind": "vowel",
@@ -2098,33 +6430,128 @@
      "ref": "aɪ",
      "actual": "aɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "behind",
+   "sentence": 2,
+   "letters": [
+    [
+     49.889,
+     49.949
+    ],
+    [
+     49.949,
+     50.029
+    ],
+    [
+     50.029,
+     50.169
+    ],
+    [
+     50.169,
+     50.189
+    ],
+    [
+     50.189,
+     50.229
+    ],
+    [
+     50.229,
+     50.35
+    ]
+   ],
+   "phones": [
+    [
+     "ᵻ",
+     49.889,
+     49.988
+    ],
+    [
+     "h",
+     49.988,
+     50.068
+    ],
+    [
+     "aɪ",
+     50.068,
+     50.248
+    ],
+    [
+     "n",
+     50.248,
+     50.288
+    ],
+    [
+     "d",
+     50.288,
+     50.328
+    ],
+    [
+     "ð",
+     50.328,
+     50.368
+    ],
+    [
+     "ə",
+     50.368,
+     50.388
+    ]
    ]
   },
   {
    "word": "the",
-   "start": 50.1,
-   "end": 50.44,
+   "start": 50.37,
+   "end": 50.51,
    "prob": 0.989,
    "ref_us": "ðˈə",
    "ref_gb": "ðˈə",
-   "actual": "aɪndðə",
+   "actual": "əs",
    "slots": [
     {
      "kind": "feature",
      "key": "TH",
      "ref": "ð",
-     "actual": "ð"
+     "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 2,
+   "letters": [
+    [
+     50.37,
+     50.39
+    ],
+    [
+     50.39,
+     50.41
+    ],
+    [
+     50.41,
+     50.51
+    ]
+   ],
+   "phones": [
+    [
+     "ə",
+     50.37,
+     50.468
+    ],
+    [
+     "s",
+     50.468,
+     50.51
+    ]
    ]
   },
   {
    "word": "scenes",
-   "start": 50.44,
-   "end": 51.02,
+   "start": 50.51,
+   "end": 51.151,
    "prob": 0.999,
    "ref_us": "sˈiːnz",
    "ref_gb": "sˈiːnz",
-   "actual": "siːn",
+   "actual": "iːnz",
    "slots": [
     {
      "kind": "vowel",
@@ -2132,43 +6559,62 @@
      "ref": "iː",
      "actual": "iː"
     }
+   ],
+   "speaker": "S1",
+   "display": "scenes.",
+   "sentence": 2,
+   "letters": [
+    [
+     50.51,
+     50.55
+    ],
+    [
+     50.55,
+     50.69
+    ],
+    [
+     50.69,
+     50.81
+    ],
+    [
+     50.81,
+     50.87
+    ],
+    [
+     50.87,
+     51.03
+    ],
+    [
+     51.03,
+     51.151
+    ]
+   ],
+   "phones": [
+    [
+     "iː",
+     50.51,
+     50.908
+    ],
+    [
+     "n",
+     50.908,
+     51.088
+    ],
+    [
+     "z",
+     51.088,
+     51.151
+    ]
    ]
   },
   {
    "word": "so",
-   "start": 51.36,
-   "end": 51.48,
+   "start": 51.251,
+   "end": 51.951,
    "prob": 0.977,
    "ref_us": "sˈoʊ",
    "ref_gb": "sˈəʊ",
-   "actual": "",
-   "slots": []
-  },
-  {
-   "word": "you",
-   "start": 52.06,
-   "end": 53.42,
-   "prob": 0.954,
-   "ref_us": "jˈuː",
-   "ref_gb": "jˈuː",
-   "actual": "jiː",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "iː"
-    }
-   ]
-  },
-  {
-   "word": "know",
-   "start": 53.42,
-   "end": 53.54,
-   "prob": 0.999,
-   "ref_us": "nˈoʊ",
-   "ref_gb": "nˈəʊ",
-   "actual": "noʊ",
+   "actual": "oʊoʊ",
    "slots": [
     {
      "kind": "vowel",
@@ -2176,94 +6622,41 @@
      "ref": "oʊ",
      "actual": "oʊ"
     }
-   ]
-  },
-  {
-   "word": "an",
-   "start": 53.58,
-   "end": 53.66,
-   "prob": 0.986,
-   "ref_us": "ˈæn",
-   "ref_gb": "ˈæn",
-   "actual": "ɪn",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "ɪ"
-    }
-   ]
-  },
-  {
-   "word": "individual",
-   "start": 53.66,
-   "end": 54.06,
-   "prob": 0.118,
-   "ref_us": "ˌɪndᵻvˈɪdʒuːəl",
-   "ref_gb": "ˌɪndɪvˈɪdʒuːəl",
-   "actual": "ɪndɪvɪdʒ",
-   "slots": []
-  },
-  {
-   "word": "trial",
-   "start": 54.06,
-   "end": 54.84,
-   "prob": 0.99,
-   "ref_us": "tɹˈaɪəl",
-   "ref_gb": "tɹˈaɪəl",
-   "actual": "dʒuːwəltɹaɪ",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "L_AFTER_VOWEL",
-     "ref": "l",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "just",
-   "start": 54.84,
-   "end": 55.3,
-   "prob": 0.926,
-   "ref_us": "dʒˈʌst",
-   "ref_gb": "dʒˈʌst",
-   "actual": "əldʒʌst",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "ʌ"
-    }
-   ]
-  },
-  {
-   "word": "gives",
-   "start": 55.3,
-   "end": 55.52,
-   "prob": 0.989,
-   "ref_us": "ɡˈɪvz",
-   "ref_gb": "ɡˈɪvz",
-   "actual": "stɡɪv",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "ɪ"
-    }
+   ],
+   "speaker": "S1",
+   "display": "So,",
+   "sentence": 3,
+   "letters": [
+    [
+     51.251,
+     51.651
+    ],
+    [
+     51.651,
+     51.951
+    ]
+   ],
+   "phones": [
+    [
+     "oʊ",
+     51.251,
+     51.628
+    ],
+    [
+     "oʊ",
+     51.628,
+     51.951
+    ]
    ]
   },
   {
    "word": "you",
-   "start": 55.52,
-   "end": 55.76,
-   "prob": 0.998,
+   "start": 53.315,
+   "end": 53.456,
+   "prob": 0.954,
    "ref_us": "jˈuː",
    "ref_gb": "jˈuː",
-   "actual": "vzjuː",
+   "actual": "juːn",
    "slots": [
     {
      "kind": "vowel",
@@ -2271,16 +6664,498 @@
      "ref": "uː",
      "actual": "uː"
     }
+   ],
+   "speaker": "S1",
+   "display": "you",
+   "sentence": 3,
+   "letters": [
+    [
+     53.315,
+     53.375
+    ],
+    [
+     53.375,
+     53.395
+    ],
+    [
+     53.395,
+     53.456
+    ]
+   ],
+   "phones": [
+    [
+     "j",
+     53.315,
+     53.375
+    ],
+    [
+     "uː",
+     53.375,
+     53.455
+    ],
+    [
+     "n",
+     53.455,
+     53.475
+    ]
+   ]
+  },
+  {
+   "word": "know",
+   "start": 53.456,
+   "end": 53.616,
+   "prob": 0.999,
+   "ref_us": "nˈoʊ",
+   "ref_gb": "nˈəʊ",
+   "actual": "noʊɛn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊɛ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "know,",
+   "sentence": 3,
+   "letters": [
+    [
+     53.456,
+     53.496
+    ],
+    [
+     53.496,
+     53.516
+    ],
+    [
+     53.516,
+     53.536
+    ],
+    [
+     53.536,
+     53.616
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     53.456,
+     53.495
+    ],
+    [
+     "oʊ",
+     53.495,
+     53.595
+    ],
+    [
+     "ɛ",
+     53.595,
+     53.635
+    ],
+    [
+     "n",
+     53.635,
+     53.655
+    ]
+   ]
+  },
+  {
+   "word": "an",
+   "start": 53.616,
+   "end": 53.717,
+   "prob": 0.986,
+   "ref_us": "ˈæn",
+   "ref_gb": "ˈæn",
+   "actual": "nɪn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "an",
+   "sentence": 3,
+   "letters": [
+    [
+     53.616,
+     53.636
+    ],
+    [
+     53.636,
+     53.717
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     53.616,
+     53.675
+    ],
+    [
+     "ɪ",
+     53.675,
+     53.735
+    ],
+    [
+     "n",
+     53.735,
+     53.755
+    ]
+   ]
+  },
+  {
+   "word": "individual",
+   "start": 53.717,
+   "end": 54.399,
+   "prob": 0.118,
+   "ref_us": "ˌɪndᵻvˈɪdʒuːəl",
+   "ref_gb": "ˌɪndɪvˈɪdʒuːəl",
+   "actual": "ndɪvɪdʒuːəlt",
+   "slots": [],
+   "speaker": "S1",
+   "display": "individual",
+   "sentence": 3,
+   "letters": [
+    [
+     53.717,
+     53.737
+    ],
+    [
+     53.737,
+     53.797
+    ],
+    [
+     53.797,
+     53.837
+    ],
+    [
+     53.837,
+     53.917
+    ],
+    [
+     53.917,
+     53.998
+    ],
+    [
+     53.998,
+     54.038
+    ],
+    [
+     54.038,
+     54.098
+    ],
+    [
+     54.098,
+     54.218
+    ],
+    [
+     54.218,
+     54.259
+    ],
+    [
+     54.259,
+     54.399
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     53.717,
+     53.775
+    ],
+    [
+     "d",
+     53.775,
+     53.815
+    ],
+    [
+     "ɪ",
+     53.815,
+     53.915
+    ],
+    [
+     "v",
+     53.915,
+     53.955
+    ],
+    [
+     "ɪ",
+     53.955,
+     54.055
+    ],
+    [
+     "dʒ",
+     54.055,
+     54.115
+    ],
+    [
+     "uː",
+     54.115,
+     54.215
+    ],
+    [
+     "əl",
+     54.215,
+     54.395
+    ],
+    [
+     "t",
+     54.395,
+     54.415
+    ]
+   ]
+  },
+  {
+   "word": "trial",
+   "start": 54.459,
+   "end": 55.041,
+   "prob": 0.99,
+   "ref_us": "tɹˈaɪəl",
+   "ref_gb": "tɹˈaɪəl",
+   "actual": "ɹaɪ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "trial",
+   "sentence": 3,
+   "letters": [
+    [
+     54.459,
+     54.499
+    ],
+    [
+     54.499,
+     54.78
+    ],
+    [
+     54.78,
+     54.881
+    ],
+    [
+     54.881,
+     54.921
+    ],
+    [
+     54.921,
+     55.041
+    ]
+   ],
+   "phones": [
+    [
+     "ɹ",
+     54.459,
+     54.595
+    ],
+    [
+     "aɪ",
+     54.595,
+     55.041
+    ]
+   ]
+  },
+  {
+   "word": "just",
+   "start": 55.182,
+   "end": 55.403,
+   "prob": 0.926,
+   "ref_us": "dʒˈʌst",
+   "ref_gb": "dʒˈʌst",
+   "actual": "dʒɪstɡ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "just",
+   "sentence": 3,
+   "letters": [
+    [
+     55.182,
+     55.262
+    ],
+    [
+     55.262,
+     55.302
+    ],
+    [
+     55.302,
+     55.342
+    ],
+    [
+     55.342,
+     55.403
+    ]
+   ],
+   "phones": [
+    [
+     "dʒ",
+     55.182,
+     55.215
+    ],
+    [
+     "ɪ",
+     55.215,
+     55.295
+    ],
+    [
+     "s",
+     55.295,
+     55.315
+    ],
+    [
+     "t",
+     55.315,
+     55.395
+    ],
+    [
+     "ɡ",
+     55.395,
+     55.415
+    ]
+   ]
+  },
+  {
+   "word": "gives",
+   "start": 55.403,
+   "end": 55.664,
+   "prob": 0.989,
+   "ref_us": "ɡˈɪvz",
+   "ref_gb": "ɡˈɪvz",
+   "actual": "ɡɪvzjuː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "gives",
+   "sentence": 3,
+   "letters": [
+    [
+     55.403,
+     55.463
+    ],
+    [
+     55.463,
+     55.503
+    ],
+    [
+     55.503,
+     55.523
+    ],
+    [
+     55.523,
+     55.563
+    ],
+    [
+     55.563,
+     55.664
+    ]
+   ],
+   "phones": [
+    [
+     "ɡ",
+     55.403,
+     55.435
+    ],
+    [
+     "ɪ",
+     55.435,
+     55.515
+    ],
+    [
+     "v",
+     55.515,
+     55.555
+    ],
+    [
+     "z",
+     55.555,
+     55.635
+    ],
+    [
+     "j",
+     55.635,
+     55.675
+    ],
+    [
+     "uː",
+     55.675,
+     55.695
+    ]
+   ]
+  },
+  {
+   "word": "you",
+   "start": 55.664,
+   "end": 55.844,
+   "prob": 0.998,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "uːs",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "you",
+   "sentence": 3,
+   "letters": [
+    [
+     55.664,
+     55.704
+    ],
+    [
+     55.704,
+     55.724
+    ],
+    [
+     55.724,
+     55.844
+    ]
+   ],
+   "phones": [
+    [
+     "uː",
+     55.664,
+     55.815
+    ],
+    [
+     "s",
+     55.815,
+     55.844
+    ]
    ]
   },
   {
    "word": "such",
-   "start": 55.76,
-   "end": 56.08,
+   "start": 55.884,
+   "end": 56.226,
    "prob": 0.994,
    "ref_us": "sˈʌtʃ",
    "ref_gb": "sˈʌtʃ",
-   "actual": "sʌtʃ",
+   "actual": "ʌtʃɐ",
    "slots": [
     {
      "kind": "vowel",
@@ -2288,33 +7163,74 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
+   ],
+   "speaker": "S1",
+   "display": "such",
+   "sentence": 3,
+   "letters": [
+    [
+     55.884,
+     56.005
+    ],
+    [
+     56.005,
+     56.065
+    ],
+    [
+     56.065,
+     56.085
+    ],
+    [
+     56.085,
+     56.226
+    ]
+   ],
+   "phones": [
+    [
+     "ʌ",
+     55.884,
+     56.075
+    ],
+    [
+     "tʃ",
+     56.075,
+     56.155
+    ],
+    [
+     "ɐ",
+     56.155,
+     56.226
+    ]
    ]
   },
   {
    "word": "a",
-   "start": 56.08,
-   "end": 56.26,
+   "start": 56.226,
+   "end": 56.346,
    "prob": 0.997,
    "ref_us": "ˈeɪ",
    "ref_gb": "ˈeɪ",
-   "actual": "tʃɐ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "ɐ"
-    }
-   ]
+   "actual": "",
+   "slots": [],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 3,
+   "letters": [
+    [
+     56.226,
+     56.346
+    ]
+   ],
+   "phones": []
   },
   {
    "word": "quick",
-   "start": 56.26,
-   "end": 56.68,
+   "start": 56.507,
+   "end": 56.868,
    "prob": 0.995,
    "ref_us": "kwˈɪk",
    "ref_gb": "kwˈɪk",
-   "actual": "kwɪ",
+   "actual": "wɪk",
    "slots": [
     {
      "kind": "vowel",
@@ -2322,33 +7238,100 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "quick",
+   "sentence": 3,
+   "letters": [
+    [
+     56.507,
+     56.547
+    ],
+    [
+     56.547,
+     56.647
+    ],
+    [
+     56.647,
+     56.667
+    ],
+    [
+     56.667,
+     56.727
+    ],
+    [
+     56.727,
+     56.868
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     56.507,
+     56.575
+    ],
+    [
+     "ɪ",
+     56.575,
+     56.795
+    ],
+    [
+     "k",
+     56.795,
+     56.868
+    ]
    ]
   },
   {
    "word": "in",
-   "start": 56.68,
-   "end": 57.24,
+   "start": 57.149,
+   "end": 57.309,
    "prob": 0.944,
    "ref_us": "ˈɪn",
    "ref_gb": "ˈɪn",
-   "actual": "kɪnə",
+   "actual": "nə",
    "slots": [
     {
      "kind": "vowel",
      "key": "KIT",
      "ref": "ɪ",
-     "actual": "ɪ"
+     "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "in",
+   "sentence": 3,
+   "letters": [
+    [
+     57.149,
+     57.169
+    ],
+    [
+     57.169,
+     57.309
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     57.149,
+     57.255
+    ],
+    [
+     "ə",
+     57.255,
+     57.309
+    ]
    ]
   },
   {
    "word": "and",
-   "start": 57.24,
-   "end": 57.36,
+   "start": 57.309,
+   "end": 57.47,
    "prob": 0.854,
    "ref_us": "ˈænd",
    "ref_gb": "ˈænd",
-   "actual": "nən",
+   "actual": "ndaʊ",
    "slots": [
     {
      "kind": "vowel",
@@ -2356,56 +7339,148 @@
      "ref": "æ",
      "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 3,
+   "letters": [
+    [
+     57.309,
+     57.329
+    ],
+    [
+     57.329,
+     57.349
+    ],
+    [
+     57.349,
+     57.47
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     57.309,
+     57.355
+    ],
+    [
+     "d",
+     57.355,
+     57.435
+    ],
+    [
+     "aʊ",
+     57.435,
+     57.47
+    ]
    ]
   },
   {
    "word": "out",
-   "start": 57.36,
-   "end": 57.72,
+   "start": 57.59,
+   "end": 57.871,
    "prob": 0.999,
    "ref_us": "ˈaʊt",
    "ref_gb": "ˈaʊt",
-   "actual": "naʊ",
+   "actual": "t",
    "slots": [
     {
      "kind": "vowel",
      "key": "MOUTH",
      "ref": "aʊ",
-     "actual": "aʊ"
+     "actual": "∅"
     },
     {
      "kind": "feature",
      "key": "FINAL_T",
      "ref": "t",
-     "actual": "∅"
+     "actual": "t"
     }
+   ],
+   "speaker": "S1",
+   "display": "out.",
+   "sentence": 3,
+   "letters": [
+    [
+     57.59,
+     57.61
+    ],
+    [
+     57.61,
+     57.751
+    ],
+    [
+     57.751,
+     57.871
+    ]
+   ],
+   "phones": [
+    [
+     "t",
+     57.59,
+     57.871
+    ]
    ]
   },
   {
    "word": "and",
-   "start": 58.04,
-   "end": 58.48,
+   "start": 58.352,
+   "end": 58.553,
    "prob": 0.905,
    "ref_us": "ˈænd",
    "ref_gb": "ˈænd",
-   "actual": "ænd",
+   "actual": "ndaɪ",
    "slots": [
     {
      "kind": "vowel",
      "key": "TRAP",
      "ref": "æ",
-     "actual": "æ"
+     "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "And",
+   "sentence": 4,
+   "letters": [
+    [
+     58.352,
+     58.392
+    ],
+    [
+     58.392,
+     58.453
+    ],
+    [
+     58.453,
+     58.553
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     58.352,
+     58.475
+    ],
+    [
+     "d",
+     58.475,
+     58.535
+    ],
+    [
+     "aɪ",
+     58.535,
+     58.555
+    ]
    ]
   },
   {
    "word": "i",
-   "start": 58.48,
-   "end": 58.6,
+   "start": 58.553,
+   "end": 58.673,
    "prob": 0.993,
    "ref_us": "ˈaɪ",
    "ref_gb": "ˈaɪ",
-   "actual": "ndaɪ",
+   "actual": "aɪf",
    "slots": [
     {
      "kind": "vowel",
@@ -2413,16 +7488,37 @@
      "ref": "aɪ",
      "actual": "aɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 4,
+   "letters": [
+    [
+     58.553,
+     58.673
+    ]
+   ],
+   "phones": [
+    [
+     "aɪ",
+     58.553,
+     58.675
+    ],
+    [
+     "f",
+     58.675,
+     58.695
+    ]
    ]
   },
   {
    "word": "felt",
-   "start": 58.6,
-   "end": 58.78,
+   "start": 58.673,
+   "end": 58.874,
    "prob": 0.997,
    "ref_us": "fˈɛlt",
    "ref_gb": "fˈɛlt",
-   "actual": "fɛt",
+   "actual": "fɛtlaɪ",
    "slots": [
     {
      "kind": "vowel",
@@ -2434,18 +7530,66 @@
      "kind": "feature",
      "key": "L_AFTER_VOWEL",
      "ref": "l",
-     "actual": "∅"
+     "actual": "l"
     }
+   ],
+   "speaker": "S1",
+   "display": "felt",
+   "sentence": 4,
+   "letters": [
+    [
+     58.673,
+     58.733
+    ],
+    [
+     58.733,
+     58.753
+    ],
+    [
+     58.753,
+     58.793
+    ],
+    [
+     58.793,
+     58.874
+    ]
+   ],
+   "phones": [
+    [
+     "f",
+     58.673,
+     58.715
+    ],
+    [
+     "ɛ",
+     58.715,
+     58.795
+    ],
+    [
+     "t",
+     58.795,
+     58.835
+    ],
+    [
+     "l",
+     58.835,
+     58.875
+    ],
+    [
+     "aɪ",
+     58.875,
+     58.895
+    ]
    ]
   },
   {
    "word": "like",
-   "start": 58.78,
-   "end": 58.98,
+   "start": 58.874,
+   "end": 59.034,
    "prob": 0.996,
    "ref_us": "lˈaɪk",
    "ref_gb": "lˈaɪk",
-   "actual": "tlaɪk",
+   "actual": "aɪkaɪ",
    "slots": [
     {
      "kind": "vowel",
@@ -2453,16 +7597,54 @@
      "ref": "aɪ",
      "actual": "aɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "like",
+   "sentence": 4,
+   "letters": [
+    [
+     58.874,
+     58.914
+    ],
+    [
+     58.914,
+     58.934
+    ],
+    [
+     58.934,
+     58.954
+    ],
+    [
+     58.954,
+     59.034
+    ]
+   ],
+   "phones": [
+    [
+     "aɪ",
+     58.874,
+     58.955
+    ],
+    [
+     "k",
+     58.955,
+     59.015
+    ],
+    [
+     "aɪ",
+     59.015,
+     59.035
+    ]
    ]
   },
   {
    "word": "i",
-   "start": 58.98,
-   "end": 59.1,
+   "start": 59.034,
+   "end": 59.114,
    "prob": 0.998,
    "ref_us": "ˈaɪ",
    "ref_gb": "ˈaɪ",
-   "actual": "kaɪw",
+   "actual": "aɪw",
    "slots": [
     {
      "kind": "vowel",
@@ -2470,16 +7652,37 @@
      "ref": "aɪ",
      "actual": "aɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 4,
+   "letters": [
+    [
+     59.034,
+     59.114
+    ]
+   ],
+   "phones": [
+    [
+     "aɪ",
+     59.034,
+     59.115
+    ],
+    [
+     "w",
+     59.115,
+     59.135
+    ]
    ]
   },
   {
    "word": "was",
-   "start": 59.1,
-   "end": 59.24,
+   "start": 59.114,
+   "end": 59.315,
    "prob": 0.999,
    "ref_us": "wˈʌz",
    "ref_gb": "wˈɒz",
-   "actual": "wʌzz",
+   "actual": "wʌzmɪ",
    "slots": [
     {
      "kind": "vowel",
@@ -2487,16 +7690,60 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 4,
+   "letters": [
+    [
+     59.114,
+     59.174
+    ],
+    [
+     59.174,
+     59.195
+    ],
+    [
+     59.195,
+     59.315
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     59.114,
+     59.135
+    ],
+    [
+     "ʌ",
+     59.135,
+     59.195
+    ],
+    [
+     "z",
+     59.195,
+     59.295
+    ],
+    [
+     "m",
+     59.295,
+     59.335
+    ],
+    [
+     "ɪ",
+     59.335,
+     59.355
+    ]
    ]
   },
   {
    "word": "missing",
-   "start": 59.24,
-   "end": 59.48,
+   "start": 59.315,
+   "end": 59.676,
    "prob": 0.999,
    "ref_us": "mˈɪsɪŋ",
    "ref_gb": "mˈɪsɪŋ",
-   "actual": "zmɪsɪ",
+   "actual": "mɪsɪŋɑː",
    "slots": [
     {
      "kind": "vowel",
@@ -2508,64 +7755,193 @@
      "kind": "feature",
      "key": "ING",
      "ref": "ŋ",
-     "actual": "∅"
+     "actual": "ŋ"
     }
+   ],
+   "speaker": "S1",
+   "display": "missing",
+   "sentence": 4,
+   "letters": [
+    [
+     59.315,
+     59.355
+    ],
+    [
+     59.355,
+     59.375
+    ],
+    [
+     59.375,
+     59.435
+    ],
+    [
+     59.435,
+     59.495
+    ],
+    [
+     59.495,
+     59.515
+    ],
+    [
+     59.515,
+     59.556
+    ],
+    [
+     59.556,
+     59.676
+    ]
+   ],
+   "phones": [
+    [
+     "m",
+     59.315,
+     59.335
+    ],
+    [
+     "ɪ",
+     59.335,
+     59.415
+    ],
+    [
+     "s",
+     59.415,
+     59.495
+    ],
+    [
+     "ɪ",
+     59.495,
+     59.555
+    ],
+    [
+     "ŋ",
+     59.555,
+     59.655
+    ],
+    [
+     "ɑː",
+     59.655,
+     59.676
+    ]
    ]
   },
   {
    "word": "all",
-   "start": 59.48,
-   "end": 59.78,
+   "start": 59.676,
+   "end": 59.856,
    "prob": 0.998,
    "ref_us": "ˈɔːl",
    "ref_gb": "ˈɔːl",
-   "actual": "ɪŋɑːl",
+   "actual": "lʌv",
    "slots": [
     {
      "kind": "vowel",
      "key": "THOUGHT",
      "ref": "ɔː",
-     "actual": "ɑː"
+     "actual": "ʌ"
     },
     {
      "kind": "feature",
      "key": "L_AFTER_VOWEL",
      "ref": "l",
-     "actual": "l"
+     "actual": "v"
     }
+   ],
+   "speaker": "S1",
+   "display": "all",
+   "sentence": 4,
+   "letters": [
+    [
+     59.676,
+     59.696
+    ],
+    [
+     59.696,
+     59.756
+    ],
+    [
+     59.756,
+     59.856
+    ]
+   ],
+   "phones": [
+    [
+     "l",
+     59.676,
+     59.815
+    ],
+    [
+     "ʌ",
+     59.815,
+     59.875
+    ],
+    [
+     "v",
+     59.875,
+     59.895
+    ]
    ]
   },
   {
    "word": "of",
-   "start": 59.78,
-   "end": 59.9,
+   "start": 59.856,
+   "end": 59.937,
    "prob": 0.996,
    "ref_us": "ˈʌv",
    "ref_gb": "ˈɒv",
-   "actual": "lʌv",
+   "actual": "vðɪ",
    "slots": [
     {
      "kind": "vowel",
      "key": "STRUT",
      "ref": "ʌ",
-     "actual": "ʌ"
+     "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "of",
+   "sentence": 4,
+   "letters": [
+    [
+     59.856,
+     59.876
+    ],
+    [
+     59.876,
+     59.937
+    ]
+   ],
+   "phones": [
+    [
+     "v",
+     59.856,
+     59.915
+    ],
+    [
+     "ð",
+     59.915,
+     59.955
+    ],
+    [
+     "ɪ",
+     59.955,
+     59.975
+    ]
    ]
   },
   {
    "word": "this",
-   "start": 59.9,
-   "end": 60.04,
+   "start": 59.937,
+   "end": 60.137,
    "prob": 0.997,
    "ref_us": "ðˈɪs",
    "ref_gb": "ðˈɪs",
-   "actual": "ðɪs",
+   "actual": "ɪsvaɪ",
    "slots": [
     {
      "kind": "feature",
      "key": "TH",
      "ref": "ð",
-     "actual": "ð"
+     "actual": "∅"
     },
     {
      "kind": "vowel",
@@ -2573,16 +7949,59 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "this",
+   "sentence": 4,
+   "letters": [
+    [
+     59.937,
+     59.957
+    ],
+    [
+     59.957,
+     59.997
+    ],
+    [
+     59.997,
+     60.037
+    ],
+    [
+     60.037,
+     60.137
+    ]
+   ],
+   "phones": [
+    [
+     "ɪ",
+     59.937,
+     60.015
+    ],
+    [
+     "s",
+     60.015,
+     60.115
+    ],
+    [
+     "v",
+     60.115,
+     60.155
+    ],
+    [
+     "aɪ",
+     60.155,
+     60.175
+    ]
    ]
   },
   {
    "word": "vital",
-   "start": 60.04,
-   "end": 60.3,
+   "start": 60.137,
+   "end": 60.438,
    "prob": 0.993,
    "ref_us": "vˈaɪɾəl",
    "ref_gb": "vˈaɪtəl",
-   "actual": "svaɪɾəl",
+   "actual": "aɪɾəlk",
    "slots": [
     {
      "kind": "vowel",
@@ -2600,18 +8019,65 @@
      "kind": "feature",
      "key": "L_AFTER_VOWEL",
      "ref": "l",
-     "actual": "∅"
+     "actual": "k"
     }
+   ],
+   "speaker": "S1",
+   "display": "vital",
+   "sentence": 4,
+   "letters": [
+    [
+     60.137,
+     60.217
+    ],
+    [
+     60.217,
+     60.258
+    ],
+    [
+     60.258,
+     60.318
+    ],
+    [
+     60.318,
+     60.338
+    ],
+    [
+     60.338,
+     60.438
+    ]
+   ],
+   "phones": [
+    [
+     "aɪ",
+     60.137,
+     60.255
+    ],
+    [
+     "ɾ",
+     60.255,
+     60.295
+    ],
+    [
+     "əl",
+     60.295,
+     60.415
+    ],
+    [
+     "k",
+     60.415,
+     60.438
+    ]
    ]
   },
   {
    "word": "context",
-   "start": 60.3,
-   "end": 60.96,
+   "start": 60.438,
+   "end": 61.1,
    "prob": 0.995,
    "ref_us": "kˈɑːntɛkst",
    "ref_gb": "kˈɒntɛkst",
-   "actual": "əlkɑːntɛks",
+   "actual": "ɑːntɛkst",
    "slots": [
     {
      "kind": "vowel",
@@ -2619,67 +8085,217 @@
      "ref": "ɑː",
      "actual": "ɑː"
     }
+   ],
+   "speaker": "S1",
+   "display": "context.",
+   "sentence": 4,
+   "letters": [
+    [
+     60.438,
+     60.558
+    ],
+    [
+     60.558,
+     60.578
+    ],
+    [
+     60.578,
+     60.679
+    ],
+    [
+     60.679,
+     60.839
+    ],
+    [
+     60.839,
+     60.879
+    ],
+    [
+     60.879,
+     60.98
+    ],
+    [
+     60.98,
+     61.1
+    ]
+   ],
+   "phones": [
+    [
+     "ɑː",
+     60.438,
+     60.595
+    ],
+    [
+     "n",
+     60.595,
+     60.675
+    ],
+    [
+     "t",
+     60.675,
+     60.755
+    ],
+    [
+     "ɛ",
+     60.755,
+     60.915
+    ],
+    [
+     "k",
+     60.915,
+     60.955
+    ],
+    [
+     "s",
+     60.955,
+     61.055
+    ],
+    [
+     "t",
+     61.055,
+     61.1
+    ]
    ]
   },
   {
    "word": "and",
-   "start": 61.54,
-   "end": 62.04,
+   "start": 61.922,
+   "end": 62.143,
    "prob": 0.968,
    "ref_us": "ˈænd",
    "ref_gb": "ˈænd",
-   "actual": "æn",
+   "actual": "nds",
    "slots": [
     {
      "kind": "vowel",
      "key": "TRAP",
      "ref": "æ",
-     "actual": "æ"
+     "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "And",
+   "sentence": 5,
+   "letters": [
+    [
+     61.922,
+     61.962
+    ],
+    [
+     61.962,
+     62.003
+    ],
+    [
+     62.003,
+     62.143
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     61.922,
+     62.055
+    ],
+    [
+     "d",
+     62.055,
+     62.155
+    ],
+    [
+     "s",
+     62.155,
+     62.175
+    ]
    ]
   },
   {
    "word": "so",
-   "start": 62.04,
-   "end": 62.3,
+   "start": 62.163,
+   "end": 62.384,
    "prob": 0.992,
    "ref_us": "sˈoʊ",
    "ref_gb": "sˈəʊ",
-   "actual": "ndsoʊ",
+   "actual": "soʊaɪ",
    "slots": [
     {
      "kind": "vowel",
      "key": "GOAT",
      "ref": "oʊ",
-     "actual": "oʊ"
+     "actual": "oʊaɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "so",
+   "sentence": 5,
+   "letters": [
+    [
+     62.163,
+     62.263
+    ],
+    [
+     62.263,
+     62.384
+    ]
+   ],
+   "phones": [
+    [
+     "s",
+     62.163,
+     62.235
+    ],
+    [
+     "oʊ",
+     62.235,
+     62.355
+    ],
+    [
+     "aɪ",
+     62.355,
+     62.384
+    ]
    ]
   },
   {
    "word": "i",
-   "start": 62.3,
-   "end": 62.42,
+   "start": 62.384,
+   "end": 62.484,
    "prob": 0.942,
    "ref_us": "ˈaɪ",
    "ref_gb": "ˈaɪ",
-   "actual": "aɪ",
+   "actual": "w",
    "slots": [
     {
      "kind": "vowel",
      "key": "PRICE",
      "ref": "aɪ",
-     "actual": "aɪ"
+     "actual": "w"
     }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 5,
+   "letters": [
+    [
+     62.384,
+     62.484
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     62.384,
+     62.484
+    ]
    ]
   },
   {
    "word": "wanted",
-   "start": 62.42,
-   "end": 62.66,
+   "start": 62.484,
+   "end": 62.805,
    "prob": 0.998,
    "ref_us": "wˈɔntᵻd",
    "ref_gb": "wˈɒntɪd",
-   "actual": "wʌnɾ",
+   "actual": "wʌntᵻdtə",
    "slots": [
     {
      "kind": "vowel",
@@ -2687,16 +8303,87 @@
      "ref": "ɔ",
      "actual": "ʌ"
     }
+   ],
+   "speaker": "S1",
+   "display": "wanted",
+   "sentence": 5,
+   "letters": [
+    [
+     62.484,
+     62.544
+    ],
+    [
+     62.544,
+     62.565
+    ],
+    [
+     62.565,
+     62.625
+    ],
+    [
+     62.625,
+     62.705
+    ],
+    [
+     62.705,
+     62.725
+    ],
+    [
+     62.725,
+     62.805
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     62.484,
+     62.535
+    ],
+    [
+     "ʌ",
+     62.535,
+     62.595
+    ],
+    [
+     "n",
+     62.595,
+     62.635
+    ],
+    [
+     "t",
+     62.635,
+     62.695
+    ],
+    [
+     "ᵻ",
+     62.695,
+     62.755
+    ],
+    [
+     "d",
+     62.755,
+     62.775
+    ],
+    [
+     "t",
+     62.775,
+     62.815
+    ],
+    [
+     "ə",
+     62.815,
+     62.835
+    ]
    ]
   },
   {
    "word": "to",
-   "start": 62.66,
-   "end": 62.86,
+   "start": 62.805,
+   "end": 62.986,
    "prob": 0.999,
    "ref_us": "tˈuː",
    "ref_gb": "tˈuː",
-   "actual": "ɾᵻdtə",
+   "actual": "əf",
    "slots": [
     {
      "kind": "vowel",
@@ -2704,16 +8391,41 @@
      "ref": "uː",
      "actual": "ə"
     }
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 5,
+   "letters": [
+    [
+     62.805,
+     62.866
+    ],
+    [
+     62.866,
+     62.986
+    ]
+   ],
+   "phones": [
+    [
+     "ə",
+     62.805,
+     62.975
+    ],
+    [
+     "f",
+     62.975,
+     62.995
+    ]
    ]
   },
   {
    "word": "find",
-   "start": 62.86,
-   "end": 63.2,
+   "start": 62.986,
+   "end": 63.347,
    "prob": 0.999,
    "ref_us": "fˈaɪnd",
    "ref_gb": "fˈaɪnd",
-   "actual": "faɪn",
+   "actual": "faɪndɐ",
    "slots": [
     {
      "kind": "vowel",
@@ -2721,33 +8433,84 @@
      "ref": "aɪ",
      "actual": "aɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "find",
+   "sentence": 5,
+   "letters": [
+    [
+     62.986,
+     63.146
+    ],
+    [
+     63.146,
+     63.187
+    ],
+    [
+     63.187,
+     63.227
+    ],
+    [
+     63.227,
+     63.347
+    ]
+   ],
+   "phones": [
+    [
+     "f",
+     62.986,
+     63.055
+    ],
+    [
+     "aɪ",
+     63.055,
+     63.235
+    ],
+    [
+     "n",
+     63.235,
+     63.275
+    ],
+    [
+     "d",
+     63.275,
+     63.295
+    ],
+    [
+     "ɐ",
+     63.295,
+     63.347
+    ]
    ]
   },
   {
    "word": "a",
-   "start": 63.2,
-   "end": 63.38,
+   "start": 63.347,
+   "end": 63.468,
    "prob": 0.999,
    "ref_us": "ˈeɪ",
    "ref_gb": "ˈeɪ",
-   "actual": "ndɐ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "ɐ"
-    }
-   ]
+   "actual": "",
+   "slots": [],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 5,
+   "letters": [
+    [
+     63.347,
+     63.468
+    ]
+   ],
+   "phones": []
   },
   {
    "word": "place",
-   "start": 63.38,
-   "end": 64.08,
+   "start": 63.728,
+   "end": 64.31,
    "prob": 0.999,
    "ref_us": "plˈeɪs",
    "ref_gb": "plˈeɪs",
-   "actual": "pleɪ",
+   "actual": "leɪs",
    "slots": [
     {
      "kind": "vowel",
@@ -2755,16 +8518,58 @@
      "ref": "eɪ",
      "actual": "eɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "place",
+   "sentence": 5,
+   "letters": [
+    [
+     63.728,
+     63.829
+    ],
+    [
+     63.829,
+     64.049
+    ],
+    [
+     64.049,
+     64.15
+    ],
+    [
+     64.15,
+     64.19
+    ],
+    [
+     64.19,
+     64.31
+    ]
+   ],
+   "phones": [
+    [
+     "l",
+     63.728,
+     63.935
+    ],
+    [
+     "eɪ",
+     63.935,
+     64.195
+    ],
+    [
+     "s",
+     64.195,
+     64.31
+    ]
    ]
   },
   {
    "word": "that",
-   "start": 64.08,
-   "end": 64.52,
+   "start": 64.371,
+   "end": 64.611,
    "prob": 0.999,
    "ref_us": "ðˈæt",
    "ref_gb": "ðˈæt",
-   "actual": "sðæt",
+   "actual": "ðæth",
    "slots": [
     {
      "kind": "feature",
@@ -2784,16 +8589,59 @@
      "ref": "t",
      "actual": "t"
     }
+   ],
+   "speaker": "S1",
+   "display": "that",
+   "sentence": 5,
+   "letters": [
+    [
+     64.371,
+     64.391
+    ],
+    [
+     64.391,
+     64.471
+    ],
+    [
+     64.471,
+     64.491
+    ],
+    [
+     64.491,
+     64.611
+    ]
+   ],
+   "phones": [
+    [
+     "ð",
+     64.371,
+     64.415
+    ],
+    [
+     "æ",
+     64.415,
+     64.515
+    ],
+    [
+     "t",
+     64.515,
+     64.595
+    ],
+    [
+     "h",
+     64.595,
+     64.615
+    ]
    ]
   },
   {
    "word": "had",
-   "start": 64.52,
-   "end": 64.82,
+   "start": 64.652,
+   "end": 64.973,
    "prob": 0.994,
    "ref_us": "hˈæd",
    "ref_gb": "hˈæd",
-   "actual": "thæ",
+   "actual": "æds",
    "slots": [
     {
      "kind": "vowel",
@@ -2801,16 +8649,50 @@
      "ref": "æ",
      "actual": "æ"
     }
+   ],
+   "speaker": "S1",
+   "display": "had",
+   "sentence": 5,
+   "letters": [
+    [
+     64.652,
+     64.772
+    ],
+    [
+     64.772,
+     64.852
+    ],
+    [
+     64.852,
+     64.973
+    ]
+   ],
+   "phones": [
+    [
+     "æ",
+     64.652,
+     64.875
+    ],
+    [
+     "d",
+     64.875,
+     64.935
+    ],
+    [
+     "s",
+     64.935,
+     64.973
+    ]
    ]
   },
   {
    "word": "sufficient",
-   "start": 64.82,
-   "end": 65.3,
+   "start": 64.973,
+   "end": 65.534,
    "prob": 0.998,
    "ref_us": "səfˈɪʃənt",
    "ref_gb": "səfˈɪʃənt",
-   "actual": "dsəfɪʃ",
+   "actual": "ɪfɪʃənts",
    "slots": [
     {
      "kind": "vowel",
@@ -2818,39 +8700,186 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "sufficient",
+   "sentence": 5,
+   "letters": [
+    [
+     64.973,
+     65.053
+    ],
+    [
+     65.053,
+     65.073
+    ],
+    [
+     65.073,
+     65.153
+    ],
+    [
+     65.153,
+     65.233
+    ],
+    [
+     65.233,
+     65.274
+    ],
+    [
+     65.274,
+     65.314
+    ],
+    [
+     65.314,
+     65.354
+    ],
+    [
+     65.354,
+     65.394
+    ],
+    [
+     65.394,
+     65.434
+    ],
+    [
+     65.434,
+     65.534
+    ]
+   ],
+   "phones": [
+    [
+     "ɪ",
+     64.973,
+     65.135
+    ],
+    [
+     "f",
+     65.135,
+     65.195
+    ],
+    [
+     "ɪ",
+     65.195,
+     65.275
+    ],
+    [
+     "ʃ",
+     65.275,
+     65.355
+    ],
+    [
+     "ə",
+     65.355,
+     65.375
+    ],
+    [
+     "n",
+     65.375,
+     65.415
+    ],
+    [
+     "t",
+     65.415,
+     65.495
+    ],
+    [
+     "s",
+     65.495,
+     65.534
+    ]
    ]
   },
   {
    "word": "sources",
-   "start": 65.3,
-   "end": 65.8,
+   "start": 65.534,
+   "end": 65.996,
    "prob": 0.993,
    "ref_us": "sˈɔːɹsᵻz",
    "ref_gb": "sˈɔːsɪz",
-   "actual": "əntsɔːɹs",
+   "actual": "ɔːɹsᵻzw",
    "slots": [
     {
      "kind": "vowel",
      "key": "NORTH",
      "ref": "ɔː",
-     "actual": "ə"
+     "actual": "ɔːɹ"
     },
     {
      "kind": "feature",
      "key": "R_AFTER_VOWEL",
      "ref": "ɹ",
-     "actual": "∅"
+     "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "sources",
+   "sentence": 5,
+   "letters": [
+    [
+     65.534,
+     65.615
+    ],
+    [
+     65.615,
+     65.635
+    ],
+    [
+     65.635,
+     65.675
+    ],
+    [
+     65.675,
+     65.755
+    ],
+    [
+     65.755,
+     65.815
+    ],
+    [
+     65.815,
+     65.876
+    ],
+    [
+     65.876,
+     65.996
+    ]
+   ],
+   "phones": [
+    [
+     "ɔːɹ",
+     65.534,
+     65.735
+    ],
+    [
+     "s",
+     65.735,
+     65.815
+    ],
+    [
+     "ᵻ",
+     65.815,
+     65.895
+    ],
+    [
+     "z",
+     65.895,
+     65.975
+    ],
+    [
+     "w",
+     65.975,
+     65.996
+    ]
    ]
   },
   {
    "word": "where",
-   "start": 65.8,
-   "end": 66.1,
+   "start": 65.996,
+   "end": 66.217,
    "prob": 0.976,
    "ref_us": "wˈɛɹ",
    "ref_gb": "wˈeə",
-   "actual": "ᵻzwɜː",
+   "actual": "ɜːɹaɪ",
    "slots": [
     {
      "kind": "vowel",
@@ -2862,35 +8891,93 @@
      "kind": "feature",
      "key": "R_AFTER_VOWEL",
      "ref": "ɹ",
-     "actual": "∅"
+     "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "where",
+   "sentence": 5,
+   "letters": [
+    [
+     65.996,
+     66.016
+    ],
+    [
+     66.016,
+     66.056
+    ],
+    [
+     66.056,
+     66.096
+    ],
+    [
+     66.096,
+     66.136
+    ],
+    [
+     66.136,
+     66.217
+    ]
+   ],
+   "phones": [
+    [
+     "ɜː",
+     65.996,
+     66.115
+    ],
+    [
+     "ɹ",
+     66.115,
+     66.175
+    ],
+    [
+     "aɪ",
+     66.175,
+     66.217
+    ]
    ]
   },
   {
    "word": "i",
-   "start": 66.1,
-   "end": 66.26,
+   "start": 66.217,
+   "end": 66.317,
    "prob": 0.999,
    "ref_us": "ˈaɪ",
    "ref_gb": "ˈaɪ",
-   "actual": "ɹaɪ",
+   "actual": "k",
    "slots": [
     {
      "kind": "vowel",
      "key": "PRICE",
      "ref": "aɪ",
-     "actual": "aɪ"
+     "actual": "k"
     }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 5,
+   "letters": [
+    [
+     66.217,
+     66.317
+    ]
+   ],
+   "phones": [
+    [
+     "k",
+     66.217,
+     66.317
+    ]
    ]
   },
   {
    "word": "could",
-   "start": 66.26,
-   "end": 66.42,
+   "start": 66.317,
+   "end": 66.518,
    "prob": 0.999,
    "ref_us": "kˈʊd",
    "ref_gb": "kˈʊd",
-   "actual": "kəd",
+   "actual": "ədduː",
    "slots": [
     {
      "kind": "vowel",
@@ -2898,16 +8985,63 @@
      "ref": "ʊ",
      "actual": "ə"
     }
+   ],
+   "speaker": "S1",
+   "display": "could",
+   "sentence": 5,
+   "letters": [
+    [
+     66.317,
+     66.357
+    ],
+    [
+     66.357,
+     66.397
+    ],
+    [
+     66.397,
+     66.417
+    ],
+    [
+     66.417,
+     66.437
+    ],
+    [
+     66.437,
+     66.518
+    ]
+   ],
+   "phones": [
+    [
+     "ə",
+     66.317,
+     66.415
+    ],
+    [
+     "d",
+     66.415,
+     66.475
+    ],
+    [
+     "d",
+     66.475,
+     66.535
+    ],
+    [
+     "uː",
+     66.535,
+     66.555
+    ]
    ]
   },
   {
    "word": "do",
-   "start": 66.42,
-   "end": 66.62,
+   "start": 66.518,
+   "end": 66.698,
    "prob": 0.999,
    "ref_us": "dˈuː",
    "ref_gb": "dˈuː",
-   "actual": "dduː",
+   "actual": "uːm",
    "slots": [
     {
      "kind": "vowel",
@@ -2915,12 +9049,37 @@
      "ref": "uː",
      "actual": "uː"
     }
+   ],
+   "speaker": "S1",
+   "display": "do",
+   "sentence": 5,
+   "letters": [
+    [
+     66.518,
+     66.578
+    ],
+    [
+     66.578,
+     66.698
+    ]
+   ],
+   "phones": [
+    [
+     "uː",
+     66.518,
+     66.715
+    ],
+    [
+     "m",
+     66.715,
+     66.735
+    ]
    ]
   },
   {
    "word": "more",
-   "start": 66.62,
-   "end": 67.02,
+   "start": 66.718,
+   "end": 67.26,
    "prob": 0.999,
    "ref_us": "mˈɔːɹ",
    "ref_gb": "mˈɔː",
@@ -2938,16 +9097,49 @@
      "ref": "ɹ",
      "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "more.",
+   "sentence": 5,
+   "letters": [
+    [
+     66.718,
+     66.879
+    ],
+    [
+     66.879,
+     66.919
+    ],
+    [
+     66.919,
+     67.06
+    ],
+    [
+     67.06,
+     67.26
+    ]
+   ],
+   "phones": [
+    [
+     "m",
+     66.718,
+     66.775
+    ],
+    [
+     "ɔːɹ",
+     66.775,
+     67.26
+    ]
    ]
   },
   {
    "word": "and",
-   "start": 67.6,
-   "end": 67.76,
+   "start": 67.722,
+   "end": 67.823,
    "prob": 0.819,
    "ref_us": "ˈænd",
    "ref_gb": "ˈænd",
-   "actual": "mæn",
+   "actual": "ænaɪ",
    "slots": [
     {
      "kind": "vowel",
@@ -2955,39 +9147,94 @@
      "ref": "æ",
      "actual": "æ"
     }
+   ],
+   "speaker": "S1",
+   "display": "And",
+   "sentence": 6,
+   "letters": [
+    [
+     67.722,
+     67.743
+    ],
+    [
+     67.743,
+     67.763
+    ],
+    [
+     67.763,
+     67.823
+    ]
+   ],
+   "phones": [
+    [
+     "æ",
+     67.722,
+     67.755
+    ],
+    [
+     "n",
+     67.755,
+     67.795
+    ],
+    [
+     "aɪ",
+     67.795,
+     67.823
+    ]
    ]
   },
   {
    "word": "i",
-   "start": 67.76,
-   "end": 67.86,
+   "start": 67.823,
+   "end": 67.944,
    "prob": 0.989,
    "ref_us": "ˈaɪ",
    "ref_gb": "ˈaɪ",
-   "actual": "naɪ",
+   "actual": "ɔːl",
    "slots": [
     {
      "kind": "vowel",
      "key": "PRICE",
      "ref": "aɪ",
-     "actual": "aɪ"
+     "actual": "ɔː"
     }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 6,
+   "letters": [
+    [
+     67.823,
+     67.944
+    ]
+   ],
+   "phones": [
+    [
+     "ɔː",
+     67.823,
+     67.955
+    ],
+    [
+     "l",
+     67.955,
+     67.975
+    ]
    ]
   },
   {
    "word": "also",
-   "start": 67.86,
-   "end": 68.1,
+   "start": 67.944,
+   "end": 68.225,
    "prob": 0.999,
    "ref_us": "ˈɔːlsoʊ",
    "ref_gb": "ˈɔːlsəʊ",
-   "actual": "ɔːlsoʊ",
+   "actual": "lsoʊw",
    "slots": [
     {
      "kind": "vowel",
      "key": "THOUGHT",
      "ref": "ɔː",
-     "actual": "ɔː"
+     "actual": "∅"
     },
     {
      "kind": "feature",
@@ -2995,16 +9242,59 @@
      "ref": "l",
      "actual": "l"
     }
+   ],
+   "speaker": "S1",
+   "display": "also",
+   "sentence": 6,
+   "letters": [
+    [
+     67.944,
+     67.964
+    ],
+    [
+     67.964,
+     68.064
+    ],
+    [
+     68.064,
+     68.105
+    ],
+    [
+     68.105,
+     68.225
+    ]
+   ],
+   "phones": [
+    [
+     "l",
+     67.944,
+     68.035
+    ],
+    [
+     "s",
+     68.035,
+     68.115
+    ],
+    [
+     "oʊ",
+     68.115,
+     68.215
+    ],
+    [
+     "w",
+     68.215,
+     68.235
+    ]
    ]
   },
   {
    "word": "wanted",
-   "start": 68.1,
-   "end": 68.36,
+   "start": 68.225,
+   "end": 68.507,
    "prob": 0.994,
    "ref_us": "wˈɔntᵻd",
    "ref_gb": "wˈɒntɪd",
-   "actual": "oʊwʌnt",
+   "actual": "wʌntᵻdt",
    "slots": [
     {
      "kind": "vowel",
@@ -3012,16 +9302,82 @@
      "ref": "ɔ",
      "actual": "ʌ"
     }
+   ],
+   "speaker": "S1",
+   "display": "wanted",
+   "sentence": 6,
+   "letters": [
+    [
+     68.225,
+     68.266
+    ],
+    [
+     68.266,
+     68.286
+    ],
+    [
+     68.286,
+     68.346
+    ],
+    [
+     68.346,
+     68.406
+    ],
+    [
+     68.406,
+     68.427
+    ],
+    [
+     68.427,
+     68.507
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     68.225,
+     68.255
+    ],
+    [
+     "ʌ",
+     68.255,
+     68.315
+    ],
+    [
+     "n",
+     68.315,
+     68.355
+    ],
+    [
+     "t",
+     68.355,
+     68.395
+    ],
+    [
+     "ᵻ",
+     68.395,
+     68.455
+    ],
+    [
+     "d",
+     68.455,
+     68.495
+    ],
+    [
+     "t",
+     68.495,
+     68.515
+    ]
    ]
   },
   {
    "word": "to",
-   "start": 68.36,
-   "end": 68.58,
+   "start": 68.507,
+   "end": 68.688,
    "prob": 0.999,
    "ref_us": "tˈuː",
    "ref_gb": "tˈuː",
-   "actual": "ᵻdtə",
+   "actual": "təf",
    "slots": [
     {
      "kind": "vowel",
@@ -3029,16 +9385,46 @@
      "ref": "uː",
      "actual": "ə"
     }
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 6,
+   "letters": [
+    [
+     68.507,
+     68.567
+    ],
+    [
+     68.567,
+     68.688
+    ]
+   ],
+   "phones": [
+    [
+     "t",
+     68.507,
+     68.535
+    ],
+    [
+     "ə",
+     68.535,
+     68.655
+    ],
+    [
+     "f",
+     68.655,
+     68.688
+    ]
    ]
   },
   {
    "word": "find",
-   "start": 68.58,
-   "end": 69.04,
+   "start": 68.688,
+   "end": 69.211,
    "prob": 0.999,
    "ref_us": "fˈaɪnd",
    "ref_gb": "fˈaɪnd",
-   "actual": "faɪ",
+   "actual": "aɪnd",
    "slots": [
     {
      "kind": "vowel",
@@ -3046,39 +9432,107 @@
      "ref": "aɪ",
      "actual": "aɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "find",
+   "sentence": 6,
+   "letters": [
+    [
+     68.688,
+     68.909
+    ],
+    [
+     68.909,
+     68.99
+    ],
+    [
+     68.99,
+     69.07
+    ],
+    [
+     69.07,
+     69.211
+    ]
+   ],
+   "phones": [
+    [
+     "aɪ",
+     68.688,
+     69.095
+    ],
+    [
+     "n",
+     69.095,
+     69.215
+    ],
+    [
+     "d",
+     69.215,
+     69.235
+    ]
    ]
   },
   {
    "word": "an",
-   "start": 69.04,
-   "end": 70.0,
+   "start": 69.956,
+   "end": 70.076,
    "prob": 0.984,
    "ref_us": "ˈæn",
    "ref_gb": "ˈæn",
-   "actual": "ndɐn",
+   "actual": "nɪn",
    "slots": [
     {
      "kind": "vowel",
      "key": "TRAP",
      "ref": "æ",
-     "actual": "ɐ"
+     "actual": "ɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "an",
+   "sentence": 6,
+   "letters": [
+    [
+     69.956,
+     69.976
+    ],
+    [
+     69.976,
+     70.076
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     69.956,
+     70.015
+    ],
+    [
+     "ɪ",
+     70.015,
+     70.095
+    ],
+    [
+     "n",
+     70.095,
+     70.115
+    ]
    ]
   },
   {
    "word": "inquisitor",
-   "start": 70.0,
-   "end": 70.5,
+   "start": 70.076,
+   "end": 70.76,
    "prob": 0.983,
    "ref_us": "ˈɪŋkwɪsˌɪɾɚ",
    "ref_gb": "ˈɪŋkwɪsˌɪtɐ",
-   "actual": "ɪŋkwɪzɪɾ",
+   "actual": "nkwɪzɪɾɚ",
    "slots": [
     {
      "kind": "vowel",
      "key": "KIT",
      "ref": "ɪ",
-     "actual": "ɪ"
+     "actual": "∅"
     },
     {
      "kind": "vowel",
@@ -3096,24 +9550,111 @@
      "kind": "feature",
      "key": "R_AFTER_VOWEL",
      "ref": "ɚ",
-     "actual": "∅"
+     "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "inquisitor,",
+   "sentence": 6,
+   "letters": [
+    [
+     70.076,
+     70.096
+    ],
+    [
+     70.096,
+     70.197
+    ],
+    [
+     70.197,
+     70.237
+    ],
+    [
+     70.237,
+     70.298
+    ],
+    [
+     70.298,
+     70.358
+    ],
+    [
+     70.358,
+     70.418
+    ],
+    [
+     70.418,
+     70.459
+    ],
+    [
+     70.459,
+     70.579
+    ],
+    [
+     70.579,
+     70.599
+    ],
+    [
+     70.599,
+     70.76
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     70.076,
+     70.155
+    ],
+    [
+     "k",
+     70.155,
+     70.215
+    ],
+    [
+     "w",
+     70.215,
+     70.255
+    ],
+    [
+     "ɪ",
+     70.255,
+     70.335
+    ],
+    [
+     "z",
+     70.335,
+     70.395
+    ],
+    [
+     "ɪ",
+     70.395,
+     70.455
+    ],
+    [
+     "ɾ",
+     70.455,
+     70.515
+    ],
+    [
+     "ɚ",
+     70.515,
+     70.76
+    ]
    ]
   },
   {
    "word": "or",
-   "start": 70.76,
-   "end": 71.0,
+   "start": 70.901,
+   "end": 71.102,
    "prob": 0.998,
    "ref_us": "ˈɔːɹ",
    "ref_gb": "ˈɔː",
-   "actual": "ɔːɹ",
+   "actual": "ɹɪ",
    "slots": [
     {
      "kind": "vowel",
      "key": "NORTH",
      "ref": "ɔː",
-     "actual": "ɔːɹ"
+     "actual": "∅"
     },
     {
      "kind": "feature",
@@ -3121,16 +9662,41 @@
      "ref": "ɹ",
      "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "or",
+   "sentence": 6,
+   "letters": [
+    [
+     70.901,
+     70.961
+    ],
+    [
+     70.961,
+     71.102
+    ]
+   ],
+   "phones": [
+    [
+     "ɹ",
+     70.901,
+     71.075
+    ],
+    [
+     "ɪ",
+     71.075,
+     71.102
+    ]
    ]
   },
   {
    "word": "in",
-   "start": 71.0,
-   "end": 71.16,
+   "start": 71.102,
+   "end": 71.202,
    "prob": 0.978,
    "ref_us": "ˈɪn",
    "ref_gb": "ˈɪn",
-   "actual": "ɹɪn",
+   "actual": "nðɪ",
    "slots": [
     {
      "kind": "vowel",
@@ -3138,16 +9704,46 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "in",
+   "sentence": 6,
+   "letters": [
+    [
+     71.102,
+     71.122
+    ],
+    [
+     71.122,
+     71.202
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     71.102,
+     71.195
+    ],
+    [
+     "ð",
+     71.195,
+     71.215
+    ],
+    [
+     "ɪ",
+     71.215,
+     71.235
+    ]
    ]
   },
   {
    "word": "this",
-   "start": 71.16,
-   "end": 71.32,
+   "start": 71.202,
+   "end": 71.363,
    "prob": 1.0,
    "ref_us": "ðˈɪs",
    "ref_gb": "ðˈɪs",
-   "actual": "nðɪs",
+   "actual": "ðɪsk",
    "slots": [
     {
      "kind": "feature",
@@ -3161,16 +9757,59 @@
      "ref": "ɪ",
      "actual": "ɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "this",
+   "sentence": 6,
+   "letters": [
+    [
+     71.202,
+     71.222
+    ],
+    [
+     71.222,
+     71.262
+    ],
+    [
+     71.262,
+     71.282
+    ],
+    [
+     71.282,
+     71.363
+    ]
+   ],
+   "phones": [
+    [
+     "ð",
+     71.202,
+     71.222
+    ],
+    [
+     "ɪ",
+     71.215,
+     71.295
+    ],
+    [
+     "s",
+     71.295,
+     71.375
+    ],
+    [
+     "k",
+     71.375,
+     71.395
+    ]
    ]
   },
   {
    "word": "case",
-   "start": 71.32,
-   "end": 71.52,
+   "start": 71.363,
+   "end": 71.643,
    "prob": 1.0,
    "ref_us": "kˈeɪs",
    "ref_gb": "kˈeɪs",
-   "actual": "keɪ",
+   "actual": "keɪsɐn",
    "slots": [
     {
      "kind": "vowel",
@@ -3178,33 +9817,116 @@
      "ref": "eɪ",
      "actual": "eɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "case,",
+   "sentence": 6,
+   "letters": [
+    [
+     71.363,
+     71.463
+    ],
+    [
+     71.463,
+     71.523
+    ],
+    [
+     71.523,
+     71.543
+    ],
+    [
+     71.543,
+     71.643
+    ]
+   ],
+   "phones": [
+    [
+     "k",
+     71.363,
+     71.435
+    ],
+    [
+     "eɪ",
+     71.435,
+     71.555
+    ],
+    [
+     "s",
+     71.555,
+     71.615
+    ],
+    [
+     "ɐ",
+     71.615,
+     71.655
+    ],
+    [
+     "n",
+     71.655,
+     71.675
+    ]
    ]
   },
   {
    "word": "an",
-   "start": 71.6,
-   "end": 71.7,
+   "start": 71.643,
+   "end": 71.744,
    "prob": 0.996,
    "ref_us": "ˈæn",
    "ref_gb": "ˈæn",
-   "actual": "ɐnɪ",
+   "actual": "nɪnm",
    "slots": [
     {
      "kind": "vowel",
      "key": "TRAP",
      "ref": "æ",
-     "actual": "ɐ"
+     "actual": "ɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "an",
+   "sentence": 6,
+   "letters": [
+    [
+     71.643,
+     71.664
+    ],
+    [
+     71.664,
+     71.744
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     71.643,
+     71.695
+    ],
+    [
+     "ɪ",
+     71.695,
+     71.735
+    ],
+    [
+     "n",
+     71.735,
+     71.755
+    ],
+    [
+     "m",
+     71.755,
+     71.775
+    ]
    ]
   },
   {
    "word": "investigator",
-   "start": 71.7,
-   "end": 72.16,
+   "start": 71.744,
+   "end": 72.627,
    "prob": 0.998,
    "ref_us": "ɪnvˈɛstᵻɡˌeɪɾɚ",
    "ref_gb": "ɪnvˈɛstɪɡˌeɪtɐ",
-   "actual": "ɪnvɛstɪɡ",
+   "actual": "nmvɛstɪɡeɪɾɚ",
    "slots": [
     {
      "kind": "vowel",
@@ -3216,47 +9938,181 @@
      "kind": "vowel",
      "key": "FACE",
      "ref": "eɪ",
-     "actual": "∅"
+     "actual": "eɪ"
     },
     {
      "kind": "feature",
      "key": "T_BETWEEN_VOWELS",
      "ref": "ɾ",
-     "actual": "∅"
+     "actual": "ɾ"
     },
     {
      "kind": "feature",
      "key": "R_AFTER_VOWEL",
      "ref": "ɚ",
-     "actual": "∅"
+     "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "investigator,",
+   "sentence": 6,
+   "letters": [
+    [
+     71.744,
+     71.764
+    ],
+    [
+     71.764,
+     71.824
+    ],
+    [
+     71.824,
+     71.904
+    ],
+    [
+     71.904,
+     71.924
+    ],
+    [
+     71.924,
+     72.005
+    ],
+    [
+     72.005,
+     72.085
+    ],
+    [
+     72.085,
+     72.125
+    ],
+    [
+     72.125,
+     72.246
+    ],
+    [
+     72.246,
+     72.326
+    ],
+    [
+     72.326,
+     72.446
+    ],
+    [
+     72.446,
+     72.466
+    ],
+    [
+     72.466,
+     72.627
+    ]
+   ],
+   "phones": [
+    [
+     "n",
+     71.744,
+     71.764
+    ],
+    [
+     "m",
+     71.755,
+     71.815
+    ],
+    [
+     "v",
+     71.815,
+     71.855
+    ],
+    [
+     "ɛ",
+     71.855,
+     71.955
+    ],
+    [
+     "s",
+     71.955,
+     72.055
+    ],
+    [
+     "t",
+     72.055,
+     72.095
+    ],
+    [
+     "ɪ",
+     72.095,
+     72.155
+    ],
+    [
+     "ɡ",
+     72.155,
+     72.215
+    ],
+    [
+     "eɪ",
+     72.215,
+     72.355
+    ],
+    [
+     "ɾ",
+     72.355,
+     72.395
+    ],
+    [
+     "ɚ",
+     72.395,
+     72.627
+    ]
    ]
   },
   {
    "word": "who",
-   "start": 72.84,
-   "end": 73.64,
+   "start": 73.49,
+   "end": 73.731,
    "prob": 0.999,
    "ref_us": "hˈuː",
    "ref_gb": "hˈuː",
-   "actual": "huː",
+   "actual": "ə5",
    "slots": [
     {
      "kind": "vowel",
      "key": "GOOSE",
      "ref": "uː",
-     "actual": "uː"
+     "actual": "ə5"
     }
+   ],
+   "speaker": "S1",
+   "display": "who",
+   "sentence": 6,
+   "letters": [
+    [
+     73.49,
+     73.51
+    ],
+    [
+     73.51,
+     73.61
+    ],
+    [
+     73.61,
+     73.731
+    ]
+   ],
+   "phones": [
+    [
+     "ə5",
+     73.49,
+     73.731
+    ]
    ]
   },
   {
    "word": "was",
-   "start": 73.64,
-   "end": 73.98,
+   "start": 73.791,
+   "end": 74.052,
    "prob": 0.994,
    "ref_us": "wˈʌz",
    "ref_gb": "wˈɒz",
-   "actual": "wʌz",
+   "actual": "wwʌz",
    "slots": [
     {
      "kind": "vowel",
@@ -3264,16 +10120,55 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 6,
+   "letters": [
+    [
+     73.791,
+     73.891
+    ],
+    [
+     73.891,
+     73.931
+    ],
+    [
+     73.931,
+     74.052
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     73.791,
+     73.811
+    ],
+    [
+     "w",
+     73.791,
+     73.831
+    ],
+    [
+     "ʌ",
+     73.831,
+     73.951
+    ],
+    [
+     "z",
+     73.951,
+     74.052
+    ]
    ]
   },
   {
    "word": "like",
-   "start": 73.98,
-   "end": 74.36,
+   "start": 74.172,
+   "end": 74.554,
    "prob": 0.995,
    "ref_us": "lˈaɪk",
    "ref_gb": "lˈaɪk",
-   "actual": "laɪ",
+   "actual": "aɪk",
    "slots": [
     {
      "kind": "vowel",
@@ -3281,33 +10176,116 @@
      "ref": "aɪ",
      "actual": "aɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "like",
+   "sentence": 6,
+   "letters": [
+    [
+     74.172,
+     74.333
+    ],
+    [
+     74.333,
+     74.393
+    ],
+    [
+     74.393,
+     74.413
+    ],
+    [
+     74.413,
+     74.554
+    ]
+   ],
+   "phones": [
+    [
+     "aɪ",
+     74.172,
+     74.511
+    ],
+    [
+     "k",
+     74.511,
+     74.554
+    ]
    ]
   },
   {
    "word": "jacques",
-   "start": 74.36,
-   "end": 74.86,
+   "start": 74.714,
+   "end": 75.035,
    "prob": 0.991,
    "ref_us": "ʒˈæk",
    "ref_gb": "ʒˈæk",
-   "actual": "kʒɑː",
+   "actual": "akf",
    "slots": [
     {
      "kind": "vowel",
      "key": "TRAP",
      "ref": "æ",
-     "actual": "ɑː"
+     "actual": "a"
     }
+   ],
+   "speaker": "S1",
+   "display": "Jacques",
+   "sentence": 6,
+   "letters": [
+    [
+     74.714,
+     74.814
+    ],
+    [
+     74.814,
+     74.855
+    ],
+    [
+     74.855,
+     74.875
+    ],
+    [
+     74.875,
+     74.915
+    ],
+    [
+     74.915,
+     74.935
+    ],
+    [
+     74.935,
+     74.975
+    ],
+    [
+     74.975,
+     75.035
+    ]
+   ],
+   "phones": [
+    [
+     "a",
+     74.714,
+     74.911
+    ],
+    [
+     "k",
+     74.911,
+     74.991
+    ],
+    [
+     "f",
+     74.991,
+     75.035
+    ]
    ]
   },
   {
    "word": "fournier",
-   "start": 74.86,
-   "end": 75.4,
+   "start": 75.035,
+   "end": 75.637,
    "prob": 0.663,
    "ref_us": "fˈɔːɹniɚ",
    "ref_gb": "fˈɔːnɪɐ",
-   "actual": "kfɔnjeɪ",
+   "actual": "ɔnjeɪ",
    "slots": [
     {
      "kind": "vowel",
@@ -3327,16 +10305,75 @@
      "ref": "ɚ",
      "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "Fournier.",
+   "sentence": 6,
+   "letters": [
+    [
+     75.035,
+     75.136
+    ],
+    [
+     75.136,
+     75.156
+    ],
+    [
+     75.156,
+     75.176
+    ],
+    [
+     75.176,
+     75.216
+    ],
+    [
+     75.216,
+     75.296
+    ],
+    [
+     75.296,
+     75.457
+    ],
+    [
+     75.457,
+     75.497
+    ],
+    [
+     75.497,
+     75.637
+    ]
+   ],
+   "phones": [
+    [
+     "ɔ",
+     75.035,
+     75.211
+    ],
+    [
+     "n",
+     75.211,
+     75.271
+    ],
+    [
+     "j",
+     75.271,
+     75.371
+    ],
+    [
+     "eɪ",
+     75.371,
+     75.637
+    ]
    ]
   },
   {
    "word": "so",
-   "start": 75.74,
-   "end": 75.86,
+   "start": 75.758,
+   "end": 75.938,
    "prob": 0.985,
    "ref_us": "sˈoʊ",
    "ref_gb": "sˈəʊ",
-   "actual": "soʊ",
+   "actual": "oʊw",
    "slots": [
     {
      "kind": "vowel",
@@ -3344,12 +10381,37 @@
      "ref": "oʊ",
      "actual": "oʊ"
     }
+   ],
+   "speaker": "S1",
+   "display": "So",
+   "sentence": 7,
+   "letters": [
+    [
+     75.758,
+     75.838
+    ],
+    [
+     75.838,
+     75.938
+    ]
+   ],
+   "phones": [
+    [
+     "oʊ",
+     75.758,
+     75.931
+    ],
+    [
+     "w",
+     75.931,
+     75.951
+    ]
    ]
   },
   {
    "word": "what",
-   "start": 75.86,
-   "end": 76.06,
+   "start": 75.938,
+   "end": 76.199,
    "prob": 0.982,
    "ref_us": "wˈʌt",
    "ref_gb": "wˈɒt",
@@ -3367,16 +10429,54 @@
      "ref": "t",
      "actual": "t"
     }
+   ],
+   "speaker": "S1",
+   "display": "what",
+   "sentence": 7,
+   "letters": [
+    [
+     75.938,
+     75.979
+    ],
+    [
+     75.979,
+     76.039
+    ],
+    [
+     76.039,
+     76.059
+    ],
+    [
+     76.059,
+     76.199
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     75.938,
+     75.971
+    ],
+    [
+     "ʌ",
+     75.971,
+     76.051
+    ],
+    [
+     "t",
+     76.051,
+     76.199
+    ]
    ]
   },
   {
    "word": "made",
-   "start": 76.06,
-   "end": 76.6,
+   "start": 76.3,
+   "end": 76.781,
    "prob": 0.997,
    "ref_us": "mˈeɪd",
    "ref_gb": "mˈeɪd",
-   "actual": "tmeɪ",
+   "actual": "eɪdm",
    "slots": [
     {
      "kind": "vowel",
@@ -3384,16 +10484,54 @@
      "ref": "eɪ",
      "actual": "eɪ"
     }
+   ],
+   "speaker": "S1",
+   "display": "made",
+   "sentence": 7,
+   "letters": [
+    [
+     76.3,
+     76.52
+    ],
+    [
+     76.52,
+     76.621
+    ],
+    [
+     76.621,
+     76.641
+    ],
+    [
+     76.641,
+     76.781
+    ]
+   ],
+   "phones": [
+    [
+     "eɪ",
+     76.3,
+     76.671
+    ],
+    [
+     "d",
+     76.671,
+     76.771
+    ],
+    [
+     "m",
+     76.771,
+     76.791
+    ]
    ]
   },
   {
    "word": "montaille",
-   "start": 76.6,
-   "end": 77.36,
+   "start": 76.781,
+   "end": 77.584,
    "prob": 0.556,
    "ref_us": "mˈɔnteɪl",
    "ref_gb": "mˈɒnteɪl",
-   "actual": "dmɑ̃teɪjuː",
+   "actual": "mɑ̃tᵻjuː",
    "slots": [
     {
      "kind": "vowel",
@@ -3407,16 +10545,89 @@
      "ref": "l",
      "actual": "uː"
     }
+   ],
+   "speaker": "S1",
+   "display": "Montaille",
+   "sentence": 7,
+   "letters": [
+    [
+     76.781,
+     76.882
+    ],
+    [
+     76.882,
+     76.922
+    ],
+    [
+     76.922,
+     77.022
+    ],
+    [
+     77.022,
+     77.143
+    ],
+    [
+     77.143,
+     77.163
+    ],
+    [
+     77.163,
+     77.183
+    ],
+    [
+     77.183,
+     77.243
+    ],
+    [
+     77.243,
+     77.444
+    ],
+    [
+     77.444,
+     77.584
+    ]
+   ],
+   "phones": [
+    [
+     "m",
+     76.781,
+     76.831
+    ],
+    [
+     "ɑ̃",
+     76.831,
+     76.991
+    ],
+    [
+     "t",
+     76.991,
+     77.091
+    ],
+    [
+     "ᵻ",
+     77.091,
+     77.211
+    ],
+    [
+     "j",
+     77.211,
+     77.291
+    ],
+    [
+     "uː",
+     77.291,
+     77.584
+    ]
    ]
   },
   {
    "word": "possible",
-   "start": 77.36,
-   "end": 78.42,
+   "start": 77.704,
+   "end": 78.526,
    "prob": 0.547,
    "ref_us": "pˈɑːsᵻbəl",
    "ref_gb": "pˈɒsɪbəl",
-   "actual": "pɑːsɪbəl",
+   "actual": "ɑːsəbəl",
    "slots": [
     {
      "kind": "vowel",
@@ -3430,16 +10641,80 @@
      "ref": "l",
      "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "possible",
+   "sentence": 7,
+   "letters": [
+    [
+     77.704,
+     77.925
+    ],
+    [
+     77.925,
+     77.945
+    ],
+    [
+     77.945,
+     78.045
+    ],
+    [
+     78.045,
+     78.165
+    ],
+    [
+     78.165,
+     78.225
+    ],
+    [
+     78.225,
+     78.325
+    ],
+    [
+     78.325,
+     78.405
+    ],
+    [
+     78.405,
+     78.526
+    ]
+   ],
+   "phones": [
+    [
+     "ɑː",
+     77.704,
+     78.031
+    ],
+    [
+     "s",
+     78.031,
+     78.131
+    ],
+    [
+     "ə",
+     78.131,
+     78.251
+    ],
+    [
+     "b",
+     78.251,
+     78.311
+    ],
+    [
+     "əl",
+     78.311,
+     78.526
+    ]
    ]
   },
   {
    "word": "was",
-   "start": 78.42,
-   "end": 79.7,
+   "start": 79.487,
+   "end": 79.928,
    "prob": 0.836,
    "ref_us": "wˈʌz",
    "ref_gb": "wˈɒz",
-   "actual": "wʌ",
+   "actual": "wʌz",
    "slots": [
     {
      "kind": "vowel",
@@ -3447,16 +10722,50 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 7,
+   "letters": [
+    [
+     79.487,
+     79.728
+    ],
+    [
+     79.728,
+     79.808
+    ],
+    [
+     79.808,
+     79.928
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     79.487,
+     79.571
+    ],
+    [
+     "ʌ",
+     79.571,
+     79.871
+    ],
+    [
+     "z",
+     79.871,
+     79.928
+    ]
    ]
   },
   {
    "word": "that",
-   "start": 79.7,
-   "end": 80.42,
+   "start": 80.068,
+   "end": 80.69,
    "prob": 0.993,
    "ref_us": "ðˈæt",
    "ref_gb": "ðˈæt",
-   "actual": "zðæ",
+   "actual": "ðæt",
    "slots": [
     {
      "kind": "feature",
@@ -3474,28 +10783,121 @@
      "kind": "feature",
      "key": "FINAL_T",
      "ref": "t",
-     "actual": "∅"
+     "actual": "t"
     }
+   ],
+   "speaker": "S1",
+   "display": "that",
+   "sentence": 7,
+   "letters": [
+    [
+     80.068,
+     80.088
+    ],
+    [
+     80.088,
+     80.369
+    ],
+    [
+     80.369,
+     80.509
+    ],
+    [
+     80.509,
+     80.69
+    ]
+   ],
+   "phones": [
+    [
+     "ð",
+     80.068,
+     80.131
+    ],
+    [
+     "æ",
+     80.131,
+     80.531
+    ],
+    [
+     "t",
+     80.531,
+     80.69
+    ]
    ]
   },
   {
    "word": "jacques",
-   "start": 80.42,
-   "end": 80.96,
+   "start": 80.83,
+   "end": 81.131,
    "prob": 0.479,
    "ref_us": "ʒˈæk",
    "ref_gb": "ʒˈæk",
-   "actual": "tʒa",
-   "slots": []
+   "actual": "ʒakf",
+   "slots": [],
+   "speaker": "S1",
+   "display": "Jacques",
+   "sentence": 7,
+   "letters": [
+    [
+     80.83,
+     80.95
+    ],
+    [
+     80.95,
+     80.991
+    ],
+    [
+     80.991,
+     81.011
+    ],
+    [
+     81.011,
+     81.031
+    ],
+    [
+     81.031,
+     81.071
+    ],
+    [
+     81.071,
+     81.091
+    ],
+    [
+     81.091,
+     81.131
+    ]
+   ],
+   "phones": [
+    [
+     "ʒ",
+     80.83,
+     80.911
+    ],
+    [
+     "a",
+     80.911,
+     81.051
+    ],
+    [
+     "k",
+     81.051,
+     81.131
+    ],
+    [
+     "f",
+     81.131,
+     81.151
+    ]
+   ]
   },
   {
    "word": "fournier",
-   "start": 80.96,
-   "end": 81.52,
+   "start": 81.131,
+   "end": 81.653,
    "prob": 0.506,
    "ref_us": "fˈɔːɹniɚ",
    "ref_gb": "fˈɔːnɪɐ",
-   "actual": "pfuːnjeɪ",
+   "actual": "fuːnjeɪð",
    "slots": [
     {
      "kind": "vowel",
@@ -3515,12 +10917,81 @@
      "ref": "ɚ",
      "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "Fournier,",
+   "sentence": 7,
+   "letters": [
+    [
+     81.131,
+     81.231
+    ],
+    [
+     81.231,
+     81.252
+    ],
+    [
+     81.252,
+     81.272
+    ],
+    [
+     81.272,
+     81.332
+    ],
+    [
+     81.332,
+     81.392
+    ],
+    [
+     81.392,
+     81.472
+    ],
+    [
+     81.472,
+     81.533
+    ],
+    [
+     81.533,
+     81.653
+    ]
+   ],
+   "phones": [
+    [
+     "f",
+     81.131,
+     81.191
+    ],
+    [
+     "uː",
+     81.191,
+     81.331
+    ],
+    [
+     "n",
+     81.331,
+     81.371
+    ],
+    [
+     "j",
+     81.371,
+     81.451
+    ],
+    [
+     "eɪ",
+     81.451,
+     81.651
+    ],
+    [
+     "ð",
+     81.651,
+     81.671
+    ]
    ]
   },
   {
    "word": "the",
-   "start": 81.72,
-   "end": 81.82,
+   "start": 81.673,
+   "end": 81.894,
    "prob": 0.984,
    "ref_us": "ðˈə",
    "ref_gb": "ðˈə",
@@ -3532,22 +11003,46 @@
      "ref": "ð",
      "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 7,
+   "letters": [
+    [
+     81.673,
+     81.693
+    ],
+    [
+     81.693,
+     81.773
+    ],
+    [
+     81.773,
+     81.894
+    ]
+   ],
+   "phones": [
+    [
+     "ə",
+     81.673,
+     81.894
+    ]
    ]
   },
   {
    "word": "inquisitor",
-   "start": 81.82,
-   "end": 82.8,
+   "start": 82.275,
+   "end": 82.978,
    "prob": 0.959,
    "ref_us": "ˈɪŋkwɪsˌɪɾɚ",
    "ref_gb": "ˈɪŋkwɪsˌɪtɐ",
-   "actual": "ðəɹɪŋkwɪzɪɾɚ",
+   "actual": "ŋkwɪzɪɾɚ",
    "slots": [
     {
      "kind": "vowel",
      "key": "KIT",
      "ref": "ɪ",
-     "actual": "ɪ"
+     "actual": "∅"
     },
     {
      "kind": "vowel",
@@ -3567,16 +11062,103 @@
      "ref": "ɚ",
      "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "inquisitor",
+   "sentence": 7,
+   "letters": [
+    [
+     82.275,
+     82.295
+    ],
+    [
+     82.295,
+     82.416
+    ],
+    [
+     82.416,
+     82.436
+    ],
+    [
+     82.436,
+     82.496
+    ],
+    [
+     82.496,
+     82.597
+    ],
+    [
+     82.597,
+     82.657
+    ],
+    [
+     82.657,
+     82.717
+    ],
+    [
+     82.717,
+     82.797
+    ],
+    [
+     82.797,
+     82.837
+    ],
+    [
+     82.837,
+     82.978
+    ]
+   ],
+   "phones": [
+    [
+     "ŋ",
+     82.275,
+     82.371
+    ],
+    [
+     "k",
+     82.371,
+     82.451
+    ],
+    [
+     "w",
+     82.451,
+     82.491
+    ],
+    [
+     "ɪ",
+     82.491,
+     82.591
+    ],
+    [
+     "z",
+     82.591,
+     82.651
+    ],
+    [
+     "ɪ",
+     82.651,
+     82.711
+    ],
+    [
+     "ɾ",
+     82.711,
+     82.771
+    ],
+    [
+     "ɚ",
+     82.771,
+     82.978
+    ]
    ]
   },
   {
    "word": "who",
-   "start": 82.8,
-   "end": 83.2,
+   "start": 83.038,
+   "end": 83.279,
    "prob": 0.941,
    "ref_us": "hˈuː",
    "ref_gb": "hˈuː",
-   "actual": "ɚhuː",
+   "actual": "uː",
    "slots": [
     {
      "kind": "vowel",
@@ -3584,16 +11166,40 @@
      "ref": "uː",
      "actual": "uː"
     }
+   ],
+   "speaker": "S1",
+   "display": "who",
+   "sentence": 7,
+   "letters": [
+    [
+     83.038,
+     83.058
+    ],
+    [
+     83.058,
+     83.159
+    ],
+    [
+     83.159,
+     83.279
+    ]
+   ],
+   "phones": [
+    [
+     "uː",
+     83.038,
+     83.279
+    ]
    ]
   },
   {
    "word": "ran",
-   "start": 83.2,
-   "end": 83.62,
+   "start": 83.379,
+   "end": 83.801,
    "prob": 0.995,
    "ref_us": "ɹˈæn",
    "ref_gb": "ɹˈæn",
-   "actual": "ɹæ",
+   "actual": "ɹæn",
    "slots": [
     {
      "kind": "vowel",
@@ -3601,16 +11207,50 @@
      "ref": "æ",
      "actual": "æ"
     }
+   ],
+   "speaker": "S1",
+   "display": "ran",
+   "sentence": 7,
+   "letters": [
+    [
+     83.379,
+     83.58
+    ],
+    [
+     83.58,
+     83.66
+    ],
+    [
+     83.66,
+     83.801
+    ]
+   ],
+   "phones": [
+    [
+     "ɹ",
+     83.379,
+     83.451
+    ],
+    [
+     "æ",
+     83.451,
+     83.751
+    ],
+    [
+     "n",
+     83.751,
+     83.801
+    ]
    ]
   },
   {
    "word": "the",
-   "start": 83.62,
-   "end": 84.04,
+   "start": 83.921,
+   "end": 84.162,
    "prob": 0.994,
    "ref_us": "ðˈə",
    "ref_gb": "ðˈə",
-   "actual": "nðə",
+   "actual": "ðə",
    "slots": [
     {
      "kind": "feature",
@@ -3618,79 +11258,259 @@
      "ref": "ð",
      "actual": "ð"
     }
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 7,
+   "letters": [
+    [
+     83.921,
+     83.962
+    ],
+    [
+     83.962,
+     84.042
+    ],
+    [
+     84.042,
+     84.162
+    ]
+   ],
+   "phones": [
+    [
+     "ð",
+     83.921,
+     83.951
+    ],
+    [
+     "ə",
+     83.951,
+     84.162
+    ]
    ]
   },
   {
    "word": "th",
-   "start": 84.04,
-   "end": 84.96,
+   "start": 84.403,
+   "end": 84.664,
    "prob": 0.962,
    "ref_us": "tˌiːˈeɪtʃ",
    "ref_gb": "tˌiːˈeɪtʃ",
-   "actual": "fɔːɹtiːnsɛntʃɚɹ",
+   "actual": "tins",
    "slots": [
     {
      "kind": "vowel",
      "key": "FLEECE",
      "ref": "iː",
-     "actual": "iː"
+     "actual": "i"
     },
     {
      "kind": "vowel",
      "key": "FACE",
      "ref": "eɪ",
-     "actual": "ɛ"
+     "actual": "n"
     }
+   ],
+   "speaker": "S1",
+   "display": "14th",
+   "sentence": 7,
+   "letters": [
+    [
+     84.403,
+     84.604
+    ],
+    [
+     84.604,
+     84.664
+    ]
+   ],
+   "phones": [
+    [
+     "t",
+     84.403,
+     84.471
+    ],
+    [
+     "i",
+     84.471,
+     84.531
+    ],
+    [
+     "n",
+     84.531,
+     84.611
+    ],
+    [
+     "s",
+     84.611,
+     84.664
+    ]
    ]
   },
   {
    "word": "century",
-   "start": 84.96,
-   "end": 84.96,
+   "start": 84.664,
+   "end": 85.146,
    "prob": 0.855,
    "ref_us": "sˈɛntʃɚɹi",
    "ref_gb": "sˈɛntʃəɹɪ",
-   "actual": "ɹ",
+   "actual": "ɛntʃɚɹit",
    "slots": [
     {
      "kind": "vowel",
      "key": "DRESS",
      "ref": "ɛ",
-     "actual": "∅"
+     "actual": "ɛ"
     },
     {
      "kind": "feature",
      "key": "R_AFTER_VOWEL",
      "ref": "ɚ",
-     "actual": "∅"
+     "actual": "ɹ"
     }
+   ],
+   "speaker": "S1",
+   "display": "century",
+   "sentence": 7,
+   "letters": [
+    [
+     84.664,
+     84.744
+    ],
+    [
+     84.744,
+     84.765
+    ],
+    [
+     84.765,
+     84.825
+    ],
+    [
+     84.825,
+     84.885
+    ],
+    [
+     84.885,
+     84.925
+    ],
+    [
+     84.925,
+     85.025
+    ],
+    [
+     85.025,
+     85.146
+    ]
+   ],
+   "phones": [
+    [
+     "ɛ",
+     84.664,
+     84.771
+    ],
+    [
+     "n",
+     84.771,
+     84.831
+    ],
+    [
+     "tʃ",
+     84.831,
+     84.911
+    ],
+    [
+     "ɚ",
+     84.911,
+     84.951
+    ],
+    [
+     "ɹ",
+     84.951,
+     84.991
+    ],
+    [
+     "i",
+     84.991,
+     85.131
+    ],
+    [
+     "t",
+     85.131,
+     85.151
+    ]
    ]
   },
   {
    "word": "trials",
-   "start": 84.96,
-   "end": 85.64,
+   "start": 85.186,
+   "end": 85.808,
    "prob": 0.981,
    "ref_us": "tɹˈaɪəlz",
    "ref_gb": "tɹˈaɪəlz",
-   "actual": "ɹitɹaɪəll",
+   "actual": "ɹaɪz",
    "slots": [
     {
      "kind": "feature",
      "key": "L_AFTER_VOWEL",
      "ref": "l",
-     "actual": "l"
+     "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "trials,",
+   "sentence": 7,
+   "letters": [
+    [
+     85.186,
+     85.226
+    ],
+    [
+     85.226,
+     85.447
+    ],
+    [
+     85.447,
+     85.527
+    ],
+    [
+     85.527,
+     85.567
+    ],
+    [
+     85.567,
+     85.668
+    ],
+    [
+     85.668,
+     85.808
+    ]
+   ],
+   "phones": [
+    [
+     "ɹ",
+     85.186,
+     85.291
+    ],
+    [
+     "aɪ",
+     85.291,
+     85.751
+    ],
+    [
+     "z",
+     85.751,
+     85.808
+    ]
    ]
   },
   {
    "word": "was",
-   "start": 86.78,
-   "end": 86.88,
+   "start": 86.691,
+   "end": 87.072,
    "prob": 0.958,
    "ref_us": "wˈʌz",
    "ref_gb": "wˈɒz",
-   "actual": "wʌ",
+   "actual": "wʌz",
    "slots": [
     {
      "kind": "vowel",
@@ -3698,16 +11518,50 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 7,
+   "letters": [
+    [
+     86.691,
+     86.852
+    ],
+    [
+     86.852,
+     86.952
+    ],
+    [
+     86.952,
+     87.072
+    ]
+   ],
+   "phones": [
+    [
+     "w",
+     86.691,
+     86.771
+    ],
+    [
+     "ʌ",
+     86.771,
+     86.971
+    ],
+    [
+     "z",
+     86.971,
+     87.072
+    ]
    ]
   },
   {
    "word": "so",
-   "start": 86.88,
-   "end": 87.8,
+   "start": 87.453,
+   "end": 87.874,
    "prob": 0.952,
    "ref_us": "sˈoʊ",
    "ref_gb": "sˈəʊ",
-   "actual": "zsoʊ",
+   "actual": "oʊ",
    "slots": [
     {
      "kind": "vowel",
@@ -3715,16 +11569,36 @@
      "ref": "oʊ",
      "actual": "oʊ"
     }
+   ],
+   "speaker": "S1",
+   "display": "so,",
+   "sentence": 7,
+   "letters": [
+    [
+     87.453,
+     87.754
+    ],
+    [
+     87.754,
+     87.874
+    ]
+   ],
+   "phones": [
+    [
+     "oʊ",
+     87.453,
+     87.874
+    ]
    ]
   },
   {
    "word": "there's",
-   "start": 88.58,
-   "end": 89.22,
+   "start": 89.017,
+   "end": 89.298,
    "prob": 0.906,
    "ref_us": "ðˈɛɹz",
    "ref_gb": "ðˈeəz",
-   "actual": "ɪððɜːz",
+   "actual": "dðoʊzk",
    "slots": [
     {
      "kind": "feature",
@@ -3736,7 +11610,7 @@
      "kind": "vowel",
      "key": "SQUARE",
      "ref": "ɛ",
-     "actual": "ɜː"
+     "actual": "oʊ"
     },
     {
      "kind": "feature",
@@ -3744,16 +11618,76 @@
      "ref": "ɹ",
      "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "there's",
+   "sentence": 7,
+   "letters": [
+    [
+     89.017,
+     89.037
+    ],
+    [
+     89.037,
+     89.078
+    ],
+    [
+     89.078,
+     89.098
+    ],
+    [
+     89.098,
+     89.118
+    ],
+    [
+     89.118,
+     89.158
+    ],
+    [
+     89.158,
+     89.198
+    ],
+    [
+     89.198,
+     89.298
+    ]
+   ],
+   "phones": [
+    [
+     "d",
+     89.017,
+     89.037
+    ],
+    [
+     "ð",
+     89.017,
+     89.057
+    ],
+    [
+     "oʊ",
+     89.057,
+     89.157
+    ],
+    [
+     "z",
+     89.157,
+     89.257
+    ],
+    [
+     "k",
+     89.257,
+     89.298
+    ]
    ]
   },
   {
    "word": "clearly",
-   "start": 89.22,
-   "end": 89.5,
+   "start": 89.298,
+   "end": 89.679,
    "prob": 0.997,
    "ref_us": "klˈɪɹli",
    "ref_gb": "klˈiəlɪ",
-   "actual": "klɪl",
+   "actual": "lɪlis",
    "slots": [
     {
      "kind": "vowel",
@@ -3767,16 +11701,76 @@
      "ref": "ɹ",
      "actual": "∅"
     }
+   ],
+   "speaker": "S1",
+   "display": "clearly",
+   "sentence": 7,
+   "letters": [
+    [
+     89.298,
+     89.338
+    ],
+    [
+     89.338,
+     89.378
+    ],
+    [
+     89.378,
+     89.418
+    ],
+    [
+     89.418,
+     89.439
+    ],
+    [
+     89.439,
+     89.539
+    ],
+    [
+     89.539,
+     89.579
+    ],
+    [
+     89.579,
+     89.679
+    ]
+   ],
+   "phones": [
+    [
+     "l",
+     89.298,
+     89.377
+    ],
+    [
+     "ɪ",
+     89.377,
+     89.517
+    ],
+    [
+     "l",
+     89.517,
+     89.537
+    ],
+    [
+     "i",
+     89.537,
+     89.657
+    ],
+    [
+     "s",
+     89.657,
+     89.679
+    ]
    ]
   },
   {
    "word": "such",
-   "start": 89.5,
-   "end": 89.78,
+   "start": 89.679,
+   "end": 89.94,
    "prob": 0.962,
    "ref_us": "sˈʌtʃ",
    "ref_gb": "sˈʌtʃ",
-   "actual": "lisʌ",
+   "actual": "ʌtʃɪŋ",
    "slots": [
     {
      "kind": "vowel",
@@ -3784,24 +11778,70 @@
      "ref": "ʌ",
      "actual": "ʌ"
     }
+   ],
+   "speaker": "S1",
+   "display": "such",
+   "sentence": 7,
+   "letters": [
+    [
+     89.679,
+     89.759
+    ],
+    [
+     89.759,
+     89.799
+    ],
+    [
+     89.799,
+     89.82
+    ],
+    [
+     89.82,
+     89.94
+    ]
+   ],
+   "phones": [
+    [
+     "ʌ",
+     89.679,
+     89.817
+    ],
+    [
+     "tʃ",
+     89.817,
+     89.877
+    ],
+    [
+     "ɪ",
+     89.877,
+     89.937
+    ],
+    [
+     "ŋ",
+     89.937,
+     89.957
+    ]
    ]
   },
   {
    "word": "a",
-   "start": 89.78,
-   "end": 89.88,
+   "start": 89.96,
+   "end": 90.0,
    "prob": 0.801,
    "ref_us": "ˈeɪ",
    "ref_gb": "ˈeɪ",
-   "actual": "tʃ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "tʃ"
-    }
-   ]
+   "actual": "",
+   "slots": [],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 7,
+   "letters": [
+    [
+     89.96,
+     90.0
+    ]
+   ],
+   "phones": []
   }
  ],
  "source": {
@@ -3810,5 +11850,162 @@
   "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
   "why": "Podcast: found by 'Philadelphia oral history interview'",
   "audio_url": "https://media.blubrry.com/historicallythinking/content.blubrry.com/historicallythinking/December_Afterwords.mp3"
- }
+ },
+ "speakers": [
+  {
+   "id": "S1",
+   "seconds": 61.3,
+   "words": 193,
+   "start": 0.243,
+   "end": 90.0,
+   "match": {
+    "profile": "Philadelphia / Delaware County (Delco)",
+    "score": 0.11,
+    "patterns": [
+     {
+      "expected": "æ",
+      "actual": "eə",
+      "observed": 0.0,
+      "n": 25
+     },
+     {
+      "expected": "oʊ",
+      "actual": "əʊ",
+      "observed": 0.0,
+      "n": 9
+     },
+     {
+      "expected": "l",
+      "actual": "ʊ",
+      "observed": 0.0,
+      "n": 10
+     },
+     {
+      "expected": "ɔ",
+      "actual": "ʊə",
+      "observed": 0.0,
+      "n": 25
+     },
+     {
+      "expected": "aʊ",
+      "actual": "ɛə",
+      "observed": 0.0,
+      "n": 3
+     },
+     {
+      "expected": "ɹ",
+      "actual": "ɹ",
+      "observed": 0.65,
+      "n": 20
+     }
+    ]
+   },
+   "sample": [
+    0.0,
+    6.0
+   ],
+   "diarizer": "ecapa",
+   "language": {
+    "code": "en",
+    "prob": 0.998
+   },
+   "accent": {
+    "label": "Philadelphia / Delaware County (Delco)",
+    "name": "Philadelphia / Delaware County (Delco)",
+    "score": 0.749,
+    "confidence": "fair",
+    "tokens": 278,
+    "runner_up": {
+     "label": "Received Pronunciation",
+     "name": "Received Pronunciation",
+     "score": 0.14
+    },
+    "method": "baseline likelihood (lexical sets + consonant habits)",
+    "baseline": "Speech Accent Archive, 4 speakers born in philadelphia|delaware county|chester, pennsylvania|upper darby|media, pennsylvania"
+   },
+   "accent_scores": [
+    {
+     "label": "Philadelphia / Delaware County (Delco)",
+     "name": "Philadelphia / Delaware County (Delco)",
+     "score": 0.749
+    },
+    {
+     "label": "Received Pronunciation",
+     "name": "Received Pronunciation",
+     "score": 0.14
+    },
+    {
+     "label": "General American",
+     "name": "General American",
+     "score": 0.111
+    }
+   ],
+   "accents": [
+    {
+     "label": "Philadelphia / Delaware County (Delco)",
+     "name": "Philadelphia / Delaware County (Delco)",
+     "score": 0.749
+    },
+    {
+     "label": "Received Pronunciation",
+     "name": "Received Pronunciation",
+     "score": 0.14
+    },
+    {
+     "label": "General American",
+     "name": "General American",
+     "score": 0.111
+    }
+   ],
+   "accent_evidence": [
+    {
+     "key": "TRAP",
+     "heard": "æ",
+     "n": 24,
+     "favours": "Philadelphia / Delaware County (Delco)",
+     "weight": 12.23
+    },
+    {
+     "key": "FACE",
+     "heard": "eɪ",
+     "n": 15,
+     "favours": "Philadelphia / Delaware County (Delco)",
+     "weight": 5.5
+    },
+    {
+     "key": "CLOTH",
+     "heard": "ʌ",
+     "n": 8,
+     "favours": "Philadelphia / Delaware County (Delco)",
+     "weight": 3.24
+    },
+    {
+     "key": "PRICE",
+     "heard": "aɪ",
+     "n": 15,
+     "favours": "Philadelphia / Delaware County (Delco)",
+     "weight": 3.06
+    },
+    {
+     "key": "NORTH",
+     "heard": "ɔɹ",
+     "n": 14,
+     "favours": "Philadelphia / Delaware County (Delco)",
+     "weight": 2.86
+    }
+   ]
+  }
+ ],
+ "speaker_turns": [
+  [
+   0.0,
+   89.88,
+   "S1"
+  ]
+ ],
+ "diarizer": "ecapa",
+ "searched_as": "Philadelphian",
+ "language": "en",
+ "language_prob": 0.999,
+ "timing": "ctc"
 }
