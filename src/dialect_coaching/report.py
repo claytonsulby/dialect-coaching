@@ -1,5 +1,5 @@
 """Build the self-contained HTML accent report (goal 3) with embedded audio
-snippets from the clips and espeak-ng playback of each change (goal 4).
+snippets from the clips and natural-voice IPA playback of each change (goal 4).
 
 The page is templates/accent_report.html, filled with one JSON blob. Any
 other tool (or Claude, via the accent-report skill) can fill the same
@@ -18,15 +18,20 @@ from dialect_coaching.compare import Comparison
 TEMPLATE = Path(__file__).parent / "templates" / "accent_report.html"
 
 DEFAULT_NOTES = [
-    "Words and timings come from Whisper speech recognition. The IPA is what the wav2vec2 phoneme model "
-    "(facebook/wav2vec2-lv-60-espeak-cv-ft) heard in the audio, not dictionary pronunciation, so it captures the accent but also makes mistakes, "
-    "especially on fast or noisy speech and on vowels it was never trained to distinguish.",
-    "Words are filed into Wells lexical sets by comparing espeak-ng's General American and RP dictionary pronunciations. "
-    "Only stressed vowels are counted. Each side's IPA is its most common realisation; the bar shows how consistent it was.",
-    "Confidence: high means at least 6 tokens on each side and a majority realisation on both; medium means at least 2; low means fewer. "
-    "Treat low rows as leads to listen for, not findings.",
-    "Synthetic playback uses espeak-ng from IPA, with only the one sound swapped in the keyword. It is robotic by design and cannot "
-    "render every accent vowel exactly; multi-part vowels are spelled as glides.",
+    "Words and timings come from Whisper speech recognition. The IPA is what the computer's listening model "
+    "(wav2vec2, facebook/wav2vec2-lv-60-espeak-cv-ft) heard in the audio, not dictionary pronunciation, so it captures the accent but also "
+    "makes mistakes, especially on fast or noisy speech and on vowels it was never trained to tell apart (it hears Philadelphia's fronted "
+    "GOAT and MOUTH vowels as American ones).",
+    "Words are sorted into groups that share a vowel, each named after one of its words (Wells lexical sets: BATH, GOAT, and so on), by "
+    "comparing American and British dictionary pronunciations. Only stressed vowels count. Each side shows the sound heard most often; "
+    "the bar shows how consistent it was.",
+    "How sure: Solid means at least 6 examples on each side with one sound heard most of the time on both; Fair means at least 2; "
+    "Thin means fewer, so listen before trusting it.",
+    "Synthetic playback speaks IPA with Kokoro, a free natural-sounding neural voice (British voice for a British accent, American "
+    "otherwise), falling back to espeak-ng if Kokoro is not installed. It says the keyword with only the one sound swapped, the same "
+    "word in a short phrase, and each example word as the phoneme model heard it. Kokoro only knows standard English sounds, so a "
+    "vowel outside them (for example Philadelphia [ɛʊ]) is spelled as a glide between its parts.",
+    "Rows with low confidence get no change card or synthetic audio: the model may have misheard them. They are listed as sounds to listen for.",
 ]
 
 
@@ -40,45 +45,85 @@ def render(data: dict, out: str | Path) -> Path:
     return out
 
 
+def sentence_bounds(clip: ClipAnalysis, start: float, end: float, max_gap: float = 0.6,
+                    max_len: float = 10.0) -> tuple[float, float, str]:
+    """The stretch of speech around a word: extend left and right while the
+    pause between words is under max_gap, up to max_len seconds."""
+    ws = clip.words
+    i = next((k for k, w in enumerate(ws) if w.start <= start + 0.01 and w.end >= end - 0.01),
+             min(range(len(ws)), key=lambda k: abs(ws[k].start - start)) if ws else 0)
+    lo = hi = i
+    while lo > 0 and ws[lo].start - ws[lo - 1].end < max_gap and ws[hi].end - ws[lo - 1].start < max_len:
+        lo -= 1
+    while hi + 1 < len(ws) and ws[hi + 1].start - ws[hi].end < max_gap and ws[hi + 1].end - ws[lo].start < max_len:
+        hi += 1
+    return ws[lo].start, ws[hi].end, " ".join(w.word for w in ws[lo:hi + 1])
+
+
 def build_report_data(comp: Comparison, clips: dict[str, ClipAnalysis], title: str | None = None,
                       subtitle: str = "", match_scores: dict[str, float] | None = None,
-                      synth_voice: str = "en-us", notes: list[str] | None = None) -> dict:
+                      notes: list[str] | None = None, word_pad: float = 0.35) -> dict:
+    from dialect_coaching import tts
+    from dialect_coaching.phones import reference_ipa
+
     audio: list[str] = []
+    seen: dict[tuple, int] = {}
+    engines_used: set[str] = set()
+    accent = {"a": tts.accent_of(comp.label_a), "b": tts.accent_of(comp.label_b)}
 
-    def add(uri: str) -> int:
+    def add(key: tuple, make) -> int | None:
+        if key in seen:
+            return seen[key]
+        try:
+            uri = make()
+        except Exception as e:  # a missing engine or bad cut should not sink the report
+            print(f"[report] audio skipped {key}: {e}")
+            return None
         audio.append(uri)
-        return len(audio) - 1
+        seen[key] = len(audio) - 1
+        return seen[key]
 
-    def side_dict(side):
-        if side is None:
+    def voice(ipa: str, side: str) -> int | None:
+        def make():
+            uri, engine, _ = tts.speak(ipa, accent[side])
+            engines_used.add(engine)
+            return uri
+        return add(("tts", ipa, accent[side]), make)
+
+    def side_dict(s, side: str, full: bool):
+        if s is None:
             return None
         exs = []
-        for ex in side.examples:
+        for ex in s.examples[: (3 if full else 1)]:
             clip = clips[ex.clip_id]
-            idx = add(AU.snippet(clip.audio_path, ex.start, ex.end))
-            exs.append({"word": ex.word, "heard": ex.heard, "word_ipa": ex.word_ipa, "audio": idx,
-                        "clip_id": ex.clip_id, "start": ex.start, "end": ex.end})
-        return {"dominant": side.dominant, "share": side.share, "n": side.n,
-                "variants": side.variants, "examples": exs}
+            e = {"word": ex.word, "heard": ex.heard, "word_ipa": ex.word_ipa, "clip_id": ex.clip_id,
+                 "start": ex.start, "end": ex.end,
+                 "audio": add(("cut", ex.clip_id, ex.start, ex.end),
+                              lambda: AU.snippet(clip.audio_path, ex.start, ex.end, pad=word_pad))}
+            if full:
+                s0, s1, text = sentence_bounds(clip, ex.start, ex.end)
+                e["sentence"] = text
+                e["sentence_audio"] = add(("cut", ex.clip_id, s0, s1),
+                                          lambda: AU.snippet(clip.audio_path, s0, s1, pad=0.15))
+                e["voice_audio"] = voice(ex.word_ipa, side) if ex.word_ipa else None
+            exs.append(e)
+        return {"dominant": s.dominant, "share": s.share, "n": s.n, "variants": s.variants, "examples": exs}
 
     rows = []
     for r in comp.rows:
+        strong = r.differs and r.confidence != "low"
         row = {"kind": r.kind, "key": r.key, "label": r.label, "keywords": r.keywords,
                "reference": r.reference, "differs": r.differs, "confidence": r.confidence,
-               "a": side_dict(r.a), "b": side_dict(r.b), "synth": None}
-        if r.differs:
+               "a": side_dict(r.a, "a", strong), "b": side_dict(r.b, "b", strong), "synth": None}
+        if strong:
             word = r.keywords.split(",")[0].strip()
-            from dialect_coaching.phones import reference_ipa
             ref = reference_ipa([word], "en-us").get(word, "")
             a_ipa = AU.substitute(ref, r.reference, r.a.dominant)
             b_ipa = AU.substitute(ref, r.reference, r.b.dominant)
-            try:
-                a_uri, _ = AU.speak_ipa(a_ipa, synth_voice)
-                b_uri, _ = AU.speak_ipa(b_ipa, synth_voice)
-                row["synth"] = {"word": word, "a_ipa": a_ipa, "b_ipa": b_ipa,
-                                "a_audio": add(a_uri), "b_audio": add(b_uri)}
-            except Exception:  # espeak missing or bad input: report still renders
-                pass
+            row["synth"] = {"word": word, "a_ipa": a_ipa, "b_ipa": b_ipa,
+                            "a_audio": voice(a_ipa, "a"), "b_audio": voice(b_ipa, "b"),
+                            "a_phrase": voice(tts.in_phrase(a_ipa, accent["a"]), "a"),
+                            "b_phrase": voice(tts.in_phrase(b_ipa, accent["b"]), "b")}
         rows.append(row)
 
     clip_meta = []
@@ -103,6 +148,7 @@ def build_report_data(comp: Comparison, clips: dict[str, ClipAnalysis], title: s
         "subtitle": subtitle, "label_a": comp.label_a, "label_b": comp.label_b,
         "generated": dt.date.today().isoformat(), "summary": summary, "clips": clip_meta,
         "rows": rows, "audio": audio, "notes": notes or DEFAULT_NOTES,
+        "voice_engine": ", ".join(sorted(engines_used)) or None,
     }
 
 
