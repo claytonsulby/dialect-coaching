@@ -51,6 +51,9 @@ def substitute(ref_ipa: str, target: str, replacement: str) -> str:
         mark = "ˈ" if s == 1 else "ˌ" if s == 2 else ""
         if i == k:
             if replacement in ("∅", ""):
+                nxt = toks[i + 1][0] if i + 1 < len(toks) else None
+                if P.is_vowel(u) or (nxt and P.is_vowel(nxt)):
+                    out.append(mark + u)
                 continue
             rep = replacement
             if rep.endswith("ɹ") and i + 1 < len(toks) and toks[i + 1][0] == "ɹ":
@@ -86,6 +89,11 @@ def accent_word(word: str, target: str, replacement: str, accent: str) -> str:
         mark = "ˈ" if st == 1 else "ˌ" if st == 2 else ""
         if i == j:
             if replacement in ("∅", ""):
+                # Never drop a vowel (a missed recognition, not a real deletion), and
+                # keep an R before a vowel: RP drops only the R after a vowel.
+                nxt = gt[i + 1][0] if i + 1 < len(gt) else None
+                if P.is_vowel(u) or (nxt and P.is_vowel(nxt)):
+                    out.append(mark + u)
                 continue
             rep = replacement
             if rep.endswith("ɹ") and i + 1 < len(gt) and gt[i + 1][0] == "ɹ":
