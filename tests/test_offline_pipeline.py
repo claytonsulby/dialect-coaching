@@ -228,7 +228,10 @@ def test_forced_alignment_viterbi_and_words(monkeypatch=None):
         out = align.align_words(audio, ["go", "again"], [(0.3, 0.6), (1.0, 1.5)])
     finally:
         align.emissions = orig
-    (gs, ge), (as_, ae) = out
+    (gs, ge), (as_, ae) = [(o["start"], o["end"]) for o in out]
+    # letter level: "o" of "go" starts at its spike (frame 39) and runs to the word end
+    assert [round(x, 2) for x in out[0]["letters"][1]] == [0.78, round(ge, 2)]
+    assert len(out[1]["letters"]) == 5 and out[1]["letters"][0][0] == as_
     assert abs(gs - 0.40) < 0.03 and 0.78 <= ge <= 1.03
     assert abs(as_ - 1.20) < 0.03 and 1.78 <= ae <= 2.0
     # windows tile the audio and keep whole words

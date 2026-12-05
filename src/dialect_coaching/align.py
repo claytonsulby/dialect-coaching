@@ -116,11 +116,14 @@ def _windows(spans: list[tuple[float, float]], duration: float, max_s: float = M
 
 
 def align_words(audio: np.ndarray, texts: list[str], spans: list[tuple[float, float]],
-                log=lambda *a: None) -> list[tuple[float, float] | None]:
-    """New (start, end) per word, or None where alignment was not possible
-    (keep Whisper's timing for those). `texts` are cleaned words (a-z ')."""
+                log=lambda *a: None) -> list[dict | None]:
+    """Per word {start, end, letters}, or None where alignment was not
+    possible (keep Whisper's timing for those). `texts` are cleaned words
+    (a-z '). letters holds one [start, end] per character of the text: each
+    letter runs from its own CTC spike to the next letter's, so selecting the
+    "o" of "going" maps to the stretch where the model heard that letter."""
     duration = len(audio) / SR
-    out: list[tuple[float, float] | None] = [None] * len(texts)
+    out: list[dict | None] = [None] * len(texts)
     for a, b, i0, i1 in _windows(spans, duration):
         seg = audio[int(a * SR):int(b * SR)]
         if len(seg) < 800:
@@ -131,16 +134,18 @@ def align_words(audio: np.ndarray, texts: list[str], spans: list[tuple[float, fl
             log(f"[align] {a:.1f}-{b:.1f}s: {e}")
             continue
         delim = vocab.get("|")
-        tokens, owner = [], []
+        tokens, owner, pos = [], [], []
         for k in range(i0, i1):
-            chars = [vocab[c] for c in texts[k].upper() if c in vocab]
+            chars = [(j, vocab[c]) for j, c in enumerate(texts[k].upper()) if c in vocab]
             if not chars:
                 continue
             if tokens and delim is not None:
                 tokens.append(delim)
                 owner.append(-1)
-            tokens += chars
+                pos.append(-1)
+            tokens += [v for _, v in chars]
             owner += [k] * len(chars)
+            pos += [j for j, _ in chars]
         path = viterbi(logp, tokens, blank)
         if path is None:
             log(f"[align] {a:.1f}-{b:.1f}s: could not align {i1 - i0} words; keeping Whisper timings")
@@ -148,6 +153,7 @@ def align_words(audio: np.ndarray, texts: list[str], spans: list[tuple[float, fl
         step = len(seg) / SR / logp.shape[0]
         first: dict[int, int] = {}
         last: dict[int, int] = {}
+        letter_f: dict[int, dict[int, int]] = {}  # word -> letter position -> first frame
         for t, ti in enumerate(path):
             if ti < 0:
                 continue
@@ -156,6 +162,7 @@ def align_words(audio: np.ndarray, texts: list[str], spans: list[tuple[float, fl
                 continue
             first.setdefault(k, t)
             last[k] = t
+            letter_f.setdefault(k, {}).setdefault(pos[ti], t)
         ks = sorted(first)
         for n, k in enumerate(ks):
             # CTC marks a letter by a short spike, so the last spike comes before
@@ -164,5 +171,15 @@ def align_words(audio: np.ndarray, texts: list[str], spans: list[tuple[float, fl
             nxt = first[ks[n + 1]] if n + 1 < len(ks) else len(path)
             end_f = min(last[k] + 1 + int(0.12 / step), nxt)
             s, e = a + first[k] * step, a + end_f * step
-            out[k] = (round(s, 3), round(max(e, s + 0.04), 3))
+            e = max(e, s + 0.04)
+            lf = letter_f.get(k, {})
+            starts = [a + lf[j] * step if j in lf else None for j in range(len(texts[k]))]
+            for j in range(len(starts)):  # letters with no frame (e.g. ') share their neighbour's start
+                if starts[j] is None:
+                    starts[j] = starts[j - 1] if j else s
+            letters = [[round(starts[j], 3), round(starts[j + 1] if j + 1 < len(starts) else e, 3)]
+                       for j in range(len(starts))]
+            for L in letters:
+                L[1] = max(L[1], L[0])
+            out[k] = {"start": round(s, 3), "end": round(e, 3), "letters": letters}
     return out
