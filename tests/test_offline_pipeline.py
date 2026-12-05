@@ -199,3 +199,40 @@ def test_synth_words_in_accents():
     # the library's own request file is read by default, and rendered keys are skipped
     (work / "synth_requests.json").write_text(json.dumps(reqs[:1]))
     assert synth.build(work, log=lambda *a: None).keys() == idx.keys()
+
+
+def test_forced_alignment_viterbi_and_words(monkeypatch=None):
+    import numpy as np
+    from dialect_coaching import align
+    # vocab: blank 0, | 1, letters
+    vocab = {"<pad>": 0, "|": 1, "G": 2, "O": 3, "I": 4, "N": 5, "A": 6}
+    T = 100  # 2 s at 20 ms
+    truth = {"GO": (20, 40), "AGAIN": (60, 90)}
+    logp = np.full((T, len(vocab)), np.log(0.01))
+    logp[:, 0] = np.log(0.9)
+
+    def spike(word, a, b):
+        fr = np.linspace(a, b - 1, len(word)).astype(int)
+        for f, ch in zip(fr, word):
+            logp[f] = np.log(0.01)
+            logp[f, vocab[ch]] = np.log(0.95)
+    for w, (a, b) in truth.items():
+        spike(w, a, b)
+    path = align.viterbi(logp, [2, 3], 0)
+    assert path is not None and list(np.where(path >= 0)[0][[0, -1]]) == [20, 39]
+    assert align.viterbi(logp[:1], [2, 3], 0) is None  # too few frames
+    orig = align.emissions
+    align.emissions = lambda seg: (logp[: int(len(seg) / 320)], vocab, 0)
+    try:
+        audio = np.zeros(T * 320, dtype=np.float32)
+        out = align.align_words(audio, ["go", "again"], [(0.3, 0.6), (1.0, 1.5)])
+    finally:
+        align.emissions = orig
+    (gs, ge), (as_, ae) = out
+    assert abs(gs - 0.40) < 0.03 and 0.78 <= ge <= 1.03
+    assert abs(as_ - 1.20) < 0.03 and 1.78 <= ae <= 2.0
+    # windows tile the audio and keep whole words
+    spans = [(i * 0.5, i * 0.5 + 0.4) for i in range(100)]
+    ws = list(align._windows(spans, 50.0, max_s=20))
+    assert ws[0][0] == 0 and ws[-1][1] == 50.0 and ws[-1][3] == 100
+    assert all(x[1] == y[0] for x, y in zip(ws, ws[1:]))

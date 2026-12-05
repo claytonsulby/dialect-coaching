@@ -64,6 +64,7 @@ class ClipAnalysis:
     searched_as: str | None = None  # the accent the sample was searched for; speakers carry their own accent
     language: str | None = None     # spoken language Whisper detected for the clip ("en", "es", ...)
     language_prob: float | None = None
+    timing: str | None = None       # "ctc" once word times come from forced alignment
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False, indent=1)
@@ -253,6 +254,19 @@ def analyze_clip(path: str | Path, clip_id: str, label: str, whisper_size: str =
                                       text=" ".join(w["word"] for w in words), words=out, source=source or {},
                                       language=lang, language_prob=round(lang_p, 3)))
 
+    # exact word boundaries: force-align Whisper's words to the audio
+    timing = None
+    if os.environ.get("DIALECT_ALIGN", "1") != "0":
+        try:
+            from dialect_coaching.align import align_words
+            new = align_words(audio, [_clean(w["word"]) for w in words], [(w["start"], w["end"]) for w in words])
+            for w, t in zip(words, new):
+                if t:
+                    w["start"], w["end"] = t
+            timing = "ctc"
+        except Exception as e:  # noqa: BLE001
+            print(f"[align] forced alignment unavailable ({e}); using Whisper timings")
+
     # phone frames per whisper segment (keeps chunks aligned to speech)
     frames: list[tuple[float, str]] = []
     seen = set()
@@ -281,7 +295,46 @@ def analyze_clip(path: str | Path, clip_id: str, label: str, whisper_size: str =
 
     return punctuate(ClipAnalysis(clip_id=clip_id, audio_path=str(path), label=label, duration=duration,
                                   text=" ".join(w["word"] for w in words), words=out, source=source or {},
-                                  language="en", language_prob=round(lang_p, 3)))
+                                  language="en", language_prob=round(lang_p, 3), timing=timing))
+
+
+def realign(clip: ClipAnalysis, min_prob: float = 0.5, log=print) -> ClipAnalysis:
+    """Re-time an existing analysis with forced alignment and re-read each
+    word's sounds inside its new boundaries. Speaker labels per word stay;
+    speaker durations are updated."""
+    from dialect_coaching.align import align_words
+    audio = load_audio(clip.audio_path)
+    lang = clip.language or "en"
+    if lang != "en" or not clip.words:
+        return clip
+    new = align_words(audio, [w.word for w in clip.words], [(w.start, w.end) for w in clip.words], log=log)
+    moved = 0
+    for w, t in zip(clip.words, new):
+        if t:
+            moved += abs(w.start - t[0]) > 0.05 or abs(w.end - t[1]) > 0.05
+            w.start, w.end = t
+    frames: list[tuple[float, str]] = []
+    a = None
+    for i, w in enumerate(clip.words):  # phone frames over stretches of speech
+        if a is None:
+            a = w.start
+        nxt = clip.words[i + 1].start if i + 1 < len(clip.words) else None
+        if nxt is None or nxt - w.end > 1.0 or w.end - a > 20:
+            s0, s1 = max(0.0, a - 0.1), w.end + 0.1
+            frames += phone_frames(audio[int(s0 * SR):int(s1 * SR)], offset=s0)
+            a = None
+    frames.sort()
+    for w in clip.words:
+        units = [u for t, u in frames if w.start - 0.02 <= t < w.end + 0.02]
+        w.actual = "".join(units)
+        w.slots = word_slots(w.ref_us, w.ref_gb, units, w.word) if w.prob >= min_prob and w.ref_us else []
+    for sp in clip.speakers or []:
+        idx = [w for w in clip.words if w.speaker == sp["id"]]
+        if idx:
+            sp.update(seconds=round(sum(w.end - w.start for w in idx), 1), start=idx[0].start, end=idx[-1].end)
+    clip.timing = "ctc"
+    log(f"[align] {clip.clip_id}: {moved} of {len(clip.words)} words re-timed by more than 0.05 s")
+    return clip
 
 
 def punctuate(clip: ClipAnalysis) -> ClipAnalysis:

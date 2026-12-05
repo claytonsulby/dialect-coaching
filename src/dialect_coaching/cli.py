@@ -213,5 +213,25 @@ def synth(
     build(work, reqs, log=lambda m: console.print(f"[dim]{m}[/dim]"))
 
 
+@app.command()
+def realign(
+    work: Annotated[Path, typer.Option("--work", "-w")] = Path("data/trial"),
+    force: Annotated[bool, typer.Option("--force")] = False,
+):
+    """Give every analysis in work/analysis exact word boundaries (forced
+    alignment) and re-read each word's sounds. Re-label speakers afterwards
+    (trial --cached does both)."""
+    from dialect_coaching.analyze import ClipAnalysis
+    from dialect_coaching.analyze import realign as _realign
+    for p in sorted((work / "analysis").glob("*.json")):
+        if ":" in p.stem:
+            continue
+        a = ClipAnalysis.load(p)
+        if a.timing == "ctc" and not force:
+            continue
+        a = _realign(a, log=lambda m: console.print(f"[dim]{m}[/dim]"))
+        p.write_text(a.to_json())
+
+
 if __name__ == "__main__":
     app()

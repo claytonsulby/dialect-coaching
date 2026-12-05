@@ -107,10 +107,21 @@ def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: p
         if len(a.words) < 40:
             log(f"[{side}] skip {c.title[:60]}: only {len(a.words)} words of speech")
             continue
+        retimed = False
+        if a.timing != "ctc" and cfg.get("align", True):
+            # analysed before forced alignment: exact word boundaries, then
+            # re-label speakers word by word with the new times
+            try:
+                from dialect_coaching.analyze import realign
+                a = realign(a, log=log)
+                aj.write_text(a.to_json())
+                retimed = True
+            except Exception as e:  # noqa: BLE001
+                log(f"[{side}] forced alignment unavailable ({e}); keeping Whisper timings")
         # one clip often holds several voices (interviewer, host, caller, ads):
         # label speakers, then judge and compare each speaker on their own
         from dialect_coaching.speakers import hf_token
-        stale = (not a.speakers or a.diarizer is None or any("language" not in sp for sp in a.speakers)
+        stale = (retimed or not a.speakers or a.diarizer is None or any("language" not in sp for sp in a.speakers)
                  or (a.diarizer == "ecapa" and hf_token() and cfg.get("diarizer", "auto") != "ecapa"))
         if cfg.get("diarize", True) and stale:
             try:
