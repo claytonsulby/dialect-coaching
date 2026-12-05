@@ -14,8 +14,14 @@
    PICTURE the clip's transcript as paragraphs, lit word by word, over a waveform player pinned to the foot
    COLOUR zinc neutrals; blue = accent A, orange = accent B; Notion status chips; highlighter colours for saved clips
    TYPE Geist for the interface and transcript, Geist Mono for numbers and refs, Gentium Book Plus for IPA
-   LAYOUT top app bar (Clips, Saved, Report, Sources, Settings); each page: breadcrumbs, title, chips, sub-nav, toolbar, content; player bar on clip pages */
+   LAYOUT top app bar (Accents, Samples, Clips, Report, Sources, Settings); each page: breadcrumbs, title, chips, sub-nav, toolbar, content; player bar on clip pages */
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+a.chip{text-decoration:none}
+a.chip:hover{filter:brightness(.97)}
+.sph{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 12.5px/1.3 var(--sans);color:var(--mfg);margin:12px 0 2px}
+.sph b{color:var(--fg);font-weight:600}
+.grp h3 a{color:var(--fg)}
+.ev{font-size:12.5px;color:var(--mfg);margin-top:4px}
 .toolbar .grow{flex:1}
 .fchips{display:flex;flex-wrap:wrap;gap:6px}
 .fchip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px 0 10px;border-radius:999px;border:1px dashed var(--ring);font-size:12.5px;background:var(--bg)}
@@ -96,10 +102,10 @@ iframe.rep{width:100%;height:calc(100vh - 150px);min-height:600px;border:1px sol
 </head>
 <body>
 <header class="appnav">
-  <a class="brand" href="#clips"><svg class="i" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span id="brand">Accent clips</span></a>
+  <a class="brand" href="#samples"><svg class="i" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span id="brand">Accent clips</span></a>
   <nav id="nav"></nav>
 </header>
-<main class="page" id="page"><p class="small">Loading clips…</p></main>
+<main class="page" id="page"><p class="small">Loading samples…</p></main>
 <div class="player" id="player" hidden>
   <div class="pl">
     <div class="ctl">
@@ -153,6 +159,7 @@ const P = {
   copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
   eyeoff:'<path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/>',
   eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>', user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
   headphones:'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>'
 };
 const I = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ''}</svg>`;
@@ -171,8 +178,9 @@ let L = null, db = null, dl = null;
 let saved = [], status = {}, edits = {};
 let settings = Object.assign({keep: true, ipa: false, speed: 1, skip: 5, group: 'none'}, ls.get('cl.settings', {}));
 if (!GN[settings.group]) settings.group = 'none';
-let editMode = false;
-const view = {clips: {q: '', sort: 'match', acc: [], st: [], rep: 'any', hidden: false}, saved: {q: '', sort: 'new', col: [], acc: []}, tx: {q: '', group: null, set: '', sp: '', ipa: null}};
+let editMode = false, act = null, colourSp = true;
+const view = {clips: {q: '', sort: 'match', acc: [], sacc: [], st: [], rep: 'any', hidden: false}, saved: {q: '', sort: 'new', col: [], acc: []}, tx: {q: '', group: null, set: '', sp: '', acc: '', ipa: null}, ag: null, ast: []};
+const GA = {sample: 'Sample', speaker: 'Speakers', sentence: 'Sentences', sound: 'Sounds', none: 'None'};
 
 // ---------- data helpers
 const clipById = id => L.clips.find(c => c.id === id);
@@ -188,22 +196,35 @@ const setName = k => L.set_names[k] || k;
 const wordsText = (c, a, b) => c.words.slice(a, b + 1).map((w, i) => (i && !w.j ? ' ' : '') + w.w).join('');
 const allText = c => c._t || (c._t = wordsText(c, 0, c.words.length - 1).toLowerCase());
 const ipaOn = () => view.tx.ipa ?? settings.ipa;
+// per-speaker accents: the computer's call on each speaker's own words
+const spOf = (c, id) => (c.speakers || []).find(x => x.id === id);
+const accSlug = l => String(l).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const accBySlug = slug => (L.accent_list || []).find(a => accSlug(a.label) === slug);
+const accClsL = l => { const i = L.accents.indexOf(l); return i === 0 ? 'acc-a' : i === 1 ? 'acc-b' : ''; };
+const CONFN = {solid: 'Solid', fair: 'Fair', thin: 'Rough'}, CONFC = {solid: 'st-right', fair: 'st-unsure', thin: 'st-new'};
+const accTitle = a => `${CONFN[a.confidence] || ''} call: ${a.method === 'checklist' ? "the textbook checklist of each accent's habits, so treat it as rough" : 'compared with ' + (a.baseline || 'tagged speakers')}${a.runner_up ? '. Next closest: ' + a.runner_up : ''}`;
+const spAccChip = x => x?.accent ? `<a class="chip ${accClsL(x.accent.label)}" href="#accent-${accSlug(x.accent.label)}" title="${esc(accTitle(x.accent))}"><span class="dot"></span>${esc(x.accent.label)}${x.accent.score != null ? ` · ${pct(x.accent.score)}` : ''}</a>` : '<span class="chip st-new"><span class="dot"></span>Not classified</span>';
+const confChip = x => x?.accent ? `<span class="chip ${CONFC[x.accent.confidence] || 'st-new'}" title="${esc(accTitle(x.accent))}"><span class="dot"></span>${CONFN[x.accent.confidence] || x.accent.confidence}</span>` : '';
+const speakersOf = label => L.clips.filter(c => !edits[c.id]?.hidden).flatMap(c => (c.speakers || []).filter(x => x.accent?.label === label).map(x => ({c, x})));
+const evText = e => `${setName(e.key).split(' (')[0]} heard as [${e.heard}] ${e.n} time${e.n === 1 ? '' : 's'}${e.favours ? ', like ' + e.favours : ''}`;
 
 // ---------- routing
 const go = h => { if (location.hash !== '#' + h) location.hash = h; else render(); };
 const route = () => {
-  const h = location.hash.slice(1) || 'clips';
+  // Words for the coach: a "sample" is a found recording, a "clip" is a stretch she saved from one.
+  const h = location.hash.slice(1) || 'samples';
   let m;
-  if ((m = h.match(/^clip-([a-z0-9]+)(?:-(analysis))?$/))) return {page: 'clip', id: m[1], tab: m[2] || 'transcript'};
-  if ((m = h.match(/^saved-([a-z0-9]+)$/))) return {page: 'savedclip', id: m[1]};
+  if ((m = h.match(/^sample-([a-z0-9]+)(?:-(analysis))?$/))) return {page: 'clip', id: m[1], tab: m[2] || 'transcript'};
+  if ((m = h.match(/^(?:clip|saved)-([a-z0-9]+)(?:-(analysis))?$/))) return L && clipById(m[1]) ? {page: 'clip', id: m[1], tab: m[2] || 'transcript'} : {page: 'savedclip', id: m[1]};
+  if ((m = h.match(/^accent-(.+)$/))) return {page: 'accent', id: decodeURIComponent(m[1])};
   if ((m = h.match(/^source-(\d+)$/))) return {page: 'sources', n: +m[1]};
-  if (['clips', 'saved', 'sources', 'report', 'settings'].includes(h)) return {page: h};
-  return {page: 'clips'};
+  const P = {samples: 'clips', clips: 'saved', saved: 'saved', accents: 'accents', sources: 'sources', report: 'report', settings: 'settings'};
+  return {page: P[h] || 'clips'};
 };
-const NAV = [['clips', 'Clips', 'list'], ['saved', 'Saved clips', 'bookmark'], ['report', 'Report', 'file'], ['sources', 'Sources', 'book'], ['settings', 'Settings', 'sliders']];
+const NAV = [['accents', 'Accents', 'globe'], ['samples', 'Samples', 'list'], ['clips', 'Clips', 'bookmark'], ['report', 'Report', 'file'], ['sources', 'Sources', 'book'], ['settings', 'Settings', 'sliders']];
 const renderNav = r => {
-  const cur = r.page === 'clip' ? 'clips' : r.page === 'savedclip' ? 'saved' : r.page;
-  $('nav').innerHTML = NAV.filter(([k]) => k !== 'report' || L.report).map(([k, t, ic]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ''}>${I(ic)}${t}${k === 'saved' && saved.length ? ` <span class="small mono">${saved.length}</span>` : ''}</a>`).join('');
+  const cur = {clip: 'samples', clips: 'samples', saved: 'clips', savedclip: 'clips', accent: 'accents'}[r.page] || r.page;
+  $('nav').innerHTML = NAV.filter(([k]) => k !== 'report' || L.report).map(([k, t, ic]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ''}>${I(ic)}${t}${k === 'clips' && saved.length ? ` <span class="small mono">${saved.length}</span>` : ''}</a>`).join('');
 };
 const crumbs = items => `<div class="crumbs">${items.map(([t, h], i) => (i ? '<span class="sep">/</span>' : '') + (h ? `<a href="#${h}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`)).join('')}</div>`;
 const editBtn = () => `<button class="btn" type="button" data-act="edit" aria-pressed="${editMode}">${I('pencil')}${editMode ? 'Done' : 'Edit'}</button>`;
@@ -212,10 +233,13 @@ const accChip = (c, pre = '') => `<span class="chip ${accCls(c)}"><span class="d
 const ref = c => `<a class="ref" href="#source-${c.ref}" title="Source ${c.ref}: ${esc(c.source.title)}">${c.ref}</a>`;
 const fchips = list => list.length ? `<div class="fchips">${list.map(([k, val, t]) => `<span class="fchip">${esc(t)}<button type="button" data-unf="${k}" data-v="${esc(val)}" aria-label="Remove filter">${I('x')}</button></span>`).join('')}</div>` : '';
 
+const spAccSummary = c => { const n = {}; (c.speakers || []).forEach(x => { const l = x.accent?.label || 'Not classified'; n[l] = (n[l] || 0) + 1; });
+  return Object.entries(n).map(([l, k]) => `<span title="Speakers the computer hears as ${esc(l)}">${k > 1 ? k + ' × ' : ''}${esc(l)}</span>`).join('<span>·</span>'); };
 // ---------- pages
 const pageClips = () => {
   const v = view.clips;
   let rows = L.clips.filter(c => (v.hidden || !edits[c.id]?.hidden) && (!v.acc.length || v.acc.includes(c.label)) &&
+    (!v.sacc.length || (c.speakers || []).some(x => v.sacc.includes(x.accent?.label))) &&
     (!v.st.length || v.st.includes(stOf(c.id)) || (c.speakers || []).some(x => v.st.includes(stOf(c.id + ':' + x.id)))) &&
     (v.rep === 'any' || (v.rep === 'yes') === !!c.in_report));
   const q = v.q.toLowerCase().trim();
@@ -226,50 +250,50 @@ const pageClips = () => {
     status: (a, b) => ST.findIndex(x => x[0] === stOf(a.id)) - ST.findIndex(x => x[0] === stOf(b.id)) || sc(b) - sc(a),
     words: (a, b) => b.words.length - a.words.length, speakers: (a, b) => (b.speakers || []).length - (a.speakers || []).length};
   rows.sort(S[v.sort] || S.match);
-  const fc = [...v.acc.map(a => ['acc', a, a]), ...v.st.map(s => ['st', s, 'Status: ' + stName(s)]), ...(v.rep !== 'any' ? [['rep', v.rep, v.rep === 'yes' ? 'In the report' : 'Not in the report']] : []), ...(v.hidden ? [['hid', 1, 'Showing hidden']] : [])];
+  const fc = [...v.acc.map(a => ['acc', a, 'Searched as ' + a]), ...v.sacc.map(a => ['sacc2', a, 'Has a speaker: ' + a]), ...v.st.map(s => ['st', s, 'Status: ' + stName(s)]), ...(v.rep !== 'any' ? [['rep', v.rep, v.rep === 'yes' ? 'In the report' : 'Not in the report']] : []), ...(v.hidden ? [['hid', 1, 'Showing hidden']] : [])];
   const mins = L.clips.reduce((t, c) => t + (c.duration || 0), 0) / 60;
-  return `${crumbs([['Clips']])}
-  <div class="spread"><div><h1 class="title">${esc(L.title)}</h1><p class="desc">${L.clips.length} clips, ${Math.round(mins)} minutes of speech found in sources not labelled by accent · ${esc(L.accents.join(' and '))} · gathered ${esc(L.generated)}</p></div>${editBtn()}</div>
+  return `${crumbs([['Samples']])}
+  <div class="spread"><div><h1 class="title">${esc(L.title)}</h1><p class="desc">${L.clips.length} samples, ${Math.round(mins)} minutes of speech found in sources not labelled by accent · ${esc(L.accents.join(' and '))} · gathered ${esc(L.generated)}</p></div>${editBtn()}</div>
   <div class="toolbar"><label class="search">${I('search')}<input id="q" type="search" placeholder="Search titles and transcripts" value="${esc(v.q)}"></label>
-    <button class="btn" type="button" data-menu="cfilter">${I('filter')}Filter${v.acc.length + v.st.length + (v.rep !== 'any') ? ` <span class="mono small">${v.acc.length + v.st.length + (v.rep !== 'any')}</span>` : ''}</button>
+    <button class="btn" type="button" data-menu="cfilter">${I('filter')}Filter${v.acc.length + v.sacc.length + v.st.length + (v.rep !== 'any') ? ` <span class="mono small">${v.acc.length + v.sacc.length + v.st.length + (v.rep !== 'any')}</span>` : ''}</button>
     <button class="btn" type="button" data-menu="csort">${I('sort')}${esc(SORTN[v.sort])}</button>
     <span class="grow"></span><span class="small">${rows.length} of ${L.clips.length}</span></div>
   ${fchips(fc)}
   <div class="panel">${rows.map(c => {
     const t = bestTarget(c), hid = edits[c.id]?.hidden;
-    return `<div class="cl${hid ? ' hidden-c' : ''}" data-open="clip-${esc(c.id)}" data-ctx="clip" data-id="${esc(c.id)}" tabindex="0">
-      <div>${editMode ? `<input class="ttl" data-etitle="${esc(c.id)}" value="${esc(titleOf(c))}" aria-label="Clip title">` : `<div class="t">${esc(titleOf(c))}${ref(c)}</div>`}
-        <div class="m">${accChip(c)}${statusChip(c.id)}${c.in_report ? '<span class="badge">In report</span>' : ''}${hid ? '<span class="badge">Hidden</span>' : ''}${multi(c) ? `<span>${c.speakers.length} speakers</span>` : ''}<span class="mono">${fmt(c.duration)}</span>${edits[c.id]?.note ? `<span>${esc(edits[c.id].note.slice(0, 80))}</span>` : ''}</div></div>
+    return `<div class="cl${hid ? ' hidden-c' : ''}" data-open="sample-${esc(c.id)}" data-ctx="clip" data-id="${esc(c.id)}" tabindex="0">
+      <div>${editMode ? `<input class="ttl" data-etitle="${esc(c.id)}" value="${esc(titleOf(c))}" aria-label="Sample title">` : `<div class="t">${esc(titleOf(c))}${ref(c)}</div>`}
+        <div class="m">${accChip(c, 'Searched as ')}${spAccSummary(c)}${statusChip(c.id)}${c.in_report ? '<span class="badge">In report</span>' : ''}${hid ? '<span class="badge">Hidden</span>' : ''}${multi(c) ? `<span>${c.speakers.length} speakers</span>` : ''}<span class="mono">${fmt(c.duration)}</span>${edits[c.id]?.note ? `<span>${esc(edits[c.id].note.slice(0, 80))}</span>` : ''}</div></div>
       <div class="r">${t ? `<span class="meter" style="--c:${accVar(c)}"><i style="width:${pct(t.score)}"></i></span><span class="mono">${pct(t.score)}</span>` : ''}${editMode ? `<button class="btn ghost sm icon" type="button" data-ctxbtn="clip" data-id="${esc(c.id)}" aria-label="Actions">${I('more')}</button>` : ''}</div></div>`;
-  }).join('') || '<div class="empty">No clips match. Clear a filter or the search.</div>'}</div>
-  <p class="small">The percentage is how often a clip's sounds follow its accent's checklist of habits: a rough ranking. The status is your call. Right-click a clip for more.</p>`;
+  }).join('') || '<div class="empty">No samples match. Clear a filter or the search.</div>'}</div>
+  <p class="small">The percentage is how well the best speaker matches the accent the sample was searched for. Each speaker's own accent is on the Accents page. The status is your call. Right-click a sample for more.</p>`;
 };
 
 // transcript, shared by the clip and saved-clip pages
 const spIdx = (c, sp) => sp == null ? 0 : (c.speakers || []).findIndex(x => x.id === sp) + 1;
-const wordSpan = (c, i) => { const w = c.words[i], k = multi(c) ? spIdx(c, w.sp) : 0; return `${!w.j && i ? '<span class="g"> </span>' : ''}<span class="w${k ? ' sp' + Math.min(k, 6) : ''}" data-wi="${i}">${esc(w.w)}<small>${esc(w.ipa ? '[' + w.ipa + ']' : '·')}</small></span>`; };
+const wordSpan = (c, i) => { const w = c.words[i], k = colourSp && multi(c) ? spIdx(c, w.sp) : 0; return `${!w.j && i ? '<span class="g"> </span>' : ''}<span class="w${k ? ' sp' + Math.min(k, 6) : ''}" data-wi="${i}">${esc(w.w)}<small>${esc(w.ipa ? '[' + w.ipa + ']' : '·')}</small></span>`; };
 const spans = (c, a, b) => { let h = ''; for (let i = a; i <= b; i++) h += wordSpan(c, i); return h; };
 // One way of showing text everywhere: flowing paragraphs, breaking only at long pauses.
 // Grouping only splits the text under small headings; it never changes how the words look.
-const flow = (c, list) => { const out = []; let cur = null, prev = -2;
+const flow = (c, list, attr = '') => { const out = []; let cur = null, prev = -2;
   list.forEach(s => { if (!cur || c.paras.includes(s.k) || s.k !== prev + 1) { cur = []; out.push(cur); } cur.push(s); prev = s.k; });
-  return out.map(p => `<p>${p.map(s => spans(c, s.a, s.b)).join('')}</p>`).join(''); };
-const legend = c => multi(c) ? `<div class="legend">${c.speakers.map((x, k) => `<span class="sp${Math.min(k + 1, 6)}"><i></i>${esc(spName(c, x.id))}</span>`).join('')}</div>` : '';
-const grp = (head, body, play = '') => `<section class="grp"><h3>${head}${play}</h3><div class="tx">${body}</div></section>`;
+  return out.map(p => `<p data-cid="${esc(c.id)}"${attr}>${p.map(s => spans(c, s.a, s.b)).join('')}</p>`).join(''); };
+const legend = c => (c.speakers || []).length ? `<div class="legend">${c.speakers.map((x, k) => `<span class="sp${Math.min(k + 1, 6)}">${multi(c) ? '<i></i>' : ''}${esc(spName(c, x.id))} ${spAccChip(x)}</span>`).join('')}</div>` : '';
+const grp = (head, body, play = '', attr = '') => `<section class="grp"${attr}><h3>${head}${play}</h3><div class="tx">${body}</div></section>`;
 const renderTx = c => {
   const t = view.tx, g = t.group || settings.group;
-  const sents = c.sentences.map((s, k) => ({...s, k})).filter(s => !t.sp || s.sp === t.sp);
+  const sents = c.sentences.map((s, k) => ({...s, k})).filter(s => (!t.sp || s.sp === t.sp) && (!t.acc || spOf(c, s.sp)?.accent?.label === t.acc));
   const hasSet = (s, k = t.set) => !k || c.words.slice(s.a, s.b + 1).some(w => w.sets.includes(k));
   const pbtn = (attr, label) => `<button class="btn ghost sm icon" type="button" ${attr} aria-label="${esc(label)}">${I('play')}</button>`;
   const none = '<p class="small">Nothing matches these filters.</p>';
   let body;
   if (g === 'sentence') body = sents.filter(s => hasSet(s)).map(s => grp(`<b>Sentence ${s.k + 1}</b><span>${fmt(s.s)}</span>${multi(c) ? `<span>${esc(spName(c, s.sp))}</span>` : ''}`, `<p>${spans(c, s.a, s.b)}</p>`, pbtn(`data-psent="${s.k}"`, 'Play sentence'))).join('');
-  else if (g === 'speaker' && (c.speakers || []).length) body = c.speakers.filter(x => !t.sp || x.id === t.sp).map(x => {
+  else if (g === 'speaker' && (c.speakers || []).length) body = c.speakers.filter(x => (!t.sp || x.id === t.sp) && (!t.acc || x.accent?.label === t.acc)).map(x => {
       const ss = sents.filter(s => s.sp === x.id && hasSet(s)); if (!ss.length) return '';
-      return grp(`<b class="sp${Math.min(spIdx(c, x.id), 6)}" style="color:var(--spc)">${esc(spName(c, x.id))}</b><span>${ss.length} sentences</span>${statusChip(c.id + ':' + x.id)}`, flow(c, ss), pbtn(`data-sphear="${esc(x.id)}"`, 'Hear this speaker')); }).join('');
+      return grp(`<b class="sp${Math.min(spIdx(c, x.id), 6)}" style="color:var(--spc)">${esc(spName(c, x.id))}</b><span>${ss.length} sentences</span>${spAccChip(x)}${statusChip(c.id + ':' + x.id)}`, flow(c, ss), pbtn(`data-sphear="${esc(x.id)}"`, 'Hear this speaker')); }).join('');
   else if (g === 'sound') body = Object.keys(c.sets).filter(k => !t.set || k === t.set).map(k => {
       const ss = sents.filter(s => hasSet(s, k)), st = c.sets[k]; if (!ss.length) return '';
-      return grp(`<b>${esc(setName(k))}</b><span>${st.n} heard, mostly <span class="ipa">[${esc(st.heard)}]</span>, dictionary <span class="ipa">[${esc(st.dict)}]</span></span>`, flow(c, ss).replace(/<p>/g, `<p data-gset="${esc(k)}">`), pbtn(`data-pset="${esc(k)}"`, 'Play every word with this sound')); }).join('');
+      return grp(`<b>${esc(setName(k))}</b><span>${st.n} heard, mostly <span class="ipa">[${esc(st.heard)}]</span>, dictionary <span class="ipa">[${esc(st.dict)}]</span></span>`, flow(c, ss, ` data-gset="${esc(k)}"`), pbtn(`data-pset="${esc(k)}"`, 'Play every word with this sound')); }).join('');
   else body = `<div class="tx">${flow(c, sents.filter(s => hasSet(s)))}</div>`;
   return legend(c) + (body || none);
 };
@@ -278,17 +302,18 @@ const txToolbar = c => {
   return `<div class="toolbar" id="txbar"><label class="search">${I('search')}<input id="txq" type="search" placeholder="Find words" value="${esc(t.q)}"></label>
     <button class="btn" type="button" data-menu="group">${I('layers')}Group by: ${GN[g]}</button>
     <button class="btn" type="button" data-menu="fset">${I('filter')}${t.set ? esc(setName(t.set).split(' (')[0]) : 'Any sound'}</button>
+    ${new Set((c.speakers || []).map(x => x.accent?.label).filter(Boolean)).size > 1 || t.acc ? `<button class="btn" type="button" data-menu="facc">${I('globe')}${t.acc ? esc(t.acc) : 'Any accent'}</button>` : ''}
     ${multi(c) ? `<button class="btn" type="button" data-menu="fsp">${I('user')}${t.sp ? esc(spName(c, t.sp)) : 'Everyone'}</button>` : ''}
     <span class="grow"></span><label class="switch"><input type="checkbox" id="ipaT" ${ipaOn() ? 'checked' : ''}>Sounds heard (IPA)</label></div>`;
 };
 const pageClip = r => {
   const c = clipById(r.id); if (!c) return pageMissing();
   const e = edits[c.id] || {}, t = bestTarget(c);
-  const head = `${crumbs([['Clips', 'clips'], [titleOf(c)]])}
-  <div class="hdr"><div class="spread">${editMode ? `<input class="title" data-etitle="${esc(c.id)}" value="${esc(titleOf(c))}" aria-label="Clip title">` : `<h1 class="title">${esc(titleOf(c))}${ref(c)}</h1>`}${editBtn()}</div>
+  const head = `${crumbs([['Samples', 'samples'], [titleOf(c)]])}
+  <div class="hdr"><div class="spread">${editMode ? `<input class="title" data-etitle="${esc(c.id)}" value="${esc(titleOf(c))}" aria-label="Sample title">` : `<h1 class="title">${esc(titleOf(c))}${ref(c)}</h1>`}${editBtn()}</div>
   <div class="row">${accChip(c, 'Searched as ')}${statusChip(c.id)}${c.in_report ? '<span class="badge">In report</span>' : ''}${t ? `<span class="badge">${pct(t.score)} match${multi(c) ? ', best speaker' : ''}</span>` : ''}${multi(c) ? `<span class="badge">${c.speakers.length} speakers</span>` : ''}<span class="badge mono">${fmt(c.duration)}</span></div>
   ${editMode ? `<textarea class="note-in" data-enote="${esc(c.id)}" placeholder="Notes on this clip">${esc(e.note || '')}</textarea>` : e.note ? `<p class="note">${esc(e.note)}</p>` : ''}</div>
-  <nav class="subnav"><a href="#clip-${esc(c.id)}" ${r.tab === 'transcript' ? 'aria-current="page"' : ''}>Transcript <span class="ct">${c.words.length} words</span></a><a href="#clip-${esc(c.id)}-analysis" ${r.tab === 'analysis' ? 'aria-current="page"' : ''}>Analysis</a></nav>`;
+  <nav class="subnav"><a href="#sample-${esc(c.id)}" ${r.tab === 'transcript' ? 'aria-current="page"' : ''}>Transcript <span class="ct">${c.words.length} words</span></a><a href="#sample-${esc(c.id)}-analysis" ${r.tab === 'analysis' ? 'aria-current="page"' : ''}>Analysis</a></nav>`;
   if (r.tab === 'analysis') return head + analysis(c);
   return head + txToolbar(c) + `<div id="tx" class="${ipaOn() ? 'ipa-on' : ''}">${renderTx(c)}</div>`;
 };
@@ -299,12 +324,12 @@ const analysis = c => `<div class="grid2">
     <p class="small">How often the clip's sounds follow that accent's checklist of habits. A rough ranking, not a verdict.${(c.speakers || []).length ? '' : ' Speakers have not been told apart yet, so this mixes everyone who talks.'}</p>
     <p class="small">In the search: ${esc(PIPE[c.status] || '')}. Found by ${esc(c.source.why)}${ref(c)}</p></div></section>
   <section class="panel"><div class="panel-h"><h3>Closest accents in the computer's list</h3></div><div class="panel-b">${rankList(c.ranking)}<p class="small">Unreliable for American accents for now: the listening model cannot yet hear the Philadelphia vowel shifts.</p></div></section>
-  ${(c.speakers || []).length ? `<section class="panel" style="grid-column:1/-1"><div class="panel-h"><h3>Speakers</h3><span class="small">Each scored on their own words</span></div>${c.speakers.map(x => `<div class="li"><div>
+  ${(c.speakers || []).length ? `<section class="panel" style="grid-column:1/-1"><div class="panel-h"><h3>Speakers</h3><span class="small">Each speaker's accent is judged on their own words. Set the status to confirm or correct it.</span></div>${c.speakers.map(x => `<div class="li"><div>
       ${editMode ? `<input class="ttl" data-ename="${esc(c.id)}" data-sp="${esc(x.id)}" value="${esc(spName(c, x.id))}" aria-label="Speaker name">` : `<div class="t">${esc(spName(c, x.id))}</div>`}
-      <div class="m">${statusChip(c.id + ':' + x.id)}<span>${x.words} words, <span class="mono">${fmt(x.seconds)}</span></span>${x.target ? `<span class="meter" style="--c:${accVar(c)}"><i style="width:${pct(x.target.score)}"></i></span><span class="mono">${pct(x.target.score)}</span><span>match</span>` : ''}${x.ranking?.[0] ? `<span>closest: ${esc(x.ranking[0].name)}</span>` : ''}</div></div>
-      <div class="row"><button class="btn sm" type="button" data-sphear="${esc(x.id)}">${I('play')}Hear</button><a class="btn sm" href="#clip-${esc(c.id)}" data-onlysp="${esc(x.id)}">Transcript</a></div></div>`).join('')}</section>` : ''}
+      <div class="m">${spAccChip(x)}${confChip(x)}${statusChip(c.id + ':' + x.id)}<span>${x.words} words, <span class="mono">${fmt(x.seconds)}</span></span>${x.target ? `<span class="meter" style="--c:${accVar(c)}"><i style="width:${pct(x.target.score)}"></i></span><span class="mono">${pct(x.target.score)}</span><span>match</span>` : ''}${x.accent?.runner_up ? `<span>next closest: ${esc(x.accent.runner_up)}</span>` : ''}</div>${(x.evidence || []).length ? `<div class="ev">Why: ${x.evidence.slice(0, 5).map(e => esc(evText(e))).join('; ')}.</div>` : ''}</div>
+      <div class="row"><button class="btn sm" type="button" data-sphear="${esc(x.id)}">${I('play')}Hear</button><a class="btn sm" href="#sample-${esc(c.id)}" data-onlysp="${esc(x.id)}">Transcript</a></div></div>`).join('')}</section>` : ''}
   <section class="panel" style="grid-column:1/-1"><div class="panel-h"><h3>Sounds heard</h3><span class="small">The most common way each sound group came out</span></div><div class="scroll"><table class="t"><thead><tr><th>Sound group</th><th>Times heard</th><th>Mostly heard as</th><th>How consistent</th><th>Dictionary</th><th></th></tr></thead><tbody>
-    ${Object.entries(c.sets).map(([k, s]) => `<tr><td>${esc(setName(k))}</td><td class="mono">${s.n}</td><td class="ipa" style="font-size:17px">[${esc(s.heard)}]</td><td><span class="meter"><i style="width:${pct(s.share)}"></i></span> <span class="mono small">${pct(s.share)}</span></td><td class="ipa mfg">[${esc(s.dict)}]</td><td><a class="btn sm ghost" href="#clip-${esc(c.id)}" data-onlyset="${esc(k)}">Show</a></td></tr>`).join('')}
+    ${Object.entries(c.sets).map(([k, s]) => `<tr><td>${esc(setName(k))}</td><td class="mono">${s.n}</td><td class="ipa" style="font-size:17px">[${esc(s.heard)}]</td><td><span class="meter"><i style="width:${pct(s.share)}"></i></span> <span class="mono small">${pct(s.share)}</span></td><td class="ipa mfg">[${esc(s.dict)}]</td><td><a class="btn sm ghost" href="#sample-${esc(c.id)}" data-onlyset="${esc(k)}">Show</a></td></tr>`).join('')}
   </tbody></table></div></section></div>`;
 const pageSaved = () => {
   const v = view.saved;
@@ -314,42 +339,42 @@ const pageSaved = () => {
   const S = {new: (a, b) => b.at - a.at, old: (a, b) => a.at - b.at, name: (a, b) => a.name.localeCompare(b.name), clip: (a, b) => a.clip.localeCompare(b.clip) || a.s - b.s, len: (a, b) => (b.e - b.s) - (a.e - a.s)};
   rows.sort(S[v.sort] || S.new);
   const fc = [...v.col.map(k => ['col', k, HLN[k]]), ...v.acc.map(a => ['sacc', a, a])];
-  return `${crumbs([['Saved clips']])}
-  <div class="spread"><div><h1 class="title">Saved clips</h1><p class="desc">Stretches you highlighted in a transcript or cut from the player. ${db ? 'Kept with this page, on every device.' : 'Kept in this browser only.'}</p></div>${editBtn()}</div>
+  return `${crumbs([['Clips']])}
+  <div class="spread"><div><h1 class="title">Clips</h1><p class="desc">Stretches you highlighted in a transcript or cut from the player. ${db ? 'Kept with this page, on every device.' : 'Kept in this browser only.'}</p></div>${editBtn()}</div>
   <div class="toolbar"><label class="search">${I('search')}<input id="sq" type="search" placeholder="Search names, words, notes" value="${esc(v.q)}"></label>
     <button class="btn" type="button" data-menu="sfilter">${I('filter')}Filter${fc.length ? ` <span class="mono small">${fc.length}</span>` : ''}</button>
     <button class="btn" type="button" data-menu="ssort">${I('sort')}${esc(SSORTN[v.sort])}</button><span class="grow"></span><span class="small">${rows.length} of ${saved.length}</span></div>
   ${fchips(fc)}
   <div class="panel">${rows.map(x => { const c = clipById(x.clip);
-    return `<div class="cl" data-open="saved-${esc(x.id)}" data-ctx="saved" data-id="${esc(x.id)}" tabindex="0" style="--hc:var(${HL[x.color] || HL[0]})"><div style="display:flex;gap:12px;align-items:flex-start"><span class="swatch"></span><div style="flex:1;min-width:0">
+    return `<div class="cl" data-open="clip-${esc(x.id)}" data-ctx="saved" data-id="${esc(x.id)}" tabindex="0" style="--hc:var(${HL[x.color] || HL[0]})"><div style="display:flex;gap:12px;align-items:flex-start"><span class="swatch"></span><div style="flex:1;min-width:0">
       ${editMode ? `<input class="ttl" data-sname="${esc(x.id)}" value="${esc(x.name)}" aria-label="Clip name">` : `<div class="t">${esc(x.name)}</div>`}
       <div class="m"><span>“${esc(x.text.slice(0, 140))}${x.text.length > 140 ? '…' : ''}”</span></div>
       <div class="m">${c ? `${accChip(c)}${x.speaker && multi(c) ? `<span>${esc(spName(c, x.speaker))}</span>` : ''}<span>${esc(titleOf(c))}${ref(c)}</span>` : '<span>Source clip no longer in the library</span>'}<span class="mono">${fmt1(x.s)}–${fmt1(x.e)}</span></div></div></div>
       <div class="r"><button class="btn sm icon" type="button" data-splay="${esc(x.id)}" aria-label="Play">${I('play')}</button>${editMode ? `<button class="btn ghost sm icon" type="button" data-ctxbtn="saved" data-id="${esc(x.id)}" aria-label="Actions">${I('more')}</button>` : ''}</div></div>`;
-  }).join('') || `<div class="empty">${saved.length ? 'No saved clips match.' : 'Nothing saved yet. Open a clip, then select words like a highlighter or drag across the waveform and press Clip.'}</div>`}</div>`;
+  }).join('') || `<div class="empty">${saved.length ? 'No clips match.' : 'Nothing saved yet. Open a sample, then select words like a highlighter or drag across the waveform and press Clip.'}</div>`}</div>`;
 };
 const savedRange = x => { const c = clipById(x.clip); if (!c) return null; const a = c.words.findIndex(w => w.e > x.s + 0.01); if (a < 0) return null; let b = a; while (b + 1 < c.words.length && c.words[b + 1].s < x.e - 0.01) b++; return {c, a, b}; };
 const pageSavedClip = r => {
   const x = savedById(r.id); if (!x) return pageMissing('That saved clip was deleted.');
   const rg = savedRange(x), c = rg?.c || clipById(x.clip), col = `var(${HL[x.color] || HL[0]})`;
   const sets = {}; if (rg) for (let i = rg.a; i <= rg.b; i++) c.words[i].sets.forEach(k => { sets[k] = (sets[k] || 0) + 1; });
-  return `${crumbs([['Saved clips', 'saved'], [x.name]])}
+  return `${crumbs([['Clips', 'clips'], [x.name]])}
   <div class="hdr"><div class="spread">${editMode ? `<input class="title" data-sname="${esc(x.id)}" value="${esc(x.name)}" aria-label="Clip name">` : `<h1 class="title">${esc(x.name)}</h1>`}${editBtn()}</div>
   <div class="row">${c ? accChip(c) : ''}<button class="chip" type="button" data-colmenu="${esc(x.id)}" style="--chip-bg:color-mix(in srgb,${col} 35%,transparent);--chip-dot:${col}"><span class="dot"></span>${HLN[x.color] || HLN[0]}${I('down', 'caret')}</button>
-    <span class="badge mono">${fmt1(x.s)}–${fmt1(x.e)} · ${(x.e - x.s).toFixed(1)} s</span>${c ? `<a class="badge" href="#clip-${esc(c.id)}">From ${esc(titleOf(c))}</a>${ref(c)}` : ''}${c && x.speaker && multi(c) ? `<span class="badge">${esc(spName(c, x.speaker))}</span>` : ''}
+    <span class="badge mono">${fmt1(x.s)}–${fmt1(x.e)} · ${(x.e - x.s).toFixed(1)} s</span>${c ? `<a class="badge" href="#sample-${esc(c.id)}">From ${esc(titleOf(c))}</a>${ref(c)}` : ''}${c && x.speaker && multi(c) ? `<span class="badge">${esc(spName(c, x.speaker))}</span>` : ''}${c && x.speaker && spOf(c, x.speaker) ? spAccChip(spOf(c, x.speaker)) : ''}
     <span class="grow"></span><button class="btn sm" type="button" data-splay="${esc(x.id)}">${I('play')}Play</button>${dl ? `<button class="btn sm" type="button" data-sdl="${esc(x.id)}">${I('download')}WAV</button>` : ''}<button class="btn sm" type="button" data-sdel="${esc(x.id)}">${I('trash')}Delete</button></div>
   ${editMode ? `<textarea class="note-in" data-snote="${esc(x.id)}" placeholder="Notes, e.g. what to listen for">${esc(x.note || '')}</textarea>` : x.note ? `<p class="note">${esc(x.note)}</p>` : ''}</div>
   ${rg ? `<div class="toolbar"><span class="small">Click a word to hear it. The player below is set to this clip; turn on loop to drill it.</span><span class="grow"></span><label class="switch"><input type="checkbox" id="ipaT" ${ipaOn() ? 'checked' : ''}>Sounds heard (IPA)</label></div>
   <div id="tx" class="${ipaOn() ? 'ipa-on' : ''}"><div class="quote" style="--hc:${col}">${spans(c, rg.a, rg.b)}</div></div>
-  ${Object.keys(sets).length ? `<section class="panel"><div class="panel-h"><h3>Sounds in this clip</h3></div><div class="panel-b wchips">${Object.entries(sets).map(([k, n]) => `<a class="badge" href="#clip-${esc(c.id)}" data-onlyset="${esc(k)}">${esc(setName(k))} · ${n}</a>`).join('')}</div></section>` : ''}` : '<p class="small">The source clip is no longer in the library.</p>'}`;
+  ${Object.keys(sets).length ? `<section class="panel"><div class="panel-h"><h3>Sounds in this clip</h3></div><div class="panel-b wchips">${Object.entries(sets).map(([k, n]) => `<a class="badge" href="#sample-${esc(c.id)}" data-onlyset="${esc(k)}">${esc(setName(k))} · ${n}</a>`).join('')}</div></section>` : ''}` : '<p class="small">The source clip is no longer in the library.</p>'}`;
 };
-const pageSources = r => `${crumbs([['Sources']])}<div><h1 class="title">Sources</h1><p class="desc">Where every clip came from. The numbers match the footnotes on clips and saved clips. Excerpts are short and for study; rights stay with each publisher.</p></div>
+const pageSources = r => `${crumbs([['Sources']])}<div><h1 class="title">Sources</h1><p class="desc">Where every sample came from. The numbers match the footnotes on samples and clips. Excerpts are short and for study; rights stay with each publisher.</p></div>
   <div class="panel">${L.sources.map(s => `<div class="srcitem${r.n === s.n ? ' flash' : ''}" id="src-${s.n}"><span class="n">[${s.n}]</span><div><div style="font-weight:500">${esc(s.title || 'Untitled')}</div>
     <div class="small">${esc(s.why)}${s.license ? ' · ' + esc(s.license) : ''}</div>
     ${safeUrl(s.url) ? `<a class="u" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.url)} ${I('ext')}</a>` : ''}
-    <div class="row" style="margin-top:6px">${s.clips.map(id => { const c = clipById(id); return c ? `<a class="badge" href="#clip-${esc(id)}">${esc(c.label)} clip, ${fmt(c.duration)}</a>` : ''; }).join('')}</div></div></div>`).join('')}</div>`;
+    <div class="row" style="margin-top:6px">${s.clips.map(id => { const c = clipById(id); return c ? `<a class="badge" href="#sample-${esc(id)}">${esc(c.label)} sample, ${fmt(c.duration)}</a>` : ''; }).join('')}</div></div></div>`).join('')}</div>`;
 const pageReport = () => `${crumbs([['Report']])}<div class="spread"><div><h1 class="title">${esc(L.report?.title || 'Accent report')}</h1><p class="desc">The sound changes between the two accents, with real examples from these clips.</p></div>${L.report ? `<a class="btn" href="${esc(L.report.file)}" target="_blank" rel="noopener">${I('ext')}Open on its own</a>` : ''}</div>
-  ${L.report ? `<iframe class="rep" src="${esc(L.report.file)}#embed" title="Accent report"></iframe>` : '<div class="panel empty">No report has been built for these clips yet.</div>'}`;
+  ${L.report ? `<iframe class="rep" src="${esc(L.report.file)}#embed" title="Accent report"></iframe>` : '<div class="panel empty">No report has been built for these samples yet.</div>'}`;
 const pageSettings = () => `${crumbs([['Settings']])}<div><h1 class="title">Settings</h1><p class="desc">For the whole app. ${db ? 'Saved with this page, so they follow you to any device.' : 'Saved in this browser.'}</p></div>
   <section class="panel"><div class="panel-h"><h3>Playback</h3></div>
     <div class="li"><div><div class="t">Keep playing after a click</div><div class="m">On: clicking a word or sentence plays on from there. Off: it plays just that word or sentence.</div></div><label class="switch"><input type="checkbox" data-set="keep" ${settings.keep ? 'checked' : ''} aria-label="Keep playing after a click"></label></div>
@@ -358,7 +383,63 @@ const pageSettings = () => `${crumbs([['Settings']])}<div><h1 class="title">Sett
   <section class="panel"><div class="panel-h"><h3>Transcripts</h3></div>
     <div class="li"><div class="t">Show the sounds heard (IPA) under words</div><label class="switch"><input type="checkbox" data-set="ipa" ${settings.ipa ? 'checked' : ''} aria-label="Show IPA"></label></div>
     <div class="li"><div class="t">Group transcripts by</div><select class="sel" data-set="group">${Object.entries(GN).map(([k, t]) => `<option value="${k}" ${settings.group === k ? 'selected' : ''}>${t}</option>`).join('')}</select></div></section>`;
-const pageMissing = (msg = 'That page is not here.') => `${crumbs([['Clips', 'clips'], ['Not found']])}<div class="panel empty">${esc(msg)}</div>`;
+const pageAccents = () => {
+  const list = L.accent_list || [];
+  const un = L.clips.reduce((n, c) => n + (c.speakers || []).filter(x => !x.accent).length, 0);
+  const rough = L.clips.some(c => (c.speakers || []).some(x => x.accent?.method === 'checklist'));
+  return `${crumbs([['Accents']])}
+  <div><h1 class="title">Accents</h1><p class="desc">Every speaker in every sample, sorted by the accent the computer hears in their own words. Open an accent to hear all of its speakers together. Set a speaker's status to confirm or correct the call: speakers you mark right become trusted examples for the next run.</p></div>
+  <div class="panel">${list.map(a => { const sp = speakersOf(a.label), secs = sp.reduce((t, z) => t + (z.x.seconds || 0), 0), ok = sp.filter(z => stOf(z.c.id + ':' + z.x.id) === 'right').length;
+    return `<div class="cl" data-open="accent-${accSlug(a.label)}" tabindex="0"><div><div class="t">${esc(a.label)}</div><div class="m"><span class="chip ${accClsL(a.label)}"><span class="dot"></span>${a.searched ? 'Searched for' : 'Found along the way'}</span><span>${sp.length ? `${sp.length} speaker${sp.length > 1 ? 's' : ''} in ${new Set(sp.map(z => z.c.id)).size} sample${new Set(sp.map(z => z.c.id)).size > 1 ? 's' : ''}` : 'No speakers heard as this yet'}</span>${sp.length ? `<span class="mono">${fmt(secs)}</span>` : ''}${ok ? `<span>${ok} confirmed by you</span>` : ''}</div></div><div class="r"></div></div>`; }).join('')}
+  ${un ? `<div class="cl" style="cursor:default"><div><div class="t">Not classified</div><div class="m"><span>${un} speaker${un > 1 ? 's' : ''} with too little speech to call</span></div></div><div></div></div>` : ''}</div>
+  ${(L.baselines || []).length ? `<section class="panel"><div class="panel-h"><h3>What each accent is compared with</h3></div>${L.baselines.map(b => `<div class="li"><div><div class="t">${esc(b.label)}</div><div class="m"><span>${esc(b.source || '')}</span>${b.speakers ? `<span>${b.speakers} speakers</span>` : ''}</div></div><div></div></div>`).join('')}</section>` : ''}
+  ${rough ? '<p class="small">For now the calls come from a textbook checklist of each accent\'s habits, so they are rough (American accents especially). Calls compared with tagged speakers replace them on the next run.</p>' : ''}`;
+};
+const accToolbar = a => {
+  const t = view.tx, g = view.ag || 'sample';
+  return `<div class="toolbar" id="txbar"><label class="search">${I('search')}<input id="txq" type="search" placeholder="Find words" value="${esc(t.q)}"></label>
+    <button class="btn" type="button" data-menu="group">${I('layers')}Group by: ${GA[g]}</button>
+    <button class="btn" type="button" data-menu="fset">${I('filter')}${t.set ? esc(setName(t.set).split(' (')[0]) : 'Any sound'}</button>
+    <button class="btn" type="button" data-menu="fst">${I('check')}${view.ast.length ? view.ast.map(stName).join(', ') : 'Any status'}</button>
+    <span class="grow"></span><label class="switch"><input type="checkbox" id="ipaT" ${ipaOn() ? 'checked' : ''}>Sounds heard (IPA)</label></div>`;
+};
+const renderAccTx = a => {
+  const t = view.tx, g = view.ag || 'sample';
+  const all = speakersOf(a.label).filter(z => !view.ast.length || view.ast.includes(stOf(z.c.id + ':' + z.x.id))).sort((p, q) => (q.x.accent.score || 0) - (p.x.accent.score || 0));
+  const sentsOf = (c, x, k = t.set) => c.sentences.map((s, i) => ({...s, k: i})).filter(s => s.sp === x.id && (!k || c.words.slice(s.a, s.b + 1).some(w => w.sets.includes(k))));
+  const link = c => `<a href="#sample-${esc(c.id)}">${esc(titleOf(c))}</a>${ref(c)}`;
+  const who = (c, x) => `<b>${esc(spName(c, x.id) || 'Speaker')}</b>${spAccChip(x)}${confChip(x)}${statusChip(c.id + ':' + x.id)}`;
+  const pb = (attr, label) => `<button class="btn ghost sm icon" type="button" ${attr} aria-label="${esc(label)}">${I('play')}</button>`;
+  colourSp = false;
+  try {
+    let body = '';
+    if (g === 'sample') {
+      const by = new Map(); all.forEach(z => { if (!by.has(z.c.id)) by.set(z.c.id, []); by.get(z.c.id).push(z); });
+      body = [...by.values()].map(zs => { const c = zs[0].c; const inner = zs.map(({x}) => { const ss = sentsOf(c, x); return ss.length ? `<div class="sph">${who(c, x)}${pb(`data-sphear="${esc(x.id)}"`, 'Hear this speaker')}</div>${flow(c, ss)}` : ''; }).join('');
+        return inner ? grp(`<b>${link(c)}</b><span class="mono">${fmt(c.duration)}</span>`, inner, '', ` data-cid="${esc(c.id)}"`) : ''; }).join('');
+    } else if (g === 'speaker') body = all.map(({c, x}) => { const ss = sentsOf(c, x); return ss.length ? grp(`${who(c, x)}<span>in ${link(c)}</span>`, flow(c, ss), pb(`data-sphear="${esc(x.id)}"`, 'Hear this speaker'), ` data-cid="${esc(c.id)}"`) : ''; }).join('');
+    else if (g === 'sentence') body = all.flatMap(({c, x}) => sentsOf(c, x).map(s => grp(`<b>${esc(spName(c, x.id) || 'Speaker')}</b><span>${link(c)}</span><span class="mono">${fmt(s.s)}</span>`, `<p data-cid="${esc(c.id)}">${spans(c, s.a, s.b)}</p>`, pb(`data-psent="${s.k}"`, 'Play sentence'), ` data-cid="${esc(c.id)}"`))).join('');
+    else if (g === 'sound') {
+      const n = {}; all.forEach(({c, x}) => c.words.forEach(w => { if (w.sp === x.id) w.sets.forEach(k => { n[k] = (n[k] || 0) + 1; }); }));
+      body = Object.keys(n).sort((p, q) => n[q] - n[p]).filter(k => !t.set || k === t.set).map(k => {
+        const inner = all.map(({c, x}) => { const ss = sentsOf(c, x, k); return ss.length ? `<div class="sph"><b>${esc(spName(c, x.id) || 'Speaker')}</b><span>${link(c)}</span></div>${flow(c, ss, ` data-gset="${esc(k)}"`)}` : ''; }).join('');
+        return inner ? grp(`<b>${esc(setName(k))}</b><span>${n[k]} heard</span>`, inner) : ''; }).join('');
+    } else body = all.map(({c, x}) => flow(c, sentsOf(c, x))).join('');
+    return body || '<p class="small">No speakers match. Clear a filter.</p>';
+  } finally { colourSp = true; }
+};
+const pageAccent = r => {
+  const a = accBySlug(r.id); if (!a) return pageMissing('That accent is not in this library.');
+  const all = speakersOf(a.label);
+  if (!act || !all.some(z => z.c.id === act)) act = all[0]?.c.id || null;
+  const secs = all.reduce((t, z) => t + (z.x.seconds || 0), 0), ns = new Set(all.map(z => z.c.id)).size;
+  return `${crumbs([['Accents', 'accents'], [a.label]])}
+  <div class="hdr"><h1 class="title">${esc(a.label)}</h1>
+  <div class="row"><span class="chip ${accClsL(a.label)}"><span class="dot"></span>${a.searched ? 'Searched for' : 'Found along the way'}</span><span class="badge">${all.length} speaker${all.length === 1 ? '' : 's'}</span><span class="badge">${ns} sample${ns === 1 ? '' : 's'}</span><span class="badge mono">${fmt(secs)}</span></div>
+  <p class="desc">Everyone the computer hears as ${esc(a.label)}, across all samples, best match first. Click a word to hear it; select words to save a clip. Set each speaker's status to confirm or correct the call.</p></div>
+  ${accToolbar(a)}<div id="tx" class="${ipaOn() ? 'ipa-on' : ''}">${renderAccTx(a)}</div>`;
+};
+const pageMissing = (msg = 'That page is not here.') => `${crumbs([['Samples', 'samples'], ['Not found']])}<div class="panel empty">${esc(msg)}</div>`;
 
 // ---------- render
 let R = route();
@@ -366,10 +447,10 @@ const render = () => {
   if (!L) return;
   closeMenu(); $('pop').hidden = true;
   const prev = R; R = route();
-  if (prev.page !== R.page || prev.id !== R.id) { view.tx.set = keepSet || ''; view.tx.sp = keepSp || ''; view.tx.q = ''; }
+  if (prev.page !== R.page || prev.id !== R.id) { view.tx.set = keepSet || ''; view.tx.sp = keepSp || ''; view.tx.q = ''; view.tx.acc = ''; }
   keepSet = keepSp = null;
   renderNav(R);
-  const f = {clips: pageClips, clip: pageClip, saved: pageSaved, savedclip: pageSavedClip, sources: pageSources, report: pageReport, settings: pageSettings}[R.page] || pageClips;
+  const f = {accents: pageAccents, accent: pageAccent, clips: pageClips, clip: pageClip, saved: pageSaved, savedclip: pageSavedClip, sources: pageSources, report: pageReport, settings: pageSettings}[R.page] || pageClips;
   $('page').innerHTML = f(R);
   setupPlayer(); paintTx();
   if (R.page === 'sources' && R.n) document.getElementById('src-' + R.n)?.scrollIntoView({block: 'center'});
@@ -381,7 +462,7 @@ window.addEventListener('hashchange', () => { render(); if (!/^source-/.test(loc
 const audio = new Audio(); audio.preload = 'auto';
 let pc = null, stopAt = null, queue = [], sel = null, loop = false, curW = -1;
 const peaks = {};
-const ctxClip = () => R.page === 'clip' ? clipById(R.id) : R.page === 'savedclip' ? clipById(savedById(R.id)?.clip) : null;
+const ctxClip = () => R.page === 'accent' ? (act ? clipById(act) : null) : R.page === 'clip' ? clipById(R.id) : R.page === 'savedclip' ? clipById(savedById(R.id)?.clip) : null;
 const setupPlayer = () => {
   const c = ctxClip();
   $('player').hidden = !c;
@@ -472,11 +553,13 @@ const waveRO = new ResizeObserver(() => drawWave()); waveRO.observe($('wave'));
 
 // ---------- transcript interaction
 const paintTx = () => {
-  const c = ctxClip(); if (!c || !$('tx')) return;
+  const c0 = ctxClip(); if (!c0 || !$('tx')) return;
   const t = view.tx, q = (t.q || '').toLowerCase().trim();
-  const marks = R.page === 'clip' ? saved.filter(x => x.clip === c.id) : [];
+  const many = R.page === 'accent', mk = {};
+  const marksOf = c => mk[c.id] || (mk[c.id] = R.page === 'clip' || many ? saved.filter(x => x.clip === c.id) : []);
   $('tx').querySelectorAll('.w').forEach(el => {
-    const w = c.words[+el.dataset.wi];
+    const c = many ? clipById(el.closest('[data-cid]')?.dataset.cid) : c0; if (!c) return;
+    const w = c.words[+el.dataset.wi], marks = marksOf(c);
     const gs = el.closest("[data-gset]")?.dataset.gset || t.set;
     el.classList.toggle('find', !!gs && w.sets.includes(gs));
     el.classList.toggle('hit', !!q && w.w.toLowerCase().replace(/[^\w'’-]/g, '').startsWith(q));
@@ -489,22 +572,26 @@ const paintTx = () => {
     const a = g.previousElementSibling, b = g.nextElementSibling, on = a?.classList.contains('mk') && b?.classList.contains('mk') && a.title === b.title;
     g.classList.toggle('mk', !!on); if (on) g.style.setProperty('--hc', a.style.getPropertyValue('--hc')); else g.style.removeProperty('--hc');
   });
-  $('tx').style.setProperty('--c', accVar(c));
+  $('tx').style.setProperty('--c', accVar(c0));
 };
 const readSel = () => {
   const s = document.getSelection(), c = ctxClip();
   if (!s || s.isCollapsed || !s.rangeCount || !c || !$('tx')) return null;
   const r = s.getRangeAt(0); if (!$('tx').contains(r.commonAncestorContainer)) return null;
-  const hit = [...$('tx').querySelectorAll('.w')].filter(el => r.intersectsNode(el)).map(el => +el.dataset.wi).sort((a, b) => a - b);
-  if (!hit.length) return null;
+  let els = [...$('tx').querySelectorAll('.w')].filter(el => r.intersectsNode(el));
+  if (!els.length) return null;
+  let cc = c;
+  if (R.page === 'accent') { const cid = els[0].closest('[data-cid]')?.dataset.cid; cc = clipById(cid); if (!cc) return null; els = els.filter(el => el.closest('[data-cid]')?.dataset.cid === cid); }
+  const hit = els.map(el => +el.dataset.wi).sort((a, b) => a - b);
   const a = hit[0], b = hit[hit.length - 1];
-  return {s: c.words[a].s, e: c.words[b].e, sp: c.words[a].sp, text: wordsText(c, a, b), rect: r.getBoundingClientRect()};
+  return {cid: cc.id, s: cc.words[a].s, e: cc.words[b].e, sp: cc.words[a].sp, text: wordsText(cc, a, b), rect: r.getBoundingClientRect()};
 };
 let selT = 0;
 document.addEventListener('selectionchange', () => { clearTimeout(selT); selT = setTimeout(() => {
   if ($('pop').contains(document.activeElement)) return;
   const s = readSel(); if (!s) { if (!$('pop').hidden && pending && !pending.fromPlayer) $('pop').hidden = true; return; }
-  if (R.page === 'clip') { sel = {s: s.s, e: s.e}; updateClipBtn(); drawWave(); showTime(); }
+  if (R.page === 'accent' && s.cid !== act) { act = s.cid; setupPlayer(); }
+  if (R.page === 'clip' || R.page === 'accent') { sel = {s: s.s, e: s.e}; updateClipBtn(); drawWave(); showTime(); }
   openSave(s, s.rect, false);
 }, 220); });
 let pending = null, colour = 0;
@@ -529,7 +616,7 @@ $('popSave').addEventListener('click', () => {
   const x = {id: 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), clip: c.id, s: +pending.s.toFixed(2), e: +pending.e.toFixed(2), text: (pending.text || '').slice(0, 2000),
     name: $('popName').value.trim().slice(0, 120) || 'Clip at ' + fmt(pending.s), color: colour, note: '', speaker: pending.sp || null, at: Date.now()};
   $('pop').hidden = true; pending = null; document.getSelection().removeAllRanges(); sel = null; updateClipBtn(); drawWave(); showTime();
-  putSaved(x); toast(`Saved “${x.name}”`, null, 'saved-' + x.id);
+  putSaved(x); toast(`Saved “${x.name}”`, null, 'clip-' + x.id);
 });
 $('popName').addEventListener('keydown', e => { if (e.key === 'Enter') $('popSave').click(); });
 document.addEventListener('keydown', e => {
@@ -562,24 +649,29 @@ const colourItems = x => HLN.map((n, i) => ({t: n, dot: `var(${HL[i]})`, on: x.c
 const openMenu = (name, el) => {
   const v = view.clips, s = view.saved, t = view.tx, c = ctxClip();
   const M = {
-    cfilter: () => [{h: 'Accent'}, ...L.accents.map(a => ({t: a, on: v.acc.includes(a), run: () => { toggle(v.acc, a); render(); }})), '-', {h: 'Status, of the clip or any speaker'}, ...ST.map(([k, n]) => ({t: n, dot: `var(--st-${STDOT[k]}-dot)`, on: v.st.includes(k), run: () => { toggle(v.st, k); render(); }})), '-', {h: 'Report'},
-      {t: 'In the report', on: v.rep === 'yes', run: () => { v.rep = v.rep === 'yes' ? 'any' : 'yes'; render(); }}, {t: 'Not in the report', on: v.rep === 'no', run: () => { v.rep = v.rep === 'no' ? 'any' : 'no'; render(); }}, '-', {t: 'Show hidden clips', icon: 'eye', on: v.hidden, run: () => { v.hidden = !v.hidden; render(); }}],
+    cfilter: () => [{h: 'Searched as'}, ...L.accents.map(a => ({t: a, on: v.acc.includes(a), run: () => { toggle(v.acc, a); render(); }})), '-', {h: 'Has a speaker who sounds'}, ...(L.accent_list || []).map(a => ({t: a.label, on: v.sacc.includes(a.label), run: () => { toggle(v.sacc, a.label); render(); }})), '-', {h: 'Status, of the sample or any speaker'}, ...ST.map(([k, n]) => ({t: n, dot: `var(--st-${STDOT[k]}-dot)`, on: v.st.includes(k), run: () => { toggle(v.st, k); render(); }})), '-', {h: 'Report'},
+      {t: 'In the report', on: v.rep === 'yes', run: () => { v.rep = v.rep === 'yes' ? 'any' : 'yes'; render(); }}, {t: 'Not in the report', on: v.rep === 'no', run: () => { v.rep = v.rep === 'no' ? 'any' : 'no'; render(); }}, '-', {t: 'Show hidden samples', icon: 'eye', on: v.hidden, run: () => { v.hidden = !v.hidden; render(); }}],
     csort: () => [{h: 'Sort by'}, ...Object.entries(SORTN).map(([k, n]) => ({t: n, on: v.sort === k, run: () => { v.sort = k; render(); }}))],
     sfilter: () => [{h: 'Colour'}, ...HLN.map((n, i) => ({t: n, dot: `var(${HL[i]})`, on: s.col.includes(String(i)), run: () => { toggle(s.col, String(i)); render(); }})), '-', {h: 'Accent'}, ...L.accents.map(a => ({t: a, on: s.acc.includes(a), run: () => { toggle(s.acc, a); render(); }}))],
     ssort: () => [{h: 'Sort by'}, ...Object.entries(SSORTN).map(([k, n]) => ({t: n, on: s.sort === k, run: () => { s.sort = k; render(); }}))],
-    group: () => [{h: 'Group by'}, ...Object.entries(GN).map(([k, n]) => ({t: n, on: (t.group || settings.group) === k, run: () => { t.group = k; rerenderTx(); }}))],
-    fset: () => [{h: 'Filter by sound'}, {t: 'Any sound', on: !t.set, run: () => { t.set = ''; rerenderTx(); }}, '-', ...Object.entries(c.sets).map(([k, st]) => ({t: `${setName(k)} · ${st.n}`, on: t.set === k, run: () => { t.set = k; rerenderTx(); }}))],
+    group: () => R.page === 'accent' ? [{h: 'Group by'}, ...Object.entries(GA).map(([k, n]) => ({t: n, on: (view.ag || 'sample') === k, run: () => { view.ag = k; rerenderTx(); }}))]
+      : [{h: 'Group by'}, ...Object.entries(GN).map(([k, n]) => ({t: n, on: (t.group || settings.group) === k, run: () => { t.group = k; rerenderTx(); }}))],
+    facc: () => [{h: 'Speakers who sound'}, {t: 'Any accent', on: !t.acc, run: () => { t.acc = ''; rerenderTx(); }}, '-', ...[...new Set((c.speakers || []).map(x => x.accent?.label).filter(Boolean))].map(l => ({t: l, on: t.acc === l, run: () => { t.acc = l; rerenderTx(); }}))],
+    fst: () => [{h: "Speaker's status"}, ...ST.map(([k, n]) => ({t: n, dot: `var(--st-${STDOT[k]}-dot)`, on: view.ast.includes(k), run: () => { toggle(view.ast, k); rerenderTx(); }}))],
+    fset: () => [{h: 'Filter by sound'}, {t: 'Any sound', on: !t.set, run: () => { t.set = ''; rerenderTx(); }}, '-', ...Object.entries(R.page === 'accent' ? accSets() : c.sets).map(([k, st]) => ({t: `${setName(k)} · ${st.n}`, on: t.set === k, run: () => { t.set = k; rerenderTx(); }}))],
     fsp: () => [{h: 'Filter by speaker'}, {t: 'Everyone', on: !t.sp, run: () => { t.sp = ''; rerenderTx(); }}, '-', ...c.speakers.map(x => ({t: `${spName(c, x.id)} · ${x.words} words`, on: t.sp === x.id, run: () => { t.sp = x.id; rerenderTx(); }}))],
     rate: () => [{h: 'Speed'}, ...RATES.map(r => ({t: r + '×' + (r === 1 ? '  normal' : ''), on: Math.abs(audio.playbackRate - r) < 0.001, run: () => { audio.playbackRate = r; updateRate(); }})), '-',
       {html: `<div class="rng"><span>Fine tune <b id="rateV" class="mono">${audio.playbackRate.toFixed(2)}×</b></span><input type="range" id="rateR" min="0.4" max="1.6" step="0.05" value="${audio.playbackRate}" aria-label="Speed"></div>`}],
   };
   if (M[name]) showMenu(M[name](), below(el));
 };
-const rerenderTx = () => { const c = ctxClip(); if (!c || !$('tx')) return; $('txbar').outerHTML = txToolbar(c); $('tx').innerHTML = renderTx(c); paintTx(); };
+const accSets = () => { const a = accBySlug(R.id), n = {}; if (a) speakersOf(a.label).forEach(({c, x}) => c.words.forEach(w => { if (w.sp === x.id) w.sets.forEach(k => { n[k] = n[k] || {n: 0}; n[k].n++; }); })); return Object.fromEntries(Object.entries(n).sort((p, q) => q[1].n - p[1].n)); };
+const rerenderTx = () => { if (R.page === 'accent') { const a = accBySlug(R.id); if (!a || !$('tx')) return; $('txbar').outerHTML = accToolbar(a); $('tx').innerHTML = renderAccTx(a); paintTx(); return; }
+  const c = ctxClip(); if (!c || !$('tx')) return; $('txbar').outerHTML = txToolbar(c); $('tx').innerHTML = renderTx(c); paintTx(); };
 const clipCtx = (id, at) => {
   const c = clipById(id); if (!c) return;
   const src = safeUrl(c.source.url), hid = edits[id]?.hidden;
-  showMenu([{t: 'Open', icon: 'list', run: () => go('clip-' + id)}, {t: 'Analysis', icon: 'layers', run: () => go('clip-' + id + '-analysis')}, '-',
+  showMenu([{t: 'Open', icon: 'list', run: () => go('sample-' + id)}, {t: 'Analysis', icon: 'layers', run: () => go('sample-' + id + '-analysis')}, '-',
     ...statusItems(id), '-',
     {t: 'Rename', icon: 'pencil', run: () => { editMode = true; render(); setTimeout(() => document.querySelector(`[data-etitle="${id}"]`)?.select(), 30); }},
     {t: hid ? 'Show in the library' : 'Hide from the library', icon: hid ? 'eye' : 'eyeoff', run: () => putEdit(id, {hidden: !hid})},
@@ -587,18 +679,20 @@ const clipCtx = (id, at) => {
 };
 const savedCtx = (id, at) => {
   const x = savedById(id); if (!x) return;
-  showMenu([{t: 'Open', icon: 'list', run: () => go('saved-' + id)}, {t: 'Play', icon: 'play', run: () => playSaved(x)}, {t: 'Open the source clip', icon: 'headphones', run: () => go('clip-' + x.clip)}, '-',
+  showMenu([{t: 'Open', icon: 'list', run: () => go('clip-' + id)}, {t: 'Play', icon: 'play', run: () => playSaved(x)}, {t: 'Open the sample', icon: 'headphones', run: () => go('sample-' + x.clip)}, '-',
     {h: 'Colour'}, ...colourItems(x), '-',
     {t: 'Rename', icon: 'pencil', run: () => { editMode = true; render(); setTimeout(() => document.querySelector(`[data-sname="${id}"]`)?.select(), 30); }},
     {t: 'Copy the words', icon: 'copy', run: () => copy(x.text)}, ...(dl ? [{t: 'Download WAV', icon: 'download', run: () => download(x)}] : []),
     {t: 'Delete', icon: 'trash', run: () => delSaved(x)}], at);
 };
 const copy = t => navigator.clipboard?.writeText(t).then(() => toast('Copied', null)).catch(() => toast('Could not copy', null));
-const playSaved = x => { if (!x) return; if (R.page !== 'savedclip' || R.id !== x.id) { go('saved-' + x.id); setTimeout(() => play(x.s - 0.04, x.e + 0.08), 120); } else { queue = []; play(x.s - 0.04, x.e + 0.08); } };
+const playSaved = x => { if (!x) return; if (R.page !== 'savedclip' || R.id !== x.id) { go('clip-' + x.id); setTimeout(() => play(x.s - 0.04, x.e + 0.08), 120); } else { queue = []; play(x.s - 0.04, x.e + 0.08); } };
 
 // ---------- events
+const follow = t => { if (R.page !== 'accent') return; const ce = t.closest('[data-cid]'); if (ce && ce.dataset.cid !== act) { act = ce.dataset.cid; setupPlayer(); } };
 document.addEventListener('click', e => {
   const t = e.target; let b;
+  if (!t.closest('a[href],[data-stmenu],[data-menu]')) follow(t);
   if ((b = t.closest('[data-onlysp]'))) { e.preventDefault(); keepSp = b.dataset.onlysp; keepSet = view.tx.set; go(b.getAttribute('href').slice(1)); return; }
   if ((b = t.closest('[data-onlyset]'))) { e.preventDefault(); keepSet = b.dataset.onlyset; keepSp = view.tx.sp; if (location.hash === b.getAttribute('href')) { view.tx.set = keepSet; keepSet = keepSp = null; rerenderTx(); } else go(b.getAttribute('href').slice(1)); return; }
   if (t.closest('a[href]')) return;
@@ -607,10 +701,10 @@ document.addEventListener('click', e => {
   if ((b = t.closest('[data-colmenu]'))) { const x = savedById(b.dataset.colmenu); return x && showMenu(colourItems(x), below(b)); }
   if ((b = t.closest('[data-ctxbtn]'))) return (b.dataset.ctxbtn === 'clip' ? clipCtx : savedCtx)(b.dataset.id, below(b));
   if ((b = t.closest('[data-act="edit"]'))) { editMode = !editMode; return render(); }
-  if ((b = t.closest('[data-unf]'))) { const k = b.dataset.unf, v = b.dataset.v; if (k === 'acc') toggle(view.clips.acc, v); if (k === 'st') toggle(view.clips.st, v); if (k === 'rep') view.clips.rep = 'any'; if (k === 'hid') view.clips.hidden = false; if (k === 'col') toggle(view.saved.col, v); if (k === 'sacc') toggle(view.saved.acc, v); return render(); }
+  if ((b = t.closest('[data-unf]'))) { const k = b.dataset.unf, v = b.dataset.v; if (k === 'acc') toggle(view.clips.acc, v); if (k === 'sacc2') toggle(view.clips.sacc, v); if (k === 'ast') toggle(view.ast, v); if (k === 'st') toggle(view.clips.st, v); if (k === 'rep') view.clips.rep = 'any'; if (k === 'hid') view.clips.hidden = false; if (k === 'col') toggle(view.saved.col, v); if (k === 'sacc') toggle(view.saved.acc, v); return render(); }
   if ((b = t.closest('[data-splay]'))) return playSaved(savedById(b.dataset.splay));
   if ((b = t.closest('[data-sdl]'))) return download(savedById(b.dataset.sdl));
-  if ((b = t.closest('[data-sdel]'))) { const x = savedById(b.dataset.sdel); go('saved'); return delSaved(x); }
+  if ((b = t.closest('[data-sdel]'))) { const x = savedById(b.dataset.sdel); go('clips'); return delSaved(x); }
   if ((b = t.closest('[data-sphear]'))) { const c = ctxClip(), x = c.speakers.find(k => k.id === b.dataset.sphear); if (x && Array.isArray(x.sample) && x.sample.length === 2) { stop(); play(+x.sample[0], +x.sample[1]); } else playSeq(c.sentences.filter(s => s.sp === b.dataset.sphear).slice(0, 4).map(s => [s.s - 0.04, s.e + 0.06])); return; }
   if ((b = t.closest('[data-psent]'))) { const s = pc.sentences[+b.dataset.psent]; return playRange(s.s, s.e); }
   if ((b = t.closest('[data-pset]'))) { const k = b.dataset.pset; return playSeq(pc.words.filter(w => w.sets.includes(k) && (!view.tx.sp || w.sp === view.tx.sp)).map(w => [w.s - 0.05, w.e + 0.07])); }
@@ -620,6 +714,7 @@ document.addEventListener('click', e => {
   if ((b = t.closest('[data-open]'))) return go(b.dataset.open);
 });
 document.addEventListener('contextmenu', e => {
+  follow(e.target);
   const row = e.target.closest('[data-ctx]');
   if (row && !e.target.closest('input,textarea')) { e.preventDefault(); return (row.dataset.ctx === 'clip' ? clipCtx : savedCtx)(row.dataset.id, {x: e.clientX, y: e.clientY}); }
   const w = e.target.closest('.w[data-wi]');
@@ -674,7 +769,8 @@ const soft = () => {
 const dbw = async (path, id, body) => { if (!db) return local(); try { body ? await db.collection(path).doc(id).set(body) : await db.collection(path).doc(id).delete(); } catch (e) { toast('Could not save: ' + (e.code || 'error'), null); } };
 const putSaved = x => { saved = [...saved.filter(k => k.id !== x.id), x]; soft(); dbw('saved', x.id, x); };
 const delSaved = x => { if (!x) return; saved = saved.filter(k => k.id !== x.id); soft(); dbw('saved', x.id, null); toast(`Deleted “${x.name}”`, () => putSaved(x)); };
-const setStatus = (k, v) => { if (v === 'new') delete status[k]; else status[k] = v; soft(); dbw('status', k, v === 'new' ? null : {v, at: Date.now()}); };
+const accentOfKey = k => { const [cid, sp] = k.split(':'), c = clipById(cid); return !c ? null : sp ? spOf(c, sp)?.accent?.label || null : c.label; };
+const setStatus = (k, v) => { if (v === 'new') delete status[k]; else status[k] = v; soft(); dbw('status', k, v === 'new' ? null : {v, accent: accentOfKey(k), at: Date.now()}); };
 const putEdit = (id, patch) => { edits[id] = {...(edits[id] || {}), ...patch}; soft(); dbw('edits', id, edits[id]); };
 const putSettings = () => dbw('settings', 'app', {...settings});
 const connect = async () => {
@@ -713,7 +809,7 @@ fetch('library.json').then(r => { if (!r.ok) throw new Error(r.status); return r
   saved = ls.get('cl.saved', []); status = ls.get('cl.status', {}); edits = ls.get('cl.edits', {});
   audio.playbackRate = settings.speed;
   render(); connect();
-}).catch(e => { $('page').innerHTML = `<div class="panel empty">Could not load the clips (${esc(e.message)}).</div>`; });
+}).catch(e => { $('page').innerHTML = `<div class="panel empty">Could not load the samples (${esc(e.message)}).</div>`; });
 }
 </script>
 </body>

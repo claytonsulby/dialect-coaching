@@ -120,6 +120,33 @@ def transcript(text: str, words: list[dict]) -> tuple[list[dict], list[dict], li
     return out, sents, paras
 
 
+CONF = {"high": "solid", "medium": "fair", "low": "thin", "solid": "solid", "fair": "fair", "thin": "thin"}
+MIN_WORDS, MIN_SECONDS = 100, 30.0
+
+
+def speaker_accent(meta: dict, scores: list[dict], words: int, seconds: float) -> dict | None:
+    """The accent a speaker is classified as. The pipeline's per-speaker call
+    (speakers[].accent, compared with trusted baselines) wins; without it, the
+    top of the textbook checklist ranking, always marked thin. None when there
+    is too little speech to judge."""
+    acc = meta.get("accent")
+    if isinstance(acc, dict) and (acc.get("label") or acc.get("name")):
+        label = acc.get("label") or acc.get("name")
+        if label.lower() == "unclassified":
+            return None
+        ru = acc.get("runner_up") or {}
+        return {"label": label, "score": acc.get("score"), "confidence": CONF.get(acc.get("confidence"), "thin"),
+                "method": acc.get("method") or "baseline", "baseline": acc.get("baseline") or "",
+                "runner_up": (ru.get("label") or ru.get("name")) if ru else None}
+    if "accent" in meta:  # the pipeline looked and said too short
+        return None
+    if words < MIN_WORDS and seconds < MIN_SECONDS or not scores:
+        return None
+    return {"label": scores[0]["name"], "score": scores[0]["score"], "confidence": "thin",
+            "method": "checklist", "baseline": "textbook checklist (accent_profiles.json)",
+            "runner_up": scores[1]["name"] if len(scores) > 1 else None}
+
+
 def speakers_of(a: dict, profiles: list[dict], want: str | None) -> list[dict]:
     """Per-speaker share and accent scores. Uses the words' "speaker" labels
     (speakers.label_speakers); a clip without them is one unnamed speaker."""
@@ -135,7 +162,11 @@ def speakers_of(a: dict, profiles: list[dict], want: str | None) -> list[dict]:
         meta = info.get(sid, {})
         out.append({"id": sid, "name": meta.get("name") or "", "words": len(ws),
                     "seconds": round(meta.get("seconds") or sum(w["end"] - w["start"] for w in ws), 1),
-                    "sample": meta.get("sample"), "target": target, "ranking": scores[:4]})
+                    "sample": meta.get("sample"), "target": target, "ranking": scores[:4],
+                    "accent": speaker_accent(meta, scores, len(ws), meta.get("seconds") or sum(w["end"] - w["start"] for w in ws)),
+                    "accent_scores": [{"label": x.get("label") or x.get("name"), "score": x.get("score")}
+                                      for x in (meta.get("accent_scores") or meta.get("accents") or [])][:6],
+                    "evidence": meta.get("accent_evidence") or []})
     out.sort(key=lambda x: -x["words"])
     return out
 
@@ -207,6 +238,10 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
         if not a.get("words"):
             continue
         cid = a["clip_id"]
+        if not any(w.get("speaker") for w in a["words"]):
+            # not told apart yet: treat the whole sample as one speaker
+            for w in a["words"]:
+                w["speaker"] = "S1"
         if not to_mp3(work / "audio" / f"{cid}.wav", out / "audio" / f"{cid}.mp3") and not (out / "audio" / f"{cid}.mp3").exists():
             continue
         scores = sorted(({"name": p["name"], "score": score_profile(a["words"], p)} for p in profiles),
@@ -230,7 +265,7 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
         sets = {k: {"n": sum(c.values()), "heard": c.most_common(1)[0][0], "share": round(c.most_common(1)[0][1] / sum(c.values()), 2),
                     "dict": expect[k].most_common(1)[0][0]} for k, c in sorted(heard.items(), key=lambda kv: -sum(kv[1].values()))}
         clips.append({
-            "id": cid, "label": a["label"], "audio": f"audio/{cid}.mp3", "duration": a["duration"],
+            "id": cid, "label": a.get("searched_as") or a["label"], "audio": f"audio/{cid}.mp3", "duration": a["duration"],
             "source": {k: src.get(k, "") for k in ("title", "url", "license", "why")},
             "status": status, "in_report": status == "used",
             "target": target, "ranking": scores[:4],
@@ -239,6 +274,26 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
         })
         clips[-1]["words"], clips[-1]["sentences"], clips[-1]["paras"] = transcript(a["text"], a["words"])
     clips.sort(key=lambda c: (c["label"], -(c["target"] or {}).get("score", 0)))
+    # accent names: show a searched accent's profile under the coach's own label
+    alias = {}
+    for c in clips:
+        for sp in c["speakers"]:
+            acc = sp.get("accent")
+            if not acc:
+                continue
+            for lab, prof in searched_profile.items():
+                if prof and (prof.lower() in acc["label"].lower() or acc["label"].lower() in prof.lower()):
+                    alias[acc["label"]] = lab
+            acc["label"] = alias.get(acc["label"], acc["label"])
+            if acc.get("runner_up"):
+                acc["runner_up"] = alias.get(acc["runner_up"], acc["runner_up"])
+            for x in sp["accent_scores"]:
+                x["label"] = alias.get(x["label"], x["label"])
+    found = Counter(sp["accent"]["label"] for c in clips for sp in c["speakers"] if sp.get("accent"))
+    accent_list = [l for l in searched_profile if any(c["label"] == l for c in clips)] + [l for l, _ in found.most_common() if l not in searched_profile]
+    baselines = []
+    if (work / "accents.json").exists():
+        baselines = json.loads((work / "accents.json").read_text()).get("baselines") or []
     # numbered sources, one per page/URL, cited as footnotes
     refs: dict[str, int] = {}
     sources = []
@@ -255,6 +310,9 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
         "generated": dt.date.today().isoformat(),
         "accents": [l for l in searched_profile if any(c["label"] == l for c in clips)]
                    + sorted({c["label"] for c in clips} - set(searched_profile)),
+        "accent_list": [{"label": l, "speakers": found[l], "samples": sum(any((sp.get("accent") or {}).get("label") == l for sp in c["speakers"]) for c in clips),
+                         "searched": l in searched_profile} for l in accent_list],
+        "baselines": baselines,
         "set_names": {**{k: f"{k} ({v})" for k, v in P.LEXICAL_SET_KEYWORDS.items()}, **FEATURE_NAMES},
         "clips": clips,
     }

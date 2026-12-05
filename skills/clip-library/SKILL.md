@@ -48,12 +48,24 @@ for the same clip set; a different accent pair gets its own artifact.
 ## The app
 
 One page app in the style of the user's other artifacts (shadcn zinc, Geist,
-shared `templates/ui.css`, also used by the accent report). Top nav: Clips,
-Saved clips, Report, Sources, Settings; breadcrumbs on every page; no
-sidebar. Hash routes: `#clips`, `#clip-<id>`, `#clip-<id>-analysis`,
-`#saved`, `#saved-<id>`, `#sources`, `#source-<n>`, `#report`, `#settings`.
+shared `templates/ui.css`, also used by the accent report). Words: a
+**sample** is a found recording; a **clip** is a stretch the coach saved.
+Top nav: Accents, Samples, Clips, Report, Sources, Settings; breadcrumbs on
+every page; no sidebar. Hash routes: `#accents`, `#accent-<slug>`,
+`#samples`, `#sample-<id>`, `#sample-<id>-analysis`, `#clips`, `#clip-<id>`
+(old `#saved-<id>` still opens), `#sources`, `#source-<n>`, `#report`,
+`#settings`.
 
-- Clips: search, filter (accent, status, in report, hidden), sort, Edit mode
+- Accents: every speaker classified per accent. Classification comes from
+  the pipeline's `speakers[].accent` ({label|name, score, confidence,
+  method, baseline, runner_up}, null = too short) plus `accent_scores` and
+  `accent_evidence`; without it the library falls back to the textbook
+  checklist (marked Rough). Config labels replace matching profile names.
+  An accent page reads like a sample page, Group by Sample by default
+  (also Speakers, Sentences, Sounds, None); clicking or selecting words
+  switches the player to that sample.
+
+- Samples: search, filter (searched as, speaker accent, status, in report, hidden), sort, Edit mode
   (rename inline, ⋯ menus) and right-click menus.
 - Clip page, Transcript tab: the whole transcript as punctuated paragraphs;
   click a word to play it (keeps playing by default; Settings), select
@@ -76,8 +88,10 @@ sidebar. Hash routes: `#clips`, `#clip-<id>`, `#clip-<id>-analysis`,
 These live in the page's database (shared docs, readable by Claude):
 - collection `saved`: `{clip, s, e, text, name, color (0-4), note, at}`;
   `clip` is the clip id in `library.json`, `s`/`e` seconds into its MP3.
-- collection `status`: doc id = clip id or `<clip_id>:<speaker>`,
-  `{v: right|unsure|wrong, at}`.
+- collection `status`: doc id = sample id or `<sample_id>:<speaker>`,
+  `{v: right|unsure|wrong, accent: <label judged>, at}`. "right" speakers are
+  trusted tags: export them as `[{sample_id, speaker, accent}]` for
+  `dialect-coaching baseline --tags tags.json --name <accent>`.
 - collection `edits`: doc id = clip id, `{title, note, hidden, names}`.
 - doc `settings/app`: `{keep, skip, speed, ipa, group}`.
 Without the database (signed out) the page keeps them in that browser only.
