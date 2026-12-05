@@ -709,7 +709,7 @@ const pageCompare = () => {
 };
 const cmpAudio = new Audio(); let cmpStop = null, cmpBtnOn = null, cmpViaEl = false;
 const cmpPlay = (b, src, s, e) => { cmpBtnOn?.classList.remove('on'); audio.pause(); cmpBtnOn = b; b.classList.add('on');
-  if (settings.speed === 1) { cmpViaEl = false; if (!cmpAudio.paused) cmpAudio.pause(); cmpBtnOn = b; b.classList.add('on');
+  if (settings.speed === 1 && ctxLive()) { cmpViaEl = false; if (!cmpAudio.paused) cmpAudio.pause(); cmpBtnOn = b; b.classList.add('on');
     const off = () => { b.classList.remove('on'); if (cmpBtnOn === b) cmpBtnOn = null; };
     bufOf(src).then(buf => { if (cmpBtnOn !== b) return; snip(buf, s === '' ? 0 : +s, e === '' ? buf.duration : +e, {onEnd: off, onStop: off}); }).catch(off); return; }
   if (sn) snipStop(); cmpViaEl = true;
@@ -751,10 +751,14 @@ window.addEventListener('hashchange', () => { render(); if (!/^source-/.test(loc
 let actx = null; const abuf = {}, decoded = {}, abufOrder = [];
 const actxOf = () => actx || (actx = new (window.AudioContext || window.webkitAudioContext)());
 const bufOf = src => abuf[src] || (abuf[src] = fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-  .then(a => actxOf().decodeAudioData(a)).then(b => { decoded[src] = b; abufOrder.push(src);
+  .then(a => new OfflineAudioContext(1, 1, 44100).decodeAudioData(a)).then(b => { decoded[src] = b; abufOrder.push(src);
     while (abufOrder.length > 8) { const old = abufOrder.shift(); if (old !== pc?.audio) { delete decoded[old]; delete abuf[old]; } } return b; })
   .catch(e => { delete abuf[src]; throw e; }));
 let sn = null;
+// browsers (Safari especially) only let sound start from a click: open the audio context on the first one
+const unlock = () => { const c = actxOf(); if (c.state !== 'running') c.resume().catch(() => {}); };
+['pointerdown', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, unlock, {capture: true, passive: true}));
+const ctxLive = () => actx && actx.state === 'running';
 const snipNow = () => sn ? Math.min(sn.e, Math.max(sn.s, sn.s + (actx.currentTime - sn.t0) * sn.rate)) : null;
 const snipStop = () => { if (!sn) return; const n = sn; sn = null; try { const t = actx.currentTime; n.gain.gain.cancelScheduledValues(t); n.gain.gain.setValueAtTime(n.gain.gain.value, t); n.gain.gain.linearRampToValueAtTime(0, t + .01); n.node.stop(t + .015); } catch (e) {} n.onStop && n.onStop(); };
 const snip = (buf, s, e, {rate = 1, onEnd, onStop} = {}) => {
@@ -789,13 +793,18 @@ const nowT = () => sn && sn.main ? snipNow() : audio.currentTime;
 const stop = () => { queue = []; stopAt = null; audio.pause(); if (sn?.main) snipStop(); };
 const play = (s, e) => {
   const b = pc && decoded[pc.audio];
-  if (e != null && b && settings.speed === 1) {   // a bounded word, sentence or clip: exact, instant
+  if (e != null && b && settings.speed === 1 && ctxLive()) {   // a bounded word, sentence or clip: exact, instant
     audio.pause(); stopAt = null; if (!cmpAudio.paused) cmpAudio.pause();
     const me = snip(b, s, e, {onEnd: () => { audio.currentTime = e;
       if (loop && sel && !queue.length && Math.abs(e - (sel.e + 0.05)) < 0.3) return play(sel.s, e);
       setPP(); tick(); if (queue.length) { const [s2, e2] = queue.shift(); setTimeout(() => play(s2, e2), 300); } }, onStop: () => { audio.currentTime = snipNowAt(me); setPP(); tick(); }});
-    me.main = true; setPP(); requestAnimationFrame(tick); return;
+    me.main = true; setPP(); requestAnimationFrame(tick);
+    const ct0 = actx.currentTime;   // if the sound clock does not move, the browser blocked it: use the plain player instead
+    setTimeout(() => { if (sn === me && actx.currentTime === ct0) { me.onStop = null; snipStop(); playEl(s, e); } }, 350);
+    return;
   }
+  playEl(s, e); };
+const playEl = (s, e) => {
   if (sn?.main) snipStop();
   stopAt = e ?? null; const g = () => { audio.currentTime = Math.max(0, s); audio.play().catch(() => {}); }; audio.readyState >= 1 ? g() : audio.addEventListener('loadedmetadata', g, {once: true}); };
 const snipNowAt = me => Math.min(me.e, Math.max(me.s, me.s + (actx.currentTime - me.t0) * me.rate));
