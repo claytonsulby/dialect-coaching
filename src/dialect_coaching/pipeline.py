@@ -184,6 +184,9 @@ def run(config: dict, work: str | Path, whisper: str = "small", log=lambda *a: p
     b, sb = gather_side("b", config["b"], work, whisper, log, samples)
     # samples the coach added in the library are classified alongside
     have = {x.clip_id for x, _ in samples}
+    for aj in sorted((work / "analysis").glob("ref_*.json")):
+        if aj.stem not in have:
+            samples.append((ClipAnalysis.load(aj), aj))
     for qid in queued_sample_ids(work):
         aj = work / "analysis" / f"{qid}.json"
         if qid not in have and aj.exists():
@@ -222,40 +225,66 @@ def classify_all(samples: list, work: Path, log=print) -> dict:
             langs = speaker_languages(a)
             for sp in a.speakers:
                 sp["language"] = langs.get(sp["id"])
-    measured = load_baselines(work / "baselines.json")
+    stored = load_baselines(work / "baselines.json")
     # the coach's own corrections and "right" verdicts are the most trusted tags
-    from dialect_coaching.accents import add_into, apply_corrections, baselines_from_tags
+    from dialect_coaching.accents import add_into, apply_corrections, baselines_from_tags, rename_accent
+    from dialect_coaching.references import is_reference, reference_accent
     tags = []
     if corrections:
         tags += apply_corrections([a for a, _ in samples], corrections)
     if (work / "tags.json").exists():
         tags += json.loads((work / "tags.json").read_text())
-    if tags:
-        seen, uniq = set(), []
-        from dialect_coaching.accents import rename_accent
-        tags = [{**t, "accent": rename_accent(t["accent"], renames)} for t in tags]
-        tags = [t for t in tags if t["accent"]]
-        for t in tags:
-            key = (t["sample_id"], t.get("speaker"), t["accent"])
-            if key not in seen:
-                seen.add(key)
-                uniq.append(t)
-        by_name = {b.name: b for b in measured}
-        for tb in baselines_from_tags(uniq, {a.clip_id: a for a, _ in samples}, "tagged by the coach"):
-            by_name[tb.name] = add_into(by_name[tb.name], tb) if tb.name in by_name else tb
-        measured = list(by_name.values())
-        log(f"[accent] {len(uniq)} coach-tagged speakers added to baselines")
-    # her renamed accents carry their new name; deleted ones are not offered
-    measured = rename_baselines(measured, renames)
-    bls = merge(measured, rename_baselines(textbook_baselines(), renames))
-    clf = Classifier(bls, [a for a, _ in samples])
+    # reference samples (labelled by an accent site) are tagged speakers too
+    refs = [a for a, _ in samples if is_reference(a)]
+    for r in refs:
+        tags.append({"sample_id": r.clip_id, "speaker": None, "accent": reference_accent(r), "reference": True})
+    seen, uniq = set(), []
+    for t in tags:
+        t = {**t, "accent": rename_accent(t["accent"], renames)}
+        key = (t["sample_id"], t.get("speaker"), t["accent"])
+        if t["accent"] and key not in seen:
+            seen.add(key)
+            uniq.append(t)
+    ref_names = {t["accent"] for t in uniq if t.get("reference")}
+    # an older baseline built from the same site would leak into the check
+    stored = [b for b in stored if not (b.name in ref_names and b.source.startswith("Speech Accent Archive"))]
+    by_id = {a.clip_id: a for a, _ in samples}
+    if uniq:
+        log(f"[accent] {sum(not t.get('reference') for t in uniq)} coach-tagged and "
+            f"{sum(bool(t.get('reference')) for t in uniq)} reference speakers in baselines")
+
+    def build(leave_out: str | None = None):
+        import copy
+        by_name = {b.name: b for b in copy.deepcopy(stored)}
+        use = [t for t in uniq if t["sample_id"] != leave_out]
+        for src, ts in (("tagged by the coach", [t for t in use if not t.get("reference")]),
+                        ("reference recordings from accent sites", [t for t in use if t.get("reference")])):
+            for tb in baselines_from_tags(ts, by_id, src):
+                by_name[tb.name] = add_into(by_name[tb.name], tb) if tb.name in by_name else tb
+        measured = rename_baselines(list(by_name.values()), renames)
+        return measured, merge(measured, rename_baselines(textbook_baselines(), renames))
+
+    measured, bls = build()
+    pool = [a for a, _ in samples]
+    clf = Classifier(bls, pool)
     for a, aj in samples:
-        classify_sample(a, clf)
+        if is_reference(a):
+            # judged against baselines without this speaker: an honest check
+            _, loo = build(leave_out=a.clip_id)
+            classify_sample(a, Classifier(loo, pool), min_seconds=15, min_words=40)
+        else:
+            classify_sample(a, clf)
         aj.write_text(a.to_json())
         for sp in a.speakers:
             acc = sp.get("accent")
             log(f"[accent] {a.clip_id}:{sp['id']} searched as {a.searched_as} -> "
                 f"{acc['label'] + ' ' + str(acc['score']) + ' ' + acc['confidence'] if acc else 'too short'}")
+    if refs:
+        from dialect_coaching.references import check_summary
+        chk = check_summary(refs)
+        (work / "reference_check.json").write_text(json.dumps(chk, ensure_ascii=False, indent=1))
+        log(f"[reference] check: {chk['overall']['correct']}/{chk['overall']['n']} reference speakers put back "
+            "in their own accent; " + ", ".join(f"{k} {v['correct']}/{v['n']}" for k, v in chk["accents"].items()))
     idx = accents_index([a for a, _ in samples], bls)
     (work / "accents.json").write_text(json.dumps(idx, ensure_ascii=False, indent=1))
     log(f"[accent] baselines: {len(measured)} measured, {len(bls) - len(measured)} textbook")

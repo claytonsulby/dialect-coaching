@@ -233,5 +233,29 @@ def realign(
         p.write_text(a.to_json())
 
 
+@app.command()
+def references(
+    work: Annotated[Path, typer.Option("--work", "-w")] = Path("data/trial"),
+    sets: Annotated[Path, typer.Option("--sets")] = Path("trials/references.json"),
+    whisper: Annotated[str, typer.Option("--whisper")] = "small",
+):
+    """Add labelled reference recordings from accent sites (Speech Accent
+    Archive) as samples, then reclassify and write work/reference_check.json:
+    how often the classifier puts each reference speaker back in its own accent."""
+    import json as _json
+    from dialect_coaching.analyze import ClipAnalysis
+    from dialect_coaching.pipeline import classify_all
+    from dialect_coaching.references import fetch_references
+    log = lambda m: console.print(f"[dim]{m}[/dim]")  # noqa: E731
+    fetch_references(work, _json.loads(sets.read_text()), whisper, log)
+    samples = [(ClipAnalysis.load(p), p) for p in sorted((work / "analysis").glob("*.json")) if ":" not in p.stem]
+    classify_all(samples, work, log)
+    chk = work / "reference_check.json"
+    if chk.exists():
+        d = _json.loads(chk.read_text())
+        for k, v in d["accents"].items():
+            console.print(f"{k}: {v['correct']}/{v['n']} right, {v['unclassified']} unclassified, confused with {v['confused_with']}")
+
+
 if __name__ == "__main__":
     app()
