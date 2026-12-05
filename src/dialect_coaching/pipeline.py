@@ -37,7 +37,7 @@ def clip_id_for(url: str) -> str:
     return hashlib.sha1(url.encode()).hexdigest()[:10]
 
 
-def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=print) -> tuple[list[ClipAnalysis], dict]:
+def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=lambda *a: print(*a, flush=True)) -> tuple[list[ClipAnalysis], dict]:
     """cfg keys: label, place, extra_terms, sources, profile, clips (manual list of
     {audio_url|path, title, url, license, start, duration}), max_candidates, keep."""
     work.mkdir(parents=True, exist_ok=True)
@@ -92,7 +92,7 @@ def gather_side(side: str, cfg: dict, work: Path, whisper: str, log=print) -> tu
     return analyses[:keep], scores
 
 
-def run(config: dict, work: str | Path, whisper: str = "small", log=print) -> Path:
+def run(config: dict, work: str | Path, whisper: str = "small", log=lambda *a: print(*a, flush=True)) -> Path:
     work = Path(work)
     a, sa = gather_side("a", config["a"], work, whisper, log)
     b, sb = gather_side("b", config["b"], work, whisper, log)

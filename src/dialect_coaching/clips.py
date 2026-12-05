@@ -56,7 +56,9 @@ def queries_for(place: str, extra_terms: list[str] | None = None) -> list[str]:
 
 def search_internet_archive(query: str, rows: int = 10) -> list[Candidate]:
     r = requests.get("https://archive.org/advancedsearch.php", headers=UA, timeout=TIMEOUT, params={
-        "q": f"({query}) AND mediatype:audio", "fl[]": ["identifier", "title", "description", "licenseurl"],
+        # Match the query in title or subject only: a bare query matches long
+        # descriptions and returns unrelated radio dumps.
+        "q": f"(title:({query}) OR subject:({query})) AND mediatype:audio", "fl[]": ["identifier", "title", "description", "licenseurl"],
         "rows": rows, "output": "json", "sort[]": "downloads desc"})
     r.raise_for_status()
     out = []
@@ -143,18 +145,21 @@ SOURCES = {"archive": search_internet_archive, "loc": search_loc, "podcast": sea
 
 def find_candidates(place: str, sources: list[str] | None = None, extra_terms: list[str] | None = None,
                     per_query: int = 5) -> list[Candidate]:
-    seen, out = set(), []
+    """Search every (query, source) pair, then interleave the hit lists
+    round-robin so a cap on candidates samples every query, not just the first."""
+    buckets: list[list[Candidate]] = []
     for q in queries_for(place, extra_terms):
         for name in sources or list(SOURCES):
             try:
-                hits = SOURCES[name](q, per_query)
+                buckets.append(SOURCES[name](q, per_query))
             except Exception as e:  # one dead source should not stop the search
-                print(f"[clips] {name} '{q}': {e}")
-                continue
-            for c in hits:
-                if c.audio_url and c.audio_url not in seen:
-                    seen.add(c.audio_url)
-                    out.append(c)
+                print(f"[clips] {name} '{q}': {e}", flush=True)
+    seen, out = set(), []
+    for i in range(max((len(b) for b in buckets), default=0)):
+        for b in buckets:
+            if i < len(b) and b[i].audio_url and b[i].audio_url not in seen:
+                seen.add(b[i].audio_url)
+                out.append(b[i])
     return out
 
 

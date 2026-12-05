@@ -5,16 +5,19 @@
     "label": "Posh British (RP)",
     "profile": "Received Pronunciation",
     "extra_terms": [
-      "Oxford university oral history interview",
-      "Cambridge college oral history",
-      "British aristocracy interview 1960s",
-      "Royal Institution lecture",
-      "English country house memories interview"
+      "Desert Island Discs: Archive 1976-1980",
+      "Recollecting Oxford Medicine: Oral Histories",
+      "Oxford Women in Computing: An Oral History",
+      "Bletchley Park",
+      "Desert Island Discs: Archive 1981-1985",
+      "Sir William Dunn School of Pathology Oral Histories",
+      "Ri Science Podcast",
+      "The Rest Is History"
     ],
-    "sources": ["archive", "commons", "podcast"],
-    "max_candidates": 12,
+    "sources": ["podcast", "archive", "commons"],
+    "max_candidates": 14,
     "keep": 3,
-    "start": 60,
+    "start": 120,
     "duration": 90
   },
   "b": {
@@ -22,15 +25,19 @@
     "profile": "Philadelphia",
     "place": "Philadelphia",
     "extra_terms": [
-      "South Philadelphia oral history",
-      "Kensington Philadelphia oral history",
-      "Fishtown Philadelphia memories",
-      "Delaware County Pennsylvania oral history"
+      "94WIP Morning Show",
+      "The What's Happening Delco Podcast",
+      "Delcos Finest Podcast",
+      "YO! SOUTH PHILLY!",
+      "South Philly Sauce Flyers",
+      "Crossing Broadcast Philly Sports",
+      "Talking Philly Sports With Matty B",
+      "South Philadelphia oral history"
     ],
-    "sources": ["archive", "loc", "podcast"],
-    "max_candidates": 12,
+    "sources": ["podcast", "archive", "loc"],
+    "max_candidates": 16,
     "keep": 3,
-    "start": 60,
+    "start": 300,
     "duration": 90
   }
 }
