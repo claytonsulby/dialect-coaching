@@ -22,6 +22,7 @@ Both reusable pages are already published as private artifacts owned by the
 coach's account holder; reuse them rather than publishing duplicates:
 - Vowel move chart: https://claude.ai/artifact/SBWT8bfuapq9Zh2eN6WrD5
 - Accent report viewer: https://claude.ai/artifact/6ZEKeHWNpXyespuynKh4L4
+- RP to Philadelphian trial report: https://claude.ai/artifact/XeS94d55tZYgJnnWkWhEt9
 
 After changing a template, republish the same artifact (get_artifact for the
 live version, then publish with that slug) instead of creating a new one.
