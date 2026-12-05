@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accent clip library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool for a dialect coach: calm, exact, listening first
+   IDEA a lyrics screen crossed with a reading highlighter: the transcript is the instrument
+   PICTURE the clip's transcript set large, line by line, lit word by word as the speaker talks
+   COLOUR same paper as the accent report: white or night ground, ink, cobalt for accent A, vermilion for accent B, highlighter colours for saved clips
+   TYPE Inter Tight for labels and lyric lines, Gentium Book Plus for IPA and sources
+   LAYOUT laptop: clip list left, now-playing card and big transcript right, player bar pinned under it; phone: clip picker, card, transcript, player bar at the foot */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#141414,#ecebe8);--mute:light-dark(#62605b,#a3a19c);--rule:light-dark(#dedbd5,#34353a);--panel:light-dark(#f5f4f1,#1b1c20);--a:light-dark(#1f4fd6,#7d9dff);--b:light-dark(#d6452a,#ff8a6e);--o:light-dark(#6b6b6b,#9a9a9a);--h1:#f2c94c;--h2:#7ccf7a;--h3:#7fb0ff;--h4:#ff8fab;--h5:#bb9cff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4vw,42px);font-weight:700}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:700;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.serif{font-family:"Gentium Book Plus","Charis SIL","Doulos SIL",Georgia,serif}
+.mute{color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+header{padding:18px max(3vw,16px) 14px;border-top:6px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+header p{margin:0}
+.app{display:grid;grid-template-columns:minmax(0,1fr)}
+aside{border-bottom:1px solid var(--rule);background:var(--panel)}
+.tabs{display:flex;gap:4px;padding:10px max(3vw,16px) 0}
+.tab{border:0;background:none;min-height:44px;padding:0 14px;font-weight:600;border-bottom:3px solid transparent;color:var(--mute)}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding:10px max(3vw,16px)}
+.chip{border:1.5px solid var(--rule);background:var(--bg);border-radius:20px;min-height:36px;padding:0 12px;font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.list{list-style:none;margin:0;padding:0 max(3vw,16px) 16px;display:grid;gap:8px}
+.item{display:block;width:100%;text-align:left;border:1.5px solid transparent;background:var(--bg);border-radius:10px;padding:10px 12px}
+.item[aria-current=true]{border-color:var(--ink)}
+.item .t{font-weight:600;font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--mute);margin-top:5px}
+.pill{display:inline-block;font-size:13px;font-weight:600;color:var(--c);white-space:nowrap}
+.pill::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:1px}
+.mini{display:inline-block;width:54px;height:5px;border-radius:3px;background:var(--rule);vertical-align:middle;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--c)}
+.v-right{color:light-dark(#1d7a3a,#7fd69b)}.v-wrong{color:var(--b)}.v-unsure{color:var(--mute)}
+.picker{display:none}
+main{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.now{padding:16px max(3vw,16px) 12px;border-bottom:1px solid var(--rule);display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.src{font-size:15px}
+.src a{color:inherit;overflow-wrap:anywhere}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 24px}
+.bar{height:8px;border-radius:4px;background:var(--rule);overflow:hidden;margin:4px 0}
+.bar i{display:block;height:100%;background:var(--c)}
+.rank{list-style:none;padding:0;margin:4px 0 0;font-size:14px}
+.rank li{display:grid;grid-template-columns:minmax(0,1fr) 60px 3.2em;gap:8px;align-items:center}
+.rank .n{text-align:right;font-variant-numeric:tabular-nums}
+.verdict{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--rule);border-radius:22px;overflow:hidden}
+.seg button{border:0;background:none;min-height:40px;padding:0 12px;font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}
+.tools select{min-height:40px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);padding:0 8px;font-size:16px;max-width:100%}
+.btn{border:1.5px solid var(--ink);background:none;border-radius:22px;min-height:40px;padding:0 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.lyrics{padding:18px max(3vw,16px) 40vh;overflow-y:auto}
+.line{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0;transition:opacity .25s}
+.playing .line{opacity:.42}
+.playing .line.cur{opacity:1}
+.ts{border:0;background:none;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums;min-height:32px;padding:0;text-align:left}
+.ts:hover{color:var(--ink)}
+.words{font-size:clamp(21px,2.3vw,27px);font-weight:600;line-height:1.45;letter-spacing:-.01em}
+.w{cursor:pointer;border-radius:4px;padding:0 1px;box-decoration-break:clone}
+.w:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.w.on{color:var(--c,var(--a));text-decoration:underline 3px;text-underline-offset:5px}
+.w.find{box-shadow:inset 0 -4px 0 var(--c,var(--a))}
+.w.mk{background:color-mix(in srgb,var(--hc) 45%,transparent)}
+.ipa-on .w{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin-bottom:4px}
+.w small{display:none;font:400 15px/1.2 "Gentium Book Plus","Charis SIL",serif;color:var(--mute);letter-spacing:0}
+.ipa-on .w small{display:block}
+.player{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--rule);padding:10px max(3vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;z-index:5}
+.pp{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
+.pp svg{width:20px;height:20px;fill:currentColor}
+.time{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+input[type=range]{flex:1 1 200px;accent-color:var(--ink);min-height:40px}
+.pop{position:fixed;z-index:20;background:var(--bg);border:1px solid var(--rule);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px;width:min(340px,calc(100vw - 24px));display:grid;gap:10px}
+.pop[hidden]{display:none}
+.dots{display:flex;gap:10px}
+.dot{width:32px;height:32px;border-radius:50%;border:3px solid transparent;background:var(--hc)}
+.dot[aria-pressed=true]{border-color:var(--ink)}
+.pop input{border:1.5px solid var(--rule);border-radius:8px;min-height:44px;padding:0 10px;font-size:16px;background:var(--bg);width:100%}
+.pop .row{display:flex;gap:8px;flex-wrap:wrap}
+.saved{list-style:none;margin:0;padding:0 max(3vw,16px) 16px;display:grid;gap:10px}
+.sv{background:var(--bg);border-radius:10px;padding:10px 12px;border-left:6px solid var(--hc)}
+.sv input{width:100%;border:0;border-bottom:1.5px solid transparent;background:none;font-weight:600;font-size:16px;padding:2px 0}
+.sv input:focus{border-color:var(--rule);outline:0}
+.sv q{display:block;font-family:"Gentium Book Plus",Georgia,serif;font-size:15px;margin:4px 0}
+.sv .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sv .btn{min-height:36px;font-size:13px;border-width:1px}
+.empty{padding:6px max(3vw,16px) 16px;color:var(--mute);font-size:15px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:22px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;z-index:30;font-size:14px}
+.toast[hidden]{display:none}
+.toast button{background:none;border:1px solid currentColor;color:inherit;border-radius:18px;min-height:34px;padding:0 12px}
+.loading{padding:40px max(3vw,16px);color:var(--mute)}
+@media(min-width:960px){
+  html,body{height:100%}
+  body{display:grid;grid-template-rows:auto minmax(0,1fr)}
+  .app{grid-template-columns:340px minmax(0,1fr);min-height:0}
+  aside{border-bottom:0;border-right:1px solid var(--rule);overflow-y:auto}
+  main{min-height:0}
+  .now{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+}
+@media(max-width:959px){
+  .picker{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px max(3vw,16px) 12px}
+  .picker .btn{flex:none}
+  #pickNow{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  aside:not(.open) .filters,aside:not(.open) .list,aside:not(.open) .saved,aside:not(.open) .empty,aside:not(.open) .tabs{display:none}
+  .lyrics{padding-bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){.line{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Accent clip library</h1>
+  <p class="small" id="sub">Loading clips…</p>
+</header>
+<div class="app">
+  <aside id="side">
+    <div class="picker"><span class="small" id="pickNow"></span><button class="btn" id="pickBtn" type="button" aria-expanded="false">All clips</button></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabClips" aria-selected="true" type="button">Clips</button>
+      <button class="tab" role="tab" id="tabSaved" aria-selected="false" type="button">Saved clips</button>
+    </div>
+    <div id="paneClips">
+      <div class="filters" id="filters"></div>
+      <ul class="list" id="list"></ul>
+    </div>
+    <div id="paneSaved" hidden>
+      <p class="empty" id="savedNote"></p>
+      <ul class="saved" id="saved"></ul>
+    </div>
+  </aside>
+  <main>
+    <section class="now" id="now" aria-live="polite"></section>
+    <section class="lyrics" id="lyrics" aria-label="Transcript. Click a word to hear it, click a time to hear the line, or select words to save a clip."><p class="loading">Loading transcript…</p></section>
+    <div class="player">
+      <button class="pp" id="pp" type="button" aria-label="Play"><svg viewBox="0 0 20 20" id="ppIcon"><path d="M5 3l12 7-12 7z"/></svg></button>
+      <span class="time" id="time">0:00 / 0:00</span>
+      <input type="range" id="seek" min="0" max="90" step="0.1" value="0" aria-label="Position in clip">
+      <div class="seg" role="group" aria-label="Speed">
+        <button type="button" data-rate="0.5" aria-pressed="false">½×</button><button type="button" data-rate="0.75" aria-pressed="false">¾×</button><button type="button" data-rate="1" aria-pressed="true">1×</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="pop" id="pop" hidden role="dialog" aria-label="Save selection as a clip">
+  <div class="dots" id="dots"></div>
+  <input id="popName" placeholder="Name this clip" maxlength="120">
+  <div class="row"><button class="btn solid" id="popSave" type="button">Save clip</button><button class="btn" id="popPlay" type="button">Play selection</button><span class="small" id="popLen"></span></div>
+</div>
+<div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="toastUndo" type="button">Undo</button></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = t => { t = Math.max(0, t || 0); return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'); };
+const pct = x => Math.round((x || 0) * 100) + '%';
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+const HL = ['--h1', '--h2', '--h3', '--h4', '--h5'];
+const HLNAME = ['Yellow', 'Green', 'Blue', 'Pink', 'Purple'];
+const STATUS = {used: 'Used in the report', dropped: 'Left out by hand: not the target accent', extra: 'Found, not used in the report'};
+const VERD = [['right', 'Right accent'], ['unsure', 'Not sure'], ['wrong', 'Wrong accent']];
+const ls = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+
+let L = null, clip = null, flat = [], lineEls = [], wordEls = [];
+let filt = {accent: 'all', verdict: 'all'};
+let saved = [], verdicts = {}, db = null, dl = null;
+let colour = 0, sel = null, findSet = '';
+let stopAt = null, queue = [], curW = -1, curL = -1;
+const audio = new Audio();
+audio.preload = 'auto';
+
+const accentVar = label => { const i = L.accents.indexOf(label); return i === 0 ? 'var(--a)' : i === 1 ? 'var(--b)' : 'var(--o)'; };
+
+// ---------- clip list
+const renderFilters = () => {
+  const acc = [['all', 'All accents'], ...L.accents.map(a => [a, a])];
+  $('filters').innerHTML = acc.map(([k, t]) => `<button class="chip" type="button" data-acc="${esc(k)}" aria-pressed="${filt.accent === k}">${esc(t)}</button>`).join('') +
+    `<select class="chip" id="verSel" aria-label="Filter by your verdict">${[['all', 'Any verdict'], ['none', 'Not checked yet'], ...VERD].map(([k, t]) => `<option value="${k}"${filt.verdict === k ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+};
+const renderList = () => {
+  const rows = L.clips.filter(c => (filt.accent === 'all' || c.label === filt.accent) &&
+    (filt.verdict === 'all' || (filt.verdict === 'none' ? !verdicts[c.id] : verdicts[c.id] === filt.verdict)));
+  $('list').innerHTML = rows.map(c => {
+    const v = verdicts[c.id], vt = VERD.find(x => x[0] === v);
+    return `<li><button class="item" type="button" data-clip="${esc(c.id)}" aria-current="${clip && clip.id === c.id}" style="--c:${accentVar(c.label)}">
+      <span class="t">${esc(c.source.title || c.id)}</span>
+      <span class="m"><span class="pill">${esc(c.label)}</span>${c.target ? `<span><span class="mini"><i style="width:${pct(c.target.score)}"></i></span> ${pct(c.target.score)} match</span>` : ''}<span>${fmt(c.duration)}</span>${vt ? `<span class="v-${v}">${esc(vt[1])}</span>` : ''}</span>
+      <span class="m">${esc(STATUS[c.status] || '')}</span></button></li>`;
+  }).join('') || '<li class="small">No clips match these filters.</li>';
+};
+
+// ---------- now playing card
+const renderNow = () => {
+  const c = clip, s = c.source, v = verdicts[c.id];
+  const url = safeUrl(s.url);
+  const sets = Object.entries(c.sets || {});
+  $('now').style.setProperty('--c', accentVar(c.label));
+  $('now').innerHTML = `<div>
+      <span class="pill">Searched as ${esc(c.label)}</span>
+      <h2 style="margin-top:6px">${esc(s.title || c.id)}</h2>
+      <div class="src serif" style="margin-top:6px">
+        ${s.why ? `<div>${esc(s.why)}</div>` : ''}
+        ${url ? `<div><a href="${esc(url)}" target="_blank" rel="noopener">Open the source page</a></div>` : ''}
+        ${s.license ? `<div class="small">${esc(s.license)}</div>` : ''}
+        <div class="small">${fmt(c.duration)} excerpt · ${esc(STATUS[c.status] || '')}</div>
+      </div>
+    </div>
+    <div class="score">
+      <div>
+        ${c.target ? `<div><b>${pct(c.target.score)}</b> match to ${esc(c.target.name)}</div><div class="bar"><i style="width:${pct(c.target.score)}"></i></div>` : '<div class="small">No accent profile to score against.</div>'}
+        <div class="small">How often this speaker's sounds follow that accent's checklist of habits. A rough guide: your ear decides.</div>
+        <div class="verdict" style="margin-top:8px"><span class="small">Your ear:</span><div class="seg" role="group" aria-label="Your verdict">${VERD.map(([k, t]) => `<button type="button" data-verdict="${k}" aria-pressed="${v === k}">${esc(t)}</button>`).join('')}</div></div>
+      </div>
+      <div>
+        <div class="small">Closest accents in the computer's list</div>
+        <ol class="rank">${(c.ranking || []).map(r => `<li><span>${esc(r.name)}</span><span class="bar"><i style="width:${pct(r.score)};background:var(--ink)"></i></span><span class="n">${pct(r.score)}</span></li>`).join('')}</ol>
+      </div>
+    </div>
+    <div class="tools" style="grid-column:1/-1">
+      <label><input type="checkbox" id="ipaT"> Show the sounds heard (IPA)</label>
+      <label>Find a sound <select id="findSel"><option value="">None</option>${sets.map(([k, n]) => `<option value="${esc(k)}"${k === findSet ? ' selected' : ''}>${esc(L.set_names[k] || k)}: ${n}</option>`).join('')}</select></label>
+      <button class="btn" type="button" id="playFound" ${findSet ? '' : 'disabled'}>Play each one</button>
+      <label><input type="checkbox" id="keepT"> Keep playing after a click</label>
+    </div>`;
+  $('ipaT').checked = $('lyrics').classList.contains('ipa-on');
+  $('keepT').checked = ls.get('cl.keep', false);
+  $('pickNow').textContent = s.title || c.id;
+};
+
+// ---------- transcript
+const renderLyrics = () => {
+  flat = []; wordEls = []; lineEls = [];
+  $('lyrics').innerHTML = clip.lines.map((ln, li) => `<div class="line" data-li="${li}"><button class="ts" type="button" data-line="${li}" aria-label="Play line from ${fmt(ln.s)}">${fmt(ln.s)}</button><div class="words">${ln.words.map(w => {
+    const i = flat.push({...w, li}) - 1;
+    return `<span class="w" data-wi="${i}">${esc(w.w)}<small>${esc(w.ipa ? '[' + w.ipa + ']' : '·')}</small></span>`;
+  }).join(' ')}</div></div>`).join('');
+  wordEls = [...$('lyrics').querySelectorAll('.w')];
+  lineEls = [...$('lyrics').querySelectorAll('.line')];
+  paintMarks(); paintFind();
+};
+const paintMarks = () => {
+  if (!clip) return;
+  wordEls.forEach(el => { el.classList.remove('mk'); el.style.removeProperty('--hc'); el.title = ''; });
+  saved.filter(x => x.clip === clip.id).forEach(x => flat.forEach((w, i) => {
+    if (w.s >= x.s - 0.01 && w.e <= x.e + 0.01) { const el = wordEls[i]; el.classList.add('mk'); el.style.setProperty('--hc', `var(${HL[x.color] || HL[0]})`); el.title = 'Saved: ' + (x.name || ''); }
+  }));
+};
+const paintFind = () => wordEls.forEach((el, i) => el.classList.toggle('find', !!findSet && flat[i].sets.includes(findSet)));
+
+const openClip = (id, at) => {
+  const c = L.clips.find(x => x.id === id) || L.clips[0];
+  if (!c) return;
+  if (!clip || clip.id !== c.id) {
+    clip = c; findSet = ''; stop();
+    audio.src = c.audio; ls.set('cl.clip', c.id);
+    $('seek').max = c.duration || 90;
+    renderNow(); renderLyrics(); renderList();
+    $('seek').value = 0; $('time').textContent = '0:00 / ' + fmt(c.duration);
+  }
+  if (at != null) { const i = flat.findIndex(w => w.s >= at - 0.01); if (i >= 0) wordEls[i].scrollIntoView({block: 'center'}); }
+  $('side').classList.remove('open'); $('pickBtn').setAttribute('aria-expanded', 'false');
+};
+
+// ---------- playback
+const setIcon = on => { $('ppIcon').innerHTML = on ? '<path d="M5 3h4v14H5zM11 3h4v14h-4z"/>' : '<path d="M5 3l12 7-12 7z"/>'; $('pp').setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+const stop = () => { queue = []; stopAt = null; audio.pause(); };
+const play = (s, e) => {
+  stopAt = e ?? null;
+  const go = () => { audio.currentTime = Math.max(0, s); audio.play().catch(() => {}); };
+  audio.readyState >= 1 ? go() : audio.addEventListener('loadedmetadata', go, {once: true});
+};
+const playRange = (s, e) => { queue = []; play(s - 0.04, ls.get('cl.keep', false) ? null : e + 0.06); };
+const tick = () => {
+  const t = audio.currentTime;
+  if (stopAt != null && t >= stopAt) {
+    audio.pause(); stopAt = null;
+    if (queue.length) { const [s, e] = queue.shift(); setTimeout(() => play(s, e), 350); }
+  }
+  let lo = 0, hi = flat.length - 1, k = -1;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (flat[m].s <= t) { k = m; lo = m + 1; } else hi = m - 1; }
+  if (k >= 0 && t > flat[k].e + 0.35) k = -1;
+  if (k !== curW) { if (curW >= 0 && wordEls[curW]) wordEls[curW].classList.remove('on'); curW = k; if (k >= 0) wordEls[k].classList.add('on'); }
+  const li = k >= 0 ? flat[k].li : curL;
+  if (li !== curL && li >= 0) {
+    if (lineEls[curL]) lineEls[curL].classList.remove('cur');
+    curL = li; lineEls[li].classList.add('cur');
+    if (!audio.paused && !document.getSelection().toString()) lineEls[li].scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+  if (!seeking) $('seek').value = t;
+  $('time').textContent = fmt(t) + ' / ' + fmt(clip ? clip.duration : 0);
+  if (!audio.paused) requestAnimationFrame(tick);
+};
+let seeking = false;
+audio.addEventListener('play', () => { setIcon(true); $('lyrics').classList.add('playing'); requestAnimationFrame(tick); });
+audio.addEventListener('pause', () => { setIcon(false); $('lyrics').classList.remove('playing'); tick(); });
+audio.addEventListener('ended', () => { stopAt = null; });
+$('pp').addEventListener('click', () => { if (audio.paused) { stopAt = null; queue = []; audio.play().catch(() => {}); } else stop(); });
+$('seek').addEventListener('input', () => { seeking = true; audio.currentTime = +$('seek').value; tick(); });
+$('seek').addEventListener('change', () => { seeking = false; });
+document.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => {
+  audio.playbackRate = +b.dataset.rate;
+  document.querySelectorAll('[data-rate]').forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+
+// ---------- clicks
+document.addEventListener('click', e => {
+  const t = e.target;
+  const it = t.closest('[data-clip]'); if (it) { openClip(it.dataset.clip); return; }
+  const ac = t.closest('[data-acc]'); if (ac) { filt.accent = ac.dataset.acc; renderFilters(); renderList(); return; }
+  const vd = t.closest('[data-verdict]'); if (vd) { setVerdict(clip.id, verdicts[clip.id] === vd.dataset.verdict ? null : vd.dataset.verdict); return; }
+  if (document.getSelection().toString()) return;
+  const w = t.closest('.w'); if (w) { const x = flat[+w.dataset.wi]; playRange(x.s, x.e); return; }
+  const ln = t.closest('[data-line]'); if (ln) { const x = clip.lines[+ln.dataset.line]; playRange(x.s, x.e); return; }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'verSel') { filt.verdict = e.target.value; renderList(); }
+  if (e.target.id === 'ipaT') $('lyrics').classList.toggle('ipa-on', e.target.checked);
+  if (e.target.id === 'keepT') ls.set('cl.keep', e.target.checked);
+  if (e.target.id === 'findSel') { findSet = e.target.value; paintFind(); $('playFound').disabled = !findSet; const i = flat.findIndex(w => w.sets.includes(findSet)); if (i >= 0) wordEls[i].scrollIntoView({block: 'center'}); }
+});
+document.addEventListener('click', e => {
+  if (e.target.id !== 'playFound' || !findSet) return;
+  stop(); queue = flat.filter(w => w.sets.includes(findSet)).map(w => [w.s - 0.04, w.e + 0.06]);
+  const [s, en] = queue.shift() || []; if (s != null) play(s, en);
+});
+$('pickBtn').addEventListener('click', () => { const o = $('side').classList.toggle('open'); $('pickBtn').setAttribute('aria-expanded', o); });
+const showTab = saved_ => { $('tabClips').setAttribute('aria-selected', !saved_); $('tabSaved').setAttribute('aria-selected', saved_); $('paneClips').hidden = saved_; $('paneSaved').hidden = !saved_; };
+$('tabClips').addEventListener('click', () => showTab(false));
+$('tabSaved').addEventListener('click', () => showTab(true));
+
+// ---------- highlighter selection
+$('dots').innerHTML = HL.map((v, i) => `<button class="dot" type="button" data-col="${i}" style="--hc:var(${v})" aria-label="${HLNAME[i]}" aria-pressed="${i === colour}"></button>`).join('');
+$('dots').addEventListener('click', e => { const d = e.target.closest('[data-col]'); if (!d) return; colour = +d.dataset.col; [...$('dots').children].forEach((x, i) => x.setAttribute('aria-pressed', i === colour)); });
+const readSel = () => {
+  const s = document.getSelection();
+  if (!s || s.isCollapsed || !s.rangeCount || !clip) return null;
+  const r = s.getRangeAt(0);
+  if (!$('lyrics').contains(r.commonAncestorContainer)) return null;
+  const hit = wordEls.filter(el => r.intersectsNode(el)).map(el => +el.dataset.wi);
+  if (!hit.length) return null;
+  const a = flat[hit[0]], b = flat[hit[hit.length - 1]];
+  return {s: a.s, e: b.e, text: flat.slice(hit[0], hit[hit.length - 1] + 1).map(w => w.w).join(' '), rect: r.getBoundingClientRect()};
+};
+let selT = 0;
+const onSel = () => { clearTimeout(selT); selT = setTimeout(() => {
+  const s = readSel();
+  if (!s) { if (!$('pop').contains(document.activeElement)) $('pop').hidden = true; return; }
+  sel = s;
+  const p = $('pop'); p.hidden = false;
+  const words = s.text.split(' ');
+  $('popName').value = words.slice(0, 7).join(' ') + (words.length > 7 ? '…' : '');
+  $('popLen').textContent = (s.e - s.s).toFixed(1) + ' s';
+  const w = p.offsetWidth, h = p.offsetHeight;
+  let x = Math.min(Math.max(12, s.rect.left), innerWidth - w - 12);
+  let y = s.rect.bottom + 12; if (y + h > innerHeight - 70) y = Math.max(12, s.rect.top - h - 12);
+  p.style.left = x + 'px'; p.style.top = y + 'px';
+}, 220); };
+document.addEventListener('selectionchange', onSel);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('pop').hidden = true; });
+$('popPlay').addEventListener('click', () => sel && (queue = [], play(sel.s - 0.04, sel.e + 0.08)));
+$('popSave').addEventListener('click', () => {
+  if (!sel) return;
+  const item = {id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), clip: clip.id, s: +sel.s.toFixed(2), e: +sel.e.toFixed(2),
+    text: sel.text.slice(0, 2000), name: $('popName').value.trim() || sel.text.slice(0, 60), color: colour, note: '', at: Date.now()};
+  putSaved(item);
+  $('pop').hidden = true; document.getSelection().removeAllRanges();
+  toast('Saved “' + item.name + '”', null);
+});
+
+// ---------- saved clips
+const renderSaved = () => {
+  const items = [...saved].sort((a, b) => b.at - a.at);
+  $('tabSaved').textContent = 'Saved clips (' + items.length + ')';
+  $('savedNote').textContent = (items.length ? '' : 'Select words in a transcript, like a highlighter, then press Save clip. ') +
+    (db ? 'Saved clips are kept with this page, on every device.' : 'Saved clips are kept in this browser only.');
+  $('saved').innerHTML = items.map(x => {
+    const c = L.clips.find(k => k.id === x.clip);
+    return `<li class="sv" style="--hc:var(${HL[x.color] || HL[0]})" data-sid="${esc(x.id)}">
+      <input value="${esc(x.name)}" aria-label="Clip name" data-rename="${esc(x.id)}">
+      <q>${esc(x.text)}</q>
+      <div class="small">${c ? esc(c.label) + ' · ' + esc(c.source.title) : 'Clip no longer in the library'} · ${fmt(x.s)}–${fmt(x.e)}</div>
+      <div class="row"><button class="btn" type="button" data-splay="${esc(x.id)}">Play</button><button class="btn" type="button" data-sgo="${esc(x.id)}">Show in transcript</button>${dl ? `<button class="btn" type="button" data-sdl="${esc(x.id)}">Download WAV</button>` : ''}<button class="btn" type="button" data-sdel="${esc(x.id)}">Delete</button></div>
+    </li>`;
+  }).join('');
+};
+$('saved').addEventListener('click', e => {
+  const g = k => { const b = e.target.closest('[data-' + k + ']'); return b && saved.find(x => x.id === b.dataset[k]); };
+  let x;
+  if ((x = g('splay'))) { openClip(x.clip); queue = []; play(x.s - 0.04, x.e + 0.08); }
+  else if ((x = g('sgo'))) { openClip(x.clip, x.s); }
+  else if ((x = g('sdl'))) { download(x); }
+  else if ((x = g('sdel'))) { delSaved(x); toast('Deleted “' + x.name + '”', () => putSaved(x)); }
+});
+$('saved').addEventListener('change', e => {
+  const id = e.target.dataset.rename; if (!id) return;
+  const x = saved.find(k => k.id === id); if (!x) return;
+  putSaved({...x, name: e.target.value.trim().slice(0, 120) || x.name});
+});
+let toastT = 0;
+const toast = (msg, undo) => {
+  $('toastMsg').textContent = msg; $('toastUndo').hidden = !undo; $('toast').hidden = false;
+  $('toastUndo').onclick = () => { $('toast').hidden = true; undo && undo(); };
+  clearTimeout(toastT); toastT = setTimeout(() => { $('toast').hidden = true; }, 6000);
+};
+
+// ---------- storage: the page's database when available, this browser otherwise
+const localSave = () => { ls.set('cl.saved', saved); ls.set('cl.verdicts', verdicts); };
+const refresh = () => { renderSaved(); paintMarks(); if (clip) renderNow(); renderList(); };
+const putSaved = async x => {
+  saved = [...saved.filter(k => k.id !== x.id), x]; refresh();
+  if (db) { try { await db.collection('saved').doc(x.id).set(x); } catch (e) { toast('Could not save to the page: ' + (e.code || 'error'), null); } } else localSave();
+};
+const delSaved = async x => {
+  saved = saved.filter(k => k.id !== x.id); refresh();
+  if (db) { try { await db.collection('saved').doc(x.id).delete(); } catch (e) {} } else localSave();
+};
+const setVerdict = async (id, v) => {
+  if (v) verdicts[id] = v; else delete verdicts[id];
+  refresh();
+  if (db) { try { v ? await db.collection('verdicts').doc(id).set({v, at: Date.now()}) : await db.collection('verdicts').doc(id).delete(); } catch (e) { toast('Could not save your verdict', null); } } else localSave();
+};
+const connect = async () => {
+  try { db = await window.claude?.use?.('db'); } catch (e) { db = null; }
+  try { dl = await window.claude?.use?.('downloads'); } catch (e) { dl = null; }
+  if (!db) { renderSaved(); return; }
+  db.collection('saved').onSnapshot(s => {
+    saved = s.docs.map(d => d.data()).filter(x => x && typeof x.clip === 'string' && isFinite(x.s) && isFinite(x.e));
+    refresh();
+  }, () => { db = null; renderSaved(); });
+  db.collection('verdicts').onSnapshot(s => {
+    verdicts = {}; s.docs.forEach(d => { const v = d.data()?.v; if (VERD.some(k => k[0] === v)) verdicts[d.id] = v; });
+    refresh();
+  }, () => {});
+};
+
+// ---------- download a saved clip as WAV
+const download = async x => {
+  const c = L.clips.find(k => k.id === x.clip); if (!c || !dl) return;
+  try {
+    const buf = await (await fetch(c.audio)).arrayBuffer();
+    const ab = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(buf);
+    const sr = ab.sampleRate, d = ab.getChannelData(0);
+    const a = Math.max(0, Math.floor((x.s - 0.1) * sr)), b = Math.min(d.length, Math.ceil((x.e + 0.15) * sr));
+    const n = b - a, out = new DataView(new ArrayBuffer(44 + n * 2));
+    const str = (o, s) => [...s].forEach((ch, i) => out.setUint8(o + i, ch.charCodeAt(0)));
+    str(0, 'RIFF'); out.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+    out.setUint32(24, sr, true); out.setUint32(28, sr * 2, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true); str(36, 'data'); out.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, d[a + i])) * 32767, true);
+    const name = (x.name || 'clip').replace(/[^\w\- ]+/g, '').trim().slice(0, 60) || 'clip';
+    await dl.save({filename: name + '.wav', data: new Blob([out], {type: 'audio/wav'})});
+  } catch (e) { toast('The download did not go through', null); }
+};
+
+// ---------- boot
+fetch('library.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  L = data;
+  const rankS = {used: 0, extra: 1, dropped: 2};
+  const ai = c => { const i = L.accents.indexOf(c.label); return i < 0 ? 99 : i; };
+  L.clips.sort((a, b) => ai(a) - ai(b) || (rankS[a.status] ?? 3) - (rankS[b.status] ?? 3) || (b.target?.score || 0) - (a.target?.score || 0));
+  $('title').textContent = L.title || 'Accent clip library';
+  const n = L.clips.length, mins = L.clips.reduce((t, c) => t + (c.duration || 0), 0) / 60;
+  $('sub').textContent = `${n} clips, ${Math.round(mins)} minutes of found speech · ${L.accents.join(' and ')} · gathered ${L.generated}`;
+  $('pickBtn').textContent = `All clips (${n})`;
+  saved = ls.get('cl.saved', []); verdicts = ls.get('cl.verdicts', {});
+  renderFilters(); openClip(ls.get('cl.clip', null)); renderSaved();
+  connect();
+}).catch(e => { $('sub').textContent = 'Could not load the clips (' + e.message + ').'; $('lyrics').innerHTML = ''; });
+}
+</script>
+</body>
+</html>

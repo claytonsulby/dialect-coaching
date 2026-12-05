@@ -128,5 +128,20 @@ def trial(
     console.print(f"[bold green]Report written:[/bold green] {out}")
 
 
+@app.command()
+def library(
+    work: Annotated[Path, typer.Argument(help="Work directory of a trial run (has analysis/ and audio/)")],
+    out: Annotated[Path, typer.Option("--out", "-o", help="Folder to write the clip library page into")] = Path("data/library"),
+    config: Annotated[Optional[Path], typer.Option("--config", "-c", help="The trial config, for accent profiles and the hand-drop list")] = None,
+    title: Annotated[Optional[str], typer.Option("--title")] = None,
+):
+    """Goal 1: build the clip library page (index.html + library.json + audio/) from analysed clips."""
+    import json as _json
+    from dialect_coaching.library import build
+    cfg = _json.loads(config.read_text()) if config else None
+    out = build(work, out, cfg, title=title)
+    console.print(f"[bold green]Clip library written:[/bold green] {out} (keep it out of git: the audio is third-party)")
+
+
 if __name__ == "__main__":
     app()
