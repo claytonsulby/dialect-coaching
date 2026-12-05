@@ -64,5 +64,69 @@ def transcribe(
         console.print(f"[dim]Written to:[/dim] {output}")
 
 
+@app.command("find-clips")
+def find_clips_cmd(
+    place: Annotated[str, typer.Argument(help="Place to search for, e.g. 'South Philadelphia'")],
+    out: Annotated[Path, typer.Option("--out", "-o")] = Path("candidates.json"),
+    terms: Annotated[Optional[list[str]], typer.Option("--term", "-t", help="Extra search phrases")] = None,
+):
+    """Goal 1: search oral history, radio and podcast sources for speakers from a place."""
+    from dialect_coaching.clips import find_candidates, save_candidates
+    cands = find_candidates(place, extra_terms=terms)
+    save_candidates(cands, out)
+    for c in cands:
+        console.print(f"[bold]{c.source}[/bold] {c.title[:80]}  [dim]{c.url}[/dim]")
+    console.print(f"[dim]{len(cands)} candidates written to {out}[/dim]")
+
+
+@app.command()
+def analyze(
+    audio_file: Annotated[Path, typer.Argument()],
+    label: Annotated[str, typer.Option("--label", "-l")] = "clip",
+    out: Annotated[Optional[Path], typer.Option("--out", "-o")] = None,
+    whisper_model: Annotated[str, typer.Option("--model", "-m")] = "small",
+):
+    """Analyse one clip: words, timings, reference IPA, heard IPA, lexical-set slots."""
+    from dialect_coaching.analyze import analyze_clip
+    a = analyze_clip(audio_file, audio_file.stem, label, whisper_size=whisper_model)
+    (out or audio_file.with_suffix(".analysis.json")).write_text(a.to_json())
+    console.print(f"{len(a.words)} words analysed")
+
+
+@app.command("compare")
+def compare_cmd(
+    a: Annotated[list[Path], typer.Option("--a", help="Analysis JSON(s) for accent A")],
+    b: Annotated[list[Path], typer.Option("--b", help="Analysis JSON(s) for accent B")],
+    label_a: Annotated[str, typer.Option()] = "Accent A",
+    label_b: Annotated[str, typer.Option()] = "Accent B",
+    report: Annotated[Path, typer.Option("--report", "-r")] = Path("report.html"),
+):
+    """Goals 2-4: IPA translation map between two accents or two clips, plus the HTML report."""
+    from dialect_coaching.analyze import ClipAnalysis
+    from dialect_coaching.compare import compare
+    from dialect_coaching.report import build_report_data, render
+    ca = [ClipAnalysis.load(p) for p in a]
+    cb = [ClipAnalysis.load(p) for p in b]
+    comp = compare(ca, cb, label_a, label_b)
+    for r in comp.rows:
+        if r.differs:
+            console.print(f"  {r.label:<22} [{r.a.dominant}] -> [{r.b.dominant}]  ({r.confidence})")
+    data = build_report_data(comp, {c.clip_id: c for c in ca + cb})
+    console.print(f"Report: {render(data, report)}")
+
+
+@app.command()
+def trial(
+    config: Annotated[Path, typer.Argument(help="Trial config JSON, e.g. trials/rp_to_philadelphia.json")],
+    work: Annotated[Path, typer.Option("--work", "-w")] = Path("data/trial"),
+    whisper_model: Annotated[str, typer.Option("--model", "-m")] = "small",
+):
+    """Run all four goals end to end from a config file."""
+    import json as _json
+    from dialect_coaching.pipeline import run
+    out = run(_json.loads(config.read_text()), work, whisper=whisper_model, log=lambda m: console.print(f"[dim]{m}[/dim]"))
+    console.print(f"[bold green]Report written:[/bold green] {out}")
+
+
 if __name__ == "__main__":
     app()

@@ -1,0 +1,36 @@
+{
+  "title": "Posh British (RP) to Philadelphian",
+  "subtitle": "A trial run on conversational audio found in oral history archives, talks and podcasts, not accent corpora.",
+  "a": {
+    "label": "Posh British (RP)",
+    "profile": "Received Pronunciation",
+    "extra_terms": [
+      "Oxford university oral history interview",
+      "Cambridge college oral history",
+      "British aristocracy interview 1960s",
+      "Royal Institution lecture",
+      "English country house memories interview"
+    ],
+    "sources": ["archive", "commons", "podcast"],
+    "max_candidates": 12,
+    "keep": 3,
+    "start": 60,
+    "duration": 90
+  },
+  "b": {
+    "label": "Philadelphian",
+    "profile": "Philadelphia",
+    "place": "Philadelphia",
+    "extra_terms": [
+      "South Philadelphia oral history",
+      "Kensington Philadelphia oral history",
+      "Fishtown Philadelphia memories",
+      "Delaware County Pennsylvania oral history"
+    ],
+    "sources": ["archive", "loc", "podcast"],
+    "max_candidates": 12,
+    "keep": 3,
+    "start": 60,
+    "duration": 90
+  }
+}
