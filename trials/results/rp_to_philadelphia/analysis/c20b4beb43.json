@@ -1,0 +1,4601 @@
+{
+ "clip_id": "c20b4beb43",
+ "audio_path": "data/trial/audio/c20b4beb43.wav",
+ "label": "Posh British (RP)",
+ "duration": 90.0,
+ "text": "difficult at times. I always found John extremely helpful and I was very pleased to have him around. Obviously there were others left over from George Pickering's time. Perhaps the most notable would be Laurie Baylin, who was now a professor in Australia, what he'd be retired now, but at that time he was, I think he was one of the a first assistant to Regis Professor and a very good clinician, another very nice person, and there were lots of other very pleasant people there too. I mean what you said about John, because your sort of medicine wasn't John's sort of medicine, I mean he was a laboratory worker, and it's very good that he was out to facilitate your sort of supplies. Well I can give you one reason why I was in favour from word go, and that's simply, we both would arrive from University College Hospital, and John was very very loyal to UCH, and there were quite a lot of UCH people around, but if you were from UCH then that certainly gave you a good start with John. And Richard Dole had been there, I think? No, well Richard certainly, the MRC, Statistical Research Unit, which is the outfit I joined.",
+ "words": [
+  {
+   "word": "difficult",
+   "start": 0.0,
+   "end": 0.2,
+   "prob": 0.23,
+   "ref_us": "dˈɪfɪkəlt",
+   "ref_gb": "dˈɪfɪkəlt",
+   "actual": "ɪfɪkəl",
+   "slots": [],
+   "speaker": "S1",
+   "display": "difficult",
+   "sentence": 0
+  },
+  {
+   "word": "at",
+   "start": 0.2,
+   "end": 0.42,
+   "prob": 0.686,
+   "ref_us": "ˈæt",
+   "ref_gb": "ˈæt",
+   "actual": "əltə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "əl"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S1",
+   "display": "at",
+   "sentence": 0
+  },
+  {
+   "word": "times",
+   "start": 0.42,
+   "end": 0.72,
+   "prob": 0.995,
+   "ref_us": "tˈaɪmz",
+   "ref_gb": "tˈaɪmz",
+   "actual": "taɪm",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "times.",
+   "sentence": 0
+  },
+  {
+   "word": "i",
+   "start": 1.16,
+   "end": 1.34,
+   "prob": 0.989,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "aɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 1
+  },
+  {
+   "word": "always",
+   "start": 1.34,
+   "end": 1.56,
+   "prob": 0.97,
+   "ref_us": "ˈɔːlweɪz",
+   "ref_gb": "ˈɔːlweɪz",
+   "actual": "oʊweɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "THOUGHT",
+     "ref": "ɔː",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "always",
+   "sentence": 1
+  },
+  {
+   "word": "found",
+   "start": 1.56,
+   "end": 1.8,
+   "prob": 0.949,
+   "ref_us": "fˈaʊnd",
+   "ref_gb": "fˈaʊnd",
+   "actual": "zfɑː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "ɑː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "found",
+   "sentence": 1
+  },
+  {
+   "word": "john",
+   "start": 1.8,
+   "end": 2.18,
+   "prob": 0.933,
+   "ref_us": "dʒˈɑːn",
+   "ref_gb": "dʒˈɒn",
+   "actual": "nddʒɔ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɔ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "John",
+   "sentence": 1
+  },
+  {
+   "word": "extremely",
+   "start": 2.18,
+   "end": 3.22,
+   "prob": 0.985,
+   "ref_us": "ɛkstɹˈiːmli",
+   "ref_gb": "ɪkstɹˈiːmlɪ",
+   "actual": "nkɛkstɹiː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "extremely",
+   "sentence": 1
+  },
+  {
+   "word": "helpful",
+   "start": 3.22,
+   "end": 3.78,
+   "prob": 0.996,
+   "ref_us": "hˈɛlpfəl",
+   "ref_gb": "hˈɛlpfəl",
+   "actual": "mlihɛlpf",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "l"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "helpful",
+   "sentence": 1
+  },
+  {
+   "word": "and",
+   "start": 3.78,
+   "end": 5.06,
+   "prob": 0.396,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "fəlæn",
+   "slots": [],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 1
+  },
+  {
+   "word": "i",
+   "start": 5.06,
+   "end": 5.56,
+   "prob": 0.954,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "daɪeɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪeɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 1
+  },
+  {
+   "word": "was",
+   "start": 5.56,
+   "end": 6.2,
+   "prob": 0.984,
+   "ref_us": "wˈʌz",
+   "ref_gb": "wˈɒz",
+   "actual": "æɪzaɪz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 1
+  },
+  {
+   "word": "very",
+   "start": 6.2,
+   "end": 6.36,
+   "prob": 0.99,
+   "ref_us": "vˈɛɹi",
+   "ref_gb": "vˈɛɹɪ",
+   "actual": "vɛɹi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "very",
+   "sentence": 1
+  },
+  {
+   "word": "pleased",
+   "start": 6.36,
+   "end": 6.66,
+   "prob": 0.997,
+   "ref_us": "plˈiːzd",
+   "ref_gb": "plˈiːzd",
+   "actual": "ipliːz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "pleased",
+   "sentence": 1
+  },
+  {
+   "word": "to",
+   "start": 6.66,
+   "end": 6.82,
+   "prob": 0.993,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "ztəh",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 1
+  },
+  {
+   "word": "have",
+   "start": 6.82,
+   "end": 6.96,
+   "prob": 0.998,
+   "ref_us": "hˈæv",
+   "ref_gb": "hˈæv",
+   "actual": "hæv",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "have",
+   "sentence": 1
+  },
+  {
+   "word": "him",
+   "start": 6.96,
+   "end": 7.12,
+   "prob": 0.997,
+   "ref_us": "hˈɪm",
+   "ref_gb": "hˈɪm",
+   "actual": "vhɪmm",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "him",
+   "sentence": 1
+  },
+  {
+   "word": "around",
+   "start": 7.12,
+   "end": 7.36,
+   "prob": 0.998,
+   "ref_us": "ɚɹˈaʊnd",
+   "ref_gb": "ɐɹˈaʊnd",
+   "actual": "mɚɹaʊ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    },
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "aʊ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "around.",
+   "sentence": 1
+  },
+  {
+   "word": "obviously",
+   "start": 7.66,
+   "end": 8.0,
+   "prob": 0.975,
+   "ref_us": "ˈɑːbviəsli",
+   "ref_gb": "ˈɒbviəslɪ",
+   "actual": "ɔvjəsl",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɔ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Obviously",
+   "sentence": 2
+  },
+  {
+   "word": "there",
+   "start": 8.0,
+   "end": 8.26,
+   "prob": 0.754,
+   "ref_us": "ðˈɛɹ",
+   "ref_gb": "ðˈeə",
+   "actual": "liðɛ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "there",
+   "sentence": 2
+  },
+  {
+   "word": "were",
+   "start": 8.26,
+   "end": 8.5,
+   "prob": 0.995,
+   "ref_us": "wˈɜː",
+   "ref_gb": "wˈɜː",
+   "actual": "wɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɚ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "were",
+   "sentence": 2
+  },
+  {
+   "word": "others",
+   "start": 8.5,
+   "end": 8.94,
+   "prob": 0.99,
+   "ref_us": "ˈʌðɚz",
+   "ref_gb": "ˈʌðəz",
+   "actual": "ʌðɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    },
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "others",
+   "sentence": 2
+  },
+  {
+   "word": "left",
+   "start": 8.94,
+   "end": 9.26,
+   "prob": 0.945,
+   "ref_us": "lˈɛft",
+   "ref_gb": "lˈɛft",
+   "actual": "zlɛ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "left",
+   "sentence": 2
+  },
+  {
+   "word": "over",
+   "start": 9.26,
+   "end": 9.7,
+   "prob": 0.992,
+   "ref_us": "ˈoʊvɚ",
+   "ref_gb": "ˈəʊvɐ",
+   "actual": "ftoʊvɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "over",
+   "sentence": 2
+  },
+  {
+   "word": "from",
+   "start": 9.7,
+   "end": 10.36,
+   "prob": 0.895,
+   "ref_us": "fɹˈʌm",
+   "ref_gb": "fɹˈɒm",
+   "actual": "ɚfɹʌm",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "from",
+   "sentence": 2
+  },
+  {
+   "word": "george",
+   "start": 10.36,
+   "end": 12.4,
+   "prob": 0.977,
+   "ref_us": "dʒˈɔːɹdʒ",
+   "ref_gb": "dʒˈɔːdʒ",
+   "actual": "əmdʒoʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ə"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "George",
+   "sentence": 2
+  },
+  {
+   "word": "pickering's",
+   "start": 12.4,
+   "end": 13.08,
+   "prob": 0.92,
+   "ref_us": "pˈɪkɚɹɪŋz",
+   "ref_gb": "pˈɪkəɹɪŋz",
+   "actual": "dʒpɪkɚɹɪŋz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Pickering's",
+   "sentence": 2
+  },
+  {
+   "word": "time",
+   "start": 13.08,
+   "end": 13.38,
+   "prob": 0.992,
+   "ref_us": "tˈaɪm",
+   "ref_gb": "tˈaɪm",
+   "actual": "taɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "time.",
+   "sentence": 2
+  },
+  {
+   "word": "perhaps",
+   "start": 13.92,
+   "end": 14.22,
+   "prob": 0.986,
+   "ref_us": "pɚhˈæps",
+   "ref_gb": "pəhˈæps",
+   "actual": "pæp",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "∅"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Perhaps",
+   "sentence": 3
+  },
+  {
+   "word": "the",
+   "start": 14.22,
+   "end": 14.44,
+   "prob": 0.993,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "psðə",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 3
+  },
+  {
+   "word": "most",
+   "start": 14.44,
+   "end": 14.62,
+   "prob": 0.999,
+   "ref_us": "mˈoʊst",
+   "ref_gb": "mˈəʊst",
+   "actual": "moʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "most",
+   "sentence": 3
+  },
+  {
+   "word": "notable",
+   "start": 14.62,
+   "end": 15.06,
+   "prob": 0.998,
+   "ref_us": "nˈoʊɾəbəl",
+   "ref_gb": "nˈəʊtəbəl",
+   "actual": "zdnoʊɾᵻb",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "ɾ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "notable",
+   "sentence": 3
+  },
+  {
+   "word": "would",
+   "start": 15.06,
+   "end": 15.32,
+   "prob": 0.982,
+   "ref_us": "wˈʊd",
+   "ref_gb": "wˈʊd",
+   "actual": "bəlwʌ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FOOT",
+     "ref": "ʊ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "would",
+   "sentence": 3
+  },
+  {
+   "word": "be",
+   "start": 15.32,
+   "end": 15.48,
+   "prob": 0.997,
+   "ref_us": "bˈiː",
+   "ref_gb": "bˈiː",
+   "actual": "biː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "be",
+   "sentence": 3
+  },
+  {
+   "word": "laurie",
+   "start": 15.48,
+   "end": 15.76,
+   "prob": 0.76,
+   "ref_us": "lˈɔːɹi",
+   "ref_gb": "lˈɔːɹɪ",
+   "actual": "lɑːɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɑː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Laurie",
+   "sentence": 3
+  },
+  {
+   "word": "baylin",
+   "start": 15.76,
+   "end": 16.28,
+   "prob": 0.555,
+   "ref_us": "bˈeɪlɪn",
+   "ref_gb": "bˈeɪlɪn",
+   "actual": "ibeɪlɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Baylin,",
+   "sentence": 3
+  },
+  {
+   "word": "who",
+   "start": 16.66,
+   "end": 17.16,
+   "prob": 0.978,
+   "ref_us": "hˈuː",
+   "ref_gb": "hˈuː",
+   "actual": "huː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "who",
+   "sentence": 3
+  },
+  {
+   "word": "was",
+   "start": 17.16,
+   "end": 17.56,
+   "prob": 0.621,
+   "ref_us": "wˈʌz",
+   "ref_gb": "wˈɒz",
+   "actual": "wʌz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 3
+  },
+  {
+   "word": "now",
+   "start": 17.56,
+   "end": 18.2,
+   "prob": 0.714,
+   "ref_us": "nˈaʊ",
+   "ref_gb": "nˈaʊ",
+   "actual": "huːɪznaʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "aʊ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "now",
+   "sentence": 3
+  },
+  {
+   "word": "a",
+   "start": 18.2,
+   "end": 18.4,
+   "prob": 0.989,
+   "ref_us": "ˈeɪ",
+   "ref_gb": "ˈeɪ",
+   "actual": "ɐ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "ɐ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 3
+  },
+  {
+   "word": "professor",
+   "start": 18.4,
+   "end": 18.64,
+   "prob": 0.851,
+   "ref_us": "pɹəfˈɛsɚ",
+   "ref_gb": "pɹəfˈɛsɐ",
+   "actual": "pəfɛ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "professor",
+   "sentence": 3
+  },
+  {
+   "word": "in",
+   "start": 18.64,
+   "end": 18.98,
+   "prob": 0.992,
+   "ref_us": "ˈɪn",
+   "ref_gb": "ˈɪn",
+   "actual": "sɚɹɪn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "in",
+   "sentence": 3
+  },
+  {
+   "word": "australia",
+   "start": 18.98,
+   "end": 19.34,
+   "prob": 0.996,
+   "ref_us": "ɔːstɹˈeɪliə",
+   "ref_gb": "ɒstɹˈeɪliə",
+   "actual": "nɔːstɹeɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Australia,",
+   "sentence": 3
+  },
+  {
+   "word": "what",
+   "start": 19.34,
+   "end": 19.68,
+   "prob": 0.42,
+   "ref_us": "wˈʌt",
+   "ref_gb": "wˈɒt",
+   "actual": "eɪlᵻwɜː",
+   "slots": [],
+   "speaker": "S1",
+   "display": "what",
+   "sentence": 3
+  },
+  {
+   "word": "he'd",
+   "start": 19.68,
+   "end": 19.88,
+   "prob": 0.967,
+   "ref_us": "hˈiːd",
+   "ref_gb": "hˈiːd",
+   "actual": "hiːb",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "he'd",
+   "sentence": 3
+  },
+  {
+   "word": "be",
+   "start": 19.88,
+   "end": 19.96,
+   "prob": 0.908,
+   "ref_us": "bˈiː",
+   "ref_gb": "bˈiː",
+   "actual": "biː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "be",
+   "sentence": 3
+  },
+  {
+   "word": "retired",
+   "start": 19.96,
+   "end": 20.32,
+   "prob": 0.99,
+   "ref_us": "ɹᵻtˈaɪɚd",
+   "ref_gb": "ɹɪtˈaɪəd",
+   "actual": "ɹᵻtɑːɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "ɑːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "retired",
+   "sentence": 3
+  },
+  {
+   "word": "now",
+   "start": 20.32,
+   "end": 20.66,
+   "prob": 0.963,
+   "ref_us": "nˈaʊ",
+   "ref_gb": "nˈaʊ",
+   "actual": "ædnɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "ɚ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "now,",
+   "sentence": 3
+  },
+  {
+   "word": "but",
+   "start": 21.0,
+   "end": 21.0,
+   "prob": 0.991,
+   "ref_us": "bˈʌt",
+   "ref_gb": "bˈʌt",
+   "actual": "",
+   "slots": [],
+   "speaker": "S1",
+   "display": "but",
+   "sentence": 3
+  },
+  {
+   "word": "at",
+   "start": 21.0,
+   "end": 22.12,
+   "prob": 0.934,
+   "ref_us": "ˈæt",
+   "ref_gb": "ˈæt",
+   "actual": "ɚæt",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ɚæ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S1",
+   "display": "at",
+   "sentence": 3
+  },
+  {
+   "word": "that",
+   "start": 22.12,
+   "end": 22.34,
+   "prob": 0.996,
+   "ref_us": "ðˈæt",
+   "ref_gb": "ðˈæt",
+   "actual": "tðæt",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S1",
+   "display": "that",
+   "sentence": 3
+  },
+  {
+   "word": "time",
+   "start": 22.34,
+   "end": 22.74,
+   "prob": 0.999,
+   "ref_us": "tˈaɪm",
+   "ref_gb": "tˈaɪm",
+   "actual": "ttaɪm",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "time",
+   "sentence": 3
+  },
+  {
+   "word": "he",
+   "start": 22.74,
+   "end": 22.96,
+   "prob": 0.577,
+   "ref_us": "hˈiː",
+   "ref_gb": "hˈiː",
+   "actual": "mhiː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "he",
+   "sentence": 3
+  },
+  {
+   "word": "was",
+   "start": 22.96,
+   "end": 23.28,
+   "prob": 0.993,
+   "ref_us": "wˈʌz",
+   "ref_gb": "wˈɒz",
+   "actual": "wʌz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "was,",
+   "sentence": 3
+  },
+  {
+   "word": "i",
+   "start": 23.34,
+   "end": 23.5,
+   "prob": 0.991,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "aɪθ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 3
+  },
+  {
+   "word": "think",
+   "start": 23.5,
+   "end": 23.6,
+   "prob": 0.999,
+   "ref_us": "θˈɪŋk",
+   "ref_gb": "θˈɪŋk",
+   "actual": "θɪ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "θ"
+    },
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "think",
+   "sentence": 3
+  },
+  {
+   "word": "he",
+   "start": 23.6,
+   "end": 23.78,
+   "prob": 0.968,
+   "ref_us": "hˈiː",
+   "ref_gb": "hˈiː",
+   "actual": "khiː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "he",
+   "sentence": 3
+  },
+  {
+   "word": "was",
+   "start": 23.78,
+   "end": 24.02,
+   "prob": 0.996,
+   "ref_us": "wˈʌz",
+   "ref_gb": "wˈɒz",
+   "actual": "wʌz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 3
+  },
+  {
+   "word": "one",
+   "start": 24.02,
+   "end": 24.4,
+   "prob": 0.908,
+   "ref_us": "wˈʌn",
+   "ref_gb": "wˈɒn",
+   "actual": "wʌn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "one",
+   "sentence": 3
+  },
+  {
+   "word": "of",
+   "start": 24.4,
+   "end": 24.58,
+   "prob": 0.998,
+   "ref_us": "ˈʌv",
+   "ref_gb": "ˈɒv",
+   "actual": "ndʌð",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "of",
+   "sentence": 3
+  },
+  {
+   "word": "the",
+   "start": 24.58,
+   "end": 24.78,
+   "prob": 0.876,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "ðə",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 3
+  },
+  {
+   "word": "a",
+   "start": 24.78,
+   "end": 25.38,
+   "prob": 0.262,
+   "ref_us": "ˈeɪ",
+   "ref_gb": "ˈeɪ",
+   "actual": "eɪ",
+   "slots": [],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 3
+  },
+  {
+   "word": "first",
+   "start": 25.38,
+   "end": 25.62,
+   "prob": 0.759,
+   "ref_us": "fˈɜːst",
+   "ref_gb": "fˈɜːst",
+   "actual": "fɜː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɜː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "first",
+   "sentence": 3
+  },
+  {
+   "word": "assistant",
+   "start": 25.62,
+   "end": 26.3,
+   "prob": 0.884,
+   "ref_us": "ɐsˈɪstənt",
+   "ref_gb": "ɐsˈɪstənt",
+   "actual": "stɐsɪstən",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "assistant",
+   "sentence": 3
+  },
+  {
+   "word": "to",
+   "start": 26.3,
+   "end": 27.5,
+   "prob": 0.987,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "ntstə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 3
+  },
+  {
+   "word": "regis",
+   "start": 27.5,
+   "end": 27.98,
+   "prob": 0.541,
+   "ref_us": "ɹˈiːdʒɪs",
+   "ref_gb": "ɹˈiːdʒɪs",
+   "actual": "ɹiːdʒɪss",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Regis",
+   "sentence": 3
+  },
+  {
+   "word": "professor",
+   "start": 27.98,
+   "end": 28.36,
+   "prob": 0.176,
+   "ref_us": "pɹəfˈɛsɚ",
+   "ref_gb": "pɹəfˈɛsɐ",
+   "actual": "spəfɛ",
+   "slots": [],
+   "speaker": "S1",
+   "display": "Professor",
+   "sentence": 3
+  },
+  {
+   "word": "and",
+   "start": 28.36,
+   "end": 29.3,
+   "prob": 0.598,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "sɚæn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ɚæ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 3
+  },
+  {
+   "word": "a",
+   "start": 29.3,
+   "end": 29.52,
+   "prob": 0.622,
+   "ref_us": "ˈeɪ",
+   "ref_gb": "ˈeɪ",
+   "actual": "ndɐv",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "ɐ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 3
+  },
+  {
+   "word": "very",
+   "start": 29.52,
+   "end": 29.66,
+   "prob": 0.994,
+   "ref_us": "vˈɛɹi",
+   "ref_gb": "vˈɛɹɪ",
+   "actual": "vɛɹi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "very",
+   "sentence": 3
+  },
+  {
+   "word": "good",
+   "start": 29.66,
+   "end": 29.84,
+   "prob": 0.99,
+   "ref_us": "ɡˈʊd",
+   "ref_gb": "ɡˈʊd",
+   "actual": "iɡʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FOOT",
+     "ref": "ʊ",
+     "actual": "ʊ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "good",
+   "sentence": 3
+  },
+  {
+   "word": "clinician",
+   "start": 29.84,
+   "end": 30.26,
+   "prob": 0.977,
+   "ref_us": "klɪnˈɪʃən",
+   "ref_gb": "klɪnˈɪʃən",
+   "actual": "dklɪnɪʃ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "clinician,",
+   "sentence": 3
+  },
+  {
+   "word": "another",
+   "start": 30.48,
+   "end": 30.68,
+   "prob": 0.929,
+   "ref_us": "ɐnˈʌðɚ",
+   "ref_gb": "ɐnˈʌðɐ",
+   "actual": "ənʌðɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    },
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "another",
+   "sentence": 3
+  },
+  {
+   "word": "very",
+   "start": 30.68,
+   "end": 30.98,
+   "prob": 0.991,
+   "ref_us": "vˈɛɹi",
+   "ref_gb": "vˈɛɹɪ",
+   "actual": "ðɚvɛɹi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "very",
+   "sentence": 3
+  },
+  {
+   "word": "nice",
+   "start": 30.98,
+   "end": 31.2,
+   "prob": 0.997,
+   "ref_us": "nˈaɪs",
+   "ref_gb": "nˈaɪs",
+   "actual": "inaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "nice",
+   "sentence": 3
+  },
+  {
+   "word": "person",
+   "start": 31.2,
+   "end": 31.6,
+   "prob": 0.998,
+   "ref_us": "pˈɜːsən",
+   "ref_gb": "pˈɜːsən",
+   "actual": "spɜːsə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɜː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "person,",
+   "sentence": 3
+  },
+  {
+   "word": "and",
+   "start": 31.8,
+   "end": 32.1,
+   "prob": 0.986,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "ænð",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 3
+  },
+  {
+   "word": "there",
+   "start": 32.1,
+   "end": 32.2,
+   "prob": 0.988,
+   "ref_us": "ðˈɛɹ",
+   "ref_gb": "ðˈeə",
+   "actual": "nðɛwɜː",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "there",
+   "sentence": 3
+  },
+  {
+   "word": "were",
+   "start": 32.2,
+   "end": 32.28,
+   "prob": 0.989,
+   "ref_us": "wˈɜː",
+   "ref_gb": "wˈɜː",
+   "actual": "wɜːl",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɜː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "were",
+   "sentence": 3
+  },
+  {
+   "word": "lots",
+   "start": 32.28,
+   "end": 32.5,
+   "prob": 0.985,
+   "ref_us": "lˈɑːts",
+   "ref_gb": "lˈɒts",
+   "actual": "lɑːtss",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɑː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "lots",
+   "sentence": 3
+  },
+  {
+   "word": "of",
+   "start": 32.5,
+   "end": 32.62,
+   "prob": 0.998,
+   "ref_us": "ˈʌv",
+   "ref_gb": "ˈɒv",
+   "actual": "sʌv",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "of",
+   "sentence": 3
+  },
+  {
+   "word": "other",
+   "start": 32.62,
+   "end": 32.84,
+   "prob": 0.996,
+   "ref_us": "ˈʌðɚ",
+   "ref_gb": "ˈʌðɐ",
+   "actual": "vʌðɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    },
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "other",
+   "sentence": 3
+  },
+  {
+   "word": "very",
+   "start": 32.84,
+   "end": 33.42,
+   "prob": 0.944,
+   "ref_us": "vˈɛɹi",
+   "ref_gb": "vˈɛɹɪ",
+   "actual": "vɛɹi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "very",
+   "sentence": 3
+  },
+  {
+   "word": "pleasant",
+   "start": 33.42,
+   "end": 33.68,
+   "prob": 0.998,
+   "ref_us": "plˈɛzənt",
+   "ref_gb": "plˈɛzənt",
+   "actual": "iplɛz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "pleasant",
+   "sentence": 3
+  },
+  {
+   "word": "people",
+   "start": 33.68,
+   "end": 34.08,
+   "prob": 0.999,
+   "ref_us": "pˈiːpəl",
+   "ref_gb": "pˈiːpəl",
+   "actual": "zəntpiːpəl",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "people",
+   "sentence": 3
+  },
+  {
+   "word": "there",
+   "start": 34.08,
+   "end": 34.38,
+   "prob": 0.992,
+   "ref_us": "ðˈɛɹ",
+   "ref_gb": "ðˈeə",
+   "actual": "əlðæ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "there",
+   "sentence": 3
+  },
+  {
+   "word": "too",
+   "start": 34.38,
+   "end": 34.68,
+   "prob": 0.629,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "tuː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "too.",
+   "sentence": 3
+  },
+  {
+   "word": "i",
+   "start": 35.88,
+   "end": 36.44,
+   "prob": 0.76,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "aɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "I",
+   "sentence": 4
+  },
+  {
+   "word": "mean",
+   "start": 36.44,
+   "end": 36.64,
+   "prob": 0.836,
+   "ref_us": "mˈiːn",
+   "ref_gb": "mˈiːn",
+   "actual": "mɪn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "mean",
+   "sentence": 4
+  },
+  {
+   "word": "what",
+   "start": 36.64,
+   "end": 36.94,
+   "prob": 0.108,
+   "ref_us": "wˈʌt",
+   "ref_gb": "wˈɒt",
+   "actual": "ntɹɪstᵻ",
+   "slots": [],
+   "speaker": "S2",
+   "display": "what",
+   "sentence": 4
+  },
+  {
+   "word": "you",
+   "start": 36.94,
+   "end": 37.34,
+   "prob": 0.894,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "ᵻdboʊtuː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ],
+   "speaker": "S2",
+   "display": "you",
+   "sentence": 4
+  },
+  {
+   "word": "said",
+   "start": 37.34,
+   "end": 37.54,
+   "prob": 0.958,
+   "ref_us": "sˈɛd",
+   "ref_gb": "sˈɛd",
+   "actual": "sɛ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "said",
+   "sentence": 4
+  },
+  {
+   "word": "about",
+   "start": 37.54,
+   "end": 37.8,
+   "prob": 0.978,
+   "ref_us": "ɐbˈaʊt",
+   "ref_gb": "ɐbˈaʊt",
+   "actual": "dvæ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "about",
+   "sentence": 4
+  },
+  {
+   "word": "john",
+   "start": 37.8,
+   "end": 38.12,
+   "prob": 0.945,
+   "ref_us": "dʒˈɑːn",
+   "ref_gb": "dʒˈɒn",
+   "actual": "tdʒoʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "oʊ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "John,",
+   "sentence": 4
+  },
+  {
+   "word": "because",
+   "start": 38.66,
+   "end": 38.96,
+   "prob": 0.976,
+   "ref_us": "bɪkˈʌz",
+   "ref_gb": "bɪkˈɒz",
+   "actual": "bɪkʌɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "because",
+   "sentence": 4
+  },
+  {
+   "word": "your",
+   "start": 38.96,
+   "end": 39.56,
+   "prob": 0.785,
+   "ref_us": "jˈʊɹ",
+   "ref_gb": "jˈɔː",
+   "actual": "ɪziːjiːðɔː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CURE",
+     "ref": "ʊ",
+     "actual": "iː"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "your",
+   "sentence": 4
+  },
+  {
+   "word": "sort",
+   "start": 39.56,
+   "end": 39.82,
+   "prob": 0.971,
+   "ref_us": "sˈɔːɹt",
+   "ref_gb": "sˈɔːt",
+   "actual": "lsɔ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɔ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "sort",
+   "sentence": 4
+  },
+  {
+   "word": "of",
+   "start": 39.82,
+   "end": 39.98,
+   "prob": 0.997,
+   "ref_us": "ˈʌv",
+   "ref_gb": "ˈɒv",
+   "actual": "də",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S2",
+   "display": "of",
+   "sentence": 4
+  },
+  {
+   "word": "medicine",
+   "start": 39.98,
+   "end": 40.28,
+   "prob": 0.988,
+   "ref_us": "mˈɛdəsən",
+   "ref_gb": "mˈɛdsən",
+   "actual": "mɛds",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "medicine",
+   "sentence": 4
+  },
+  {
+   "word": "wasn't",
+   "start": 40.28,
+   "end": 40.68,
+   "prob": 0.846,
+   "ref_us": "wˈʌzn̩t",
+   "ref_gb": "wˈɒzn̩t",
+   "actual": "ənwʌzən",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "wasn't",
+   "sentence": 4
+  },
+  {
+   "word": "john's",
+   "start": 40.68,
+   "end": 41.14,
+   "prob": 0.735,
+   "ref_us": "dʒˈɑːnz",
+   "ref_gb": "dʒˈɒnz",
+   "actual": "ndʒɔzənsɔː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɔ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "John's",
+   "sentence": 4
+  },
+  {
+   "word": "sort",
+   "start": 41.14,
+   "end": 41.22,
+   "prob": 0.895,
+   "ref_us": "sˈɔːɹt",
+   "ref_gb": "sˈɔːt",
+   "actual": "ɔː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɔː"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "sort",
+   "sentence": 4
+  },
+  {
+   "word": "of",
+   "start": 41.22,
+   "end": 41.36,
+   "prob": 0.995,
+   "ref_us": "ˈʌv",
+   "ref_gb": "ˈɒv",
+   "actual": "də",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S2",
+   "display": "of",
+   "sentence": 4
+  },
+  {
+   "word": "medicine",
+   "start": 41.36,
+   "end": 41.66,
+   "prob": 0.994,
+   "ref_us": "mˈɛdəsən",
+   "ref_gb": "mˈɛdsən",
+   "actual": "mɛdts",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "medicine,",
+   "sentence": 4
+  },
+  {
+   "word": "i",
+   "start": 41.86,
+   "end": 41.92,
+   "prob": 0.392,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "nɪ",
+   "slots": [],
+   "speaker": "S2",
+   "display": "I",
+   "sentence": 4
+  },
+  {
+   "word": "mean",
+   "start": 41.92,
+   "end": 42.02,
+   "prob": 0.987,
+   "ref_us": "mˈiːn",
+   "ref_gb": "mˈiːn",
+   "actual": "ɪnh",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "mean",
+   "sentence": 4
+  },
+  {
+   "word": "he",
+   "start": 42.02,
+   "end": 42.14,
+   "prob": 0.847,
+   "ref_us": "hˈiː",
+   "ref_gb": "hˈiː",
+   "actual": "hɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "he",
+   "sentence": 4
+  },
+  {
+   "word": "was",
+   "start": 42.14,
+   "end": 42.26,
+   "prob": 0.991,
+   "ref_us": "wˈʌz",
+   "ref_gb": "wˈɒz",
+   "actual": "ʌz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "was",
+   "sentence": 4
+  },
+  {
+   "word": "a",
+   "start": 42.26,
+   "end": 42.36,
+   "prob": 0.979,
+   "ref_us": "ˈeɪ",
+   "ref_gb": "ˈeɪ",
+   "actual": "zəl",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S2",
+   "display": "a",
+   "sentence": 4
+  },
+  {
+   "word": "laboratory",
+   "start": 42.36,
+   "end": 42.66,
+   "prob": 0.932,
+   "ref_us": "lˈæbɹətˌɔːɹi",
+   "ref_gb": "lɐbˈɒɹətɹɪ",
+   "actual": "ləbɜːɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ə"
+    },
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "laboratory",
+   "sentence": 4
+  },
+  {
+   "word": "worker",
+   "start": 42.66,
+   "end": 43.22,
+   "prob": 0.996,
+   "ref_us": "wˈɜːkɚ",
+   "ref_gb": "wˈɜːkɐ",
+   "actual": "tɹiwɜːkɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɜː"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "worker,",
+   "sentence": 4
+  },
+  {
+   "word": "and",
+   "start": 43.68,
+   "end": 43.82,
+   "prob": 0.558,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "ænɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "and",
+   "sentence": 4
+  },
+  {
+   "word": "it's",
+   "start": 43.82,
+   "end": 43.92,
+   "prob": 0.99,
+   "ref_us": "ˈɪts",
+   "ref_gb": "ˈɪts",
+   "actual": "ɪsv",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "it's",
+   "sentence": 4
+  },
+  {
+   "word": "very",
+   "start": 43.92,
+   "end": 44.12,
+   "prob": 0.998,
+   "ref_us": "vˈɛɹi",
+   "ref_gb": "vˈɛɹɪ",
+   "actual": "vɛɹi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "very",
+   "sentence": 4
+  },
+  {
+   "word": "good",
+   "start": 44.12,
+   "end": 44.4,
+   "prob": 0.999,
+   "ref_us": "ɡˈʊd",
+   "ref_gb": "ɡˈʊd",
+   "actual": "iɡʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FOOT",
+     "ref": "ʊ",
+     "actual": "ʊ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "good",
+   "sentence": 4
+  },
+  {
+   "word": "that",
+   "start": 44.4,
+   "end": 44.64,
+   "prob": 0.996,
+   "ref_us": "ðˈæt",
+   "ref_gb": "ðˈæt",
+   "actual": "dðəth",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ə"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S2",
+   "display": "that",
+   "sentence": 4
+  },
+  {
+   "word": "he",
+   "start": 44.64,
+   "end": 44.76,
+   "prob": 0.994,
+   "ref_us": "hˈiː",
+   "ref_gb": "hˈiː",
+   "actual": "thiː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S2",
+   "display": "he",
+   "sentence": 4
+  },
+  {
+   "word": "was",
+   "start": 44.76,
+   "end": 44.9,
+   "prob": 0.998,
+   "ref_us": "wˈʌz",
+   "ref_gb": "wˈɒz",
+   "actual": "wʌz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "was",
+   "sentence": 4
+  },
+  {
+   "word": "out",
+   "start": 44.9,
+   "end": 45.1,
+   "prob": 0.815,
+   "ref_us": "ˈaʊt",
+   "ref_gb": "ˈaʊt",
+   "actual": "zaʊt",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "aʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S2",
+   "display": "out",
+   "sentence": 4
+  },
+  {
+   "word": "to",
+   "start": 45.1,
+   "end": 45.32,
+   "prob": 0.996,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "ttəf",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S2",
+   "display": "to",
+   "sentence": 4
+  },
+  {
+   "word": "facilitate",
+   "start": 45.32,
+   "end": 45.92,
+   "prob": 0.999,
+   "ref_us": "fəsˈɪlᵻtˌeɪt",
+   "ref_gb": "fəsˈɪlɪtˌeɪt",
+   "actual": "fəsɪlᵻteɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "facilitate",
+   "sentence": 4
+  },
+  {
+   "word": "your",
+   "start": 45.92,
+   "end": 46.56,
+   "prob": 0.983,
+   "ref_us": "jˈʊɹ",
+   "ref_gb": "jˈɔː",
+   "actual": "tjoʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CURE",
+     "ref": "ʊ",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "your",
+   "sentence": 4
+  },
+  {
+   "word": "sort",
+   "start": 46.56,
+   "end": 46.84,
+   "prob": 0.996,
+   "ref_us": "sˈɔːɹt",
+   "ref_gb": "sˈɔːt",
+   "actual": "soʊɾ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "sort",
+   "sentence": 4
+  },
+  {
+   "word": "of",
+   "start": 46.84,
+   "end": 47.0,
+   "prob": 0.999,
+   "ref_us": "ˈʌv",
+   "ref_gb": "ˈɒv",
+   "actual": "ɾʌvs",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "of",
+   "sentence": 4
+  },
+  {
+   "word": "supplies",
+   "start": 47.0,
+   "end": 47.46,
+   "prob": 0.948,
+   "ref_us": "səplˈaɪz",
+   "ref_gb": "səplˈaɪz",
+   "actual": "səplaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "supplies.",
+   "sentence": 4
+  },
+  {
+   "word": "well",
+   "start": 48.02,
+   "end": 48.3,
+   "prob": 0.978,
+   "ref_us": "wˈɛl",
+   "ref_gb": "wˈɛl",
+   "actual": "wɛl",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "l"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Well",
+   "sentence": 5
+  },
+  {
+   "word": "i",
+   "start": 48.3,
+   "end": 48.92,
+   "prob": 0.455,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "laɪ",
+   "slots": [],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 5
+  },
+  {
+   "word": "can",
+   "start": 48.92,
+   "end": 49.1,
+   "prob": 0.999,
+   "ref_us": "kˈæn",
+   "ref_gb": "kˈæn",
+   "actual": "kən",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S1",
+   "display": "can",
+   "sentence": 5
+  },
+  {
+   "word": "give",
+   "start": 49.1,
+   "end": 49.3,
+   "prob": 0.999,
+   "ref_us": "ɡˈɪv",
+   "ref_gb": "ɡˈɪv",
+   "actual": "nɡɪv",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "give",
+   "sentence": 5
+  },
+  {
+   "word": "you",
+   "start": 49.3,
+   "end": 49.5,
+   "prob": 1.0,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "vjuː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "you",
+   "sentence": 5
+  },
+  {
+   "word": "one",
+   "start": 49.5,
+   "end": 49.82,
+   "prob": 0.998,
+   "ref_us": "wˈʌn",
+   "ref_gb": "wˈɒn",
+   "actual": "wʌ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "one",
+   "sentence": 5
+  },
+  {
+   "word": "reason",
+   "start": 49.82,
+   "end": 50.6,
+   "prob": 0.995,
+   "ref_us": "ɹˈiːzən",
+   "ref_gb": "ɹˈiːzən",
+   "actual": "nɹiːzə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "reason",
+   "sentence": 5
+  },
+  {
+   "word": "why",
+   "start": 50.6,
+   "end": 51.3,
+   "prob": 0.933,
+   "ref_us": "wˈaɪ",
+   "ref_gb": "wˈaɪ",
+   "actual": "ənvwaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "why",
+   "sentence": 5
+  },
+  {
+   "word": "i",
+   "start": 51.3,
+   "end": 51.58,
+   "prob": 0.998,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "aɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 5
+  },
+  {
+   "word": "was",
+   "start": 51.58,
+   "end": 51.78,
+   "prob": 0.999,
+   "ref_us": "wˈʌz",
+   "ref_gb": "wˈɒz",
+   "actual": "wʌz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 5
+  },
+  {
+   "word": "in",
+   "start": 51.78,
+   "end": 51.92,
+   "prob": 0.999,
+   "ref_us": "ˈɪn",
+   "ref_gb": "ˈɪn",
+   "actual": "zɪn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "in",
+   "sentence": 5
+  },
+  {
+   "word": "favour",
+   "start": 51.92,
+   "end": 52.24,
+   "prob": 0.531,
+   "ref_us": "fˈeɪvɚ",
+   "ref_gb": "fˈeɪvɐ",
+   "actual": "nfeɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "favour",
+   "sentence": 5
+  },
+  {
+   "word": "from",
+   "start": 52.24,
+   "end": 52.96,
+   "prob": 0.905,
+   "ref_us": "fɹˈʌm",
+   "ref_gb": "fɹˈɒm",
+   "actual": "vɚfɹʌm",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "from",
+   "sentence": 5
+  },
+  {
+   "word": "word",
+   "start": 52.96,
+   "end": 53.24,
+   "prob": 0.6,
+   "ref_us": "wˈɜːd",
+   "ref_gb": "wˈɜːd",
+   "actual": "mwɜː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɜː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "word",
+   "sentence": 5
+  },
+  {
+   "word": "go",
+   "start": 53.24,
+   "end": 53.64,
+   "prob": 0.63,
+   "ref_us": "ɡˈoʊ",
+   "ref_gb": "ɡˈəʊ",
+   "actual": "dɡoʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "go,",
+   "sentence": 5
+  },
+  {
+   "word": "and",
+   "start": 54.1,
+   "end": 54.62,
+   "prob": 0.995,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "ən",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 5
+  },
+  {
+   "word": "that's",
+   "start": 54.62,
+   "end": 55.1,
+   "prob": 0.982,
+   "ref_us": "ðˈæts",
+   "ref_gb": "ðˈæts",
+   "actual": "nðæts",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "that's",
+   "sentence": 5
+  },
+  {
+   "word": "simply",
+   "start": 55.1,
+   "end": 55.62,
+   "prob": 0.152,
+   "ref_us": "sˈɪmpli",
+   "ref_gb": "sˈɪmplɪ",
+   "actual": "sɪmpl",
+   "slots": [],
+   "speaker": "S1",
+   "display": "simply,",
+   "sentence": 5
+  },
+  {
+   "word": "we",
+   "start": 55.96,
+   "end": 56.2,
+   "prob": 0.984,
+   "ref_us": "wˈiː",
+   "ref_gb": "wˈiː",
+   "actual": "wiː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "we",
+   "sentence": 5
+  },
+  {
+   "word": "both",
+   "start": 56.2,
+   "end": 56.56,
+   "prob": 0.974,
+   "ref_us": "bˈoʊθ",
+   "ref_gb": "bˈəʊθ",
+   "actual": "boʊθ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "θ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "both",
+   "sentence": 5
+  },
+  {
+   "word": "would",
+   "start": 56.56,
+   "end": 56.98,
+   "prob": 0.836,
+   "ref_us": "wˈʊd",
+   "ref_gb": "wˈʊd",
+   "actual": "θwɜːd",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FOOT",
+     "ref": "ʊ",
+     "actual": "ɜː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "would",
+   "sentence": 5
+  },
+  {
+   "word": "arrive",
+   "start": 56.98,
+   "end": 57.32,
+   "prob": 0.915,
+   "ref_us": "ɚɹˈaɪv",
+   "ref_gb": "ɐɹˈaɪv",
+   "actual": "dᵻɹaɪ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "∅"
+    },
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "arrive",
+   "sentence": 5
+  },
+  {
+   "word": "from",
+   "start": 57.32,
+   "end": 57.56,
+   "prob": 0.988,
+   "ref_us": "fɹˈʌm",
+   "ref_gb": "fɹˈɒm",
+   "actual": "vdvɹʌm",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "from",
+   "sentence": 5
+  },
+  {
+   "word": "university",
+   "start": 57.56,
+   "end": 58.04,
+   "prob": 0.788,
+   "ref_us": "jˌuːnɪvˈɜːsᵻɾi",
+   "ref_gb": "jˌuːnɪvˈɜːsɪtɪ",
+   "actual": "mjuːnɪvɜː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    },
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɜː"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "University",
+   "sentence": 5
+  },
+  {
+   "word": "college",
+   "start": 58.04,
+   "end": 58.46,
+   "prob": 0.99,
+   "ref_us": "kˈɑːlɪdʒ",
+   "ref_gb": "kˈɒlɪdʒ",
+   "actual": "stikɑːlɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɑː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "College",
+   "sentence": 5
+  },
+  {
+   "word": "hospital",
+   "start": 58.46,
+   "end": 58.96,
+   "prob": 0.946,
+   "ref_us": "hˈɑːspɪɾəl",
+   "ref_gb": "hˈɒspɪtəl",
+   "actual": "dʒhɑːspɪɾ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɑː"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "ɾ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Hospital,",
+   "sentence": 5
+  },
+  {
+   "word": "and",
+   "start": 60.12,
+   "end": 60.56,
+   "prob": 0.881,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "æd",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 5
+  },
+  {
+   "word": "john",
+   "start": 60.56,
+   "end": 62.54,
+   "prob": 0.287,
+   "ref_us": "dʒˈɑːn",
+   "ref_gb": "dʒˈɒn",
+   "actual": "ændədʒɔ",
+   "slots": [],
+   "speaker": "S1",
+   "display": "John",
+   "sentence": 5
+  },
+  {
+   "word": "was",
+   "start": 62.54,
+   "end": 62.84,
+   "prob": 0.011,
+   "ref_us": "wˈʌz",
+   "ref_gb": "wˈɒz",
+   "actual": "oʊnæ",
+   "slots": [],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 5
+  },
+  {
+   "word": "very",
+   "start": 62.84,
+   "end": 67.8,
+   "prob": 0.299,
+   "ref_us": "vˈɛɹi",
+   "ref_gb": "vˈɛɹɪ",
+   "actual": "æwɜːlɚɪzɛdhɪnæbsəluːtlisoʊdʒɔnɔnɚwʌzvɛ",
+   "slots": [],
+   "speaker": "S1",
+   "display": "very",
+   "sentence": 5
+  },
+  {
+   "word": "very",
+   "start": 67.8,
+   "end": 68.14,
+   "prob": 0.295,
+   "ref_us": "vˈɛɹi",
+   "ref_gb": "vˈɛɹɪ",
+   "actual": "ɹivɛɹ",
+   "slots": [],
+   "speaker": "S1",
+   "display": "very",
+   "sentence": 5
+  },
+  {
+   "word": "loyal",
+   "start": 68.14,
+   "end": 68.5,
+   "prob": 0.998,
+   "ref_us": "lˈɔɪəl",
+   "ref_gb": "lˈɔɪəl",
+   "actual": "iloʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CHOICE",
+     "ref": "ɔɪ",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "loyal",
+   "sentence": 5
+  },
+  {
+   "word": "to",
+   "start": 68.5,
+   "end": 68.9,
+   "prob": 0.993,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "əltə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 5
+  },
+  {
+   "word": "uch",
+   "start": 68.9,
+   "end": 69.82,
+   "prob": 0.713,
+   "ref_us": "ˈʌtʃ",
+   "ref_gb": "ˈʌtʃ",
+   "actual": "juːsɪeɪdʒ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ɪeɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "UCH,",
+   "sentence": 5
+  },
+  {
+   "word": "and",
+   "start": 70.18,
+   "end": 70.4,
+   "prob": 0.901,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "æn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 5
+  },
+  {
+   "word": "there",
+   "start": 70.4,
+   "end": 70.7,
+   "prob": 0.971,
+   "ref_us": "ðˈɛɹ",
+   "ref_gb": "ðˈeə",
+   "actual": "ndðɛ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "there",
+   "sentence": 5
+  },
+  {
+   "word": "were",
+   "start": 70.7,
+   "end": 70.82,
+   "prob": 0.974,
+   "ref_us": "wˈɜː",
+   "ref_gb": "wˈɜː",
+   "actual": "wɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɚ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "were",
+   "sentence": 5
+  },
+  {
+   "word": "quite",
+   "start": 70.82,
+   "end": 70.96,
+   "prob": 0.974,
+   "ref_us": "kwˈaɪt",
+   "ref_gb": "kwˈaɪt",
+   "actual": "kwaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "quite",
+   "sentence": 5
+  },
+  {
+   "word": "a",
+   "start": 70.96,
+   "end": 71.08,
+   "prob": 0.979,
+   "ref_us": "ˈeɪ",
+   "ref_gb": "ˈeɪ",
+   "actual": "ɾəlɔ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "ɔ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 5
+  },
+  {
+   "word": "lot",
+   "start": 71.08,
+   "end": 71.16,
+   "prob": 0.982,
+   "ref_us": "lˈɑːt",
+   "ref_gb": "lˈɒt",
+   "actual": "lɔɾ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɔ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "ɾ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "lot",
+   "sentence": 5
+  },
+  {
+   "word": "of",
+   "start": 71.16,
+   "end": 71.28,
+   "prob": 0.993,
+   "ref_us": "ˈʌv",
+   "ref_gb": "ˈɒv",
+   "actual": "ɾv",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ɾ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "of",
+   "sentence": 5
+  },
+  {
+   "word": "uch",
+   "start": 71.28,
+   "end": 71.76,
+   "prob": 0.978,
+   "ref_us": "ˈʌtʃ",
+   "ref_gb": "ˈʌtʃ",
+   "actual": "juːsieɪdʒ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ieɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "UCH",
+   "sentence": 5
+  },
+  {
+   "word": "people",
+   "start": 71.76,
+   "end": 72.08,
+   "prob": 0.987,
+   "ref_us": "pˈiːpəl",
+   "ref_gb": "pˈiːpəl",
+   "actual": "dʒpiːpə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "people",
+   "sentence": 5
+  },
+  {
+   "word": "around",
+   "start": 72.08,
+   "end": 72.4,
+   "prob": 0.984,
+   "ref_us": "ɚɹˈaʊnd",
+   "ref_gb": "ɐɹˈaʊnd",
+   "actual": "pəlɚɹaʊ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    },
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "aʊ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "around,",
+   "sentence": 5
+  },
+  {
+   "word": "but",
+   "start": 72.5,
+   "end": 72.58,
+   "prob": 0.989,
+   "ref_us": "bˈʌt",
+   "ref_gb": "bˈʌt",
+   "actual": "bət",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ə"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S1",
+   "display": "but",
+   "sentence": 5
+  },
+  {
+   "word": "if",
+   "start": 72.58,
+   "end": 72.76,
+   "prob": 0.991,
+   "ref_us": "ˈɪf",
+   "ref_gb": "ˈɪf",
+   "actual": "tɪf",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "if",
+   "sentence": 5
+  },
+  {
+   "word": "you",
+   "start": 72.76,
+   "end": 72.94,
+   "prob": 0.999,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "fjuː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "you",
+   "sentence": 5
+  },
+  {
+   "word": "were",
+   "start": 72.94,
+   "end": 73.12,
+   "prob": 0.969,
+   "ref_us": "wˈɜː",
+   "ref_gb": "wˈɜː",
+   "actual": "wʌ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "were",
+   "sentence": 5
+  },
+  {
+   "word": "from",
+   "start": 73.12,
+   "end": 73.26,
+   "prob": 0.998,
+   "ref_us": "fɹˈʌm",
+   "ref_gb": "fɹˈɒm",
+   "actual": "f",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "from",
+   "sentence": 5
+  },
+  {
+   "word": "uch",
+   "start": 73.26,
+   "end": 74.46,
+   "prob": 0.988,
+   "ref_us": "ˈʌtʃ",
+   "ref_gb": "ˈʌtʃ",
+   "actual": "mjuːzɪeɪtʃ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ɪeɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "UCH",
+   "sentence": 5
+  },
+  {
+   "word": "then",
+   "start": 74.46,
+   "end": 74.92,
+   "prob": 0.359,
+   "ref_us": "ðˈɛn",
+   "ref_gb": "ðˈɛn",
+   "actual": "ɛðɛ",
+   "slots": [],
+   "speaker": "S1",
+   "display": "then",
+   "sentence": 5
+  },
+  {
+   "word": "that",
+   "start": 74.92,
+   "end": 75.24,
+   "prob": 0.966,
+   "ref_us": "ðˈæt",
+   "ref_gb": "ðˈæt",
+   "actual": "nðæt",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S1",
+   "display": "that",
+   "sentence": 5
+  },
+  {
+   "word": "certainly",
+   "start": 75.24,
+   "end": 75.64,
+   "prob": 0.992,
+   "ref_us": "sˈɜːʔn̩li",
+   "ref_gb": "sˈɜːtənlɪ",
+   "actual": "tsɜːtən",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɜː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "certainly",
+   "sentence": 5
+  },
+  {
+   "word": "gave",
+   "start": 75.64,
+   "end": 75.9,
+   "prob": 0.996,
+   "ref_us": "ɡˈeɪv",
+   "ref_gb": "ɡˈeɪv",
+   "actual": "niɡeɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "gave",
+   "sentence": 5
+  },
+  {
+   "word": "you",
+   "start": 75.9,
+   "end": 76.06,
+   "prob": 0.994,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "vjə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S1",
+   "display": "you",
+   "sentence": 5
+  },
+  {
+   "word": "a",
+   "start": 76.06,
+   "end": 76.16,
+   "prob": 0.994,
+   "ref_us": "ˈeɪ",
+   "ref_gb": "ˈeɪ",
+   "actual": "əɡ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 5
+  },
+  {
+   "word": "good",
+   "start": 76.16,
+   "end": 76.28,
+   "prob": 0.998,
+   "ref_us": "ɡˈʊd",
+   "ref_gb": "ɡˈʊd",
+   "actual": "ɡʊd",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FOOT",
+     "ref": "ʊ",
+     "actual": "ʊ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "good",
+   "sentence": 5
+  },
+  {
+   "word": "start",
+   "start": 76.28,
+   "end": 76.66,
+   "prob": 1.0,
+   "ref_us": "stˈɑːɹt",
+   "ref_gb": "stˈɑːt",
+   "actual": "dstɑːɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "START",
+     "ref": "ɑː",
+     "actual": "ɑːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "start",
+   "sentence": 5
+  },
+  {
+   "word": "with",
+   "start": 76.66,
+   "end": 76.98,
+   "prob": 0.321,
+   "ref_us": "wˈɪð",
+   "ref_gb": "wˈɪð",
+   "actual": "twɛn",
+   "slots": [],
+   "speaker": "S1",
+   "display": "with",
+   "sentence": 5
+  },
+  {
+   "word": "john",
+   "start": 76.98,
+   "end": 77.28,
+   "prob": 0.852,
+   "ref_us": "dʒˈɑːn",
+   "ref_gb": "dʒˈɒn",
+   "actual": "dʒɔm",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɔ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "John.",
+   "sentence": 5
+  },
+  {
+   "word": "and",
+   "start": 77.56,
+   "end": 77.76,
+   "prob": 0.67,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "æn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "And",
+   "sentence": 6
+  },
+  {
+   "word": "richard",
+   "start": 77.76,
+   "end": 78.04,
+   "prob": 0.993,
+   "ref_us": "ɹˈɪtʃɚd",
+   "ref_gb": "ɹˈɪtʃəd",
+   "actual": "nɹɪdʒɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Richard",
+   "sentence": 6
+  },
+  {
+   "word": "dole",
+   "start": 78.04,
+   "end": 78.46,
+   "prob": 0.538,
+   "ref_us": "dˈoʊl",
+   "ref_gb": "dˈəʊl",
+   "actual": "ɚdoʊh",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "h"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Dole",
+   "sentence": 6
+  },
+  {
+   "word": "had",
+   "start": 78.46,
+   "end": 78.62,
+   "prob": 0.434,
+   "ref_us": "hˈæd",
+   "ref_gb": "hˈæd",
+   "actual": "hə",
+   "slots": [],
+   "speaker": "S1",
+   "display": "had",
+   "sentence": 6
+  },
+  {
+   "word": "been",
+   "start": 78.62,
+   "end": 78.76,
+   "prob": 0.996,
+   "ref_us": "bˈɪn",
+   "ref_gb": "bˈiːn",
+   "actual": "bɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "been",
+   "sentence": 6
+  },
+  {
+   "word": "there",
+   "start": 78.76,
+   "end": 79.06,
+   "prob": 0.971,
+   "ref_us": "ðˈɛɹ",
+   "ref_gb": "ðˈeə",
+   "actual": "nɛ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "n"
+    },
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "there,",
+   "sentence": 6
+  },
+  {
+   "word": "i",
+   "start": 79.34,
+   "end": 79.36,
+   "prob": 0.382,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "ɪ",
+   "slots": [],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 6
+  },
+  {
+   "word": "think",
+   "start": 79.36,
+   "end": 79.42,
+   "prob": 0.96,
+   "ref_us": "θˈɪŋk",
+   "ref_gb": "θˈɪŋk",
+   "actual": "ɪ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "∅"
+    },
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "think?",
+   "sentence": 6
+  },
+  {
+   "word": "no",
+   "start": 79.42,
+   "end": 80.02,
+   "prob": 0.59,
+   "ref_us": "nˈoʊ",
+   "ref_gb": "nˈəʊ",
+   "actual": "noʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "No,",
+   "sentence": 7
+  },
+  {
+   "word": "well",
+   "start": 80.42,
+   "end": 81.06,
+   "prob": 0.553,
+   "ref_us": "wˈɛl",
+   "ref_gb": "wˈɛl",
+   "actual": "fɜːwɛ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "well",
+   "sentence": 7
+  },
+  {
+   "word": "richard",
+   "start": 81.06,
+   "end": 82.1,
+   "prob": 0.866,
+   "ref_us": "ɹˈɪtʃɚd",
+   "ref_gb": "ɹˈɪtʃəd",
+   "actual": "lɹɪtʃɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Richard",
+   "sentence": 7
+  },
+  {
+   "word": "certainly",
+   "start": 82.1,
+   "end": 83.1,
+   "prob": 0.233,
+   "ref_us": "sˈɜːʔn̩li",
+   "ref_gb": "sˈɜːtənlɪ",
+   "actual": "ɚdɹɪtʃɚdsɜːtən",
+   "slots": [],
+   "speaker": "S1",
+   "display": "certainly,",
+   "sentence": 7
+  },
+  {
+   "word": "the",
+   "start": 83.24,
+   "end": 83.34,
+   "prob": 0.992,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "ðɪ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 7
+  },
+  {
+   "word": "mrc",
+   "start": 83.34,
+   "end": 84.16,
+   "prob": 0.946,
+   "ref_us": "ˌɛmˌɑːɹsˈiː",
+   "ref_gb": "ˌɛmˌɑːsˈiː",
+   "actual": "ɛmɑːɹsiː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "vowel",
+     "key": "START",
+     "ref": "ɑː",
+     "actual": "ɑːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    },
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "MRC,",
+   "sentence": 7
+  },
+  {
+   "word": "statistical",
+   "start": 84.58,
+   "end": 85.72,
+   "prob": 0.751,
+   "ref_us": "stɐtˈɪstɪkəl",
+   "ref_gb": "stɐtˈɪstɪkəl",
+   "actual": "stətɪstɪkəl",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Statistical",
+   "sentence": 7
+  },
+  {
+   "word": "research",
+   "start": 85.72,
+   "end": 86.04,
+   "prob": 0.997,
+   "ref_us": "ɹᵻsˈɜːtʃ",
+   "ref_gb": "ɹɪsˈɜːtʃ",
+   "actual": "ɹᵻsɜː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɜː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Research",
+   "sentence": 7
+  },
+  {
+   "word": "unit",
+   "start": 86.04,
+   "end": 86.6,
+   "prob": 0.976,
+   "ref_us": "jˈuːnɪt",
+   "ref_gb": "jˈuːnɪt",
+   "actual": "ɜːtʃjuːnɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Unit,",
+   "sentence": 7
+  },
+  {
+   "word": "which",
+   "start": 86.88,
+   "end": 87.54,
+   "prob": 0.99,
+   "ref_us": "wˈɪtʃ",
+   "ref_gb": "wˈɪtʃ",
+   "actual": "wɪtʃ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "which",
+   "sentence": 7
+  },
+  {
+   "word": "is",
+   "start": 87.54,
+   "end": 87.8,
+   "prob": 0.997,
+   "ref_us": "ˈɪz",
+   "ref_gb": "ˈɪz",
+   "actual": "tʃɪz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "is",
+   "sentence": 7
+  },
+  {
+   "word": "the",
+   "start": 87.8,
+   "end": 88.02,
+   "prob": 0.998,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "zðɪ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 7
+  },
+  {
+   "word": "outfit",
+   "start": 88.02,
+   "end": 88.42,
+   "prob": 0.847,
+   "ref_us": "ˈaʊtfɪt",
+   "ref_gb": "ˈaʊtfɪt",
+   "actual": "aʊtfɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "aʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "outfit",
+   "sentence": 7
+  },
+  {
+   "word": "i",
+   "start": 88.42,
+   "end": 88.7,
+   "prob": 0.989,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "ɪtaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 7
+  },
+  {
+   "word": "joined",
+   "start": 88.7,
+   "end": 89.1,
+   "prob": 0.995,
+   "ref_us": "dʒˈɔɪnd",
+   "ref_gb": "dʒˈɔɪnd",
+   "actual": "dʒoɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CHOICE",
+     "ref": "ɔɪ",
+     "actual": "oɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "joined.",
+   "sentence": 7
+  }
+ ],
+ "source": {
+  "title": "Recollecting Oxford Medicine: Oral Histories: Martin Vessey",
+  "url": "https://podcasts.ox.ac.uk/martin-vessey",
+  "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
+  "why": "Podcast: found by 'Recollecting Oxford Medicine: Oral Histories'",
+  "audio_url": "https://media.podcasts.ox.ac.uk/bodlib/medical_oral_histories/bodlib-moh-ROM-interview-4Jun2014-Martin-Vessey.mp3"
+ },
+ "speakers": [
+  {
+   "id": "S1",
+   "seconds": 69.1,
+   "words": 170,
+   "start": 0.0,
+   "end": 89.1,
+   "match": {
+    "profile": "Received Pronunciation (RP)",
+    "score": 0.33,
+    "patterns": [
+     {
+      "expected": "ɹ",
+      "actual": "∅",
+      "observed": 0.75,
+      "n": 8
+     },
+     {
+      "expected": "ɑ",
+      "actual": "ɒ",
+      "observed": 0.0,
+      "n": 9
+     },
+     {
+      "expected": "æ",
+      "actual": "ɑ",
+      "observed": 0.0,
+      "n": 14
+     },
+     {
+      "expected": "oʊ",
+      "actual": "əʊ",
+      "observed": 0.0,
+      "n": 7
+     },
+     {
+      "expected": "t",
+      "actual": "t",
+      "observed": 0.56,
+      "n": 9
+     },
+     {
+      "expected": "ʌ",
+      "actual": "ʌ",
+      "observed": 0.67,
+      "n": 21
+     }
+    ]
+   },
+   "sample": [
+    60.12,
+    66.12
+   ]
+  },
+  {
+   "id": "S2",
+   "seconds": 10.4,
+   "words": 38,
+   "start": 35.88,
+   "end": 47.46,
+   "match": {
+    "profile": "Received Pronunciation (RP)",
+    "score": 0.44,
+    "patterns": [
+     {
+      "expected": "ɹ",
+      "actual": "∅",
+      "observed": 1.0,
+      "n": 5
+     },
+     {
+      "expected": "ɑ",
+      "actual": "ɒ",
+      "observed": 0.0,
+      "n": 2
+     },
+     {
+      "expected": "æ",
+      "actual": "ɑ",
+      "observed": 0.0,
+      "n": 3
+     },
+     {
+      "expected": "t",
+      "actual": "t",
+      "observed": 0.5,
+      "n": 4
+     },
+     {
+      "expected": "ʌ",
+      "actual": "ʌ",
+      "observed": 0.71,
+      "n": 7
+     }
+    ]
+   },
+   "sample": [
+    35.88,
+    41.88
+   ]
+  }
+ ]
+}

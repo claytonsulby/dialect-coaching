@@ -1,0 +1,4030 @@
+{
+ "clip_id": "feeb54a1c6",
+ "audio_path": "data/trial/audio/feeb54a1c6.wav",
+ "label": "Philadelphian",
+ "duration": 90.0,
+ "text": "About that one Oh, no, I feel like that's more valid than just You think about flying the slide that was the point of that movie you couldn't fly the ship and fucking Santa had to have a jet engine on it for like Fucking 50 years cuz no one no need to say that but then Sing to get it going again without the jet engine. You know the reindeer are magical the reindeer apparently don't do shit From what I learned from Elf Yeah, but there's a reason why they're in the front No, I don't think so. I think I think maybe like for lift. I don't know you think it's for tradition You think this man's just hauling fucking deer for tradition I also think it's not real He's just a tradition back me up to you fundamentally Up into the corner, I like to sing a letter skinnered and I'm in the front row hammer drunk With Rudolph no one got that That brothers, thank you guys This grey robber one about this I see that out there Oh, yeah, like a",
+ "words": [
+  {
+   "word": "about",
+   "start": 0.0,
+   "end": 0.5,
+   "prob": 0.132,
+   "ref_us": "ɐbˈaʊt",
+   "ref_gb": "ɐbˈaʊt",
+   "actual": "ŋkɑu5pɑu5",
+   "slots": [],
+   "speaker": "S1",
+   "display": "About",
+   "sentence": 0
+  },
+  {
+   "word": "that",
+   "start": 0.5,
+   "end": 0.84,
+   "prob": 0.952,
+   "ref_us": "ðˈæt",
+   "ref_gb": "ðˈæt",
+   "actual": "tai5",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "∅"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "∅"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S1",
+   "display": "that",
+   "sentence": 0
+  },
+  {
+   "word": "one",
+   "start": 0.84,
+   "end": 1.18,
+   "prob": 0.818,
+   "ref_us": "wˈʌn",
+   "ref_gb": "wˈɒn",
+   "actual": "wəɜ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "əɜ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "one",
+   "sentence": 0
+  },
+  {
+   "word": "oh",
+   "start": 2.36,
+   "end": 2.84,
+   "prob": 0.019,
+   "ref_us": "ˈoʊ",
+   "ref_gb": "ˈəʊ",
+   "actual": "ɹɛstɪ",
+   "slots": [],
+   "speaker": "S1",
+   "display": "Oh,",
+   "sentence": 0
+  },
+  {
+   "word": "no",
+   "start": 4.04,
+   "end": 4.2,
+   "prob": 0.891,
+   "ref_us": "nˈoʊ",
+   "ref_gb": "nˈəʊ",
+   "actual": "daʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "aʊ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "no,",
+   "sentence": 1
+  },
+  {
+   "word": "i",
+   "start": 4.28,
+   "end": 4.36,
+   "prob": 0.993,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "",
+   "slots": [],
+   "speaker": "S2",
+   "display": "I",
+   "sentence": 1
+  },
+  {
+   "word": "feel",
+   "start": 4.36,
+   "end": 4.56,
+   "prob": 0.982,
+   "ref_us": "fˈiːl",
+   "ref_gb": "fˈiːl",
+   "actual": "fɪl",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "l"
+    }
+   ],
+   "speaker": "S2",
+   "display": "feel",
+   "sentence": 1
+  },
+  {
+   "word": "like",
+   "start": 4.56,
+   "end": 4.7,
+   "prob": 0.985,
+   "ref_us": "lˈaɪk",
+   "ref_gb": "lˈaɪk",
+   "actual": "laɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "like",
+   "sentence": 1
+  },
+  {
+   "word": "that's",
+   "start": 4.7,
+   "end": 5.02,
+   "prob": 0.711,
+   "ref_us": "ðˈæts",
+   "ref_gb": "ðˈæts",
+   "actual": "daɪfɪlaɪ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "f"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "that's",
+   "sentence": 1
+  },
+  {
+   "word": "more",
+   "start": 5.02,
+   "end": 5.46,
+   "prob": 0.99,
+   "ref_us": "mˈɔːɹ",
+   "ref_gb": "mˈɔː",
+   "actual": "aɪðætmoːɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "oːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "more",
+   "sentence": 1
+  },
+  {
+   "word": "valid",
+   "start": 5.46,
+   "end": 5.82,
+   "prob": 0.925,
+   "ref_us": "vˈælɪd",
+   "ref_gb": "vˈælɪd",
+   "actual": "vælɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "valid",
+   "sentence": 1
+  },
+  {
+   "word": "than",
+   "start": 5.82,
+   "end": 6.1,
+   "prob": 0.955,
+   "ref_us": "ðˈɐn",
+   "ref_gb": "ðˈɐn",
+   "actual": "tðən",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S2",
+   "display": "than",
+   "sentence": 1
+  },
+  {
+   "word": "just",
+   "start": 6.1,
+   "end": 6.8,
+   "prob": 0.989,
+   "ref_us": "dʒˈʌst",
+   "ref_gb": "dʒˈʌst",
+   "actual": "ndʒɪs",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "just",
+   "sentence": 1
+  },
+  {
+   "word": "you",
+   "start": 11.64,
+   "end": 12.12,
+   "prob": 0.034,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "maɪpuːvi",
+   "slots": [],
+   "speaker": "S1",
+   "display": "You",
+   "sentence": 2
+  },
+  {
+   "word": "think",
+   "start": 12.12,
+   "end": 12.6,
+   "prob": 0.673,
+   "ref_us": "θˈɪŋk",
+   "ref_gb": "θˈɪŋk",
+   "actual": "ɪneɪn",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "∅"
+    },
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "think",
+   "sentence": 2
+  },
+  {
+   "word": "about",
+   "start": 12.6,
+   "end": 12.76,
+   "prob": 0.922,
+   "ref_us": "ɐbˈaʊt",
+   "ref_gb": "ɐbˈaʊt",
+   "actual": "nɐbaʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "aʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "about",
+   "sentence": 2
+  },
+  {
+   "word": "flying",
+   "start": 12.76,
+   "end": 13.1,
+   "prob": 0.969,
+   "ref_us": "flˈaɪɪŋ",
+   "ref_gb": "flˈaɪɪŋ",
+   "actual": "tflaɪɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "flying",
+   "sentence": 2
+  },
+  {
+   "word": "the",
+   "start": 13.1,
+   "end": 13.26,
+   "prob": 0.65,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "ɪŋðə",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 2
+  },
+  {
+   "word": "slide",
+   "start": 13.26,
+   "end": 13.56,
+   "prob": 0.895,
+   "ref_us": "slˈaɪd",
+   "ref_gb": "slˈaɪd",
+   "actual": "slaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "slide",
+   "sentence": 2
+  },
+  {
+   "word": "that",
+   "start": 13.56,
+   "end": 13.82,
+   "prob": 0.351,
+   "ref_us": "ðˈæt",
+   "ref_gb": "ðˈæt",
+   "actual": "dæ",
+   "slots": [],
+   "speaker": "S1",
+   "display": "that",
+   "sentence": 2
+  },
+  {
+   "word": "was",
+   "start": 13.82,
+   "end": 13.98,
+   "prob": 0.96,
+   "ref_us": "wˈʌz",
+   "ref_gb": "wˈɒz",
+   "actual": "wʌz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "was",
+   "sentence": 2
+  },
+  {
+   "word": "the",
+   "start": 13.98,
+   "end": 14.12,
+   "prob": 0.715,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "zðəp",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 2
+  },
+  {
+   "word": "point",
+   "start": 14.12,
+   "end": 14.24,
+   "prob": 0.937,
+   "ref_us": "pˈɔɪnt",
+   "ref_gb": "pˈɔɪnt",
+   "actual": "poɪn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CHOICE",
+     "ref": "ɔɪ",
+     "actual": "oɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "point",
+   "sentence": 2
+  },
+  {
+   "word": "of",
+   "start": 14.24,
+   "end": 14.32,
+   "prob": 0.834,
+   "ref_us": "ˈʌv",
+   "ref_gb": "ˈɒv",
+   "actual": "nəð",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S1",
+   "display": "of",
+   "sentence": 2
+  },
+  {
+   "word": "that",
+   "start": 14.32,
+   "end": 14.46,
+   "prob": 0.855,
+   "ref_us": "ðˈæt",
+   "ref_gb": "ðˈæt",
+   "actual": "ðæ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "that",
+   "sentence": 2
+  },
+  {
+   "word": "movie",
+   "start": 14.46,
+   "end": 14.74,
+   "prob": 0.707,
+   "ref_us": "mˈuːvi",
+   "ref_gb": "mˈuːvɪ",
+   "actual": "mɪmi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "movie",
+   "sentence": 2
+  },
+  {
+   "word": "you",
+   "start": 14.74,
+   "end": 15.14,
+   "prob": 0.192,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "ijiː",
+   "slots": [],
+   "speaker": "S1",
+   "display": "you",
+   "sentence": 2
+  },
+  {
+   "word": "couldn't",
+   "start": 15.14,
+   "end": 15.3,
+   "prob": 0.975,
+   "ref_us": "kˈʊdənt",
+   "ref_gb": "kˈʊdənt",
+   "actual": "kʊɾʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FOOT",
+     "ref": "ʊ",
+     "actual": "ʊ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "couldn't",
+   "sentence": 2
+  },
+  {
+   "word": "fly",
+   "start": 15.3,
+   "end": 15.54,
+   "prob": 0.929,
+   "ref_us": "flˈaɪ",
+   "ref_gb": "flˈaɪ",
+   "actual": "ʊflaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "fly",
+   "sentence": 2
+  },
+  {
+   "word": "the",
+   "start": 15.54,
+   "end": 15.7,
+   "prob": 0.557,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "ðəʃ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 2
+  },
+  {
+   "word": "ship",
+   "start": 15.7,
+   "end": 15.82,
+   "prob": 0.564,
+   "ref_us": "ʃˈɪp",
+   "ref_gb": "ʃˈɪp",
+   "actual": "ʃæ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "ship",
+   "sentence": 2
+  },
+  {
+   "word": "and",
+   "start": 15.82,
+   "end": 16.06,
+   "prob": 0.564,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "ænbf",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "and",
+   "sentence": 2
+  },
+  {
+   "word": "fucking",
+   "start": 16.06,
+   "end": 16.3,
+   "prob": 0.699,
+   "ref_us": "fˈʌkɪŋ",
+   "ref_gb": "fˈʌkɪŋ",
+   "actual": "fɔkɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ɔ"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "fucking",
+   "sentence": 2
+  },
+  {
+   "word": "santa",
+   "start": 16.3,
+   "end": 16.62,
+   "prob": 0.889,
+   "ref_us": "sˈæntə",
+   "ref_gb": "sˈɑːntɐ",
+   "actual": "ɪnsæ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "BATH",
+     "ref": "æ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "Santa",
+   "sentence": 2
+  },
+  {
+   "word": "had",
+   "start": 16.62,
+   "end": 16.92,
+   "prob": 0.922,
+   "ref_us": "hˈæd",
+   "ref_gb": "hˈæd",
+   "actual": "nəhd",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "had",
+   "sentence": 2
+  },
+  {
+   "word": "to",
+   "start": 16.92,
+   "end": 17.02,
+   "prob": 0.969,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "dəh",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 2
+  },
+  {
+   "word": "have",
+   "start": 17.02,
+   "end": 17.12,
+   "prob": 0.987,
+   "ref_us": "hˈæv",
+   "ref_gb": "hˈæv",
+   "actual": "hæv",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "have",
+   "sentence": 2
+  },
+  {
+   "word": "a",
+   "start": 17.12,
+   "end": 17.26,
+   "prob": 0.982,
+   "ref_us": "ˈeɪ",
+   "ref_gb": "ˈeɪ",
+   "actual": "vɐ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "ɐ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 2
+  },
+  {
+   "word": "jet",
+   "start": 17.26,
+   "end": 17.48,
+   "prob": 0.971,
+   "ref_us": "dʒˈɛt",
+   "ref_gb": "dʒˈɛt",
+   "actual": "dʒɛ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S3",
+   "display": "jet",
+   "sentence": 3
+  },
+  {
+   "word": "engine",
+   "start": 17.48,
+   "end": 17.78,
+   "prob": 0.993,
+   "ref_us": "ˈɛndʒɪn",
+   "ref_gb": "ˈɛndʒɪn",
+   "actual": "dɛndʒ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "engine",
+   "sentence": 3
+  },
+  {
+   "word": "on",
+   "start": 17.78,
+   "end": 18.02,
+   "prob": 0.972,
+   "ref_us": "ˈɔn",
+   "ref_gb": "ˈɒn",
+   "actual": "ənaʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CLOTH",
+     "ref": "ɔ",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S3",
+   "display": "on",
+   "sentence": 3
+  },
+  {
+   "word": "it",
+   "start": 18.02,
+   "end": 18.16,
+   "prob": 0.985,
+   "ref_us": "ˈɪt",
+   "ref_gb": "ˈɪt",
+   "actual": "nɚt",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɚ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S3",
+   "display": "it",
+   "sentence": 3
+  },
+  {
+   "word": "for",
+   "start": 18.16,
+   "end": 18.28,
+   "prob": 0.991,
+   "ref_us": "fˈɔːɹ",
+   "ref_gb": "fˈɔː",
+   "actual": "tfɜːð",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɜː"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S3",
+   "display": "for",
+   "sentence": 3
+  },
+  {
+   "word": "like",
+   "start": 18.28,
+   "end": 18.46,
+   "prob": 0.986,
+   "ref_us": "lˈaɪk",
+   "ref_gb": "lˈaɪk",
+   "actual": "ðə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S3",
+   "display": "like",
+   "sentence": 3
+  },
+  {
+   "word": "fucking",
+   "start": 18.46,
+   "end": 18.84,
+   "prob": 0.009,
+   "ref_us": "fˈʌkɪŋ",
+   "ref_gb": "fˈʌkɪŋ",
+   "actual": "kflɑːkɪ",
+   "slots": [],
+   "speaker": "S3",
+   "display": "Fucking",
+   "sentence": 3
+  },
+  {
+   "word": "years",
+   "start": 19.14,
+   "end": 19.52,
+   "prob": 0.984,
+   "ref_us": "jˈɪɹz",
+   "ref_gb": "jˈiəz",
+   "actual": "tijɪɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NEAR",
+     "ref": "ɪ",
+     "actual": "ɪɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "years",
+   "sentence": 3
+  },
+  {
+   "word": "cuz",
+   "start": 19.52,
+   "end": 19.74,
+   "prob": 0.644,
+   "ref_us": "kˈʌz",
+   "ref_gb": "kˈʌz",
+   "actual": "zkʌ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "cuz",
+   "sentence": 3
+  },
+  {
+   "word": "no",
+   "start": 19.74,
+   "end": 19.96,
+   "prob": 0.992,
+   "ref_us": "nˈoʊ",
+   "ref_gb": "nˈəʊ",
+   "actual": "znaʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "aʊ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "no",
+   "sentence": 3
+  },
+  {
+   "word": "one",
+   "start": 19.96,
+   "end": 20.2,
+   "prob": 0.993,
+   "ref_us": "wˈʌn",
+   "ref_gb": "wˈɒn",
+   "actual": "wʌn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "one",
+   "sentence": 3
+  },
+  {
+   "word": "no",
+   "start": 20.2,
+   "end": 20.66,
+   "prob": 0.288,
+   "ref_us": "nˈoʊ",
+   "ref_gb": "nˈəʊ",
+   "actual": "nnoʊ",
+   "slots": [],
+   "speaker": "S3",
+   "display": "no",
+   "sentence": 3
+  },
+  {
+   "word": "need",
+   "start": 20.66,
+   "end": 20.96,
+   "prob": 0.042,
+   "ref_us": "nˈiːd",
+   "ref_gb": "nˈiːd",
+   "actual": "pɹuː",
+   "slots": [],
+   "speaker": "S3",
+   "display": "need",
+   "sentence": 3
+  },
+  {
+   "word": "to",
+   "start": 20.96,
+   "end": 21.2,
+   "prob": 0.988,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "dɪz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "to",
+   "sentence": 3
+  },
+  {
+   "word": "say",
+   "start": 21.2,
+   "end": 21.38,
+   "prob": 0.68,
+   "ref_us": "sˈeɪ",
+   "ref_gb": "sˈeɪ",
+   "actual": "eɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "say",
+   "sentence": 3
+  },
+  {
+   "word": "that",
+   "start": 21.38,
+   "end": 21.58,
+   "prob": 0.365,
+   "ref_us": "ðˈæt",
+   "ref_gb": "ðˈæt",
+   "actual": "dɪ",
+   "slots": [],
+   "speaker": "S3",
+   "display": "that",
+   "sentence": 3
+  },
+  {
+   "word": "but",
+   "start": 21.58,
+   "end": 21.74,
+   "prob": 0.431,
+   "ref_us": "bˈʌt",
+   "ref_gb": "bˈʌt",
+   "actual": "vʌ",
+   "slots": [],
+   "speaker": "S3",
+   "display": "but",
+   "sentence": 3
+  },
+  {
+   "word": "then",
+   "start": 21.74,
+   "end": 22.08,
+   "prob": 0.645,
+   "ref_us": "ðˈɛn",
+   "ref_gb": "ðˈɛn",
+   "actual": "nɛn",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "n"
+    },
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "then",
+   "sentence": 3
+  },
+  {
+   "word": "sing",
+   "start": 22.08,
+   "end": 23.04,
+   "prob": 0.026,
+   "ref_us": "sˈɪŋ",
+   "ref_gb": "sˈɪŋ",
+   "actual": "leɪlaɪsʌmdɪ",
+   "slots": [],
+   "speaker": "S3",
+   "display": "Sing",
+   "sentence": 3
+  },
+  {
+   "word": "to",
+   "start": 23.04,
+   "end": 23.28,
+   "prob": 0.773,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "ŋdə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S3",
+   "display": "to",
+   "sentence": 3
+  },
+  {
+   "word": "get",
+   "start": 23.28,
+   "end": 23.48,
+   "prob": 0.996,
+   "ref_us": "ɡˈɛt",
+   "ref_gb": "ɡˈɛt",
+   "actual": "ɡɛɾ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "ɾ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "get",
+   "sentence": 3
+  },
+  {
+   "word": "it",
+   "start": 23.48,
+   "end": 23.62,
+   "prob": 0.977,
+   "ref_us": "ˈɪt",
+   "ref_gb": "ˈɪt",
+   "actual": "ɪt",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ],
+   "speaker": "S3",
+   "display": "it",
+   "sentence": 3
+  },
+  {
+   "word": "going",
+   "start": 23.62,
+   "end": 23.86,
+   "prob": 0.933,
+   "ref_us": "ɡˈoʊɪŋ",
+   "ref_gb": "ɡˈəʊɪŋ",
+   "actual": "ɡoʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S3",
+   "display": "going",
+   "sentence": 3
+  },
+  {
+   "word": "again",
+   "start": 23.86,
+   "end": 24.14,
+   "prob": 0.988,
+   "ref_us": "ɐɡˈɛn",
+   "ref_gb": "ɐɡˈɛn",
+   "actual": "ənəɡɛ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "again",
+   "sentence": 3
+  },
+  {
+   "word": "without",
+   "start": 24.14,
+   "end": 24.56,
+   "prob": 0.943,
+   "ref_us": "wɪðˈaʊt",
+   "ref_gb": "wɪðˈaʊt",
+   "actual": "nwɪθ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "θ"
+    },
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "∅"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S3",
+   "display": "without",
+   "sentence": 3
+  },
+  {
+   "word": "the",
+   "start": 24.56,
+   "end": 24.92,
+   "prob": 0.997,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "aʊðə",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S3",
+   "display": "the",
+   "sentence": 3
+  },
+  {
+   "word": "jet",
+   "start": 24.92,
+   "end": 25.14,
+   "prob": 0.991,
+   "ref_us": "dʒˈɛt",
+   "ref_gb": "dʒˈɛt",
+   "actual": "dʒɛɾ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "ɾ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "jet",
+   "sentence": 3
+  },
+  {
+   "word": "engine",
+   "start": 25.14,
+   "end": 25.54,
+   "prob": 0.997,
+   "ref_us": "ˈɛndʒɪn",
+   "ref_gb": "ˈɛndʒɪn",
+   "actual": "ɾɛndʒ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "engine.",
+   "sentence": 3
+  },
+  {
+   "word": "you",
+   "start": 25.62,
+   "end": 25.88,
+   "prob": 0.557,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "nɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "You",
+   "sentence": 4
+  },
+  {
+   "word": "know",
+   "start": 25.88,
+   "end": 26.08,
+   "prob": 0.855,
+   "ref_us": "nˈoʊ",
+   "ref_gb": "nˈəʊ",
+   "actual": "læ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "know",
+   "sentence": 5
+  },
+  {
+   "word": "the",
+   "start": 26.08,
+   "end": 26.34,
+   "prob": 0.639,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "ɾæðə",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S2",
+   "display": "the",
+   "sentence": 5
+  },
+  {
+   "word": "reindeer",
+   "start": 26.34,
+   "end": 26.86,
+   "prob": 0.943,
+   "ref_us": "ɹˈeɪndɪɹ",
+   "ref_gb": "ɹˈeɪndiə",
+   "actual": "əɹeɪnd",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "reindeer",
+   "sentence": 5
+  },
+  {
+   "word": "are",
+   "start": 26.86,
+   "end": 27.36,
+   "prob": 0.878,
+   "ref_us": "ˈɑːɹ",
+   "ref_gb": "ˈɑː",
+   "actual": "diːɹɑːɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "START",
+     "ref": "ɑː",
+     "actual": "iː"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "are",
+   "sentence": 5
+  },
+  {
+   "word": "magical",
+   "start": 27.36,
+   "end": 27.88,
+   "prob": 0.973,
+   "ref_us": "mˈædʒɪkəl",
+   "ref_gb": "mˈædʒɪkəl",
+   "actual": "mædʒɪk",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "magical",
+   "sentence": 5
+  },
+  {
+   "word": "the",
+   "start": 27.88,
+   "end": 28.38,
+   "prob": 0.746,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "kəlðəɹ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S2",
+   "display": "the",
+   "sentence": 5
+  },
+  {
+   "word": "reindeer",
+   "start": 28.38,
+   "end": 28.6,
+   "prob": 0.991,
+   "ref_us": "ɹˈeɪndɪɹ",
+   "ref_gb": "ɹˈeɪndiə",
+   "actual": "ɹeɪndiː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "reindeer",
+   "sentence": 5
+  },
+  {
+   "word": "apparently",
+   "start": 28.6,
+   "end": 29.08,
+   "prob": 0.934,
+   "ref_us": "ɐpˈæɹəntli",
+   "ref_gb": "ɐpˈæɹəntlɪ",
+   "actual": "iːɹɐpænl",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "apparently",
+   "sentence": 6
+  },
+  {
+   "word": "don't",
+   "start": 29.08,
+   "end": 29.46,
+   "prob": 0.973,
+   "ref_us": "dˈoʊnt",
+   "ref_gb": "dˈəʊnt",
+   "actual": "nlidɔ̃td",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "ɔ̃"
+    }
+   ],
+   "speaker": "S3",
+   "display": "don't",
+   "sentence": 6
+  },
+  {
+   "word": "do",
+   "start": 29.46,
+   "end": 29.6,
+   "prob": 0.997,
+   "ref_us": "dˈuː",
+   "ref_gb": "dˈuː",
+   "actual": "duː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ],
+   "speaker": "S3",
+   "display": "do",
+   "sentence": 6
+  },
+  {
+   "word": "shit",
+   "start": 29.6,
+   "end": 29.98,
+   "prob": 0.992,
+   "ref_us": "ʃˈɪt",
+   "ref_gb": "ʃˈɪt",
+   "actual": "ʃ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "∅"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S3",
+   "display": "shit",
+   "sentence": 6
+  },
+  {
+   "word": "from",
+   "start": 30.0,
+   "end": 30.52,
+   "prob": 0.405,
+   "ref_us": "fɹˈʌm",
+   "ref_gb": "fɹˈɒm",
+   "actual": "ɪɪfɹʌm",
+   "slots": [],
+   "speaker": "S3",
+   "display": "From",
+   "sentence": 6
+  },
+  {
+   "word": "what",
+   "start": 30.52,
+   "end": 30.68,
+   "prob": 0.971,
+   "ref_us": "wˈʌt",
+   "ref_gb": "wˈɒt",
+   "actual": "mwʌɾ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "ɾ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "what",
+   "sentence": 6
+  },
+  {
+   "word": "i",
+   "start": 30.68,
+   "end": 30.8,
+   "prob": 0.972,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "ɾaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "I",
+   "sentence": 6
+  },
+  {
+   "word": "learned",
+   "start": 30.8,
+   "end": 31.02,
+   "prob": 0.892,
+   "ref_us": "lˈɜːnd",
+   "ref_gb": "lˈɜːnd",
+   "actual": "lɜːnd",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɜː"
+    }
+   ],
+   "speaker": "S3",
+   "display": "learned",
+   "sentence": 6
+  },
+  {
+   "word": "from",
+   "start": 31.02,
+   "end": 31.18,
+   "prob": 0.972,
+   "ref_us": "fɹˈʌm",
+   "ref_gb": "fɹˈɒm",
+   "actual": "dfɹʌm",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "from",
+   "sentence": 6
+  },
+  {
+   "word": "elf",
+   "start": 31.18,
+   "end": 32.54,
+   "prob": 0.691,
+   "ref_us": "ˈɛlf",
+   "ref_gb": "ˈɛlf",
+   "actual": "mɛlθ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "l"
+    }
+   ],
+   "speaker": "S3",
+   "display": "Elf",
+   "sentence": 6
+  },
+  {
+   "word": "yeah",
+   "start": 32.54,
+   "end": 33.04,
+   "prob": 0.276,
+   "ref_us": "jˈɛh",
+   "ref_gb": "jˈɛh",
+   "actual": "uːsəkɛ",
+   "slots": [],
+   "speaker": "S3",
+   "display": "Yeah,",
+   "sentence": 6
+  },
+  {
+   "word": "but",
+   "start": 33.04,
+   "end": 34.26,
+   "prob": 0.011,
+   "ref_us": "bˈʌt",
+   "ref_gb": "bˈʌt",
+   "actual": "beɪsəɡlæridʒæɾɛɾ",
+   "slots": [],
+   "speaker": "S3",
+   "display": "but",
+   "sentence": 6
+  },
+  {
+   "word": "there's",
+   "start": 34.26,
+   "end": 36.42,
+   "prob": 0.995,
+   "ref_us": "ðˈɛɹz",
+   "ref_gb": "ðˈeəz",
+   "actual": "ɾjɛɾadɹɔkɪnaɪnoːnəjɛɚðæðɜːzɐ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "j"
+    },
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "there's",
+   "sentence": 7
+  },
+  {
+   "word": "a",
+   "start": 36.42,
+   "end": 36.52,
+   "prob": 0.998,
+   "ref_us": "ˈeɪ",
+   "ref_gb": "ˈeɪ",
+   "actual": "ɐ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "ɐ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "a",
+   "sentence": 7
+  },
+  {
+   "word": "reason",
+   "start": 36.52,
+   "end": 36.76,
+   "prob": 0.997,
+   "ref_us": "ɹˈiːzən",
+   "ref_gb": "ɹˈiːzən",
+   "actual": "ɹiːz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S2",
+   "display": "reason",
+   "sentence": 7
+  },
+  {
+   "word": "why",
+   "start": 36.76,
+   "end": 37.06,
+   "prob": 0.998,
+   "ref_us": "wˈaɪ",
+   "ref_gb": "wˈaɪ",
+   "actual": "ənwaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "why",
+   "sentence": 7
+  },
+  {
+   "word": "they're",
+   "start": 37.06,
+   "end": 37.3,
+   "prob": 0.996,
+   "ref_us": "ðeɪˈɚ",
+   "ref_gb": "ðeɪˈɐ",
+   "actual": "ðɚɹ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "they're",
+   "sentence": 7
+  },
+  {
+   "word": "in",
+   "start": 37.3,
+   "end": 37.44,
+   "prob": 0.999,
+   "ref_us": "ˈɪn",
+   "ref_gb": "ˈɪn",
+   "actual": "ɹɪn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "in",
+   "sentence": 7
+  },
+  {
+   "word": "the",
+   "start": 37.44,
+   "end": 37.58,
+   "prob": 0.995,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "nðə",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S2",
+   "display": "the",
+   "sentence": 7
+  },
+  {
+   "word": "front",
+   "start": 37.58,
+   "end": 37.92,
+   "prob": 0.996,
+   "ref_us": "fɹˈʌnt",
+   "ref_gb": "fɹˈʌnt",
+   "actual": "fɹʌn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "front",
+   "sentence": 7
+  },
+  {
+   "word": "no",
+   "start": 38.98,
+   "end": 39.5,
+   "prob": 0.18,
+   "ref_us": "nˈoʊ",
+   "ref_gb": "nˈəʊ",
+   "actual": "d",
+   "slots": [],
+   "speaker": "S1",
+   "display": "No,",
+   "sentence": 8
+  },
+  {
+   "word": "i",
+   "start": 39.5,
+   "end": 39.8,
+   "prob": 0.991,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "daɾ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "a"
+    }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 8
+  },
+  {
+   "word": "don't",
+   "start": 39.8,
+   "end": 39.94,
+   "prob": 0.998,
+   "ref_us": "dˈoʊnt",
+   "ref_gb": "dˈəʊnt",
+   "actual": "ɾonɡ5",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "onɡ5"
+    }
+   ],
+   "speaker": "S1",
+   "display": "don't",
+   "sentence": 8
+  },
+  {
+   "word": "think",
+   "start": 39.94,
+   "end": 40.12,
+   "prob": 0.993,
+   "ref_us": "θˈɪŋk",
+   "ref_gb": "θˈɪŋk",
+   "actual": "tɪŋ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "t"
+    },
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "think",
+   "sentence": 8
+  },
+  {
+   "word": "so",
+   "start": 40.12,
+   "end": 40.34,
+   "prob": 0.949,
+   "ref_us": "sˈoʊ",
+   "ref_gb": "sˈəʊ",
+   "actual": "ŋsoʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "so.",
+   "sentence": 8
+  },
+  {
+   "word": "i",
+   "start": 40.34,
+   "end": 40.66,
+   "prob": 0.758,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "aaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aaɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 9
+  },
+  {
+   "word": "think",
+   "start": 40.66,
+   "end": 40.86,
+   "prob": 0.901,
+   "ref_us": "θˈɪŋk",
+   "ref_gb": "θˈɪŋk",
+   "actual": "θɪ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "θ"
+    },
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "think",
+   "sentence": 9
+  },
+  {
+   "word": "i",
+   "start": 40.86,
+   "end": 41.16,
+   "prob": 0.194,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "aɪ",
+   "slots": [],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 9
+  },
+  {
+   "word": "think",
+   "start": 41.16,
+   "end": 41.32,
+   "prob": 0.898,
+   "ref_us": "θˈɪŋk",
+   "ref_gb": "θˈɪŋk",
+   "actual": "θɪk",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "θ"
+    },
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "think",
+   "sentence": 9
+  },
+  {
+   "word": "maybe",
+   "start": 41.32,
+   "end": 42.44,
+   "prob": 0.627,
+   "ref_us": "mˈeɪbiː",
+   "ref_gb": "mˈeɪbiː",
+   "actual": "kiːsɜːssɜːɾeɪʃɛmeɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "maybe",
+   "sentence": 10
+  },
+  {
+   "word": "like",
+   "start": 42.44,
+   "end": 42.94,
+   "prob": 0.783,
+   "ref_us": "lˈaɪk",
+   "ref_gb": "lˈaɪk",
+   "actual": "bilaɪf",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "like",
+   "sentence": 10
+  },
+  {
+   "word": "for",
+   "start": 42.94,
+   "end": 43.14,
+   "prob": 0.447,
+   "ref_us": "fˈɔːɹ",
+   "ref_gb": "fˈɔː",
+   "actual": "fɜː",
+   "slots": [],
+   "speaker": "S3",
+   "display": "for",
+   "sentence": 10
+  },
+  {
+   "word": "lift",
+   "start": 43.14,
+   "end": 43.44,
+   "prob": 0.131,
+   "ref_us": "lˈɪft",
+   "ref_gb": "lˈɪft",
+   "actual": "lɪv",
+   "slots": [],
+   "speaker": "S3",
+   "display": "lift.",
+   "sentence": 10
+  },
+  {
+   "word": "i",
+   "start": 43.78,
+   "end": 43.78,
+   "prob": 0.996,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "",
+   "slots": [],
+   "speaker": "S3",
+   "display": "I",
+   "sentence": 11
+  },
+  {
+   "word": "don't",
+   "start": 43.78,
+   "end": 43.96,
+   "prob": 0.998,
+   "ref_us": "dˈoʊnt",
+   "ref_gb": "dˈəʊnt",
+   "actual": "ɾoʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "don't",
+   "sentence": 11
+  },
+  {
+   "word": "know",
+   "start": 43.96,
+   "end": 44.2,
+   "prob": 0.997,
+   "ref_us": "nˈoʊ",
+   "ref_gb": "nˈəʊ",
+   "actual": "noʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "know",
+   "sentence": 11
+  },
+  {
+   "word": "you",
+   "start": 44.2,
+   "end": 44.5,
+   "prob": 0.731,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "juː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ],
+   "speaker": "S2",
+   "display": "you",
+   "sentence": 12
+  },
+  {
+   "word": "think",
+   "start": 44.5,
+   "end": 44.66,
+   "prob": 0.99,
+   "ref_us": "θˈɪŋk",
+   "ref_gb": "θˈɪŋk",
+   "actual": "θɪ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "θ"
+    },
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "think",
+   "sentence": 12
+  },
+  {
+   "word": "it's",
+   "start": 44.66,
+   "end": 44.84,
+   "prob": 0.992,
+   "ref_us": "ˈɪts",
+   "ref_gb": "ˈɪts",
+   "actual": "kɪts",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "it's",
+   "sentence": 12
+  },
+  {
+   "word": "for",
+   "start": 44.84,
+   "end": 44.98,
+   "prob": 0.989,
+   "ref_us": "fˈɔːɹ",
+   "ref_gb": "fˈɔː",
+   "actual": "vɜː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɜː"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "for",
+   "sentence": 12
+  },
+  {
+   "word": "tradition",
+   "start": 44.98,
+   "end": 45.28,
+   "prob": 0.942,
+   "ref_us": "tɹɐdˈɪʃən",
+   "ref_gb": "tɹɐdˈɪʃən",
+   "actual": "tʃuːd",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "tradition",
+   "sentence": 12
+  },
+  {
+   "word": "you",
+   "start": 45.28,
+   "end": 46.18,
+   "prob": 0.565,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "ɪʃənjuː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ],
+   "speaker": "S2",
+   "display": "You",
+   "sentence": 12
+  },
+  {
+   "word": "think",
+   "start": 46.18,
+   "end": 46.36,
+   "prob": 0.981,
+   "ref_us": "θˈɪŋk",
+   "ref_gb": "θˈɪŋk",
+   "actual": "θɪ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "θ"
+    },
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "think",
+   "sentence": 12
+  },
+  {
+   "word": "this",
+   "start": 46.36,
+   "end": 46.56,
+   "prob": 0.998,
+   "ref_us": "ðˈɪs",
+   "ref_gb": "ðˈɪs",
+   "actual": "kðɪs",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "this",
+   "sentence": 12
+  },
+  {
+   "word": "man's",
+   "start": 46.56,
+   "end": 46.96,
+   "prob": 0.882,
+   "ref_us": "mˈænz",
+   "ref_gb": "mˈænz",
+   "actual": "smeɪnzdʒ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "eɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "man's",
+   "sentence": 12
+  },
+  {
+   "word": "just",
+   "start": 46.96,
+   "end": 47.12,
+   "prob": 0.998,
+   "ref_us": "dʒˈʌst",
+   "ref_gb": "dʒˈʌst",
+   "actual": "dʒʌst",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "just",
+   "sentence": 12
+  },
+  {
+   "word": "hauling",
+   "start": 47.12,
+   "end": 47.74,
+   "prob": 0.958,
+   "ref_us": "hˈɔːlɪŋ",
+   "ref_gb": "hˈɔːlɪŋ",
+   "actual": "sthɔːlɪnd",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "THOUGHT",
+     "ref": "ɔː",
+     "actual": "ɔː"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "d"
+    }
+   ],
+   "speaker": "S2",
+   "display": "hauling",
+   "sentence": 12
+  },
+  {
+   "word": "fucking",
+   "start": 47.74,
+   "end": 48.0,
+   "prob": 0.942,
+   "ref_us": "fˈʌkɪŋ",
+   "ref_gb": "fˈʌkɪŋ",
+   "actual": "dfʌk",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "fucking",
+   "sentence": 12
+  },
+  {
+   "word": "deer",
+   "start": 48.0,
+   "end": 48.4,
+   "prob": 0.764,
+   "ref_us": "dˈɪɹ",
+   "ref_gb": "dˈiə",
+   "actual": "kɪtdɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NEAR",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "deer",
+   "sentence": 12
+  },
+  {
+   "word": "for",
+   "start": 48.4,
+   "end": 48.66,
+   "prob": 0.974,
+   "ref_us": "fˈɔːɹ",
+   "ref_gb": "fˈɔː",
+   "actual": "fɜː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɜː"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "for",
+   "sentence": 12
+  },
+  {
+   "word": "tradition",
+   "start": 48.66,
+   "end": 49.14,
+   "prob": 0.831,
+   "ref_us": "tɹɐdˈɪʃən",
+   "ref_gb": "tɹɐdˈɪʃən",
+   "actual": "tɹɪdæ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "tradition",
+   "sentence": 12
+  },
+  {
+   "word": "i",
+   "start": 49.14,
+   "end": 50.18,
+   "prob": 0.114,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "so5tei5tɪsmeɪti5ɕiɛ5",
+   "slots": [],
+   "speaker": "S3",
+   "display": "I",
+   "sentence": 13
+  },
+  {
+   "word": "also",
+   "start": 50.18,
+   "end": 53.94,
+   "prob": 0.415,
+   "ref_us": "ˈɔːlsoʊ",
+   "ref_gb": "ˈɔːlsəʊ",
+   "actual": "ɐmeɪntsi5fai5xxo5xo5ɕei5li5lai5kei5ɕiɛ5lei5ts.hi.5tə1s.ɑ5z",
+   "slots": [],
+   "speaker": "S2",
+   "display": "also",
+   "sentence": 14
+  },
+  {
+   "word": "think",
+   "start": 53.94,
+   "end": 54.2,
+   "prob": 0.922,
+   "ref_us": "θˈɪŋk",
+   "ref_gb": "θˈɪŋk",
+   "actual": "zi̪5ðɪk",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "think",
+   "sentence": 15
+  },
+  {
+   "word": "it's",
+   "start": 54.2,
+   "end": 54.5,
+   "prob": 0.695,
+   "ref_us": "ˈɪts",
+   "ref_gb": "ˈɪts",
+   "actual": "ktɑ5",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "k"
+    }
+   ],
+   "speaker": "S3",
+   "display": "it's",
+   "sentence": 15
+  },
+  {
+   "word": "not",
+   "start": 54.5,
+   "end": 54.5,
+   "prob": 0.633,
+   "ref_us": "nˈɑːt",
+   "ref_gb": "nˈɒt",
+   "actual": "",
+   "slots": [],
+   "speaker": "S3",
+   "display": "not",
+   "sentence": 15
+  },
+  {
+   "word": "real",
+   "start": 54.5,
+   "end": 54.84,
+   "prob": 0.961,
+   "ref_us": "ɹˈiːəl",
+   "ref_gb": "ɹˈiəl",
+   "actual": "ɹei5",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "∅"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S3",
+   "display": "real",
+   "sentence": 15
+  },
+  {
+   "word": "he's",
+   "start": 55.94,
+   "end": 56.46,
+   "prob": 0.59,
+   "ref_us": "hˈiːz",
+   "ref_gb": "hˈiːz",
+   "actual": "lɚænjuːzd",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "uː"
+    }
+   ],
+   "speaker": "S2",
+   "display": "He's",
+   "sentence": 16
+  },
+  {
+   "word": "just",
+   "start": 56.46,
+   "end": 56.58,
+   "prob": 0.797,
+   "ref_us": "dʒˈʌst",
+   "ref_gb": "dʒˈʌst",
+   "actual": "dɪz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "just",
+   "sentence": 16
+  },
+  {
+   "word": "a",
+   "start": 56.58,
+   "end": 56.76,
+   "prob": 0.908,
+   "ref_us": "ˈeɪ",
+   "ref_gb": "ˈeɪ",
+   "actual": "zə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S2",
+   "display": "a",
+   "sentence": 16
+  },
+  {
+   "word": "tradition",
+   "start": 56.76,
+   "end": 57.04,
+   "prob": 0.977,
+   "ref_us": "tɹɐdˈɪʃən",
+   "ref_gb": "tɹɐdˈɪʃən",
+   "actual": "tɹədɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "tradition",
+   "sentence": 16
+  },
+  {
+   "word": "back",
+   "start": 57.04,
+   "end": 57.5,
+   "prob": 0.93,
+   "ref_us": "bˈæk",
+   "ref_gb": "bˈæk",
+   "actual": "ʃənvæk",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "back",
+   "sentence": 16
+  },
+  {
+   "word": "me",
+   "start": 57.5,
+   "end": 57.72,
+   "prob": 0.973,
+   "ref_us": "mˈiː",
+   "ref_gb": "mˈiː",
+   "actual": "kmi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "i"
+    }
+   ],
+   "speaker": "S2",
+   "display": "me",
+   "sentence": 16
+  },
+  {
+   "word": "up",
+   "start": 57.72,
+   "end": 57.98,
+   "prob": 0.985,
+   "ref_us": "ˈʌp",
+   "ref_gb": "ˈʌp",
+   "actual": "ʌv",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "up",
+   "sentence": 16
+  },
+  {
+   "word": "to",
+   "start": 57.98,
+   "end": 58.16,
+   "prob": 0.59,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "teɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "eɪ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "to",
+   "sentence": 16
+  },
+  {
+   "word": "you",
+   "start": 58.16,
+   "end": 58.34,
+   "prob": 0.837,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "f",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "you",
+   "sentence": 16
+  },
+  {
+   "word": "fundamentally",
+   "start": 58.34,
+   "end": 58.7,
+   "prob": 0.957,
+   "ref_us": "fˌʌndəmˈɛntəli",
+   "ref_gb": "fˌʌndəmˈɛntəlɪ",
+   "actual": "fʌndəmɛ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    },
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "fundamentally",
+   "sentence": 16
+  },
+  {
+   "word": "up",
+   "start": 60.38,
+   "end": 60.94,
+   "prob": 0.0,
+   "ref_us": "ˈʌp",
+   "ref_gb": "ˈʌp",
+   "actual": "bækɪnuːwɑː",
+   "slots": [],
+   "speaker": "S1",
+   "display": "Up",
+   "sentence": 17
+  },
+  {
+   "word": "into",
+   "start": 60.94,
+   "end": 61.18,
+   "prob": 0.82,
+   "ref_us": "ˈɪntʊ",
+   "ref_gb": "ˈɪntʊ",
+   "actual": "pɪntə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "into",
+   "sentence": 17
+  },
+  {
+   "word": "the",
+   "start": 61.18,
+   "end": 61.28,
+   "prob": 0.994,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "ðə",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S1",
+   "display": "the",
+   "sentence": 17
+  },
+  {
+   "word": "corner",
+   "start": 61.28,
+   "end": 61.56,
+   "prob": 0.986,
+   "ref_us": "kˈɔːɹnɚ",
+   "ref_gb": "kˈɔːnɐ",
+   "actual": "koːɹnɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "oːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "corner,",
+   "sentence": 17
+  },
+  {
+   "word": "i",
+   "start": 61.56,
+   "end": 62.32,
+   "prob": 0.977,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "ɚaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "ɚaɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "I",
+   "sentence": 17
+  },
+  {
+   "word": "like",
+   "start": 62.32,
+   "end": 62.52,
+   "prob": 0.978,
+   "ref_us": "lˈaɪk",
+   "ref_gb": "lˈaɪk",
+   "actual": "laɪk",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "like",
+   "sentence": 17
+  },
+  {
+   "word": "to",
+   "start": 62.52,
+   "end": 62.62,
+   "prob": 0.615,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "kuː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ],
+   "speaker": "S1",
+   "display": "to",
+   "sentence": 17
+  },
+  {
+   "word": "sing",
+   "start": 62.62,
+   "end": 63.24,
+   "prob": 0.504,
+   "ref_us": "sˈɪŋ",
+   "ref_gb": "sˈɪŋ",
+   "actual": "pɛsɹæ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "sing",
+   "sentence": 17
+  },
+  {
+   "word": "a",
+   "start": 63.24,
+   "end": 64.98,
+   "prob": 0.942,
+   "ref_us": "ˈeɪ",
+   "ref_gb": "ˈeɪ",
+   "actual": "nɚwɜːsɪŋən",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "ə"
+    }
+   ],
+   "speaker": "S3",
+   "display": "a",
+   "sentence": 18
+  },
+  {
+   "word": "letter",
+   "start": 64.98,
+   "end": 65.18,
+   "prob": 0.963,
+   "ref_us": "lˈɛɾɚ",
+   "ref_gb": "lˈɛtɐ",
+   "actual": "lɛnɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "n"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "letter",
+   "sentence": 18
+  },
+  {
+   "word": "skinnered",
+   "start": 65.18,
+   "end": 65.8,
+   "prob": 0.635,
+   "ref_us": "skˈɪnɚd",
+   "ref_gb": "skˈɪnəd",
+   "actual": "ɚskɪnɚd",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "skinnered",
+   "sentence": 18
+  },
+  {
+   "word": "and",
+   "start": 65.8,
+   "end": 65.94,
+   "prob": 0.744,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "æn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "and",
+   "sentence": 18
+  },
+  {
+   "word": "i'm",
+   "start": 65.94,
+   "end": 66.14,
+   "prob": 0.997,
+   "ref_us": "ˈaɪm",
+   "ref_gb": "ˈaɪm",
+   "actual": "nɑːmɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "ɑː"
+    }
+   ],
+   "speaker": "S3",
+   "display": "I'm",
+   "sentence": 18
+  },
+  {
+   "word": "in",
+   "start": 66.14,
+   "end": 66.2,
+   "prob": 0.996,
+   "ref_us": "ˈɪn",
+   "ref_gb": "ˈɪn",
+   "actual": "ɪnð",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "in",
+   "sentence": 18
+  },
+  {
+   "word": "the",
+   "start": 66.2,
+   "end": 66.3,
+   "prob": 0.996,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "nðə",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ],
+   "speaker": "S3",
+   "display": "the",
+   "sentence": 18
+  },
+  {
+   "word": "front",
+   "start": 66.3,
+   "end": 66.54,
+   "prob": 0.996,
+   "ref_us": "fɹˈʌnt",
+   "ref_gb": "fɹˈʌnt",
+   "actual": "fɹʌn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "front",
+   "sentence": 18
+  },
+  {
+   "word": "row",
+   "start": 66.54,
+   "end": 66.86,
+   "prob": 0.994,
+   "ref_us": "ɹˈoʊ",
+   "ref_gb": "ɹˈəʊ",
+   "actual": "ntɹoʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "row",
+   "sentence": 18
+  },
+  {
+   "word": "hammer",
+   "start": 67.4,
+   "end": 67.68,
+   "prob": 0.627,
+   "ref_us": "hˈæmɚ",
+   "ref_gb": "hˈæmɐ",
+   "actual": "ai5m",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ai5"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "hammer",
+   "sentence": 19
+  },
+  {
+   "word": "drunk",
+   "start": 67.68,
+   "end": 68.22,
+   "prob": 0.32,
+   "ref_us": "dɹˈʌŋk",
+   "ref_gb": "dɹˈʌŋk",
+   "actual": "mɚts.əɜ",
+   "slots": [],
+   "speaker": "S2",
+   "display": "drunk",
+   "sentence": 19
+  },
+  {
+   "word": "with",
+   "start": 68.22,
+   "end": 69.06,
+   "prob": 0.361,
+   "ref_us": "wˈɪð",
+   "ref_gb": "wˈɪð",
+   "actual": "wɪ",
+   "slots": [],
+   "speaker": "S2",
+   "display": "With",
+   "sentence": 19
+  },
+  {
+   "word": "rudolph",
+   "start": 69.06,
+   "end": 69.5,
+   "prob": 0.938,
+   "ref_us": "ɹˈuːdɑːlf",
+   "ref_gb": "ɹˈuːdɒlf",
+   "actual": "ðɹuːdɑː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "Rudolph",
+   "sentence": 19
+  },
+  {
+   "word": "no",
+   "start": 69.5,
+   "end": 69.96,
+   "prob": 0.684,
+   "ref_us": "nˈoʊ",
+   "ref_gb": "nˈəʊ",
+   "actual": "fnɑː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "ɑː"
+    }
+   ],
+   "speaker": "S2",
+   "display": "no",
+   "sentence": 19
+  },
+  {
+   "word": "one",
+   "start": 69.96,
+   "end": 70.08,
+   "prob": 0.989,
+   "ref_us": "wˈʌn",
+   "ref_gb": "wˈɒn",
+   "actual": "wʌn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ],
+   "speaker": "S2",
+   "display": "one",
+   "sentence": 19
+  },
+  {
+   "word": "got",
+   "start": 70.08,
+   "end": 70.26,
+   "prob": 0.984,
+   "ref_us": "ɡˈɑːt",
+   "ref_gb": "ɡˈɒt",
+   "actual": "nɡɑː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɑː"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S2",
+   "display": "got",
+   "sentence": 19
+  },
+  {
+   "word": "that",
+   "start": 70.26,
+   "end": 70.48,
+   "prob": 0.945,
+   "ref_us": "ðˈæt",
+   "ref_gb": "ðˈæt",
+   "actual": "tæ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "t"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S1",
+   "display": "that",
+   "sentence": 20
+  },
+  {
+   "word": "that",
+   "start": 70.48,
+   "end": 71.58,
+   "prob": 0.004,
+   "ref_us": "ðˈæt",
+   "ref_gb": "ðˈæt",
+   "actual": "ɹɚændɛnəkiːkxuːpæ",
+   "slots": [],
+   "speaker": "S1",
+   "display": "That",
+   "sentence": 20
+  },
+  {
+   "word": "brothers",
+   "start": 71.58,
+   "end": 73.92,
+   "prob": 0.284,
+   "ref_us": "bɹˈʌðɚz",
+   "ref_gb": "bɹˈʌðəz",
+   "actual": "ʃəhhxafatfa5xwaxɛpɹʌðɚ",
+   "slots": [],
+   "speaker": "S3",
+   "display": "brothers,",
+   "sentence": 21
+  },
+  {
+   "word": "thank",
+   "start": 73.92,
+   "end": 74.36,
+   "prob": 0.653,
+   "ref_us": "θˈæŋk",
+   "ref_gb": "θˈæŋk",
+   "actual": "ɚztæ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "ɚ"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "thank",
+   "sentence": 21
+  },
+  {
+   "word": "you",
+   "start": 74.36,
+   "end": 75.38,
+   "prob": 0.752,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "ɡɔːraɪsnæstæp",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "you",
+   "sentence": 21
+  },
+  {
+   "word": "guys",
+   "start": 75.38,
+   "end": 78.54,
+   "prob": 0.203,
+   "ref_us": "ɡˈaɪz",
+   "ref_gb": "ɡˈaɪz",
+   "actual": "pænzæsɪtældeɪɡmtsbabʃɪkəndeːkhatyːndəra",
+   "slots": [],
+   "speaker": "S3",
+   "display": "guys",
+   "sentence": 21
+  },
+  {
+   "word": "this",
+   "start": 78.54,
+   "end": 78.78,
+   "prob": 0.005,
+   "ref_us": "ðˈɪs",
+   "ref_gb": "ðˈɪs",
+   "actual": "jiːl",
+   "slots": [],
+   "speaker": "S1",
+   "display": "This",
+   "sentence": 22
+  },
+  {
+   "word": "grey",
+   "start": 78.78,
+   "end": 79.2,
+   "prob": 0.043,
+   "ref_us": "ɡɹˈeɪ",
+   "ref_gb": "ɡɹˈeɪ",
+   "actual": "lɪniməɡeː",
+   "slots": [],
+   "speaker": "S1",
+   "display": "grey",
+   "sentence": 22
+  },
+  {
+   "word": "robber",
+   "start": 79.2,
+   "end": 83.8,
+   "prob": 0.7,
+   "ref_us": "ɹˈɑːbɚ",
+   "ref_gb": "ɹˈɒbɐ",
+   "actual": "dhəɹɛfənsahahahahaðɛɾɪzɡɹeɪvɹɑːbɚɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɑː"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ],
+   "speaker": "S1",
+   "display": "robber",
+   "sentence": 22
+  },
+  {
+   "word": "one",
+   "start": 83.8,
+   "end": 84.0,
+   "prob": 0.171,
+   "ref_us": "wˈʌn",
+   "ref_gb": "wˈɒn",
+   "actual": "ɹ",
+   "slots": [],
+   "speaker": "S3",
+   "display": "one",
+   "sentence": 23
+  },
+  {
+   "word": "about",
+   "start": 84.0,
+   "end": 84.38,
+   "prob": 0.486,
+   "ref_us": "ɐbˈaʊt",
+   "ref_gb": "ɐbˈaʊt",
+   "actual": "lærɑːdʒ",
+   "slots": [],
+   "speaker": "S3",
+   "display": "about",
+   "sentence": 23
+  },
+  {
+   "word": "this",
+   "start": 84.38,
+   "end": 84.9,
+   "prob": 0.977,
+   "ref_us": "ðˈɪs",
+   "ref_gb": "ðˈɪs",
+   "actual": "əbaʊtðɛ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɛ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "this",
+   "sentence": 23
+  },
+  {
+   "word": "i",
+   "start": 84.9,
+   "end": 85.1,
+   "prob": 0.878,
+   "ref_us": "ˈaɪ",
+   "ref_gb": "ˈaɪ",
+   "actual": "saɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ],
+   "speaker": "S3",
+   "display": "I",
+   "sentence": 23
+  },
+  {
+   "word": "see",
+   "start": 85.1,
+   "end": 85.24,
+   "prob": 0.959,
+   "ref_us": "sˈiː",
+   "ref_gb": "sˈiː",
+   "actual": "siː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ],
+   "speaker": "S3",
+   "display": "see",
+   "sentence": 23
+  },
+  {
+   "word": "that",
+   "start": 85.24,
+   "end": 85.44,
+   "prob": 0.737,
+   "ref_us": "ðˈæt",
+   "ref_gb": "ðˈæt",
+   "actual": "næ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "n"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S3",
+   "display": "that",
+   "sentence": 23
+  },
+  {
+   "word": "out",
+   "start": 85.44,
+   "end": 85.62,
+   "prob": 0.77,
+   "ref_us": "ˈaʊt",
+   "ref_gb": "ˈaʊt",
+   "actual": "da",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "a"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S3",
+   "display": "out",
+   "sentence": 23
+  },
+  {
+   "word": "there",
+   "start": 85.62,
+   "end": 85.84,
+   "prob": 0.986,
+   "ref_us": "ðˈɛɹ",
+   "ref_gb": "ðˈeə",
+   "actual": "tɛ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "t"
+    },
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ],
+   "speaker": "S3",
+   "display": "there",
+   "sentence": 23
+  },
+  {
+   "word": "oh",
+   "start": 89.04,
+   "end": 89.34,
+   "prob": 0.441,
+   "ref_us": "ˈoʊ",
+   "ref_gb": "ˈəʊ",
+   "actual": "ɑ",
+   "slots": [],
+   "speaker": "S1",
+   "display": "Oh,",
+   "sentence": 24
+  },
+  {
+   "word": "yeah",
+   "start": 89.58,
+   "end": 89.62,
+   "prob": 0.92,
+   "ref_us": "jˈɛh",
+   "ref_gb": "jˈɛh",
+   "actual": "",
+   "slots": [],
+   "speaker": "S1",
+   "display": "yeah,",
+   "sentence": 24
+  },
+  {
+   "word": "like",
+   "start": 89.68,
+   "end": 89.86,
+   "prob": 0.953,
+   "ref_us": "lˈaɪk",
+   "ref_gb": "lˈaɪk",
+   "actual": "lak",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "a"
+    }
+   ],
+   "speaker": "S1",
+   "display": "like",
+   "sentence": 24
+  },
+  {
+   "word": "a",
+   "start": 89.86,
+   "end": 89.98,
+   "prob": 0.665,
+   "ref_us": "ˈeɪ",
+   "ref_gb": "ˈeɪ",
+   "actual": "ka",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "a"
+    }
+   ],
+   "speaker": "S1",
+   "display": "a",
+   "sentence": 24
+  }
+ ],
+ "source": {
+  "title": "Delcos Finest Podcast: Episode 106 Make Believe",
+  "url": "https://soundcloud.com/user-951394535/episode-106-make-believe",
+  "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
+  "why": "Podcast: found by 'Delcos Finest Podcast'",
+  "audio_url": "https://feeds.soundcloud.com/stream/2250099803-user-951394535-episode-106-make-believe.mp3"
+ },
+ "speakers": [
+  {
+   "id": "S1",
+   "seconds": 19.7,
+   "words": 55,
+   "start": 0.0,
+   "end": 89.98,
+   "match": {
+    "profile": "Philadelphia / Delaware County (Delco)",
+    "score": 0.2,
+    "patterns": [
+     {
+      "expected": "æ",
+      "actual": "eə",
+      "observed": 0.0,
+      "n": 7
+     },
+     {
+      "expected": "oʊ",
+      "actual": "əʊ",
+      "observed": 0.0,
+      "n": 2
+     },
+     {
+      "expected": "ɔ",
+      "actual": "ʊə",
+      "observed": 0.0,
+      "n": 1
+     },
+     {
+      "expected": "aʊ",
+      "actual": "ɛə",
+      "observed": 0.0,
+      "n": 1
+     },
+     {
+      "expected": "ɹ",
+      "actual": "ɹ",
+      "observed": 1.0,
+      "n": 1
+     }
+    ]
+   },
+   "sample": [
+    11.64,
+    17.26
+   ]
+  },
+  {
+   "id": "S2",
+   "seconds": 23.4,
+   "words": 57,
+   "start": 4.04,
+   "end": 70.26,
+   "match": {
+    "profile": "Philadelphia / Delaware County (Delco)",
+    "score": 0.08,
+    "patterns": [
+     {
+      "expected": "æ",
+      "actual": "eə",
+      "observed": 0.0,
+      "n": 6
+     },
+     {
+      "expected": "oʊ",
+      "actual": "əʊ",
+      "observed": 0.0,
+      "n": 3
+     },
+     {
+      "expected": "l",
+      "actual": "ʊ",
+      "observed": 0.0,
+      "n": 3
+     },
+     {
+      "expected": "ɔ",
+      "actual": "ʊə",
+      "observed": 0.0,
+      "n": 4
+     },
+     {
+      "expected": "ɹ",
+      "actual": "ɹ",
+      "observed": 0.38,
+      "n": 8
+     }
+    ]
+   },
+   "sample": [
+    44.2,
+    49.14
+   ]
+  },
+  {
+   "id": "S3",
+   "seconds": 31.0,
+   "words": 74,
+   "start": 17.26,
+   "end": 85.84,
+   "match": {
+    "profile": "Philadelphia / Delaware County (Delco)",
+    "score": 0.06,
+    "patterns": [
+     {
+      "expected": "æ",
+      "actual": "eə",
+      "observed": 0.0,
+      "n": 4
+     },
+     {
+      "expected": "oʊ",
+      "actual": "əʊ",
+      "observed": 0.0,
+      "n": 6
+     },
+     {
+      "expected": "l",
+      "actual": "ʊ",
+      "observed": 0.0,
+      "n": 2
+     },
+     {
+      "expected": "ɔ",
+      "actual": "ʊə",
+      "observed": 0.0,
+      "n": 2
+     },
+     {
+      "expected": "aʊ",
+      "actual": "ɛə",
+      "observed": 0.0,
+      "n": 2
+     },
+     {
+      "expected": "ɹ",
+      "actual": "ɹ",
+      "observed": 0.33,
+      "n": 3
+     }
+    ]
+   },
+   "sample": [
+    17.26,
+    23.26
+   ]
+  }
+ ]
+}

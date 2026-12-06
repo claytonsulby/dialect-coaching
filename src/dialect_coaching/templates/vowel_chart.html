@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel move chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a dialect coach's pencil sketch made clean: quick to change, ready to hand to an actor
+   IDEA the IPA vowel quadrilateral with an arrow per lexical set, accent A to accent B
+   PICTURE the chart itself, large, at the top; the list of moves that drives it beneath
+   COLOUR white paper, black ink, cobalt for accent A, vermilion for accent B (same as the accent report)
+   TYPE Inter Tight for headings and labels, Gentium Book Plus for IPA
+   LAYOUT title and accent names, chart full width, editable moves table, copy/export row */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#141414,#ecebe8);--mute:light-dark(#5d5d5d,#a3a19c);--rule:light-dark(#d9d7d2,#34353a);--panel:light-dark(#f5f4f1,#1b1c20);--a:light-dark(#1f4fd6,#7d9dff);--b:light-dark(#d6452a,#ff8a6e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Gentium Book Plus","Charis SIL","Doulos SIL","Noto Serif",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px);font-weight:700;text-wrap:balance}
+h2{font-size:22px;font-weight:700}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:6px solid var(--ink);padding-bottom:12px}
+.names{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px;font:500 15px "Inter Tight",sans-serif}
+.names label{display:flex;align-items:center;gap:8px}
+input,select{font:16px "Gentium Book Plus",Georgia,serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--rule);border-radius:8px;padding:8px 10px;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.names input{width:13em}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.chartband{background:var(--panel);border-block:1px solid var(--rule)}
+.fig{position:relative;height:clamp(320px,50vw,560px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+table{border-collapse:collapse;width:100%;margin-top:10px}
+th{font:500 14px "Inter Tight",sans-serif;color:var(--mute);text-align:left;padding:8px 6px;border-bottom:2px solid var(--ink)}
+td{padding:6px;border-bottom:1px solid var(--rule);vertical-align:middle}
+td input{width:100%}
+td.ipa input{font-size:20px}
+td.x{width:52px}
+button{font:500 15px "Inter Tight",sans-serif;min-height:44px;min-width:44px;padding:8px 16px;border-radius:22px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+button.del{border-color:var(--rule);color:var(--mute);padding:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.small{font-size:15px;color:var(--mute)}
+.warn{color:var(--b)}
+@media(max-width:600px){th,td{padding:5px 3px}td.ipa input{font-size:18px}.names input{width:100%}.names label{width:100%}}
+@media(prefers-reduced-motion:no-preference){.mv{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw .8s ease-out forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1 id="h1">Where the vowels move</h1>
+  <div class="names">
+    <label><span class="dot" style="background:var(--a)"></span><input id="la" aria-label="Accent A name"></label>
+    <span aria-hidden="true">→</span>
+    <label><span class="dot" style="background:var(--b)"></span><input id="lb" aria-label="Accent B name"></label>
+    <label>Start from <select id="preset" aria-label="Preset"></select></label>
+  </div>
+</div></header>
+
+<section class="band chartband"><div class="wrap">
+  <div class="fig"><svg id="chart" role="img" aria-label="Vowel chart with an arrow per lexical set from accent A to accent B"></svg></div>
+  <p class="small">Each vowel sits by its first IPA symbol (the nucleus); a dashed tail runs to the end of a glide. Symbols not on the chart (consonants, ∅) stay in the list but are not drawn.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Moves</h2>
+  <p class="small">Type IPA straight in. Changes draw at once and stay in this browser.</p>
+  <div style="overflow-x:auto"><table><thead><tr><th>Set or keyword</th><th style="color:var(--a)">A</th><th style="color:var(--b)">B</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="row">
+    <button id="add" type="button">Add a move</button>
+    <button id="copySvg" type="button">Copy chart as SVG</button>
+    <button id="copyJson" type="button">Copy moves as JSON</button>
+    <span class="small" id="msg" role="status"></span>
+  </div>
+  <p class="small" id="off"></p>
+  <p class="small">Symbols the chart knows: <span id="known"></span></p>
+</div></section>
+
+<script>
+{
+const POS = {i:[0,0],y:[.02,0],'ɪ':[.2,.16],'ʏ':[.24,.16],e:[.07,.33],'ø':[.1,.33],'ɛ':[.15,.64],'œ':[.18,.64],'æ':[.2,.85],a:[.12,1],'ɶ':[.14,1],'ɨ':[.5,0],'ʉ':[.56,0],'ᵻ':[.45,.16],'ɘ':[.5,.33],'ɵ':[.56,.36],'ə':[.52,.5],'ɚ':[.56,.5],'ɝ':[.56,.6],'ɜ':[.48,.64],'ɞ':[.56,.66],'ɐ':[.54,.85],u:[1,0],'ɯ':[.94,0],'ʊ':[.8,.16],o:[1,.33],'ɤ':[.94,.33],'ɔ':[1,.64],'ʌ':[.88,.66],'ɑ':[.92,1],'ɒ':[1,.98]};
+const PRESETS = {
+  'RP to Philadelphian (textbook)': {a:'Posh British (RP)', b:'Philadelphian', rows:[
+    ['BATH','ɑː','eə'],['LOT','ɒ','ɑ'],['THOUGHT','ɔː','ʊə'],['GOAT','əʊ','ɛʊ'],['MOUTH','aʊ','ɛɔ'],['PRICE','aɪ','ʌɪ'],['GOOSE','uː','ʉ'],['NURSE','ɜː','ɝ'],['START','ɑː','ɒɹ']]},
+  'RP to General American (textbook)': {a:'RP', b:'General American', rows:[
+    ['BATH','ɑː','æ'],['LOT','ɒ','ɑ'],['CLOTH','ɒ','ɔ'],['GOAT','əʊ','oʊ'],['NURSE','ɜː','ɝ'],['NEAR','ɪə','ɪɹ'],['SQUARE','ɛə','ɛɹ']]},
+  'Blank': {a:'Accent A', b:'Accent B', rows:[['','','']]},
+};
+const KEY = 'vowel-move-chart-v1';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const vowelsOf = s => [...String(s)].filter(c => POS[c]);
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!S || !Array.isArray(S.rows)) S = structuredClone(PRESETS['RP to Philadelphian (textbook)']);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+$('preset').innerHTML = '<option value="">Keep my moves</option>' + Object.keys(PRESETS).map(k => `<option>${esc(k)}</option>`).join('');
+$('preset').addEventListener('change', e => { const p = PRESETS[e.target.value]; if (!p) return; S = structuredClone(p); e.target.value = ''; fill(); });
+$('known').textContent = Object.keys(POS).join(' ');
+
+const svg = $('chart');
+const draw = () => {
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H) return;
+  const small = W < 520;
+  const m = {l: small ? 26 : 84, r: small ? 26 : 60, t: 30, b: 30};
+  const w = W - m.l - m.r, h = H - m.t - m.b;
+  const P = ([x, y]) => [m.l + w * (y * .42 + x * (1 - y * .42)), m.t + h * y];
+  const pt = c => P(POS[c]);
+  let g = `<rect width="${W}" height="${H}" fill="var(--panel)"/>`;
+  const corners = [[0,0],[1,0],[1,1],[0,1]].map(P);
+  g += `<path d="M${corners.map(p => p.join(',')).join('L')}Z" fill="none" stroke="var(--mute)" stroke-width="1.5"/>`;
+  [.33, .64].forEach(y => { const a = P([0, y]), b = P([1, y]); g += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--rule)"/>`; });
+  const c0 = P([.5, 0]), c1 = P([.5, 1]);
+  g += `<line x1="${c0[0]}" y1="${c0[1]}" x2="${c1[0]}" y2="${c1[1]}" stroke="var(--rule)"/>`;
+  if (!small) [['close', 0], ['close-mid', .33], ['open-mid', .64], ['open', 1]].forEach(([t, y]) => { const p = P([0, y]); g += `<text x="${p[0] - 10}" y="${p[1] + 5}" text-anchor="end" font-size="13" font-family="Inter Tight,sans-serif" fill="var(--mute)">${t}</text>`; });
+  g += `<defs><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--b)"/></marker></defs>`;
+  const used = [], off = [];
+  const drawn = S.rows.filter(r => r[0] || r[1] || r[2]);
+  drawn.forEach(([label, ia, ib]) => {
+    const va = vowelsOf(ia), vb = vowelsOf(ib);
+    if (!va.length || !vb.length) { if (label) off.push(label); return; }
+    const A = pt(va[0]), B = pt(vb[0]);
+    [[va, A, 'a'], [vb, B, 'b']].forEach(([vs, p, s]) => {
+      if (vs.length > 1) { const q = pt(vs[vs.length - 1]); g += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--${s})" stroke-width="1.5" stroke-dasharray="3 5" opacity=".5"/>`; }
+      g += `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--${s})"/>`;
+    });
+    const len = Math.hypot(B[0] - A[0], B[1] - A[1]);
+    if (len > 12) {
+      const ex = B[0] - (B[0] - A[0]) * 8 / len, ey = B[1] - (B[1] - A[1]) * 8 / len;
+      const mx = (A[0] + ex) / 2 + (ey - A[1]) * .15, my = (A[1] + ey) / 2 - (ex - A[0]) * .15;
+      g += `<path class="mv" style="--len:${Math.ceil(len * 1.2)}" d="M${A[0]},${A[1]}Q${mx},${my} ${ex},${ey}" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arb)"/>`;
+    }
+    let lx = B[0] + 9, ly = B[1] - 9;
+    while (used.some(([x, y]) => Math.abs(x - lx) < 70 && Math.abs(y - ly) < 16)) ly += 17;
+    used.push([lx, ly]);
+    const anchor = lx > W - 90 ? 'end' : 'start';
+    if (anchor === 'end') lx = B[0] - 9;
+    g += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="${small ? 12 : 14}" font-family="Inter Tight,sans-serif" font-weight="700" fill="var(--ink)">${esc(label || ia + ' → ' + ib)}</text>`;
+  });
+  if (!drawn.length) g += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="var(--mute)">Add a move below to draw it</text>`;
+  svg.innerHTML = g;
+  $('off').innerHTML = off.length ? `<span class="warn">Not drawn</span> (no vowel symbol the chart knows): ${esc(off.join(', '))}` : '';
+};
+const chartObserver = new ResizeObserver(draw);
+chartObserver.observe(svg);
+
+const fill = () => {
+  $('la').value = S.a; $('lb').value = S.b;
+  $('h1').textContent = `${S.a || 'A'} to ${S.b || 'B'}: where the vowels move`;
+  $('rows').innerHTML = S.rows.map((r, i) => `<tr>
+    <td><input data-i="${i}" data-k="0" value="${esc(r[0])}" aria-label="Set ${i + 1}" placeholder="BATH"></td>
+    <td class="ipa"><input data-i="${i}" data-k="1" value="${esc(r[1])}" aria-label="Accent A IPA, row ${i + 1}" placeholder="ɑː" style="color:var(--a)"></td>
+    <td class="ipa"><input data-i="${i}" data-k="2" value="${esc(r[2])}" aria-label="Accent B IPA, row ${i + 1}" placeholder="æ" style="color:var(--b)"></td>
+    <td class="x"><button class="del" type="button" data-del="${i}" aria-label="Remove row ${i + 1}">✕</button></td></tr>`).join('');
+  save(); draw();
+};
+$('rows').addEventListener('input', e => { const t = e.target; if (t.dataset.i == null) return; S.rows[+t.dataset.i][+t.dataset.k] = t.value; save(); draw(); });
+$('rows').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; S.rows.splice(+b.dataset.del, 1); fill(); });
+$('la').addEventListener('input', e => { S.a = e.target.value; $('h1').textContent = `${S.a || 'A'} to ${S.b || 'B'}: where the vowels move`; save(); });
+$('lb').addEventListener('input', e => { S.b = e.target.value; $('h1').textContent = `${S.a || 'A'} to ${S.b || 'B'}: where the vowels move`; save(); });
+$('add').addEventListener('click', () => { S.rows.push(['', '', '']); fill(); $('rows').querySelector('tr:last-child input').focus(); });
+
+const say = t => { $('msg').textContent = t; setTimeout(() => { if ($('msg').textContent === t) $('msg').textContent = ''; }, 2500); };
+const copy = text => navigator.clipboard.writeText(text).then(() => say('Copied'), () => say('Copy was blocked by the browser'));
+$('copySvg').addEventListener('click', () => {
+  // light-dark() variables only resolve on an element: read each as a computed colour
+  const probe = document.createElement('span');
+  document.body.appendChild(probe);
+  let out = svg.outerHTML.replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${svg.clientWidth}" height="${svg.clientHeight}" `);
+  ['--a', '--b', '--ink', '--mute', '--rule', '--panel'].forEach(v => { probe.style.color = `var(${v})`; out = out.split(`var(${v})`).join(getComputedStyle(probe).color); });
+  probe.remove();
+  copy(out);
+});
+$('copyJson').addEventListener('click', () => copy(JSON.stringify(S, null, 1)));
+fill();
+}
+</script>
+</body>
+</html>

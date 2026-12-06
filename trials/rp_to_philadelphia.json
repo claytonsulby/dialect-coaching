@@ -1,0 +1,55 @@
+{
+  "title": "Posh British (RP) to Philadelphian",
+  "subtitle": "A trial run on conversational audio found in oral history archives, talks and podcasts, not accent corpora.",
+  "a": {
+    "label": "Posh British (RP)",
+    "profile": "Received Pronunciation",
+    "extra_terms": [
+      "Desert Island Discs: Archive 1976-1980",
+      "Recollecting Oxford Medicine: Oral Histories",
+      "Oxford Women in Computing: An Oral History",
+      "Bletchley Park",
+      "Desert Island Discs: Archive 1981-1985",
+      "Sir William Dunn School of Pathology Oral Histories"
+    ],
+    "sources": [
+      "podcast",
+      "archive"
+    ],
+    "max_candidates": 10,
+    "keep": 4,
+    "start": 120,
+    "duration": 90,
+    "exclude": [
+      "Clive James",
+      "Siamon Gordon",
+      "dida-gregory-peck",
+      "Placido Domingo",
+      "Alan Watt",
+      "Mancom",
+      "hut-33",
+      "Hut 33"
+    ]
+  },
+  "b": {
+    "label": "Philadelphian",
+    "profile": "Philadelphia",
+    "extra_terms": [
+      "94WIP Morning Show",
+      "The What's Happening Delco Podcast",
+      "Delcos Finest Podcast",
+      "YO! SOUTH PHILLY!",
+      "South Philly Sauce Flyers",
+      "Crossing Broadcast Philly Sports",
+      "Talking Philly Sports With Matty B",
+      "South Philadelphia oral history"
+    ],
+    "sources": [
+      "podcast"
+    ],
+    "max_candidates": 6,
+    "keep": 4,
+    "start": 300,
+    "duration": 90
+  }
+}

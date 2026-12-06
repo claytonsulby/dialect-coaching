@@ -1,0 +1,3888 @@
+{
+ "clip_id": "40112828f9",
+ "audio_path": "data/trial/audio/40112828f9.wav",
+ "label": "Posh British (RP)",
+ "duration": 90.0,
+ "text": "Prepare for holiday glimmers instead of holiday stress. Visit growththerapy .com .acast to get started today. That's growththerapy .com .acast. Availability and coverage vary by state and insurance plan. Welcome back to the From the PhD Lab miniseries from the Royal Institution. This month, we're hearing from Grace Revel, who completed her PhD in the psychiatric risks associated with traumatic brain injuries. Grace also joined the RI as the Christmas Lectures Intern for Chris van Talken's lectures in 2024, which has also led to some exciting science media opportunities for Grace, which we get into in the episode. Grace, thank you for joining me on the podcast. Welcome back to the RI. You were the Christmas Lectures Intern for Chris van Talken series back in 2024, which was a while ago now, so you've been up to quite a lot since then, which we'll get into. But your work and career trajectory is a really nice example of how scientists can mix research and science communication. So working through that, you completed your PhD at UCL recently. Congrats. Thank you. Which was looking at the link between traumatic brain injuries or TBI's and mental health outcomes, looking at psychiatric risks specifically.",
+ "words": [
+  {
+   "word": "prepare",
+   "start": 0.0,
+   "end": 0.46,
+   "prob": 0.26,
+   "ref_us": "pɹɪpˈɛɹ",
+   "ref_gb": "pɹɪpˈeə",
+   "actual": "pɹᵻpɜː",
+   "slots": []
+  },
+  {
+   "word": "for",
+   "start": 0.46,
+   "end": 0.84,
+   "prob": 0.997,
+   "ref_us": "fˈɔːɹ",
+   "ref_gb": "fˈɔː",
+   "actual": "ɜːfɜː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɜː"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "holiday",
+   "start": 0.84,
+   "end": 1.28,
+   "prob": 0.978,
+   "ref_us": "hˈɑːlɪdˌeɪ",
+   "ref_gb": "hˈɒlɪdˌeɪ",
+   "actual": "hɑːlᵻd",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɑː"
+    },
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "glimmers",
+   "start": 1.28,
+   "end": 1.8,
+   "prob": 0.992,
+   "ref_us": "ɡlˈɪmɚz",
+   "ref_gb": "ɡlˈɪməz",
+   "actual": "eɪɡlɪmɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ]
+  },
+  {
+   "word": "instead",
+   "start": 1.8,
+   "end": 2.36,
+   "prob": 0.931,
+   "ref_us": "ɪnstˈɛd",
+   "ref_gb": "ɪnstˈɛd",
+   "actual": "zɪnstɛ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ]
+  },
+  {
+   "word": "of",
+   "start": 2.36,
+   "end": 2.54,
+   "prob": 0.998,
+   "ref_us": "ˈʌv",
+   "ref_gb": "ˈɒv",
+   "actual": "ɛdʌv",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ]
+  },
+  {
+   "word": "holiday",
+   "start": 2.54,
+   "end": 2.88,
+   "prob": 0.997,
+   "ref_us": "hˈɑːlɪdˌeɪ",
+   "ref_gb": "hˈɒlɪdˌeɪ",
+   "actual": "vhɑːlᵻdeɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɑː"
+    },
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ]
+  },
+  {
+   "word": "stress",
+   "start": 2.88,
+   "end": 3.28,
+   "prob": 0.993,
+   "ref_us": "stɹˈɛs",
+   "ref_gb": "stɹˈɛs",
+   "actual": "eɪzdɹɛ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ]
+  },
+  {
+   "word": "visit",
+   "start": 3.74,
+   "end": 4.0,
+   "prob": 0.989,
+   "ref_us": "vˈɪzɪt",
+   "ref_gb": "vˈɪzɪt",
+   "actual": "vɪzɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "growththerapy",
+   "start": 4.0,
+   "end": 5.0,
+   "prob": 0.768,
+   "ref_us": "ɡɹˈoʊθθɪɹəpi",
+   "ref_gb": "ɡɹˈəʊθθɪɹəpɪ",
+   "actual": "ɪtɡɹoʊθɛɹəpi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "∅"
+    },
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "θ"
+    }
+   ]
+  },
+  {
+   "word": "com",
+   "start": 5.0,
+   "end": 5.64,
+   "prob": 0.996,
+   "ref_us": "kˈɑːm",
+   "ref_gb": "kˈɒm",
+   "actual": "dɑːtkɑː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɑː"
+    }
+   ]
+  },
+  {
+   "word": "acast",
+   "start": 5.64,
+   "end": 6.88,
+   "prob": 0.55,
+   "ref_us": "ɐkˈæst",
+   "ref_gb": "ɐkˈɑːst",
+   "actual": "mslæʃeɪkæst",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "BATH",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ]
+  },
+  {
+   "word": "to",
+   "start": 6.88,
+   "end": 7.08,
+   "prob": 0.962,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "ttə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ə"
+    }
+   ]
+  },
+  {
+   "word": "get",
+   "start": 7.08,
+   "end": 7.2,
+   "prob": 0.999,
+   "ref_us": "ɡˈɛt",
+   "ref_gb": "ɡˈɛt",
+   "actual": "ɡɛ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "started",
+   "start": 7.2,
+   "end": 7.54,
+   "prob": 0.999,
+   "ref_us": "stˈɑːɹɾᵻd",
+   "ref_gb": "stˈɑːtɪd",
+   "actual": "tstɑːɹɾᵻ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "START",
+     "ref": "ɑː",
+     "actual": "ɑːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "ɾ"
+    }
+   ]
+  },
+  {
+   "word": "today",
+   "start": 7.54,
+   "end": 7.94,
+   "prob": 0.997,
+   "ref_us": "tədˈeɪ",
+   "ref_gb": "tədˈeɪ",
+   "actual": "ᵻdtədeɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ]
+  },
+  {
+   "word": "that's",
+   "start": 8.34,
+   "end": 8.5,
+   "prob": 0.979,
+   "ref_us": "ðˈæts",
+   "ref_gb": "ðˈæts",
+   "actual": "t",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "∅"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "growththerapy",
+   "start": 8.5,
+   "end": 9.42,
+   "prob": 0.944,
+   "ref_us": "ɡɹˈoʊθθɪɹəpi",
+   "ref_gb": "ɡɹˈəʊθθɪɹəpɪ",
+   "actual": "ɡɹoʊθɛɹəpi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "∅"
+    },
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "θ"
+    }
+   ]
+  },
+  {
+   "word": "com",
+   "start": 9.42,
+   "end": 10.1,
+   "prob": 0.999,
+   "ref_us": "kˈɑːm",
+   "ref_gb": "kˈɒm",
+   "actual": "dɑːtkɑːm",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɑː"
+    }
+   ]
+  },
+  {
+   "word": "acast",
+   "start": 10.1,
+   "end": 11.36,
+   "prob": 0.736,
+   "ref_us": "ɐkˈæst",
+   "ref_gb": "ɐkˈɑːst",
+   "actual": "mslæʃeɪkæst",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "BATH",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ]
+  },
+  {
+   "word": "availability",
+   "start": 11.54,
+   "end": 12.12,
+   "prob": 0.997,
+   "ref_us": "ɐvˌeɪləbˈɪlᵻɾi",
+   "ref_gb": "ɐvˌeɪləbˈɪlɪtɪ",
+   "actual": "ɐveɪləbɪlᵻɾ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    },
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "ɾ"
+    }
+   ]
+  },
+  {
+   "word": "and",
+   "start": 12.12,
+   "end": 12.3,
+   "prob": 0.989,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "ɾiændk",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "iæ"
+    }
+   ]
+  },
+  {
+   "word": "coverage",
+   "start": 12.3,
+   "end": 12.52,
+   "prob": 0.857,
+   "ref_us": "kˈʌvɚɹɪdʒ",
+   "ref_gb": "kˈʌvəɹɪdʒ",
+   "actual": "kʌvɚɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ]
+  },
+  {
+   "word": "vary",
+   "start": 12.52,
+   "end": 12.94,
+   "prob": 0.55,
+   "ref_us": "vˈɛɹi",
+   "ref_gb": "vˈeəɹɪ",
+   "actual": "ɚɹɪdʒvɛɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ]
+  },
+  {
+   "word": "by",
+   "start": 12.94,
+   "end": 13.18,
+   "prob": 0.999,
+   "ref_us": "bˈaɪ",
+   "ref_gb": "bˈaɪ",
+   "actual": "ɹibaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ]
+  },
+  {
+   "word": "state",
+   "start": 13.18,
+   "end": 13.44,
+   "prob": 0.821,
+   "ref_us": "stˈeɪt",
+   "ref_gb": "stˈeɪt",
+   "actual": "steɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "and",
+   "start": 13.44,
+   "end": 13.72,
+   "prob": 0.992,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "tænd",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ]
+  },
+  {
+   "word": "insurance",
+   "start": 13.72,
+   "end": 14.06,
+   "prob": 0.999,
+   "ref_us": "ɪnʃˈʊɹɹəns",
+   "ref_gb": "ɪnʃˈɔːɹəns",
+   "actual": "ndɪnʃɜːɹə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CURE",
+     "ref": "ʊ",
+     "actual": "ɜː"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "plan",
+   "start": 14.06,
+   "end": 14.44,
+   "prob": 0.999,
+   "ref_us": "plˈæn",
+   "ref_gb": "plˈæn",
+   "actual": "ənsplæ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ]
+  },
+  {
+   "word": "welcome",
+   "start": 19.58,
+   "end": 19.82,
+   "prob": 0.932,
+   "ref_us": "wˈɛlkʌm",
+   "ref_gb": "wˈɛlkʌm",
+   "actual": "wɛlk",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "l"
+    }
+   ]
+  },
+  {
+   "word": "back",
+   "start": 19.82,
+   "end": 20.2,
+   "prob": 0.998,
+   "ref_us": "bˈæk",
+   "ref_gb": "bˈæk",
+   "actual": "kʌmbæk",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ]
+  },
+  {
+   "word": "to",
+   "start": 20.2,
+   "end": 20.54,
+   "prob": 0.995,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "ktə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ə"
+    }
+   ]
+  },
+  {
+   "word": "the",
+   "start": 20.54,
+   "end": 20.68,
+   "prob": 0.95,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "əðə",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ]
+  },
+  {
+   "word": "from",
+   "start": 20.68,
+   "end": 20.9,
+   "prob": 0.95,
+   "ref_us": "fɹˈʌm",
+   "ref_gb": "fɹˈɒm",
+   "actual": "fɹʌ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ]
+  },
+  {
+   "word": "the",
+   "start": 20.9,
+   "end": 21.06,
+   "prob": 0.624,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "mðə",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ]
+  },
+  {
+   "word": "phd",
+   "start": 21.06,
+   "end": 21.46,
+   "prob": 0.805,
+   "ref_us": "pˌiːˌeɪtʃdˈiː",
+   "ref_gb": "pˌiːˌeɪtʃdˈiː",
+   "actual": "piːeɪtʃ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    },
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    },
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "lab",
+   "start": 21.46,
+   "end": 21.92,
+   "prob": 0.806,
+   "ref_us": "lˈæb",
+   "ref_gb": "lˈæb",
+   "actual": "diːlæ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ]
+  },
+  {
+   "word": "miniseries",
+   "start": 21.92,
+   "end": 22.74,
+   "prob": 0.792,
+   "ref_us": "mˈɪnɪsˌɛɹiz",
+   "ref_gb": "mˈɪnɪsəɹɪz",
+   "actual": "pmɛnisɪɹiz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "vowel",
+     "key": "SQUARE",
+     "ref": "ɛ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "from",
+   "start": 22.74,
+   "end": 23.02,
+   "prob": 0.929,
+   "ref_us": "fɹˈʌm",
+   "ref_gb": "fɹˈɒm",
+   "actual": "zfɹʌm",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ]
+  },
+  {
+   "word": "the",
+   "start": 23.02,
+   "end": 23.16,
+   "prob": 0.787,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "mðə",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ]
+  },
+  {
+   "word": "royal",
+   "start": 23.16,
+   "end": 23.36,
+   "prob": 0.92,
+   "ref_us": "ɹˈɔɪəl",
+   "ref_gb": "ɹˈɔɪəl",
+   "actual": "ɹoːɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CHOICE",
+     "ref": "ɔɪ",
+     "actual": "oːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "institution",
+   "start": 23.36,
+   "end": 24.08,
+   "prob": 0.992,
+   "ref_us": "ˌɪnstɪtˈuːʃən",
+   "ref_gb": "ˌɪnstɪtjˈuːʃən",
+   "actual": "lɪnstɪtʃuːʃ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ]
+  },
+  {
+   "word": "this",
+   "start": 24.84,
+   "end": 25.14,
+   "prob": 0.996,
+   "ref_us": "ðˈɪs",
+   "ref_gb": "ðˈɪs",
+   "actual": "ðɪs",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "month",
+   "start": 25.14,
+   "end": 25.42,
+   "prob": 0.999,
+   "ref_us": "mˈʌnθ",
+   "ref_gb": "mˈʌnθ",
+   "actual": "smʌnθ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    },
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "θ"
+    }
+   ]
+  },
+  {
+   "word": "we're",
+   "start": 25.54,
+   "end": 25.8,
+   "prob": 0.983,
+   "ref_us": "wˈɪɹ",
+   "ref_gb": "wˈiə",
+   "actual": "wɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NEAR",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "hearing",
+   "start": 25.8,
+   "end": 26.06,
+   "prob": 0.998,
+   "ref_us": "hˈɪɹɪŋ",
+   "ref_gb": "hˈiəɹɪŋ",
+   "actual": "hɪɹɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NEAR",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "from",
+   "start": 26.06,
+   "end": 26.34,
+   "prob": 0.998,
+   "ref_us": "fɹˈʌm",
+   "ref_gb": "fɹˈɒm",
+   "actual": "ŋfɹʌm",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ]
+  },
+  {
+   "word": "grace",
+   "start": 26.34,
+   "end": 26.68,
+   "prob": 0.997,
+   "ref_us": "ɡɹˈeɪs",
+   "ref_gb": "ɡɹˈeɪs",
+   "actual": "mɡɹeɪs",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ]
+  },
+  {
+   "word": "revel",
+   "start": 26.68,
+   "end": 26.96,
+   "prob": 0.219,
+   "ref_us": "ɹˈɛvəl",
+   "ref_gb": "ɹˈɛvəl",
+   "actual": "sɹɛv",
+   "slots": []
+  },
+  {
+   "word": "who",
+   "start": 27.52,
+   "end": 27.66,
+   "prob": 0.998,
+   "ref_us": "hˈuː",
+   "ref_gb": "hˈuː",
+   "actual": "huː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ]
+  },
+  {
+   "word": "completed",
+   "start": 27.66,
+   "end": 28.12,
+   "prob": 0.998,
+   "ref_us": "kəmplˈiːɾᵻd",
+   "ref_gb": "kəmplˈiːtɪd",
+   "actual": "kəmpliːɾ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "ɾ"
+    }
+   ]
+  },
+  {
+   "word": "her",
+   "start": 28.12,
+   "end": 28.52,
+   "prob": 0.999,
+   "ref_us": "hˈɜː",
+   "ref_gb": "hˈɜː",
+   "actual": "ᵻdhɜː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɜː"
+    }
+   ]
+  },
+  {
+   "word": "phd",
+   "start": 28.52,
+   "end": 29.04,
+   "prob": 0.981,
+   "ref_us": "pˌiːˌeɪtʃdˈiː",
+   "ref_gb": "pˌiːˌeɪtʃdˈiː",
+   "actual": "piːeɪtʃdiː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    },
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    },
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ]
+  },
+  {
+   "word": "in",
+   "start": 29.04,
+   "end": 29.44,
+   "prob": 0.993,
+   "ref_us": "ˈɪn",
+   "ref_gb": "ˈɪn",
+   "actual": "iːɪn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "iːɪ"
+    }
+   ]
+  },
+  {
+   "word": "the",
+   "start": 29.44,
+   "end": 29.56,
+   "prob": 0.982,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "nðə",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ]
+  },
+  {
+   "word": "psychiatric",
+   "start": 29.56,
+   "end": 30.0,
+   "prob": 0.983,
+   "ref_us": "sˌaɪkɪˈætɹɪk",
+   "ref_gb": "sˌaɪkɪˈætɹɪk",
+   "actual": "saɪkɪæ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ]
+  },
+  {
+   "word": "risks",
+   "start": 30.0,
+   "end": 30.64,
+   "prob": 0.996,
+   "ref_us": "ɹˈɪsks",
+   "ref_gb": "ɹˈɪsks",
+   "actual": "ætɹɪkɹɪs",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "associated",
+   "start": 30.64,
+   "end": 31.36,
+   "prob": 0.999,
+   "ref_us": "ɐsˈoʊsɪˌeɪɾᵻd",
+   "ref_gb": "ɐsˈəʊsɪˌeɪtɪd",
+   "actual": "ksɐsoʊsj",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "∅"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "with",
+   "start": 31.36,
+   "end": 31.94,
+   "prob": 1.0,
+   "ref_us": "wˈɪð",
+   "ref_gb": "wˈɪð",
+   "actual": "eɪɾᵻdwɪð",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ]
+  },
+  {
+   "word": "traumatic",
+   "start": 31.94,
+   "end": 32.28,
+   "prob": 0.99,
+   "ref_us": "tɹɔːmˈæɾɪk",
+   "ref_gb": "tɹɔːmˈætɪk",
+   "actual": "ðtɹoʊmæ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "brain",
+   "start": 32.28,
+   "end": 32.8,
+   "prob": 1.0,
+   "ref_us": "bɹˈeɪn",
+   "ref_gb": "bɹˈeɪn",
+   "actual": "æɾɪkbɹeɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ]
+  },
+  {
+   "word": "injuries",
+   "start": 32.8,
+   "end": 33.26,
+   "prob": 0.998,
+   "ref_us": "ˈɪndʒɚɹiz",
+   "ref_gb": "ˈɪndʒəɹɪz",
+   "actual": "nɪndʒɚɹi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ]
+  },
+  {
+   "word": "grace",
+   "start": 34.28,
+   "end": 34.84,
+   "prob": 0.964,
+   "ref_us": "ɡɹˈeɪs",
+   "ref_gb": "ɡɹˈeɪs",
+   "actual": "ɡɹeɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ]
+  },
+  {
+   "word": "also",
+   "start": 34.84,
+   "end": 35.26,
+   "prob": 0.972,
+   "ref_us": "ˈɔːlsoʊ",
+   "ref_gb": "ˈɔːlsəʊ",
+   "actual": "sɔːlsoʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "THOUGHT",
+     "ref": "ɔː",
+     "actual": "ɔː"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "l"
+    }
+   ]
+  },
+  {
+   "word": "joined",
+   "start": 35.26,
+   "end": 35.58,
+   "prob": 0.999,
+   "ref_us": "dʒˈɔɪnd",
+   "ref_gb": "dʒˈɔɪnd",
+   "actual": "oʊdʒoɪn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CHOICE",
+     "ref": "ɔɪ",
+     "actual": "oɪ"
+    }
+   ]
+  },
+  {
+   "word": "the",
+   "start": 35.58,
+   "end": 35.74,
+   "prob": 0.983,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "ndðɪɑːɹ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ]
+  },
+  {
+   "word": "ri",
+   "start": 35.74,
+   "end": 35.96,
+   "prob": 0.78,
+   "ref_us": "ɹˈaɪ",
+   "ref_gb": "ɹˈaɪ",
+   "actual": "ɑːɹɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "as",
+   "start": 35.96,
+   "end": 36.38,
+   "prob": 0.993,
+   "ref_us": "ˈæz",
+   "ref_gb": "ˈæz",
+   "actual": "aɪæzð",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "aɪæ"
+    }
+   ]
+  },
+  {
+   "word": "the",
+   "start": 36.38,
+   "end": 36.5,
+   "prob": 0.984,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "ðək",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ]
+  },
+  {
+   "word": "christmas",
+   "start": 36.5,
+   "end": 36.78,
+   "prob": 0.987,
+   "ref_us": "kɹˈɪsməs",
+   "ref_gb": "kɹˈɪsməs",
+   "actual": "kɹɪsm",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "lectures",
+   "start": 36.78,
+   "end": 37.26,
+   "prob": 0.954,
+   "ref_us": "lˈɛktʃɚz",
+   "ref_gb": "lˈɛktʃəz",
+   "actual": "məslɛktʃɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ]
+  },
+  {
+   "word": "intern",
+   "start": 37.26,
+   "end": 37.62,
+   "prob": 0.53,
+   "ref_us": "ˈɪntɜːn",
+   "ref_gb": "ˈɪntɜːn",
+   "actual": "zɪnt",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "for",
+   "start": 37.62,
+   "end": 38.06,
+   "prob": 0.979,
+   "ref_us": "fˈɔːɹ",
+   "ref_gb": "fˈɔː",
+   "actual": "ɜːnfɜː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɜː"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "chris",
+   "start": 38.06,
+   "end": 38.32,
+   "prob": 0.975,
+   "ref_us": "kɹˈɪs",
+   "ref_gb": "kɹˈɪs",
+   "actual": "kɹɪs",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "van",
+   "start": 38.32,
+   "end": 38.54,
+   "prob": 0.194,
+   "ref_us": "vˈæn",
+   "ref_gb": "vˈæn",
+   "actual": "svæn",
+   "slots": []
+  },
+  {
+   "word": "talken's",
+   "start": 38.54,
+   "end": 39.04,
+   "prob": 0.69,
+   "ref_us": "tˈɔːkənz",
+   "ref_gb": "tˈɔːkənz",
+   "actual": "tʌlɪkənzl",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "THOUGHT",
+     "ref": "ɔː",
+     "actual": "ʌ"
+    }
+   ]
+  },
+  {
+   "word": "lectures",
+   "start": 39.04,
+   "end": 39.32,
+   "prob": 0.768,
+   "ref_us": "lˈɛktʃɚz",
+   "ref_gb": "lˈɛktʃəz",
+   "actual": "lɛktʃɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ]
+  },
+  {
+   "word": "in",
+   "start": 39.32,
+   "end": 39.72,
+   "prob": 0.993,
+   "ref_us": "ˈɪn",
+   "ref_gb": "ˈɪn",
+   "actual": "ɚzɪn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "which",
+   "start": 40.96,
+   "end": 41.52,
+   "prob": 0.996,
+   "ref_us": "wˈɪtʃ",
+   "ref_gb": "wˈɪtʃ",
+   "actual": "wɪtʃ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "has",
+   "start": 41.52,
+   "end": 41.68,
+   "prob": 0.975,
+   "ref_us": "hˈæz",
+   "ref_gb": "hˈæz",
+   "actual": "tʃhɐz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ɐ"
+    }
+   ]
+  },
+  {
+   "word": "also",
+   "start": 41.68,
+   "end": 41.94,
+   "prob": 0.982,
+   "ref_us": "ˈɔːlsoʊ",
+   "ref_gb": "ˈɔːlsəʊ",
+   "actual": "oʊlsoʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "THOUGHT",
+     "ref": "ɔː",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "l"
+    }
+   ]
+  },
+  {
+   "word": "led",
+   "start": 41.94,
+   "end": 42.18,
+   "prob": 0.985,
+   "ref_us": "lˈɛd",
+   "ref_gb": "lˈɛd",
+   "actual": "oʊlɛ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ]
+  },
+  {
+   "word": "to",
+   "start": 42.18,
+   "end": 42.5,
+   "prob": 0.997,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "dtə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ə"
+    }
+   ]
+  },
+  {
+   "word": "some",
+   "start": 42.5,
+   "end": 42.68,
+   "prob": 0.996,
+   "ref_us": "sˈʌm",
+   "ref_gb": "sˈʌm",
+   "actual": "sʌm",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ]
+  },
+  {
+   "word": "exciting",
+   "start": 42.68,
+   "end": 43.16,
+   "prob": 0.996,
+   "ref_us": "ɛksˈaɪɾɪŋ",
+   "ref_gb": "ɪksˈaɪtɪŋ",
+   "actual": "mɛksaɪɾ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "ɾ"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "science",
+   "start": 43.16,
+   "end": 43.54,
+   "prob": 0.964,
+   "ref_us": "sˈaɪəns",
+   "ref_gb": "sˈaɪəns",
+   "actual": "ɾɪŋsaɪ",
+   "slots": []
+  },
+  {
+   "word": "media",
+   "start": 43.54,
+   "end": 43.88,
+   "prob": 0.918,
+   "ref_us": "mˈiːdiːə",
+   "ref_gb": "mˈiːdiːɐ",
+   "actual": "ntsmiːd",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ]
+  },
+  {
+   "word": "opportunities",
+   "start": 43.88,
+   "end": 44.44,
+   "prob": 0.998,
+   "ref_us": "ɑːpɚtˈuːnᵻɾiz",
+   "ref_gb": "ɒpətjˈuːnɪtɪz",
+   "actual": "dɪɹɑːpɚtuːnɪɾ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    },
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "ɾ"
+    }
+   ]
+  },
+  {
+   "word": "for",
+   "start": 44.44,
+   "end": 44.74,
+   "prob": 0.997,
+   "ref_us": "fˈɔːɹ",
+   "ref_gb": "fˈɔː",
+   "actual": "ɾizfɚɡ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɚ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ]
+  },
+  {
+   "word": "grace",
+   "start": 44.74,
+   "end": 45.0,
+   "prob": 0.978,
+   "ref_us": "ɡɹˈeɪs",
+   "ref_gb": "ɡɹˈeɪs",
+   "actual": "ɡɹeɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ]
+  },
+  {
+   "word": "which",
+   "start": 45.18,
+   "end": 45.32,
+   "prob": 0.998,
+   "ref_us": "wˈɪtʃ",
+   "ref_gb": "wˈɪtʃ",
+   "actual": "wɪtʃ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "we",
+   "start": 45.32,
+   "end": 45.48,
+   "prob": 0.999,
+   "ref_us": "wˈiː",
+   "ref_gb": "wˈiː",
+   "actual": "tʃwiː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ]
+  },
+  {
+   "word": "get",
+   "start": 45.48,
+   "end": 45.64,
+   "prob": 0.993,
+   "ref_us": "ɡˈɛt",
+   "ref_gb": "ɡˈɛt",
+   "actual": "ɡɛt",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ]
+  },
+  {
+   "word": "into",
+   "start": 45.64,
+   "end": 45.96,
+   "prob": 0.994,
+   "ref_us": "ˈɪntʊ",
+   "ref_gb": "ˈɪntʊ",
+   "actual": "tɪntuː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "in",
+   "start": 45.96,
+   "end": 46.3,
+   "prob": 0.994,
+   "ref_us": "ˈɪn",
+   "ref_gb": "ˈɪn",
+   "actual": "ɪn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "the",
+   "start": 46.3,
+   "end": 46.42,
+   "prob": 0.997,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "nðɪɛ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ]
+  },
+  {
+   "word": "episode",
+   "start": 46.42,
+   "end": 46.82,
+   "prob": 0.997,
+   "ref_us": "ˈɛpɪsˌoʊd",
+   "ref_gb": "ˈɛpɪsˌəʊd",
+   "actual": "ɛpɪsoʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    }
+   ]
+  },
+  {
+   "word": "grace",
+   "start": 47.72,
+   "end": 48.28,
+   "prob": 0.985,
+   "ref_us": "ɡɹˈeɪs",
+   "ref_gb": "ɡɹˈeɪs",
+   "actual": "pɹeɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ]
+  },
+  {
+   "word": "thank",
+   "start": 48.44,
+   "end": 48.6,
+   "prob": 0.969,
+   "ref_us": "θˈæŋk",
+   "ref_gb": "θˈæŋk",
+   "actual": "tæŋ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "t"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ]
+  },
+  {
+   "word": "you",
+   "start": 48.6,
+   "end": 48.84,
+   "prob": 0.999,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "ŋkiː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "iː"
+    }
+   ]
+  },
+  {
+   "word": "for",
+   "start": 48.84,
+   "end": 49.18,
+   "prob": 0.998,
+   "ref_us": "fˈɔːɹ",
+   "ref_gb": "fˈɔː",
+   "actual": "fɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɚ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ]
+  },
+  {
+   "word": "joining",
+   "start": 49.18,
+   "end": 49.62,
+   "prob": 0.999,
+   "ref_us": "dʒˈɔɪnɪŋ",
+   "ref_gb": "dʒˈɔɪnɪŋ",
+   "actual": "dʒɔɨnɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CHOICE",
+     "ref": "ɔɪ",
+     "actual": "ɔɨ"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "me",
+   "start": 49.62,
+   "end": 49.9,
+   "prob": 0.999,
+   "ref_us": "mˈiː",
+   "ref_gb": "mˈiː",
+   "actual": "ɪŋmi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "i"
+    }
+   ]
+  },
+  {
+   "word": "on",
+   "start": 49.9,
+   "end": 50.3,
+   "prob": 0.941,
+   "ref_us": "ˈɔn",
+   "ref_gb": "ˈɒn",
+   "actual": "ɔn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CLOTH",
+     "ref": "ɔ",
+     "actual": "ɔ"
+    }
+   ]
+  },
+  {
+   "word": "the",
+   "start": 50.3,
+   "end": 50.42,
+   "prob": 0.913,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "nfɑː",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "f"
+    }
+   ]
+  },
+  {
+   "word": "podcast",
+   "start": 50.42,
+   "end": 50.6,
+   "prob": 0.97,
+   "ref_us": "pˈɑːdkæst",
+   "ref_gb": "pˈɒdkɑːst",
+   "actual": "ɑːkɑː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɑː"
+    }
+   ]
+  },
+  {
+   "word": "welcome",
+   "start": 50.94,
+   "end": 51.08,
+   "prob": 0.984,
+   "ref_us": "wˈɛlkʌm",
+   "ref_gb": "wˈɛlkʌm",
+   "actual": "wɛl",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "l"
+    }
+   ]
+  },
+  {
+   "word": "back",
+   "start": 51.08,
+   "end": 51.48,
+   "prob": 0.998,
+   "ref_us": "bˈæk",
+   "ref_gb": "bˈæk",
+   "actual": "kʌmbæ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ]
+  },
+  {
+   "word": "to",
+   "start": 51.48,
+   "end": 52.52,
+   "prob": 0.461,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "kθæŋksfɛhærɪmsə",
+   "slots": []
+  },
+  {
+   "word": "the",
+   "start": 52.52,
+   "end": 52.7,
+   "prob": 0.968,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "əðəj",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ]
+  },
+  {
+   "word": "ri",
+   "start": 52.7,
+   "end": 53.06,
+   "prob": 0.972,
+   "ref_us": "ɹˈaɪ",
+   "ref_gb": "ɹˈaɪ",
+   "actual": "jɑːɹaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ]
+  },
+  {
+   "word": "you",
+   "start": 53.86,
+   "end": 53.92,
+   "prob": 0.977,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "iːw",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "w"
+    }
+   ]
+  },
+  {
+   "word": "were",
+   "start": 53.92,
+   "end": 54.04,
+   "prob": 0.924,
+   "ref_us": "wˈɜː",
+   "ref_gb": "wˈɜː",
+   "actual": "wɪð",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "the",
+   "start": 54.04,
+   "end": 54.12,
+   "prob": 0.993,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "ðə",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ]
+  },
+  {
+   "word": "christmas",
+   "start": 54.12,
+   "end": 54.38,
+   "prob": 0.986,
+   "ref_us": "kɹˈɪsməs",
+   "ref_gb": "kɹˈɪsməs",
+   "actual": "kɹɪsmə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "lectures",
+   "start": 54.38,
+   "end": 54.8,
+   "prob": 0.988,
+   "ref_us": "lˈɛktʃɚz",
+   "ref_gb": "lˈɛktʃəz",
+   "actual": "məslɛktʃɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ]
+  },
+  {
+   "word": "intern",
+   "start": 54.8,
+   "end": 55.08,
+   "prob": 0.991,
+   "ref_us": "ˈɪntɜːn",
+   "ref_gb": "ˈɪntɜːn",
+   "actual": "zɪnt",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "for",
+   "start": 55.08,
+   "end": 55.74,
+   "prob": 0.995,
+   "ref_us": "fˈɔːɹ",
+   "ref_gb": "fˈɔː",
+   "actual": "ɜːnfɔːɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɔːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ]
+  },
+  {
+   "word": "chris",
+   "start": 55.74,
+   "end": 56.0,
+   "prob": 0.978,
+   "ref_us": "kɹˈɪs",
+   "ref_gb": "kɹˈɪs",
+   "actual": "kɹɪs",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "van",
+   "start": 56.0,
+   "end": 56.2,
+   "prob": 0.946,
+   "ref_us": "vˈæn",
+   "ref_gb": "vˈæn",
+   "actual": "svɑːn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ɑː"
+    }
+   ]
+  },
+  {
+   "word": "talken",
+   "start": 56.2,
+   "end": 56.58,
+   "prob": 0.994,
+   "ref_us": "tˈɔːkən",
+   "ref_gb": "tˈɔːkən",
+   "actual": "ntɑːlɪkə",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "THOUGHT",
+     "ref": "ɔː",
+     "actual": "ɑː"
+    }
+   ]
+  },
+  {
+   "word": "series",
+   "start": 56.58,
+   "end": 57.0,
+   "prob": 0.807,
+   "ref_us": "sˈɪɹiz",
+   "ref_gb": "sˈiəɹɪz",
+   "actual": "nsɪɹi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NEAR",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "back",
+   "start": 57.0,
+   "end": 57.6,
+   "prob": 0.885,
+   "ref_us": "bˈæk",
+   "ref_gb": "bˈæk",
+   "actual": "izbæk",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ]
+  },
+  {
+   "word": "in",
+   "start": 57.6,
+   "end": 57.88,
+   "prob": 1.0,
+   "ref_us": "ˈɪn",
+   "ref_gb": "ˈɪn",
+   "actual": "kɪn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "which",
+   "start": 59.48,
+   "end": 59.72,
+   "prob": 0.998,
+   "ref_us": "wˈɪtʃ",
+   "ref_gb": "wˈɪtʃ",
+   "actual": "wɪʃ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "was",
+   "start": 59.72,
+   "end": 59.9,
+   "prob": 0.997,
+   "ref_us": "wˈʌz",
+   "ref_gb": "wˈɒz",
+   "actual": "ʃwʌz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ]
+  },
+  {
+   "word": "a",
+   "start": 59.9,
+   "end": 60.0,
+   "prob": 0.988,
+   "ref_us": "ˈeɪ",
+   "ref_gb": "ˈeɪ",
+   "actual": "zɐw",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "ɐ"
+    }
+   ]
+  },
+  {
+   "word": "while",
+   "start": 60.0,
+   "end": 60.18,
+   "prob": 0.999,
+   "ref_us": "wˈaɪl",
+   "ref_gb": "wˈaɪl",
+   "actual": "waɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "ago",
+   "start": 60.18,
+   "end": 60.4,
+   "prob": 1.0,
+   "ref_us": "ɐɡˈoʊ",
+   "ref_gb": "ɐɡˈəʊ",
+   "actual": "ləɡoʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    }
+   ]
+  },
+  {
+   "word": "now",
+   "start": 60.4,
+   "end": 60.66,
+   "prob": 0.968,
+   "ref_us": "nˈaʊ",
+   "ref_gb": "nˈaʊ",
+   "actual": "naʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "aʊ"
+    }
+   ]
+  },
+  {
+   "word": "so",
+   "start": 60.96,
+   "end": 61.16,
+   "prob": 0.995,
+   "ref_us": "sˈoʊ",
+   "ref_gb": "sˈəʊ",
+   "actual": "soʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    }
+   ]
+  },
+  {
+   "word": "you've",
+   "start": 61.16,
+   "end": 61.36,
+   "prob": 0.995,
+   "ref_us": "jˈuːv",
+   "ref_gb": "jˈuːv",
+   "actual": "juːvb",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ]
+  },
+  {
+   "word": "been",
+   "start": 61.36,
+   "end": 61.46,
+   "prob": 0.998,
+   "ref_us": "bˈɪn",
+   "ref_gb": "bˈiːn",
+   "actual": "bɪnʌ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "up",
+   "start": 61.46,
+   "end": 61.58,
+   "prob": 0.996,
+   "ref_us": "ˈʌp",
+   "ref_gb": "ˈʌp",
+   "actual": "nʌp",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ]
+  },
+  {
+   "word": "to",
+   "start": 61.58,
+   "end": 61.68,
+   "prob": 0.992,
+   "ref_us": "tˈuː",
+   "ref_gb": "tˈuː",
+   "actual": "ptək",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "ə"
+    }
+   ]
+  },
+  {
+   "word": "quite",
+   "start": 61.68,
+   "end": 61.84,
+   "prob": 0.998,
+   "ref_us": "kwˈaɪt",
+   "ref_gb": "kwˈaɪt",
+   "actual": "kwaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "a",
+   "start": 61.84,
+   "end": 61.98,
+   "prob": 1.0,
+   "ref_us": "ˈeɪ",
+   "ref_gb": "ˈeɪ",
+   "actual": "tɐl",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "ɐ"
+    }
+   ]
+  },
+  {
+   "word": "lot",
+   "start": 61.98,
+   "end": 62.14,
+   "prob": 0.998,
+   "ref_us": "lˈɑːt",
+   "ref_gb": "lˈɒt",
+   "actual": "lɔ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "LOT",
+     "ref": "ɑː",
+     "actual": "ɔ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "since",
+   "start": 62.14,
+   "end": 62.76,
+   "prob": 0.977,
+   "ref_us": "sˈɪns",
+   "ref_gb": "sˈɪns",
+   "actual": "tsɪn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "then",
+   "start": 62.76,
+   "end": 63.04,
+   "prob": 0.997,
+   "ref_us": "ðˈɛn",
+   "ref_gb": "ðˈɛn",
+   "actual": "ɪnsðɛ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    }
+   ]
+  },
+  {
+   "word": "which",
+   "start": 63.04,
+   "end": 63.26,
+   "prob": 0.876,
+   "ref_us": "wˈɪtʃ",
+   "ref_gb": "wˈɪtʃ",
+   "actual": "nwɪʃ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "we'll",
+   "start": 63.26,
+   "end": 63.4,
+   "prob": 0.803,
+   "ref_us": "wˈiːl",
+   "ref_gb": "wˈiːl",
+   "actual": "ʃw",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "∅"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "get",
+   "start": 63.4,
+   "end": 63.52,
+   "prob": 0.997,
+   "ref_us": "ɡˈɛt",
+   "ref_gb": "ɡˈɛt",
+   "actual": "ɡɛɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "into",
+   "start": 63.52,
+   "end": 63.78,
+   "prob": 0.99,
+   "ref_us": "ˈɪntʊ",
+   "ref_gb": "ˈɪntʊ",
+   "actual": "ɪntuː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "but",
+   "start": 64.58,
+   "end": 64.66,
+   "prob": 0.925,
+   "ref_us": "bˈʌt",
+   "ref_gb": "bˈʌt",
+   "actual": "",
+   "slots": []
+  },
+  {
+   "word": "your",
+   "start": 64.66,
+   "end": 65.18,
+   "prob": 0.961,
+   "ref_us": "jˈʊɹ",
+   "ref_gb": "jˈɔː",
+   "actual": "tjɔːɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CURE",
+     "ref": "ʊ",
+     "actual": "ɔːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ]
+  },
+  {
+   "word": "work",
+   "start": 65.18,
+   "end": 65.6,
+   "prob": 0.961,
+   "ref_us": "wˈɜːk",
+   "ref_gb": "wˈɜːk",
+   "actual": "wɜː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɜː"
+    }
+   ]
+  },
+  {
+   "word": "and",
+   "start": 65.6,
+   "end": 65.8,
+   "prob": 0.97,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "kən",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ə"
+    }
+   ]
+  },
+  {
+   "word": "career",
+   "start": 65.8,
+   "end": 66.26,
+   "prob": 0.999,
+   "ref_us": "kɚɹˈɪɹ",
+   "ref_gb": "kəɹˈiə",
+   "actual": "nkɚɹɪɹ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    },
+    {
+     "kind": "vowel",
+     "key": "NEAR",
+     "ref": "ɪ",
+     "actual": "ɪɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ]
+  },
+  {
+   "word": "trajectory",
+   "start": 66.26,
+   "end": 67.04,
+   "prob": 0.999,
+   "ref_us": "tɹədʒˈɛktɚɹi",
+   "ref_gb": "tɹədʒˈɛktəɹɪ",
+   "actual": "tɹədʒɛktt",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "is",
+   "start": 67.04,
+   "end": 67.68,
+   "prob": 0.991,
+   "ref_us": "ˈɪz",
+   "ref_gb": "ˈɪz",
+   "actual": "tɚɹiɪz",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "iɪ"
+    }
+   ]
+  },
+  {
+   "word": "a",
+   "start": 67.68,
+   "end": 67.76,
+   "prob": 0.998,
+   "ref_us": "ˈeɪ",
+   "ref_gb": "ˈeɪ",
+   "actual": "zɐ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "ɐ"
+    }
+   ]
+  },
+  {
+   "word": "really",
+   "start": 67.76,
+   "end": 67.94,
+   "prob": 0.998,
+   "ref_us": "ɹˈiəli",
+   "ref_gb": "ɹˈiəlɪ",
+   "actual": "ɹɪli",
+   "slots": []
+  },
+  {
+   "word": "nice",
+   "start": 67.94,
+   "end": 68.14,
+   "prob": 0.999,
+   "ref_us": "nˈaɪs",
+   "ref_gb": "nˈaɪs",
+   "actual": "inaɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    }
+   ]
+  },
+  {
+   "word": "example",
+   "start": 68.14,
+   "end": 68.56,
+   "prob": 0.999,
+   "ref_us": "ɛɡzˈæmpəl",
+   "ref_gb": "ɪɡzˈɑːmpəl",
+   "actual": "sɛɡzæmp",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "BATH",
+     "ref": "æ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "of",
+   "start": 68.56,
+   "end": 68.9,
+   "prob": 0.999,
+   "ref_us": "ˈʌv",
+   "ref_gb": "ˈɒv",
+   "actual": "pəlʌv",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "əlʌ"
+    }
+   ]
+  },
+  {
+   "word": "how",
+   "start": 68.9,
+   "end": 69.06,
+   "prob": 0.999,
+   "ref_us": "hˈaʊ",
+   "ref_gb": "hˈaʊ",
+   "actual": "vhaʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "aʊ"
+    }
+   ]
+  },
+  {
+   "word": "scientists",
+   "start": 69.06,
+   "end": 69.4,
+   "prob": 0.994,
+   "ref_us": "sˈaɪəntɪsts",
+   "ref_gb": "sˈaɪəntɪsts",
+   "actual": "saɪntɪ",
+   "slots": []
+  },
+  {
+   "word": "can",
+   "start": 69.4,
+   "end": 69.66,
+   "prob": 0.998,
+   "ref_us": "kˈæn",
+   "ref_gb": "kˈæn",
+   "actual": "ɪskæn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ]
+  },
+  {
+   "word": "mix",
+   "start": 69.66,
+   "end": 69.86,
+   "prob": 0.997,
+   "ref_us": "mˈɪks",
+   "ref_gb": "mˈɪks",
+   "actual": "mɪk",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "research",
+   "start": 69.86,
+   "end": 70.6,
+   "prob": 0.995,
+   "ref_us": "ɹᵻsˈɜːtʃ",
+   "ref_gb": "ɹɪsˈɜːtʃ",
+   "actual": "ksɹiːsɚ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɚ"
+    }
+   ]
+  },
+  {
+   "word": "and",
+   "start": 70.6,
+   "end": 71.46,
+   "prob": 0.99,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "tʃæn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ]
+  },
+  {
+   "word": "science",
+   "start": 71.46,
+   "end": 71.72,
+   "prob": 0.997,
+   "ref_us": "sˈaɪəns",
+   "ref_gb": "sˈaɪəns",
+   "actual": "ndsaɪn",
+   "slots": []
+  },
+  {
+   "word": "communication",
+   "start": 71.72,
+   "end": 72.34,
+   "prob": 0.996,
+   "ref_us": "kəmjˌuːnɪkˈeɪʃən",
+   "ref_gb": "kəmjˌuːnɪkˈeɪʃən",
+   "actual": "ntskəmjuːnɪkeɪʃ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    },
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ]
+  },
+  {
+   "word": "so",
+   "start": 73.08,
+   "end": 73.16,
+   "prob": 0.983,
+   "ref_us": "sˈoʊ",
+   "ref_gb": "sˈəʊ",
+   "actual": "oʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOAT",
+     "ref": "oʊ",
+     "actual": "oʊ"
+    }
+   ]
+  },
+  {
+   "word": "working",
+   "start": 73.16,
+   "end": 73.64,
+   "prob": 0.858,
+   "ref_us": "wˈɜːkɪŋ",
+   "ref_gb": "wˈɜːkɪŋ",
+   "actual": "wɜːk",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NURSE",
+     "ref": "ɜː",
+     "actual": "ɜː"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "through",
+   "start": 73.64,
+   "end": 73.98,
+   "prob": 0.999,
+   "ref_us": "θɹˈuː",
+   "ref_gb": "θɹˈuː",
+   "actual": "kɪŋθɹuː",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "θ"
+    },
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ]
+  },
+  {
+   "word": "that",
+   "start": 73.98,
+   "end": 74.18,
+   "prob": 0.999,
+   "ref_us": "ðˈæt",
+   "ref_gb": "ðˈæt",
+   "actual": "ðæ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "you",
+   "start": 74.3,
+   "end": 74.36,
+   "prob": 0.998,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "uː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ]
+  },
+  {
+   "word": "completed",
+   "start": 74.36,
+   "end": 74.84,
+   "prob": 0.978,
+   "ref_us": "kəmplˈiːɾᵻd",
+   "ref_gb": "kəmplˈiːtɪd",
+   "actual": "kəmpliːɾᵻ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "ɾ"
+    }
+   ]
+  },
+  {
+   "word": "your",
+   "start": 74.84,
+   "end": 75.1,
+   "prob": 0.997,
+   "ref_us": "jˈʊɹ",
+   "ref_gb": "jˈɔː",
+   "actual": "ᵻzjoʊ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "CURE",
+     "ref": "ʊ",
+     "actual": "oʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "phd",
+   "start": 75.1,
+   "end": 75.46,
+   "prob": 0.955,
+   "ref_us": "pˌiːˌeɪtʃdˈiː",
+   "ref_gb": "pˌiːˌeɪtʃdˈiː",
+   "actual": "pjeɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "j"
+    },
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    },
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "at",
+   "start": 75.46,
+   "end": 75.78,
+   "prob": 0.995,
+   "ref_us": "ˈæt",
+   "ref_gb": "ˈæt",
+   "actual": "ʃtɪtj",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ]
+  },
+  {
+   "word": "ucl",
+   "start": 75.78,
+   "end": 76.32,
+   "prob": 0.992,
+   "ref_us": "jˌuːsˌiːˈɛl",
+   "ref_gb": "jˌuːsˌiːˈɛl",
+   "actual": "juːsjɛl",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    },
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "j"
+    },
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "l"
+    }
+   ]
+  },
+  {
+   "word": "recently",
+   "start": 76.32,
+   "end": 76.8,
+   "prob": 0.972,
+   "ref_us": "ɹˈiːsəntli",
+   "ref_gb": "ɹˈiːsəntlɪ",
+   "actual": "ɹiːsənt",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ]
+  },
+  {
+   "word": "congrats",
+   "start": 77.52,
+   "end": 77.86,
+   "prob": 0.961,
+   "ref_us": "kəŋɡɹˈæts",
+   "ref_gb": "kəŋɡɹˈæts",
+   "actual": "kʌŋɡɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "thank",
+   "start": 78.28,
+   "end": 78.5,
+   "prob": 0.946,
+   "ref_us": "θˈæŋk",
+   "ref_gb": "θˈæŋk",
+   "actual": "fɛŋ",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "f"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ɛ"
+    }
+   ]
+  },
+  {
+   "word": "you",
+   "start": 78.5,
+   "end": 78.72,
+   "prob": 0.997,
+   "ref_us": "jˈuː",
+   "ref_gb": "jˈuː",
+   "actual": "ŋkuː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "GOOSE",
+     "ref": "uː",
+     "actual": "uː"
+    }
+   ]
+  },
+  {
+   "word": "which",
+   "start": 78.86,
+   "end": 79.12,
+   "prob": 0.952,
+   "ref_us": "wˈɪtʃ",
+   "ref_gb": "wˈɪtʃ",
+   "actual": "wɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "was",
+   "start": 79.12,
+   "end": 79.7,
+   "prob": 0.987,
+   "ref_us": "wˈʌz",
+   "ref_gb": "wˈɒz",
+   "actual": "tʃwʌ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "STRUT",
+     "ref": "ʌ",
+     "actual": "ʌ"
+    }
+   ]
+  },
+  {
+   "word": "looking",
+   "start": 79.7,
+   "end": 80.04,
+   "prob": 0.991,
+   "ref_us": "lˈʊkɪŋ",
+   "ref_gb": "lˈʊkɪŋ",
+   "actual": "zlʊk",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FOOT",
+     "ref": "ʊ",
+     "actual": "ʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "at",
+   "start": 80.04,
+   "end": 80.2,
+   "prob": 0.999,
+   "ref_us": "ˈæt",
+   "ref_gb": "ˈæt",
+   "actual": "ɪŋæt",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ]
+  },
+  {
+   "word": "the",
+   "start": 80.2,
+   "end": 80.3,
+   "prob": 0.999,
+   "ref_us": "ðˈə",
+   "ref_gb": "ðˈə",
+   "actual": "ðə",
+   "slots": [
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "ð",
+     "actual": "ð"
+    }
+   ]
+  },
+  {
+   "word": "link",
+   "start": 80.3,
+   "end": 80.54,
+   "prob": 0.999,
+   "ref_us": "lˈɪŋk",
+   "ref_gb": "lˈɪŋk",
+   "actual": "lɪŋ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "between",
+   "start": 80.54,
+   "end": 80.98,
+   "prob": 0.999,
+   "ref_us": "bᵻtwˈiːn",
+   "ref_gb": "bɪtwˈiːn",
+   "actual": "kbɪtwiː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    }
+   ]
+  },
+  {
+   "word": "traumatic",
+   "start": 80.98,
+   "end": 81.5,
+   "prob": 0.965,
+   "ref_us": "tɹɔːmˈæɾɪk",
+   "ref_gb": "tɹɔːmˈætɪk",
+   "actual": "ntɹəmæɾ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "T_BETWEEN_VOWELS",
+     "ref": "ɾ",
+     "actual": "ɾ"
+    }
+   ]
+  },
+  {
+   "word": "brain",
+   "start": 81.5,
+   "end": 81.84,
+   "prob": 1.0,
+   "ref_us": "bɹˈeɪn",
+   "ref_gb": "bɹˈeɪn",
+   "actual": "ɾɪkbɹeɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FACE",
+     "ref": "eɪ",
+     "actual": "eɪ"
+    }
+   ]
+  },
+  {
+   "word": "injuries",
+   "start": 81.84,
+   "end": 82.34,
+   "prob": 0.999,
+   "ref_us": "ˈɪndʒɚɹiz",
+   "ref_gb": "ˈɪndʒəɹɪz",
+   "actual": "nɪndʒɚɹi",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɚ",
+     "actual": "ɹ"
+    }
+   ]
+  },
+  {
+   "word": "or",
+   "start": 82.34,
+   "end": 82.88,
+   "prob": 0.804,
+   "ref_us": "ˈɔːɹ",
+   "ref_gb": "ˈɔː",
+   "actual": "zɔːɹ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "NORTH",
+     "ref": "ɔː",
+     "actual": "ɔːɹ"
+    },
+    {
+     "kind": "feature",
+     "key": "R_AFTER_VOWEL",
+     "ref": "ɹ",
+     "actual": "ɹ"
+    }
+   ]
+  },
+  {
+   "word": "tbi's",
+   "start": 82.88,
+   "end": 83.8,
+   "prob": 0.669,
+   "ref_us": "tˈiːbˈaɪz",
+   "ref_gb": "tˈiːbˈaɪz",
+   "actual": "tiːbiaɪzs",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FLEECE",
+     "ref": "iː",
+     "actual": "iː"
+    },
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "iaɪ"
+    }
+   ]
+  },
+  {
+   "word": "and",
+   "start": 83.8,
+   "end": 84.28,
+   "prob": 0.913,
+   "ref_us": "ˈænd",
+   "ref_gb": "ˈænd",
+   "actual": "sæn",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    }
+   ]
+  },
+  {
+   "word": "mental",
+   "start": 84.28,
+   "end": 84.76,
+   "prob": 0.999,
+   "ref_us": "mˈɛntəl",
+   "ref_gb": "mˈɛntəl",
+   "actual": "dmɛntəl",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "health",
+   "start": 84.76,
+   "end": 85.1,
+   "prob": 0.999,
+   "ref_us": "hˈɛlθ",
+   "ref_gb": "hˈɛlθ",
+   "actual": "əlhɛl",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "DRESS",
+     "ref": "ɛ",
+     "actual": "ɛ"
+    },
+    {
+     "kind": "feature",
+     "key": "L_AFTER_VOWEL",
+     "ref": "l",
+     "actual": "l"
+    },
+    {
+     "kind": "feature",
+     "key": "TH",
+     "ref": "θ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "outcomes",
+   "start": 85.1,
+   "end": 85.66,
+   "prob": 0.999,
+   "ref_us": "ˈaʊtkʌmz",
+   "ref_gb": "ˈaʊtkʌmz",
+   "actual": "θaʊtkʌm",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "MOUTH",
+     "ref": "aʊ",
+     "actual": "aʊ"
+    }
+   ]
+  },
+  {
+   "word": "looking",
+   "start": 85.86,
+   "end": 86.0,
+   "prob": 0.996,
+   "ref_us": "lˈʊkɪŋ",
+   "ref_gb": "lˈʊkɪŋ",
+   "actual": "lʊkɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "FOOT",
+     "ref": "ʊ",
+     "actual": "ʊ"
+    },
+    {
+     "kind": "feature",
+     "key": "ING",
+     "ref": "ŋ",
+     "actual": "∅"
+    }
+   ]
+  },
+  {
+   "word": "at",
+   "start": 86.0,
+   "end": 86.2,
+   "prob": 0.999,
+   "ref_us": "ˈæt",
+   "ref_gb": "ˈæt",
+   "actual": "ɪŋæt",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "æ"
+    },
+    {
+     "kind": "feature",
+     "key": "FINAL_T",
+     "ref": "t",
+     "actual": "t"
+    }
+   ]
+  },
+  {
+   "word": "psychiatric",
+   "start": 86.2,
+   "end": 86.58,
+   "prob": 0.997,
+   "ref_us": "sˌaɪkɪˈætɹɪk",
+   "ref_gb": "sˌaɪkɪˈætɹɪk",
+   "actual": "saɪkɑː",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "PRICE",
+     "ref": "aɪ",
+     "actual": "aɪ"
+    },
+    {
+     "kind": "vowel",
+     "key": "TRAP",
+     "ref": "æ",
+     "actual": "ɑː"
+    }
+   ]
+  },
+  {
+   "word": "risks",
+   "start": 86.58,
+   "end": 87.58,
+   "prob": 0.991,
+   "ref_us": "ɹˈɪsks",
+   "ref_gb": "ɹˈɪsks",
+   "actual": "ɑːtɹɪkɹɪsk",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "ɪ"
+    }
+   ]
+  },
+  {
+   "word": "specifically",
+   "start": 87.58,
+   "end": 88.4,
+   "prob": 0.789,
+   "ref_us": "spəsˈɪfɪkli",
+   "ref_gb": "spəsˈɪfɪklɪ",
+   "actual": "ksspəsɪ",
+   "slots": [
+    {
+     "kind": "vowel",
+     "key": "KIT",
+     "ref": "ɪ",
+     "actual": "∅"
+    }
+   ]
+  }
+ ],
+ "source": {
+  "title": "Ri Science Podcast: From the PhD Lab: Traumatic brain injuries, psychiatric risk and population data - with Grace Revill",
+  "url": "https://shows.acast.com/ri-science-podcast/episodes/from-the-phd-lab-traumatic-brain-injuries-psychiatric-risk-a",
+  "license": "Podcast episode, all rights reserved by the publisher; short excerpts for study",
+  "why": "Podcast: found by 'Ri Science Podcast'",
+  "audio_url": "https://sphinx.acast.com/p/open/s/69721f218c404bc523823d33/e/6ae3732db4ef3baecfb1cc86/media.mp3"
+ }
+}

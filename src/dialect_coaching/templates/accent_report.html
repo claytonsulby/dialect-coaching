@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&family=Gentium+Book+Plus&display=swap" rel="stylesheet">
+<style>
+/*__UI_CSS__*/
+/* Accent report: same design system as the clip library (ui.css).
+   Pages: Overview (key figures + vowel chart), Sound map (table), Changes (cards), Sources (numbered, cited as footnotes). */
+body.embed .crumbs,body.embed #title{display:none}
+body.embed .page{padding-top:8px}
+.a{color:var(--a-fg)}.b{color:var(--b-fg)}
+.ipa.big{font-size:20px}
+.fig{position:relative;height:clamp(320px,48vw,520px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mfg)}
+.key{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar .grow{flex:1}
+.pb{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--fg);font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.pb:hover{background:var(--muted)}
+.pb .i{width:13px;height:13px}
+.pb.a .i{color:var(--a)}.pb.b .i{color:var(--b)}
+.pb.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pb.on .i{color:inherit}
+.share{height:5px;width:90px;border-radius:3px;background:var(--muted);overflow:hidden;margin:6px 0 2px}
+.share i{display:block;height:100%}
+td .cell{display:grid;gap:4px;justify-items:start}
+tr.same td{color:var(--mfg)}
+.set{font-weight:600}
+.kw{display:block;font-size:12.5px;color:var(--mfg);max-width:28ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}
+.move{font-size:24px;display:flex;align-items:center;gap:10px}
+.move .small{font-family:var(--sans)}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.side h4{margin:0 0 4px;font-size:13px;font-weight:600}
+.ex{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 0;border-bottom:1px solid var(--border)}
+.ex:last-child{border-bottom:0}
+.ex .sent{flex-basis:100%;font-size:13px;color:var(--mfg)}
+.synth{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mfg);border-top:1px solid var(--border);padding:12px 16px}
+.srcitem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
+.srcitem:last-child{border-bottom:0}
+.srcitem .n{font:600 12px var(--mono);color:var(--ref-fg);background:var(--ref-bg);border-radius:4px;padding:3px 6px;height:fit-content}
+.srcitem.flash{background:var(--hl);box-shadow:inset 3px 0 0 var(--b)}
+.srcitem a{overflow-wrap:anywhere}
+.notes p{margin:0 0 10px;font-size:13.5px;color:var(--mfg)}
+.drop{display:flex;align-items:center;gap:12px;min-height:88px;padding:16px;border:2px dashed var(--border);border-radius:8px;cursor:pointer}
+.drop.over{border-color:var(--a)}
+textarea.paste{width:100%;font:13px/1.4 var(--mono);padding:10px;border:1px solid var(--input);border-radius:6px;background:var(--bg);color:var(--fg)}
+@media(prefers-reduced-motion:no-preference){.mv{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1s ease-out forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(max-width:640px){.side{grid-template-columns:1fr}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<main class="page" id="page">
+  <div class="crumbs" id="crumbs"></div>
+  <div>
+    <h1 class="title" id="title">Accent report</h1>
+    <p class="desc" id="lede"></p>
+  </div>
+  <nav class="subnav" id="subnav" hidden></nav>
+  <div id="view"></div>
+</main>
+
+<script type="application/json" id="report-data">__DATA__</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ipa = s => s === '∅' ? '∅' : '[' + esc(s) + ']';
+const pct = x => Math.round(x * 100) + '%';
+const ICON = {
+  play: '<path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/>',
+  pause: '<path d="M7 4h4v16H7zM13 4h4v16h-4z" fill="currentColor" stroke="none"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+};
+const I = n => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const embed = /(^#|\/)embed/.test(location.hash) || new URLSearchParams(location.search).has('embed');
+if (embed) document.body.classList.add('embed');
+
+const PAGES = [['overview', 'Overview'], ['map', 'Sound map'], ['changes', 'Changes'], ['sources', 'Sources']];
+const SURE = {high: ['Solid', 'st-right'], medium: ['Fair', 'st-unsure'], low: ['Thin', 'st-new']};
+const ui = {page: 'overview', q: '', show: 'all', kind: 'all', sort: 'list', src: null};
+
+const show = D => {
+  if (!Array.isArray(D.audio)) D.audio = [];
+  const rows = D.rows, lab = s => s === 'a' ? D.label_a : D.label_b;
+  document.title = D.title;
+  $('title').textContent = D.title;
+  $('lede').innerHTML = `<span class="chip acc-a"><span class="dot"></span>${esc(D.label_a)}</span> to <span class="chip acc-b"><span class="dot"></span>${esc(D.label_b)}</span> ${esc(D.subtitle || '')}`;
+
+  // ---------- sources: one number per page/URL, examples cite them as footnotes
+  const sources = [], refOf = {}, refByClip = {};
+  D.clips.forEach(c => {
+    const key = c.url || c.title || c.label;
+    if (!(key in refOf)) { refOf[key] = sources.length + 1; sources.push({n: refOf[key], title: c.title || c.label, url: c.url, license: c.license, why: c.why, clips: []}); }
+    sources[refOf[key] - 1].clips.push(c);
+    c.ref = refOf[key];
+    if (c.id) refByClip[c.id] = c.ref;
+  });
+  const ref = clipId => { const n = refByClip[clipId] ?? refByClip[String(clipId).split(':')[0]]; return n ? `<a class="ref" href="#sources-${n}" data-src="${n}" title="Source ${n}">${n}</a>` : ''; };
+
+  // ---------- audio
+  const player = new Audio();
+  let current = null;
+  const pb = (idx, side, label, extra = '') => idx == null || D.audio[idx] == null ? '' : `<button class="pb ${side}" type="button" data-au="${idx}" aria-label="Play ${esc(label)}">${I('play')}${extra || esc(label)}</button>`;
+  const off = () => { if (current) { current.classList.remove('on'); current.querySelector('.i').outerHTML = I('play'); } };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[data-au]');
+    if (!b) return;
+    if (current === b && !player.paused) { player.pause(); return; }
+    off(); current = b;
+    player.src = D.audio[+b.dataset.au];
+    player.play().then(() => { b.classList.add('on'); b.querySelector('.i').outerHTML = I('pause'); }).catch(off);
+  });
+  player.addEventListener('pause', off);
+  player.addEventListener('ended', off);
+
+  const times = s => `${Math.round(s.share * s.n)} of ${s.n} times`;
+  const group = r => (r.kind === 'vowel' ? 'Words like ' : 'For example: ') + r.keywords;
+  const sure = r => { const [t, c] = SURE[r.confidence] || [r.confidence, 'st-new']; return `<span class="chip ${c}"><span class="dot"></span>${esc(t)}</span>`; };
+  const changed = rows.filter(r => r.differs && r.confidence !== 'low' && r.a && r.b);
+  const unsure = rows.filter(r => r.differs && r.confidence === 'low' && r.a && r.b);
+  const S = D.summary;
+
+  // ---------- pages
+  const overview = () => `
+    <section class="panel"><div class="panel-b stats">
+      ${[[S.sets_changed + ' of ' + S.sets_compared, 'vowel groups change'], [S.features_changed + ' of ' + S.features_compared, 'consonant habits change'],
+         [S.minutes_a.toFixed(1) + ' min', 'of ' + D.label_a + ' speech'], [S.minutes_b.toFixed(1) + ' min', 'of ' + D.label_b + ' speech']]
+        .map(([v, l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}
+    </div></section>
+    <section class="panel"><div class="panel-h"><h3>Where the vowels move</h3><div class="legend"><span><i class="key" style="background:var(--a)"></i>${esc(D.label_a)}</span><span><i class="key" style="background:var(--b)"></i>${esc(D.label_b)}</span></div></div>
+      <div class="panel-b"><p class="small" style="margin:0 0 8px">Each dot is a stressed vowel on the IPA vowel chart: front of the mouth on the left, back on the right, tongue high at the top. Arrows run from ${esc(D.label_a)} to ${esc(D.label_b)}; a dashed tail shows a glide. Only changes we are fairly sure of are drawn.</p>
+      <div class="fig"><svg id="chart" role="img" aria-label="Vowel chart showing how each vowel group moves between the two accents"></svg></div></div></section>
+    <section class="panel"><div class="panel-h"><h3>The changes at a glance</h3><a class="btn sm" href="#changes" data-go="changes">See each change</a></div>
+      ${changed.map(r => `<a class="li" href="#changes" data-go="changes" data-row="${esc(r.key)}"><div><div class="t">${esc(r.label)}</div><div class="m">${esc(group(r))}</div></div>
+        <div class="row"><span class="ipa big a">${ipa(r.a.dominant)}</span><span class="small">becomes</span><span class="ipa big b">${ipa(r.b.dominant)}</span> ${sure(r)}</div></a>`).join('') || '<div class="empty panel-b">No differences were found with enough examples.</div>'}</section>
+    ${unsure.length ? `<section class="panel"><div class="panel-h"><h3>Listen for</h3><span class="small">Heard too few times to trust, so check by ear</span></div>
+      ${unsure.map(r => `<div class="li"><div><div class="t">${esc(r.label)}</div><div class="m">${esc(group(r))}</div></div><div class="row"><span class="ipa big a">${ipa(r.a.dominant)}</span><span class="small">may become</span><span class="ipa big b">${ipa(r.b.dominant)}</span><span class="small">${r.a.n + r.b.n} times heard</span></div></div>`).join('')}</section>` : ''}`;
+
+  const hear = (x, side) => x ? `${pb(x.audio, side, `“${x.word}”`)} ${pb(x.sentence_audio, side, 'Sentence')}${ref(x.clip_id)}` : '';
+  const mapRows = () => {
+    const q = ui.q.trim().toLowerCase();
+    let rs = rows.filter(r => (ui.show === 'all' || (ui.show === 'diff') === !!r.differs) && (ui.kind === 'all' || r.kind === ui.kind)
+      && (!q || (r.label + ' ' + r.keywords + ' ' + (r.a?.dominant || '') + ' ' + (r.b?.dominant || '')).toLowerCase().includes(q)));
+    const n = r => (r.a?.n || 0) + (r.b?.n || 0), cf = {high: 0, medium: 1, low: 2};
+    if (ui.sort === 'heard') rs = [...rs].sort((x, y) => n(y) - n(x));
+    if (ui.sort === 'sure') rs = [...rs].sort((x, y) => (cf[x.confidence] ?? 3) - (cf[y.confidence] ?? 3) || n(y) - n(x));
+    if (ui.sort === 'name') rs = [...rs].sort((x, y) => x.label.localeCompare(y.label));
+    const cell = (s, side) => s ? `<div class="cell"><span class="ipa big ${side}">${ipa(s.dominant)}</span><div class="row" style="gap:6px">${hear(s.examples[0], side)}</div><div class="share"><i style="width:${pct(s.share)};background:var(--${side})"></i></div><span class="small">${times(s)}</span></div>` : '<span class="small">not heard</span>';
+    return rs.map(r => `<tr class="${r.differs ? '' : 'same'}"><td><span class="set">${esc(r.label)}</span><span class="kw">${esc(group(r))}</span></td><td>${cell(r.a, 'a')}</td>
+      <td class="small">${!r.differs ? 'same in both' : r.confidence === 'low' ? 'may change to' : 'changes to'}</td><td>${cell(r.b, 'b')}</td>
+      <td class="mono hide-s">${n(r)}</td><td class="hide-s">${sure(r)}</td></tr>`).join('') || `<tr><td colspan="6" class="empty">No sounds match.</td></tr>`;
+  };
+  const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, t]) => `<button type="button" data-seg="${k}" data-v="${v}" aria-pressed="${ui[k] === v}">${t}</button>`).join('')}</div>`;
+  const map = () => `
+    <p class="small" style="margin:0">Each row is a group of words that share a vowel, named after one of them (BATH is bath, ask, dance), or a consonant habit such as dropping the R. The IPA is what the computer's listening model heard most often in each accent's clips; each button plays a real word from those recordings, and the small number says which source it came from.</p>
+    <div class="toolbar"><label class="search">${I('search')}<input id="q" type="search" placeholder="Find a sound or word" value="${esc(ui.q)}"></label>
+      ${seg('show', [['all', 'All'], ['diff', 'Changes'], ['same', 'Same']])}${seg('kind', [['all', 'All sounds'], ['vowel', 'Vowels'], ['feature', 'Consonants']])}
+      <span class="grow"></span><label class="small">Sort <select class="sel" id="sort">${[['list', 'Report order'], ['heard', 'Most heard'], ['sure', 'Surest first'], ['name', 'Name']].map(([v, t]) => `<option value="${v}" ${ui.sort === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+    <section class="panel scroll"><table class="t"><thead><tr><th>Sound</th><th class="a">${esc(D.label_a)}</th><th></th><th class="b">${esc(D.label_b)}</th><th class="hide-s">Times heard</th><th class="hide-s">How sure</th></tr></thead><tbody id="mapBody">${mapRows()}</tbody></table></section>`;
+
+  const exList = (s, side) => (s?.examples || []).map(x => `<div class="ex">
+    ${pb(x.audio, side, `“${x.word}”`)}${ref(x.clip_id)} <span class="ipa">${ipa(x.heard)}</span> ${pb(x.sentence_audio, side, 'Sentence')} ${pb(x.voice_audio, side, 'Computer voice')}${x.voice_ipa ? `<span class="small ipa" title="What the computer voice says">${ipa(x.voice_ipa)}</span>` : ''}
+    ${x.sentence ? `<span class="sent">“${esc(x.sentence)}”</span>` : ''}</div>`).join('') || '<p class="small">No example heard.</p>';
+  const changes = () => `
+    <p class="small" style="margin:0">Real words from the clips (the word, then the whole sentence it came from), and a computer voice saying the group's keyword with only that one sound changed. The computer voice is British for a British accent and American otherwise.</p>
+    <div class="cards">${changed.map(r => `<article class="panel" id="row-${esc(r.key)}">
+      <div class="panel-h"><h3>${esc(r.label)}</h3>${sure(r)}</div>
+      <div class="panel-b" style="display:grid;gap:12px">
+        <div class="small">${esc(group(r))}</div>
+        <div class="move"><span class="ipa a">${ipa(r.a.dominant)}</span><span class="small">becomes</span><span class="ipa b">${ipa(r.b.dominant)}</span></div>
+        <div class="side"><div><h4 class="a">${esc(D.label_a)} · ${times(r.a)}</h4>${exList(r.a, 'a')}</div><div><h4 class="b">${esc(D.label_b)} · ${times(r.b)}</h4>${exList(r.b, 'b')}</div></div>
+      </div>
+      ${r.synth ? `<div class="synth">Computer voice saying <i>${esc(r.synth.word)}</i> ${pb(r.synth.a_audio, 'a', '', `<span class="ipa">${ipa(r.synth.a_ipa)}</span>`)} ${pb(r.synth.b_audio, 'b', '', `<span class="ipa">${ipa(r.synth.b_ipa)}</span>`)} in a phrase ${pb(r.synth.a_phrase, 'a', D.label_a)} ${pb(r.synth.b_phrase, 'b', D.label_b)}</div>` : ''}
+    </article>`).join('') || '<div class="panel empty panel-b">No differences were found with enough examples.</div>'}</div>`;
+
+  const srcPage = () => `
+    <section class="panel">${sources.map(s => `<div class="srcitem${ui.src === s.n ? ' flash' : ''}" id="src-${s.n}"><span class="n">${s.n}</span><div>
+      <div style="font-weight:500">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)} ${I('ext')}</a>` : esc(s.title)}</div>
+      <div class="li m" style="display:flex;padding:0;border:0;margin-top:6px">${s.clips.map(c => `<span class="chip acc-${c.side}"><span class="dot"></span>${esc(lab(c.side))}</span><span>${esc(Math.round(c.duration))} s · ${esc(c.words)} words${c.match != null ? ' · ' + pct(c.match) + ' match' : ''}</span>${c.speaker ? `<span>${esc(c.speaker)}. Only this speaker's words are counted.</span>` : ''}`).join('')}</div>
+      ${s.license ? `<div class="small" style="margin-top:4px">${esc(s.license)}</div>` : ''}${s.why ? `<div class="small">${esc(s.why)}</div>` : ''}
+    </div></div>`).join('')}</section>
+    <section class="panel"><div class="panel-h"><h3>How this was made, and what to trust</h3></div><div class="panel-b notes">${(D.notes || []).map(n => `<p>${esc(n)}</p>`).join('')}</div></section>`;
+
+  const render = () => {
+    const name = Object.fromEntries(PAGES)[ui.page];
+    $('crumbs').innerHTML = `<a href="#overview" data-go="overview">Accent report</a><span class="sep">/</span><span aria-current="page">${esc(name)}</span>`;
+    $('subnav').hidden = false;
+    $('subnav').innerHTML = PAGES.map(([k, t]) => `<a href="#${k}" data-go="${k}" ${ui.page === k ? 'aria-current="page"' : ''}>${t}${k === 'changes' ? `<span class="ct">${changed.length}</span>` : k === 'sources' ? `<span class="ct">${sources.length}</span>` : k === 'map' ? `<span class="ct">${rows.length}</span>` : ''}</a>`).join('');
+    $('view').innerHTML = `<div style="display:grid;gap:14px">${({overview, map, changes, sources: srcPage})[ui.page]()}</div>`;
+    if (ui.page === 'overview') { ro.disconnect(); ro.observe($('chart')); }
+    if (ui.page === 'sources' && ui.src) $('src-' + ui.src)?.scrollIntoView({block: 'center'});
+  };
+  const go = (page, opt = {}) => {
+    ui.page = page; ui.src = opt.src || null; render();
+    if (opt.row) document.getElementById('row-' + opt.row)?.scrollIntoView({block: 'start'});
+    else if (!opt.src) scrollTo(0, 0);
+    history.replaceState(null, '', (embed ? '#embed/' : '#') + (opt.src ? 'sources-' + opt.src : page));
+  };
+  document.addEventListener('click', e => {
+    const r = e.target.closest('[data-src]');
+    if (r) { e.preventDefault(); return go('sources', {src: +r.dataset.src}); }
+    const g = e.target.closest('[data-go]');
+    if (g) { e.preventDefault(); return go(g.dataset.go, {row: g.dataset.row}); }
+    const s = e.target.closest('[data-seg]');
+    if (s) { ui[s.dataset.seg] = s.dataset.v; s.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === s)); $('mapBody').innerHTML = mapRows(); }
+  });
+  document.addEventListener('input', e => { if (e.target.id === 'q') { ui.q = e.target.value; $('mapBody').innerHTML = mapRows(); } });
+  document.addEventListener('change', e => { if (e.target.id === 'sort') { ui.sort = e.target.value; $('mapBody').innerHTML = mapRows(); } });
+
+  // ---------- vowel chart
+  const POS = {i:[0,0],y:[.02,0],'ɪ':[.2,.16],e:[.07,.33],'ø':[.1,.33],'ɛ':[.15,.64],'œ':[.18,.64],'æ':[.2,.85],a:[.12,1],'ɨ':[.5,0],'ʉ':[.56,0],'ᵻ':[.45,.16],'ɘ':[.5,.33],'ɵ':[.56,.36],'ə':[.52,.5],'ɚ':[.56,.5],'ɝ':[.56,.6],'ɜ':[.48,.64],'ɞ':[.56,.66],'ɐ':[.54,.85],u:[1,0],'ɯ':[.94,0],'ʊ':[.8,.16],o:[1,.33],'ɤ':[.94,.33],'ɔ':[1,.64],'ʌ':[.88,.66],'ɑ':[.92,1],'ɒ':[1,.98]};
+  const vowelsOf = s => [...String(s)].filter(c => POS[c]);
+  const vrows = changed.filter(r => r.kind === 'vowel' && vowelsOf(r.a.dominant).length && vowelsOf(r.b.dominant).length);
+  const draw = () => {
+    const svg = $('chart'); if (!svg) return;
+    const W = svg.clientWidth, H = svg.clientHeight, small = W < 520;
+    const m = {l: small ? 26 : 84, r: small ? 26 : 60, t: 30, b: 30}, w = W - m.l - m.r, h = H - m.t - m.b;
+    const P = ([x, y]) => [m.l + w * (y * .42 + x * (1 - y * .42)), m.t + h * y], pt = c => P(POS[c]);
+    let g = `<path d="M${[[0,0],[1,0],[1,1],[0,1]].map(P).map(p => p.join(',')).join('L')}Z" fill="none" stroke="var(--ring)" stroke-width="1.5"/>`;
+    [.33, .64].forEach(y => { const a = P([0, y]), b = P([1, y]); g += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--border)"/>`; });
+    const c0 = P([.5, 0]), c1 = P([.5, 1]);
+    g += `<line x1="${c0[0]}" y1="${c0[1]}" x2="${c1[0]}" y2="${c1[1]}" stroke="var(--border)"/>`;
+    if (!small) [['close', 0], ['open-mid', .64], ['open', 1]].forEach(([t, y]) => { const p = P([0, y]); g += `<text x="${p[0] - 10}" y="${p[1] + 5}" text-anchor="end" font-size="12" fill="var(--mfg)">${t}</text>`; });
+    g += `<defs><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--b)"/></marker></defs>`;
+    const used = [];
+    vrows.forEach(r => {
+      const va = vowelsOf(r.a.dominant), vb = vowelsOf(r.b.dominant), A = pt(va[0]), B = pt(vb[0]);
+      [[va, A, 'a'], [vb, B, 'b']].forEach(([vs, p, s]) => {
+        if (vs.length > 1) { const q = pt(vs[vs.length - 1]); g += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="var(--${s})" stroke-width="1.5" stroke-dasharray="3 5" opacity=".5"/>`; }
+        g += `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--${s})"/>`;
+      });
+      const len = Math.hypot(B[0] - A[0], B[1] - A[1]);
+      if (len > 12) {
+        const ex = B[0] - (B[0] - A[0]) * 8 / len, ey = B[1] - (B[1] - A[1]) * 8 / len;
+        const mx = (A[0] + ex) / 2 + (ey - A[1]) * .15, my = (A[1] + ey) / 2 - (ex - A[0]) * .15;
+        g += `<path class="mv" style="--len:${Math.ceil(len * 1.2)}" d="M${A[0]},${A[1]}Q${mx},${my} ${ex},${ey}" fill="none" stroke="var(--fg)" stroke-width="1.5" marker-end="url(#arb)"/>`;
+      }
+      let lx = B[0] + 9, ly = B[1] - 9;
+      while (used.some(([x, y]) => Math.abs(x - lx) < 70 && Math.abs(y - ly) < 16)) ly += 17;
+      used.push([lx, ly]);
+      const anchor = lx > W - 90 ? 'end' : 'start';
+      if (anchor === 'end') lx = B[0] - 9;
+      g += `<text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="${small ? 11 : 13}" font-family="Geist,sans-serif" font-weight="600" fill="var(--fg)">${esc(r.label)}</text>`;
+    });
+    if (!vrows.length) g += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="var(--mfg)">No vowel changes with enough examples</text>`;
+    svg.innerHTML = g;
+  };
+  const ro = new ResizeObserver(draw);
+
+  const fromHash = () => {
+    const h = location.hash.replace(/^#(embed\/?)?/, '');
+    const sm = h.match(/^sources-(\d+)$/);
+    ui.page = sm ? 'sources' : (PAGES.some(([k]) => k === h) ? h : 'overview');
+    ui.src = sm ? +sm[1] : null;
+    render();
+  };
+  addEventListener('hashchange', fromHash);
+  fromHash();
+};
+
+// ---------- load: embedded data, or the empty viewer
+let embedded = null;
+try { embedded = JSON.parse($('report-data').textContent); } catch (e) {}
+if (embedded && Array.isArray(embedded.rows)) show(embedded);
+else {
+  $('crumbs').innerHTML = '<span aria-current="page">Accent report viewer</span>';
+  $('title').textContent = 'Open an accent report';
+  $('lede').innerHTML = 'Drop a <code>report_data.json</code> (from <code>dialect-coaching trial</code> or <code>compare</code>) here, choose it, or paste its JSON. Nothing leaves your browser.';
+  $('view').innerHTML = `<div style="display:grid;gap:12px"><label class="drop" id="drop"><input type="file" id="file" accept=".json,application/json"><span>Choose or drop a JSON file</span></label>
+    <textarea class="paste" id="paste" rows="6" placeholder="…or paste the JSON here"></textarea><div><button class="btn primary" id="pasteGo" type="button">Show report</button></div><p class="small" id="loadErr" role="alert"></p></div>`;
+  const tryShow = text => {
+    try { const D = JSON.parse(text); if (!D || !Array.isArray(D.rows)) throw new Error('No "rows" list: this is not report data.'); show(D); }
+    catch (e) { $('loadErr').textContent = 'Could not read that: ' + e.message; }
+  };
+  const drop = $('drop'), readFile = f => f && f.text().then(tryShow);
+  $('file').addEventListener('change', e => readFile(e.target.files[0]));
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); readFile(e.dataTransfer.files[0]); });
+  $('pasteGo').addEventListener('click', () => tryShow($('paste').value));
+}
+}
+</script>
+</body>
+</html>
