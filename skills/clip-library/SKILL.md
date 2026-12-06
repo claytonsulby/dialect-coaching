@@ -115,7 +115,7 @@ browser from each word's `v` ([set, heard] pairs). Deep link:
 `#compare?a=Label1|Label2&sp=Label=<sample>:<speaker>&rows=words&q=water`.
 Every build writes `WORKDIR/synth_requests.json`; on the Mac run
 `dialect-coaching synth -w WORKDIR` (MCP `synth_accents`), then rebuild:
-`synth/<key>.mp3` is copied next to the page and the cells fill in.
+the clips are packed into a few sprite files (`synth/s<n>.mp3`, 60 clips each, 0.3 s apart; needs ffmpeg) and each cell plays its own range. An artifact holds at most 512 files, so never publish one file per clip.
 
 ### Sending corrections to the pipeline
 

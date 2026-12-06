@@ -86,7 +86,7 @@ def transcript(text: str, words: list[dict]) -> tuple[list[dict], list[dict], li
                     shown, ti = toks[k], k + 1
                     break
         out.append({"w": shown, "s": round(w["start"], 2), "e": round(w["end"], 2),
-                    "ipa": w.get("actual", ""), "sets": [x["key"] for x in w["slots"]],
+                    "ipa": "".join(x[0] for x in w["phones"]) if w.get("phones") else w.get("actual", ""), "sets": [x["key"] for x in w["slots"]],
                     "sp": w.get("speaker"), "_sn": w.get("sentence"),
                     **({"v": [[x["key"], x["actual"]] for x in w["slots"]]} if w["slots"] else {}),
                     # sub-word timing: each sound heard with its times, and which sound each letter spells
@@ -279,25 +279,64 @@ def synth_requests(work: Path, data: dict, searched: dict) -> list[dict]:
     return reqs
 
 
-def synth_files(work: Path, out: Path, reqs: list[dict]) -> dict:
-    """Copy rendered synthetic clips (WORKDIR/synth/<key>.mp3 + index.json) next to the page.
+SPRITE_GAP = 0.3   # seconds of silence between clips in a synth sprite
+SPRITE_SIZE = 60   # clips per sprite file
 
-    Returns {"<accent>|<text>": {"f": "synth/<key>.mp3", "ipa": ...}} for the Compare page.
+
+def _pcm(src: Path, rate: int = 24000) -> bytes | None:
+    try:
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-f", "s16le", "-ac", "1", "-ar", str(rate), "-"],
+                           capture_output=True, check=True)
+        return r.stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def synth_files(work: Path, out: Path, reqs: list[dict] | None = None) -> dict:
+    """Pack rendered synthetic clips (WORKDIR/synth/<key>.mp3 + index.json) next to the page.
+
+    Clips are joined into a few "sprite" files (synth/s<n>.mp3, SPRITE_SIZE clips each, with
+    SPRITE_GAP of silence between them) because an artifact holds at most 512 files.
+    Returns {"<accent>|<text>": {"f": "synth/s0.mp3", "s": start, "e": end, "ipa": ...}}.
+    Without ffmpeg it falls back to one file per clip ({"f": "synth/<key>.mp3"}).
     """
     idx_file = work / "synth" / "index.json"
     if not idx_file.exists():
         return {}
     idx = json.loads(idx_file.read_text())
+    items = [(k, m) for k, m in sorted(idx.items(), key=lambda kv: (kv[1].get("accent", ""), kv[1].get("kind", ""), kv[0]))
+             if not k.startswith("_") and (work / "synth" / f"{k}.mp3").exists()]
+    if not items:
+        return {}
+    (out / "synth").mkdir(parents=True, exist_ok=True)
     res = {}
-    for key, meta in idx.items():
-        if key.startswith("_"):
+    rate = 24000
+    have_ffmpeg = shutil.which("ffmpeg") is not None
+    if not have_ffmpeg:
+        for key, meta in items:
+            shutil.copyfile(work / "synth" / f"{key}.mp3", out / "synth" / f"{key}.mp3")
+            res[f"{meta['accent']}|{synth_text(meta['text'])}"] = {"f": f"synth/{key}.mp3", "ipa": meta.get("ipa", "")}
+        return res
+    gap = b"\0\0" * int(rate * SPRITE_GAP)
+    n = 0
+    for i in range(0, len(items), SPRITE_SIZE):
+        buf, t, entries = bytearray(gap), SPRITE_GAP, []
+        for key, meta in items[i:i + SPRITE_SIZE]:
+            pcm = _pcm(work / "synth" / f"{key}.mp3", rate)
+            if not pcm:
+                continue
+            d = len(pcm) / 2 / rate
+            entries.append((meta, round(t, 3), round(t + d, 3)))
+            buf += pcm + gap
+            t += d + SPRITE_GAP
+        if not entries:
             continue
-        src = work / "synth" / f"{key}.mp3"
-        if not src.exists():
-            continue
-        (out / "synth").mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(src, out / "synth" / f"{key}.mp3")
-        res[f"{meta['accent']}|{synth_text(meta['text'])}"] = {"f": f"synth/{key}.mp3", "ipa": meta.get("ipa", "")}
+        name = f"synth/s{n}.mp3"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", "-",
+                        "-c:a", "libmp3lame", "-b:a", "64k", str(out / name)], input=bytes(buf), check=True)
+        for meta, s0, e0 in entries:
+            res[f"{meta['accent']}|{synth_text(meta['text'])}"] = {"f": name, "s": s0, "e": e0, "ipa": meta.get("ipa", "")}
+        n += 1
     return res
 
 

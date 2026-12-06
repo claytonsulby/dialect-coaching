@@ -619,13 +619,17 @@ const cmpStats = label => {
 // the best real example of a list of word occurrences: the commonest word, said for long enough to hear
 const bestEx = (list, k = 2) => { const f = {}; list.forEach(x => { const t = synthText(x.c.words[x.i].w); f[t] = (f[t] || 0) + 1; });
   const seen = new Set();
-  return list.slice().sort((a, b) => { const ta = synthText(a.c.words[a.i].w), tb = synthText(b.c.words[b.i].w), da = a.c.words[a.i].e - a.c.words[a.i].s, db = b.c.words[b.i].e - b.c.words[b.i].s;
-    return (f[tb] - f[ta]) || ((db >= .25) - (da >= .25)) || db - da; }).filter(x => { const t = synthText(x.c.words[x.i].w); if (seen.has(t)) return false; seen.add(t); return true; }).slice(0, k); };
+  // a typical take, not the longest: the longest are usually where the timing slipped
+  const durs = {}; list.forEach(x => { const w = x.c.words[x.i], t = synthText(w.w); (durs[t] = durs[t] || []).push(w.e - w.s); });
+  const med = {}; Object.entries(durs).forEach(([t, d]) => { d.sort((a, b) => a - b); med[t] = d[d.length >> 1]; });
+  const off = x => { const w = x.c.words[x.i]; return Math.abs((w.e - w.s) - med[synthText(w.w)]); };
+  return list.slice().sort((a, b) => { const ta = synthText(a.c.words[a.i].w), tb = synthText(b.c.words[b.i].w);
+    return (f[tb] - f[ta]) || off(a) - off(b); }).filter(x => { const t = synthText(x.c.words[x.i].w); if (seen.has(t)) return false; seen.add(t); return true; }).slice(0, k); };
 const heardTxt = h => h === '∅' ? 'dropped' : '[' + h + ']';
 const cpBtn = (src, s, e, label, title = '') => `<button class="cp" type="button" data-cp="${esc(src)}|${s ?? ''}|${e ?? ''}" title="${esc(title || 'Play')}">${I('play')}<span>${esc(label)}</span></button>`;
 const wordBtn = ({c, i}) => { const w = c.words[i]; return cpBtn(c.audio, w.s - 0.05, w.e + 0.07, synthText(w.w), `${titleOf(c)} · ${spName(c, w.sp || 'S1') || 'Speaker'} · ${fmt(w.s)}`) + ref(c); };
 const synthCell = (label, texts) => { const t = texts.find(x => synthOf(label, x)) ?? texts[0]; const y = t != null && synthOf(label, t);
-  return y ? `${cpBtn(y.f, null, null, t, 'Computer voice in ' + label)}${y.ipa ? `<div class="mono small">/${esc(y.ipa)}/</div>` : ''}` : t != null ? `<span class="small muted" title="The computer voice has not said this yet. It is made on your Mac on the next run.">${esc(t.length > 40 ? t.slice(0, 40) + '…' : t)} · not made yet</span>` : ''; };
+  return y ? `${cpBtn(y.f, y.s != null ? Math.max(0, y.s - 0.03) : null, y.e != null ? y.e + 0.06 : null, t, 'Computer voice in ' + label)}${y.ipa ? `<div class="mono small">/${esc(y.ipa)}/</div>` : ''}` : t != null ? `<span class="small muted" title="The computer voice has not said this yet. It is made on your Mac on the next run.">${esc(t.length > 40 ? t.slice(0, 40) + '…' : t)} · not made yet</span>` : ''; };
 const cmpHead = cols => `<tr><th>${{sounds: 'Sound', words: 'Word', sentences: 'Sentence'}[view.cmp.rows]}</th>${cols.map((l, k) => `<th><span class="dot" style="background:${CMPC[k % CMPC.length]}"></span>${esc(l)}</th>${view.cmp.synth ? `<th class="syn" title="${esc((L.synth_accents || {})[l]?.method || 'A computer voice saying it the way this accent would')}">${esc(l)}<div class="small">computer voice</div></th>` : ''}`).join('')}</tr>`;
 const cmpRows = (cols, S) => {
   const v = view.cmp, q = synthText(v.q), lim = 40 + v.more;
@@ -693,14 +697,14 @@ const pageCompare = () => {
   const segB = (k, opts) => `<div class="seg" role="group">${opts.map(([val, t]) => `<button type="button" data-cmpseg="${k}" data-v="${val}" aria-pressed="${v[k] === val}">${t}</button>`).join('')}</div>`;
   const notes = cols.map((l, j) => S[j].via === 'tagged' ? `${l}: no speaker is heard as this accent yet, so this column uses every speaker in samples tagged ${l}.` : !S[j].n ? `${l}: no speakers yet.` : '').filter(Boolean);
   const body = cmpRows(cols, S), more = v.rows !== 'sounds' && (v._total || 0) > 40 + v.more;
-  return `${crumbs([['Compare']])}<div class="spread"><div><h1 class="title">Compare</h1><p class="desc">Hear sounds, words and sentences side by side.</p></div>${L.report ? `<a class="btn" href="#report">${I('file')}Written report</a>` : ''}</div>
+  return `${crumbs([['Compare']])}<div class="spread"><div><h1 class="title">Compare</h1><p class="desc">Hear sounds, words and sentences side by side.</p></div></div>
   <section class="panel"><div class="panel-b cmpctl">
     <div class="cols">${cols.map((l, j) => `<div class="colpick"><span class="chip"><span class="dot" style="background:${CMPC[j % CMPC.length]}"></span>${esc(l)}${cols.length > 1 ? `<button type="button" data-cmprm="${esc(l)}" aria-label="Remove ${esc(l)}">${I('x')}</button>` : ''}</span>${spOptions(l)}</div>`).join('')}
       <button class="btn sm" type="button" data-cmpadd>${I('plus')}Add accent</button></div>
     <div class="toolbar">${segB('rows', [['sounds', 'Sounds'], ['words', 'Words'], ['sentences', 'Sentences']])}${v.rows === 'sounds' ? segB('show', [['diff', 'Changes'], ['all', 'All'], ['same', 'Same']]) : ''}
       <label class="search">${I('search')}<input id="cmpq" value="${esc(v.q)}" placeholder="${v.rows === 'sounds' ? 'Find a sound' : v.rows === 'words' ? 'Find a word' : 'Find a sentence'}" aria-label="Find"></label>
       <span class="grow"></span><label class="switch"><input type="checkbox" id="cmpSyn" ${v.synth ? 'checked' : ''}>Computer voice</label></div>
-    ${notes.length ? `<p class="small" style="margin:0">${notes.map(esc).join('<br>')}</p>` : ''}</div></section>
+</div></section>
   ${v.rows === 'sounds' ? `<section class="panel"><div class="panel-h"><h3>Where the vowels sit</h3><div class="legend">${cols.map((l, j) => `<span><i class="key" style="background:${CMPC[j % CMPC.length]}"></i>${esc(l)}</span>`).join('')}</div></div><div class="panel-b"><p class="small" style="margin:0 0 8px">Each dot is the vowel most often heard for a word group: front of the mouth on the left, tongue high at the top. Arrows run from ${esc(cols[0] || '')} to each other accent.${v.show === 'all' ? '' : ' Only groups that move are drawn.'}</p><div class="fig">${cmpChart(cols, S)}</div></div></section>` : ''}
   <section class="panel cmpwrap"><table class="t cmp"><thead>${cmpHead(cols)}</thead><tbody>${body || `<tr><td colspan="${1 + cols.length * (v.synth ? 2 : 1)}" class="empty">${v.rows === 'words' && cols.length > 1 ? 'No word is said in every column yet.' : 'Nothing to compare yet.'}</td></tr>`}</tbody></table>
   ${more ? `<div class="panel-b"><button class="btn" type="button" data-cmpmore>Show more (${(v._total || 0) - 40 - v.more} left)</button></div>` : ''}</section>`;
