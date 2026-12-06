@@ -11,5 +11,23 @@
   "license": "CC BY-SA 4.0",
   "why": "Wikimedia Commons: found by 'The Rest Is History'",
   "audio_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/119_Satish_Bhagwani_Recalls_Childhood_Memories%2C_Civic_Transitions%2C_and_Changing_Social_Bonds_in_Camp_Life.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
- }
+ },
+ "speakers": [
+  {
+   "id": null,
+   "seconds": 0.0,
+   "words": 0,
+   "accent": null,
+   "accent_scores": [],
+   "accents": [],
+   "accent_evidence": [],
+   "language": null
+  }
+ ],
+ "speaker_turns": [],
+ "diarizer": null,
+ "searched_as": "Posh British (RP)",
+ "language": "en",
+ "language_prob": 0.0,
+ "timing": null
 }

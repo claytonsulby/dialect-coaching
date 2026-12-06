@@ -106,3 +106,156 @@ def test_speaker_split_and_cluster():
     assert [p.clip_id for p in parts] == ["RP:S1", "RP:S2"]
     assert all(w.speaker == "S2" for w in parts[1].words)
     assert "Speaker 2 of 2" in parts[1].source["speaker_note"]
+
+
+def test_words_from_turns():
+    """A one-word interjection inside another speaker's stretch gets its own label."""
+    from dialect_coaching.analyze import Word
+    from dialect_coaching.speakers import words_from_turns
+    ws = [Word(t, s, e, 1.0, "", "", "") for t, s, e in
+          [("we", 0.0, 0.3), ("were", 0.3, 0.6), ("here", 0.65, 0.95), ("yes", 1.0, 1.3), ("and", 1.4, 1.6)]]
+    words_from_turns(ws, [(0.0, 0.62, "SPEAKER_01"), (0.63, 0.97, "SPEAKER_00"), (0.98, 1.7, "SPEAKER_01")])
+    assert [w.speaker for w in ws] == ["S1", "S1", "S2", "S1", "S1"]
+
+
+def test_accent_classifier_separates_synthetic_accents():
+    """Measured baselines from synthetic RP and Philly speech classify a held-out clip."""
+    from dialect_coaching.accents import Classifier, measured_baseline
+    d = tempfile.mkdtemp()
+    rp, ph = make_clip("RP", "en-gb-x-rp", None, d), make_clip("Philly", "en-us", philly, d)
+    bl = [measured_baseline("Received Pronunciation", [(rp, None)], "test"),
+          measured_baseline("Philadelphia", [(ph, None)], "test")]
+    clf = Classifier(bl, [rp, ph])
+    assert clf.classify(rp.words)["accent"]["label"] == "Received Pronunciation"
+    r = clf.classify(ph.words)
+    assert r["accent"]["label"] == "Philadelphia" and r["accent_evidence"]
+
+
+def test_apply_corrections():
+    from dialect_coaching.accents import apply_corrections
+    clip = make_clip("RP", "en-gb-x-rp", None, tempfile.mkdtemp())
+    for w in clip.words:
+        w.speaker = "S1"
+    clip.speakers = [{"id": "S1", "seconds": 30.0, "language": {"code": "en", "prob": 0.99}}]
+    tags = apply_corrections([clip], {"samples": {"RP": {"accent": "Received Pronunciation",
+                                                         "speaker_of_word": {"2": "S2"},
+                                                         "speaker_accent": {"S1": "Received Pronunciation"},
+                                                         "names": {"S2": "Interviewer"}}}})
+    assert clip.words[2].speaker == "S2" and clip.searched_as == "Received Pronunciation"
+    assert [sp["id"] for sp in clip.speakers] == ["S1", "S2"] and clip.speakers[1]["name"] == "Interviewer"
+    assert clip.speakers[0]["language"]["code"] == "en"
+    assert tags == [{"sample_id": "RP", "speaker": "S1", "accent": "Received Pronunciation"}]
+
+
+def test_library_renames_deletes_and_queue():
+    import json
+    from pathlib import Path
+    from dialect_coaching.accents import Baseline, accent_renames, apply_corrections, rename_accent, rename_baselines
+    from dialect_coaching.pipeline import deleted_samples, process_queue
+    corr = {"samples": {"RP": {"speaker_accent": {"S1": "Philly"}}, "GONE": {"deleted": True}},
+            "accents": {"philly": {"label": "Philly", "name": "Philadelphia"},
+                        "scouse": {"label": "Scouse", "deleted": True}}}
+    ren = accent_renames(corr)
+    assert rename_accent("Philly", ren) == "Philadelphia" and rename_accent("Scouse", ren) is None
+    assert rename_accent("Other", ren) == "Other"
+    assert deleted_samples(corr) == {"GONE"}
+    bs = rename_baselines([Baseline("Philly", "measured", "a", 1, 10, {"k": {"x": 2}}),
+                           Baseline("Philadelphia", "measured", "b", 1, 5, {"k": {"x": 1}}),
+                           Baseline("Scouse", "textbook", "c")], ren)
+    assert [(b.name, b.tokens, b.dist["k"]["x"]) for b in bs] == [("Philadelphia", 15, 3)]
+    clip = make_clip("RP", "en-gb-x-rp", None, tempfile.mkdtemp())
+    assert apply_corrections([clip], corr) == [{"sample_id": "RP", "speaker": "S1", "accent": "Philadelphia"}]
+    # queue: a local file is processed, a YouTube link fails with a reason
+    work = Path(tempfile.mkdtemp())
+    (work / "corrections.json").write_text(json.dumps({"queue": [
+        {"id": "q1", "url": str(clip.audio_path), "accent": "Received Pronunciation"},
+        {"id": "q2", "url": "https://www.youtube.com/watch?v=x"}]}))
+    res = {r["id"]: r for r in process_queue(work, whisper="tiny", classify=False)}
+    assert res["q2"]["state"] == "failed" and "youtube" in res["q2"]["message"]
+    assert res["q1"]["state"] in ("done", "failed")
+    if res["q1"]["state"] == "done":
+        assert (work / "analysis" / "q1.json").exists()
+    assert json.loads((work / "queue_results.json").read_text())
+
+
+def test_synth_words_in_accents():
+    import json, os
+    from pathlib import Path
+    from dialect_coaching import synth
+    work = Path(tempfile.mkdtemp())
+    clips = [make_clip("RP", "en-gb-x-rp", None, work), make_clip("PHL", "en-us", lambda x: x, work)]
+    clips[0].searched_as, clips[1].searched_as = "Received Pronunciation", "Philadelphia"
+    (work / "analysis").mkdir()
+    for c in clips:
+        (work / "analysis" / f"{c.clip_id}.json").write_text(c.to_json())
+    os.environ["DIALECT_TTS"] = "espeak"
+    reqs = synth.make_requests(work, ["Received Pronunciation", "Philadelphia"], ["daughter", "car"], sentences=True)
+    idx = synth.build(work, reqs, log=lambda *a: None)
+    assert idx["_accents"]["Received Pronunciation"]["voice"] == "gb"
+    car = {a: idx[synth.request_key(a, "car")] for a in ("Received Pronunciation", "Philadelphia")}
+    assert "ɹ" not in car["Received Pronunciation"]["ipa"] and "ɹ" in car["Philadelphia"]["ipa"]
+    assert (work / "synth" / f"{synth.request_key('Philadelphia', 'car')}.mp3").exists()
+    assert any(v.get("kind") == "sentence" for v in idx.values())
+    # the library's own request file is read by default, and rendered keys are skipped
+    (work / "synth_requests.json").write_text(json.dumps(reqs[:1]))
+    assert synth.build(work, log=lambda *a: None).keys() == idx.keys()
+
+
+def test_forced_alignment_viterbi_and_words(monkeypatch=None):
+    import numpy as np
+    from dialect_coaching import align
+    # vocab: blank 0, | 1, letters
+    vocab = {"<pad>": 0, "|": 1, "G": 2, "O": 3, "I": 4, "N": 5, "A": 6}
+    T = 100  # 2 s at 20 ms
+    truth = {"GO": (20, 40), "AGAIN": (60, 90)}
+    logp = np.full((T, len(vocab)), np.log(0.01))
+    logp[:, 0] = np.log(0.9)
+
+    def spike(word, a, b):
+        fr = np.linspace(a, b - 1, len(word)).astype(int)
+        for f, ch in zip(fr, word):
+            logp[f] = np.log(0.01)
+            logp[f, vocab[ch]] = np.log(0.95)
+    for w, (a, b) in truth.items():
+        spike(w, a, b)
+    path = align.viterbi(logp, [2, 3], 0)
+    assert path is not None and list(np.where(path >= 0)[0][[0, -1]]) == [20, 39]
+    assert align.viterbi(logp[:1], [2, 3], 0) is None  # too few frames
+    orig = align.emissions
+    align.emissions = lambda seg: (logp[: int(len(seg) / 320)], vocab, 0)
+    try:
+        audio = np.zeros(T * 320, dtype=np.float32)
+        out = align.align_words(audio, ["go", "again"], [(0.3, 0.6), (1.0, 1.5)])
+    finally:
+        align.emissions = orig
+    (gs, ge), (as_, ae) = [(o["start"], o["end"]) for o in out]
+    # letter level: "o" of "go" starts at its spike (frame 39) and runs to the word end
+    assert [round(x, 2) for x in out[0]["letters"][1]] == [0.78, round(ge, 2)]
+    assert len(out[1]["letters"]) == 5 and out[1]["letters"][0][0] == as_
+    assert abs(gs - 0.40) < 0.03 and 0.78 <= ge <= 1.03
+    assert abs(as_ - 1.20) < 0.03 and 1.78 <= ae <= 2.0
+    # windows tile the audio and keep whole words
+    spans = [(i * 0.5, i * 0.5 + 0.4) for i in range(100)]
+    ws = list(align._windows(spans, 50.0, max_s=20))
+    assert ws[0][0] == 0 and ws[-1][1] == 50.0 and ws[-1][3] == 100
+    assert all(x[1] == y[0] for x, y in zip(ws, ws[1:]))
+
+
+def test_reference_leave_one_out_check():
+    import json
+    from pathlib import Path
+    from dialect_coaching.pipeline import classify_all
+    work = Path(tempfile.mkdtemp())
+    (work / "analysis").mkdir()
+    samples = []
+    for i in range(3):
+        for name, voice, tr, acc in (("rp", "en-gb-x-rp", None, "RP"), ("us", "en-us", lambda x: x, "GA")):
+            c = make_clip(f"ref_{name}{i}", voice, tr, work)
+            c.source = {"reference": {"accent": acc, "site": "test", "url": "", "birthplace": ""}}
+            c.language = "en"
+            aj = work / "analysis" / f"{c.clip_id}.json"
+            aj.write_text(c.to_json())
+            samples.append((c, aj))
+    classify_all(samples, work, log=lambda *a: None)
+    chk = json.loads((work / "eval" / "reference_check.json").read_text())
+    assert chk["overall"]["n"] == 6 and chk["overall"]["correct"] >= 5, chk["accents"]

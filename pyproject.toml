@@ -26,8 +26,8 @@ dependencies = [
 
 [project.optional-dependencies]
 voice = ["kokoro>=0.9.4"]
-speakers = ["speechbrain>=1.0,<1.1", "scikit-learn>=1.3"]
-full = ["kokoro>=0.9.4", "speechbrain>=1.0,<1.1", "scikit-learn>=1.3"]
+speakers = ["speechbrain>=1.0,<1.1", "scikit-learn>=1.3", "pyannote.audio>=3.1,<3.4"]
+full = ["kokoro>=0.9.4", "speechbrain>=1.0,<1.1", "scikit-learn>=1.3", "pyannote.audio>=3.1,<3.4"]
 
 [project.scripts]
 dialect-coaching = "dialect_coaching.cli:app"

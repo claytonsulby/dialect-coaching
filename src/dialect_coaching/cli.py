@@ -144,5 +144,120 @@ def library(
     console.print(f"[bold green]Clip library written:[/bold green] {out} (keep it out of git: the audio is third-party)")
 
 
+@app.command()
+def baseline(
+    name: Annotated[str, typer.Option("--name", help="Accent name, ideally a seed profile name, e.g. 'Received Pronunciation'")],
+    work: Annotated[Path, typer.Option("--work", "-w")] = Path("data/trial"),
+    saa_birthplace: Annotated[Optional[str], typer.Option("--saa-birthplace", help="Regex on Speech Accent Archive birthplace")] = None,
+    limit: Annotated[int, typer.Option()] = 8,
+):
+    """Build a measured accent baseline from an accent site's labelled speakers
+    and add it to work/baselines.json. (The coach's own tags are never used.)"""
+    import json as _json
+    from dialect_coaching.accents import (baseline_from_speech_accent_archive, baselines_from_tags,
+                                          load_baselines, save_baselines)
+    from dialect_coaching.analyze import ClipAnalysis
+    path = work / "baselines.json"
+    have = {b.name: b for b in load_baselines(path)}
+    new = []
+    if saa_birthplace:
+        new.append(baseline_from_speech_accent_archive(name, saa_birthplace, work, limit,
+                                                       log=lambda m: console.print(f"[dim]{m}[/dim]")))
+    for b in new:
+        have[b.name] = b
+        console.print(f"{b.name}: {b.speakers} speakers, {b.tokens} sounds ({b.source})")
+    save_baselines(list(have.values()), path)
+
+
+@app.command()
+def classify(
+    work: Annotated[Path, typer.Option("--work", "-w")] = Path("data/trial"),
+):
+    """Label every speaker in work/analysis with their own accent; writes work/accents.json."""
+    from dialect_coaching.analyze import ClipAnalysis
+    from dialect_coaching.pipeline import classify_all
+    from dialect_coaching.pipeline import all_samples
+    samples = all_samples(work)
+    classify_all(samples, work, log=lambda m: console.print(f"[dim]{m}[/dim]"))
+
+
+@app.command("process-queue")
+def process_queue_cmd(
+    work: Annotated[Path, typer.Option("--work", "-w")] = Path("data/trial"),
+    whisper: Annotated[str, typer.Option("--whisper")] = "small",
+):
+    """Fetch and analyse the samples the coach added in the clip library
+    (corrections.json "queue"); writes work/queue_results.json."""
+    from dialect_coaching.pipeline import process_queue
+    res = process_queue(work, whisper, log=lambda m: console.print(f"[dim]{m}[/dim]"))
+    for r in res:
+        console.print(f"{r['state']:7} {r['id']}  {r['message']}")
+
+
+@app.command()
+def synth(
+    work: Annotated[Path, typer.Option("--work", "-w")] = Path("data/trial"),
+    accent: Annotated[list[str], typer.Option("--accent", "-a", help="Ad hoc: accent label; repeat for each")] = [],
+    word: Annotated[list[str], typer.Option("--word", help="Ad hoc: only these words")] = [],
+    sentences: Annotated[bool, typer.Option("--sentences")] = False,
+    limit: Annotated[int, typer.Option("--limit")] = 0,
+):
+    """Say each requested word or sentence in its accent with the computer voice.
+    Reads work/synth_requests.json (from the library build), or builds requests
+    from --accent; writes work/synth/<key>.mp3 and work/synth/index.json."""
+    from dialect_coaching.synth import build, make_requests
+    reqs = make_requests(work, accent, word or None, sentences, limit) if accent else None
+    build(work, reqs, log=lambda m: console.print(f"[dim]{m}[/dim]"))
+
+
+@app.command()
+def realign(
+    work: Annotated[Path, typer.Option("--work", "-w")] = Path("data/trial"),
+    force: Annotated[bool, typer.Option("--force")] = False,
+):
+    """Give every analysis in work/analysis exact word boundaries (forced
+    alignment) and re-read each word's sounds. Re-label speakers afterwards
+    (trial --cached does both)."""
+    from dialect_coaching.analyze import ClipAnalysis
+    from dialect_coaching.analyze import realign as _realign
+    for p in sorted((work / "analysis").glob("*.json")):
+        if ":" in p.stem:
+            continue
+        a = ClipAnalysis.load(p)
+        if a.timing == "ctc" and not force:
+            from dialect_coaching.analyze import snap_letters
+            p.write_text(snap_letters(a).to_json())  # cheap: letters onto phone boundaries
+            continue
+        if a.timing == "ctc+snap" and not force:
+            continue
+        a = _realign(a, log=lambda m: console.print(f"[dim]{m}[/dim]"))
+        p.write_text(a.to_json())
+
+
+@app.command()
+def references(
+    work: Annotated[Path, typer.Option("--work", "-w")] = Path("data/trial"),
+    sets: Annotated[Path, typer.Option("--sets")] = Path("trials/references.json"),
+    whisper: Annotated[str, typer.Option("--whisper")] = "small",
+):
+    """Add labelled reference recordings from accent sites (Speech Accent
+    Archive) as samples, then reclassify and write work/eval/reference_check.json:
+    how often the classifier puts each reference speaker back in its own accent."""
+    import json as _json
+    from dialect_coaching.analyze import ClipAnalysis
+    from dialect_coaching.pipeline import classify_all
+    from dialect_coaching.references import fetch_references
+    log = lambda m: console.print(f"[dim]{m}[/dim]")  # noqa: E731
+    fetch_references(work, _json.loads(sets.read_text()), whisper, log)
+    from dialect_coaching.pipeline import all_samples
+    samples = [(a, p) for a, p in all_samples(work) if ":" not in p.stem]
+    classify_all(samples, work, log)
+    chk = work / "eval" / "reference_check.json"
+    if chk.exists():
+        d = _json.loads(chk.read_text())
+        for k, v in d["accents"].items():
+            console.print(f"{k}: {v['correct']}/{v['n']} right, {v['unclassified']} unclassified, confused with {v['confused_with']}")
+
+
 if __name__ == "__main__":
     app()

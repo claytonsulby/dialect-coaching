@@ -1,0 +1,13 @@
+[
+ {"accent": "Received Pronunciation (RP)", "source": "saa", "limit": 6,
+  "birthplace": "london, uk|oxford, uk|cambridge, uk|surrey|kent, uk|sussex|berkshire|hampshire|buckinghamshire|hertfordshire",
+  "note": "Southern England speakers; the archive does not label RP itself"},
+ {"accent": "Philadelphia / Delaware County (Delco)", "source": "saa", "limit": 6,
+  "birthplace": "philadelphia|delaware county|media, pennsylvania|chester, pennsylvania|upper darby|drexel hill|norristown|camden, new jersey"},
+ {"accent": "General American", "source": "saa", "limit": 6,
+  "birthplace": "iowa|nebraska|kansas|ohio|indiana|illinois|minnesota|colorado|washington, usa|oregon"},
+ {"accent": "New York City", "source": "saa", "limit": 6, "birthplace": "new york, new york|brooklyn|bronx|queens, new york"},
+ {"accent": "Boston", "source": "saa", "limit": 6, "birthplace": "boston, massachusetts|dorchester, massachusetts|quincy, massachusetts"},
+ {"accent": "Southern US", "source": "saa", "limit": 6, "birthplace": "alabama|mississippi|atlanta|tennessee|louisiana|south carolina"},
+ {"accent": "Scouse (Liverpool)", "source": "saa", "limit": 6, "birthplace": "liverpool"}
+]
