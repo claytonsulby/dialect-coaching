@@ -274,6 +274,17 @@ def synth_requests(work: Path, data: dict, searched: dict) -> list[dict]:
                 sents.append(" ".join(w["w"] for w in c["words"][s["a"]:s["b"] + 1]))
     for a in [l for l in searched if l in accents]:
         reqs += [{"key": synth_key(a, t), "accent": a, "text": synth_text(t), "kind": "sentence"} for t in dict.fromkeys(sents)]
+    # compares the coach built (the db collection `compares`, exported to WORKDIR/compares.json):
+    # every computer-voice column says every word, phrase and clip row
+    cf = work / "compares.json"
+    if cf.exists():
+        for x in json.loads(cf.read_text()):
+            voices = [c["v"] for c in x.get("cols", []) if c.get("t") == "voice"]
+            texts = [r.get("text") if r.get("t") == "clip" else r.get("v") for r in x.get("rows", []) if r.get("t") in ("word", "text", "clip")]
+            reqs += [{"key": synth_key(a, t), "accent": a, "text": synth_text(t), "kind": "compare"}
+                     for a in voices for t in texts if t and synth_text(t)]
+    seen = set()
+    reqs = [r for r in reqs if not (r["key"] in seen or seen.add(r["key"]))]
     work.mkdir(parents=True, exist_ok=True)
     (work / "synth_requests.json").write_text(json.dumps(reqs, ensure_ascii=False, indent=0))
     return reqs

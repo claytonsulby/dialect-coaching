@@ -89,14 +89,15 @@ These live in the page's database (shared docs, readable by Claude):
 - collection `saved`: `{clip, s, e, text, name, color (0-4), note, at}`;
   `clip` is the clip id in `library.json`, `s`/`e` seconds into its MP3.
 - collection `status`: doc id = sample id or `<sample_id>:<speaker>`,
-  `{v: right|unsure|wrong, accent: <label judged>, at}`. "right" speakers are
-  trusted tags: export them as `[{sample_id, speaker, accent}]` for
-  `dialect-coaching baseline --tags tags.json --name <accent>`.
+  `{v: right|unsure|wrong, accent: <label judged>, at}` (legacy; the app no
+  longer shows status). Never turn the coach's statuses or tags into classifier
+  baselines: what she picks is her label, not training data (user, 2026-12-06).
 - collection `edits`: doc id = sample id, `{title, note, names, stage
   (inbox|reviewing|keep|archived; legacy hidden = archived), deleted,
   accent (manual sample tag; null = no accent; absent = searched label),
   speaker_of_word {word index: speaker id} (overrides the diarizer),
-  speaker_accent {speaker id: accent label} (trusted tags, same as "right")}`.
+  speaker_accent {speaker id: accent label} (her label, shown instead of the
+  computer's guess; never fed back to the classifier)}`.
 - collection `accents`: doc id = slug, `{label, name, note, custom, deleted}`
   (renames and deletions of accents, plus accents the coach added).
 - collection `queue`: doc id = `q<time>`, `{url, title, accent, note,
@@ -132,3 +133,18 @@ above to save there.
 ## Check
 
 `python tests/test_library.py` (offline, uses the committed trial analyses).
+
+## Compares (built by hand or by Claude)
+
+Compare is a list of saved tables in the db collection `compares`:
+`{id, name, cols: [{t, v}], rows: [{t, v}], at}`. Columns: `accent` (label; its
+speakers, or samples tagged with it when none), `voice` (computer voice of an accent
+label), `speaker` (`<sample_id>:<speaker id>`), `sample` (sample id). Rows: `word`
+(lower-case word), `sound` (lexical-set key, e.g. `BATH`), `text` (a phrase, matched
+word for word in the column's transcripts), `clip` (saved clip id). Nothing is
+generated programmatically: the coach (or Claude, with db_write) picks every row and
+column. Computer-voice cells play the Mac-rendered clip when there is one, else the
+device's own voice (speechSynthesis, en-GB or en-US) right away. To render the rest,
+export the collection to `WORKDIR/compares.json` (clip rows: add `text`) before the
+build; `synth_requests` adds every voice column x word/phrase/clip row.
+
