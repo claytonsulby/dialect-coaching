@@ -116,6 +116,28 @@ def run_trial(config_path: str, work_dir: str = "") -> str:
     return str(run(cfg, work_dir or WORK / Path(config_path).stem))
 
 
+@mcp.tool()
+def process_queue(work_dir: str, whisper: str = "small") -> list[dict]:
+    """Fetch, transcribe, label speakers and classify the samples queued in
+    work_dir/corrections.json (from the clip library). Returns per-item
+    {id, state: done|failed, message}, also saved to work_dir/queue_results.json."""
+    from dialect_coaching.pipeline import process_queue as _pq
+    return _pq(work_dir, whisper, log=lambda *a: None)
+
+
+@mcp.tool()
+def synth_accents(work_dir: str, accents: list[str] | None = None, words: list[str] | None = None,
+                  sentences: bool = False, limit: int = 0) -> dict:
+    """Say words or sentences in each accent with the computer voice. With no
+    accents, renders work_dir/synth_requests.json (from the library build).
+    Writes work_dir/synth/<key>.mp3 and synth/index.json."""
+    from pathlib import Path
+    from dialect_coaching.synth import build, make_requests
+    reqs = make_requests(Path(work_dir), accents, words, sentences, limit) if accents else None
+    idx = build(work_dir, reqs, log=lambda *a: None)
+    return {"accents": idx["_accents"], "rendered": len(idx) - 1}
+
+
 def main():
     mcp.run()
 

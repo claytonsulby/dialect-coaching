@@ -47,6 +47,10 @@ class Word:
     speaker: str | None = None   # "S1", "S2", ... once speakers.label_speakers has run
     display: str | None = None   # the word as Whisper wrote it, with casing and punctuation ("Well,")
     sentence: int | None = None  # sentence number within the clip (0, 1, ...), from punctuation
+    # sub-word timing (forced alignment): one [start, end] per letter of `word`,
+    # and the phones heard as [ipa, start, end]
+    letters: list | None = None
+    phones: list | None = None
 
 
 @dataclass
@@ -59,6 +63,12 @@ class ClipAnalysis:
     words: list[Word] = field(default_factory=list)
     source: dict = field(default_factory=dict)
     speakers: list[dict] = field(default_factory=list)  # see speakers.label_speakers
+    speaker_turns: list[list] = field(default_factory=list)  # [[start, end, "S1"], ...] at word precision
+    diarizer: str | None = None  # "pyannote" or "ecapa"
+    searched_as: str | None = None  # the accent the sample was searched for; speakers carry their own accent
+    language: str | None = None     # spoken language Whisper detected for the clip ("en", "es", ...)
+    language_prob: float | None = None
+    timing: str | None = None       # "ctc" once word times come from forced alignment
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False, indent=1)
@@ -117,9 +127,42 @@ def _get_w2v():
     return _w2v
 
 
-def transcribe_words(path: Path, whisper_size: str = "small") -> tuple[list[dict], float]:
+def detect_language(audio: np.ndarray, whisper_size: str = "small", windows: int = 3) -> tuple[str, float]:
+    """Whisper's language ID, averaged over up to `windows` 30 s windows spread
+    across the clip. One window is not enough: on British speech Whisper small
+    often says Welsh (Hut 33's first 30 s: cy 0.78, en 0.14; its last: en 0.98)."""
+    from collections import defaultdict
     model = _get_whisper(whisper_size)
-    segs, info = model.transcribe(str(path), word_timestamps=True, language="en", vad_filter=True)
+    win = 30 * SR
+    n = max(1, min(windows, int(np.ceil(len(audio) / win))))
+    starts = [0] if n == 1 else [int(i * (len(audio) - win) / (n - 1)) for i in range(n)]
+    probs: dict[str, float] = defaultdict(float)
+    used = 0
+    for a in starts:
+        seg = audio[max(0, a):max(0, a) + win]
+        if len(seg) < SR:
+            continue
+        _, info = model.transcribe(seg, language=None, vad_filter=True)  # lazy: no decoding happens
+        for lang, p in (info.all_language_probs or [(info.language, info.language_probability)]):
+            probs[lang] += p
+        used += 1
+    if not used:
+        return "en", 0.0
+    probs = {k: v / used for k, v in probs.items()}
+    lang = max(probs, key=probs.get)
+    # Welsh vs English is Whisper's best-known confusion on British voices: with
+    # real English evidence in the mix, call it English
+    if lang == "cy" and probs.get("en", 0) >= 0.2:
+        lang = "en"
+    return lang, float(probs[lang])
+
+
+def transcribe_words(path: Path, whisper_size: str = "small", language: str | None = None) -> tuple[list[dict], float]:
+    """language None = detect it. Never force English onto other languages:
+    Whisper then produces an English-looking pseudo-translation."""
+    model = _get_whisper(whisper_size)
+    segs, info = model.transcribe(str(path), word_timestamps=True, language=language, vad_filter=True)
+    transcribe_words.last_language = (info.language, float(info.language_probability))
     words = []
     for s in segs:
         for w in s.words or []:
@@ -154,7 +197,9 @@ def phone_frames(audio: np.ndarray, offset: float = 0.0, chunk_s: float = 20.0) 
 
 # ---------------------------------------------------------------- per-word slots
 
-def _clean(w: str) -> str:
+def _clean(w: str, lang: str = "en") -> str:
+    if lang != "en":  # keep accented letters (á, ñ, ç) in other languages
+        return re.sub(r"[^\w']", "", w.lower()).strip("'_")
     return re.sub(r"[^a-z']", "", w.lower()).strip("'")
 
 
@@ -223,8 +268,31 @@ def word_slots(ref_us: str, ref_gb: str, actual_units: list[str], word: str) -> 
 def analyze_clip(path: str | Path, clip_id: str, label: str, whisper_size: str = "small",
                  source: dict | None = None, min_prob: float = 0.5) -> ClipAnalysis:
     path = Path(path)
-    words, duration = transcribe_words(path, whisper_size)
     audio = load_audio(path)
+    lang, lang_p = detect_language(audio, whisper_size)
+    english = lang == "en" or lang_p < 0.5
+    words, duration = transcribe_words(path, whisper_size, "en" if english else lang)
+    if not english:
+        # transcribe in its own language, but no accent analysis: our references are English
+        out = [Word(word=_clean(w["word"], lang), start=round(w["start"], 3), end=round(w["end"], 3),
+                    prob=round(w["prob"], 3), ref_us="", ref_gb="", actual="", slots=[])
+               for w in words if _clean(w["word"], lang)]
+        return punctuate(ClipAnalysis(clip_id=clip_id, audio_path=str(path), label=label, duration=duration,
+                                      text=" ".join(w["word"] for w in words), words=out, source=source or {},
+                                      language=lang, language_prob=round(lang_p, 3)))
+
+    # exact word boundaries: force-align Whisper's words to the audio
+    timing = None
+    if os.environ.get("DIALECT_ALIGN", "1") != "0":
+        try:
+            from dialect_coaching.align import align_words
+            new = align_words(audio, [_clean(w["word"]) for w in words], [(w["start"], w["end"]) for w in words])
+            for w, t in zip(words, new):
+                if t:
+                    w["start"], w["end"], w["letters"] = t["start"], t["end"], t["letters"]
+            timing = "ctc"
+        except Exception as e:  # noqa: BLE001
+            print(f"[align] forced alignment unavailable ({e}); using Whisper timings")
 
     # phone frames per whisper segment (keeps chunks aligned to speech)
     frames: list[tuple[float, str]] = []
@@ -250,10 +318,88 @@ def analyze_clip(path: str | Path, clip_id: str, label: str, whisper_size: str =
         rus, rgb = ref_us.get(c, ""), ref_gb.get(c, "")
         slots = word_slots(rus, rgb, units, c) if w["prob"] >= min_prob else []
         out.append(Word(word=c, start=round(w["start"], 3), end=round(w["end"], 3), prob=round(w["prob"], 3),
-                        ref_us=rus, ref_gb=rgb, actual="".join(units), slots=slots))
+                        ref_us=rus, ref_gb=rgb, actual="".join(units), slots=slots,
+                        letters=w.get("letters"), phones=word_phones(frames, w["start"], w["end"])))
 
-    return punctuate(ClipAnalysis(clip_id=clip_id, audio_path=str(path), label=label, duration=duration,
-                                  text=" ".join(w["word"] for w in words), words=out, source=source or {}))
+    clip = punctuate(ClipAnalysis(clip_id=clip_id, audio_path=str(path), label=label, duration=duration,
+                                  text=" ".join(w["word"] for w in words), words=out, source=source or {},
+                                  language="en", language_prob=round(lang_p, 3), timing=timing))
+    return snap_letters(clip) if timing else clip
+
+
+def word_phones(frames: list[tuple[float, str]], start: float, end: float) -> list:
+    """Phones heard inside a word as [ipa, start, end]: each phone runs from
+    its CTC spike to the next one (the first from the word start, the last to
+    the word end)."""
+    inside = [(t, u) for t, u in frames if start - 0.02 <= t < end + 0.02]
+    out = []
+    for i, (t, u) in enumerate(inside):
+        a = start if i == 0 else max(start, t)
+        b = inside[i + 1][0] if i + 1 < len(inside) else end
+        out.append([u, round(a, 3), round(max(b, a + 0.02), 3)])
+    return out
+
+
+def snap_letters(clip: ClipAnalysis, tol: float = 0.08) -> ClipAnalysis:
+    """Line letter boundaries up with phone boundaries. The letter aligner
+    marks each letter by a short spike, so a letter's start can trail its
+    sound (the "o" of "going" began 70 ms into the vowel); the phone model's
+    boundaries are closer to where sounds change. Each inner letter boundary
+    moves to the nearest phone boundary within `tol` seconds."""
+    for w in clip.words:
+        if not w.letters or not w.phones or len(w.letters) < 2:
+            continue
+        bounds = sorted({round(p[1], 3) for p in w.phones[1:]})
+        if not bounds:
+            continue
+        for j in range(1, len(w.letters)):
+            t = w.letters[j][0]
+            near = min(bounds, key=lambda b: abs(b - t))
+            if abs(near - t) <= tol and w.letters[j - 1][0] < near < w.letters[j][1]:
+                w.letters[j][0] = near
+                w.letters[j - 1][1] = near
+    clip.timing = "ctc+snap"
+    return clip
+
+
+def realign(clip: ClipAnalysis, min_prob: float = 0.5, log=print) -> ClipAnalysis:
+    """Re-time an existing analysis with forced alignment and re-read each
+    word's sounds inside its new boundaries. Speaker labels per word stay;
+    speaker durations are updated."""
+    from dialect_coaching.align import align_words
+    audio = load_audio(clip.audio_path)
+    lang = clip.language or "en"
+    if lang != "en" or not clip.words:
+        return clip
+    new = align_words(audio, [w.word for w in clip.words], [(w.start, w.end) for w in clip.words], log=log)
+    moved = 0
+    for w, t in zip(clip.words, new):
+        if t:
+            moved += abs(w.start - t["start"]) > 0.05 or abs(w.end - t["end"]) > 0.05
+            w.start, w.end, w.letters = t["start"], t["end"], t["letters"]
+    frames: list[tuple[float, str]] = []
+    a = None
+    for i, w in enumerate(clip.words):  # phone frames over stretches of speech
+        if a is None:
+            a = w.start
+        nxt = clip.words[i + 1].start if i + 1 < len(clip.words) else None
+        if nxt is None or nxt - w.end > 1.0 or w.end - a > 20:
+            s0, s1 = max(0.0, a - 0.1), w.end + 0.1
+            frames += phone_frames(audio[int(s0 * SR):int(s1 * SR)], offset=s0)
+            a = None
+    frames.sort()
+    for w in clip.words:
+        units = [u for t, u in frames if w.start - 0.02 <= t < w.end + 0.02]
+        w.actual = "".join(units)
+        w.phones = word_phones(frames, w.start, w.end)
+        w.slots = word_slots(w.ref_us, w.ref_gb, units, w.word) if w.prob >= min_prob and w.ref_us else []
+    for sp in clip.speakers or []:
+        idx = [w for w in clip.words if w.speaker == sp["id"]]
+        if idx:
+            sp.update(seconds=round(sum(w.end - w.start for w in idx), 1), start=idx[0].start, end=idx[-1].end)
+    snap_letters(clip)
+    log(f"[align] {clip.clip_id}: {moved} of {len(clip.words)} words re-timed by more than 0.05 s")
+    return clip
 
 
 def punctuate(clip: ClipAnalysis) -> ClipAnalysis:
@@ -263,10 +409,11 @@ def punctuate(clip: ClipAnalysis) -> ClipAnalysis:
     analyse were stripped of both. Walk the two together, so cached analyses
     can be backfilled too. A sentence ends at . ? ! (or … ), and also at a
     change of speaker or a pause over 1.5 s."""
-    toks = [t for t in clip.text.split() if _clean(t)]
+    lang = clip.language or "en"
+    toks = [t for t in clip.text.split() if _clean(t, lang)]
     ti = 0
     for w in clip.words:
-        while ti < len(toks) and _clean(toks[ti]) != w.word:
+        while ti < len(toks) and _clean(toks[ti], lang) != w.word:
             ti += 1
         if ti < len(toks):
             w.display = toks[ti]

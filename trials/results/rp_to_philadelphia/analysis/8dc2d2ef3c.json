@@ -3,3710 +3,3667 @@
  "audio_path": "data/trial/audio/8dc2d2ef3c.wav",
  "label": "Posh British (RP)",
  "duration": 90.0,
- "text": "Scalable management of objects to store documentation, to store video, audio, images, backup or even to store data for analytics, for big data environments such as Data Lake or for machine learning or artificial intelligence, then it is absolutely useful for any type of organization or any type of company. Jeff, in a project from CodegoAberto, how can you use companies to share business with him? Jeff is a community open source project, which has been open since the beginning, since it was created in 2004 and started the company support in 2006 at CodegoAberto and this exhibition of all the world. Then there have been different companies and Red Hat is one of them, which we do is package that product as Red Hat Chef Storage in our case. What we do is test it properly and provide support, a database of knowledge and ensure that all the functionality that the product is integrated has a business level and the storage system will be raised and available 24 hours, 7 days a week. So, in this sense, what we do is provide this type of service along with our consulting services to assemble these types of solutions and ensure that they are in the right service. What do you think about today's day? The day is, as always, very good.",
+ "text": "Escalable de objetos para almacenar documentación, para almacenar video, audio, imágenes, backup o incluso para almacenar datos para analítica, para entornos de Big Data como Data Lake o para Machine Learning o Inteligencia Artificial pues sirve absolutamente para cualquier tipo de organización y cualquier tipo de empresa. Ceph en proyecto de código abierto. ¿De qué forma o pueden usar las empresas para así dar negocio con él? Ceph es un proyecto de comunidad OpenSource con lo cual por definición es código abierto desde el principio, es de que se creó ahí por el año 2004 y empezó el soporte empresarial en el año 2006, es código abierto y está a disposición de todo el mundo. Después ha habido diferentes compañías y RedHat es una de ellas, que lo que hacemos es paquetizar ese producto como RedHat Ceph Storage en nuestro caso, lo que hacemos es probarlo adecuadamente y proporcionar un soporte, una base de datos de conocimiento y asegurarnos de que toda la funcionalidad que viene a integrar el producto tiene un nivel empresarial y el producto o el sistema de almacenamiento va a estar levantado y disponible 24 horas, 7 días a la semana. Con lo cual en este sentido lo que hacemos es proporcionar este tipo de servicio junto con nuestros servicios de consultoría para montar este tipo de soluciones y asegurarnos de que den el servicio adecuado. ¿Qué lle parece o a jornada de oche? La jornada como siempre muy bien...",
  "words": [
   {
-   "word": "scalable",
+   "word": "escalable",
    "start": 0.0,
-   "end": 0.8,
-   "prob": 0.558,
-   "ref_us": "skˈeɪləbəl",
-   "ref_gb": "skˈeɪləbəl",
-   "actual": "amintuskalable",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "a"
-    },
-    {
-     "kind": "feature",
-     "key": "L_AFTER_VOWEL",
-     "ref": "l",
-     "actual": "l"
-    }
-   ]
-  },
-  {
-   "word": "management",
-   "start": 0.8,
-   "end": 0.8,
-   "prob": 0.069,
-   "ref_us": "mˈænɪdʒmənt",
-   "ref_gb": "mˈænɪdʒmənt",
+   "end": 0.74,
+   "prob": 0.54,
+   "ref_us": "",
+   "ref_gb": "",
    "actual": "",
-   "slots": []
+   "slots": [],
+   "speaker": null,
+   "display": "Escalable",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "of",
-   "start": 0.8,
-   "end": 1.2,
-   "prob": 0.913,
-   "ref_us": "ˈʌv",
-   "ref_gb": "ˈɒv",
-   "actual": "ðe",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "e"
-    }
-   ]
+   "word": "de",
+   "start": 0.74,
+   "end": 1.08,
+   "prob": 0.855,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "objects",
-   "start": 1.2,
+   "word": "objetos",
+   "start": 1.08,
    "end": 1.88,
-   "prob": 0.884,
-   "ref_us": "ˈɑːbdʒɛkts",
-   "ref_gb": "ˈɒbdʒɛkts",
-   "actual": "tiopxet",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "LOT",
-     "ref": "ɑː",
-     "actual": "io"
-    }
-   ]
+   "prob": 0.95,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "objetos",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "to",
+   "word": "para",
    "start": 1.88,
-   "end": 2.48,
-   "prob": 0.533,
-   "ref_us": "tˈuː",
-   "ref_gb": "tˈuː",
-   "actual": "tosparaː",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "aː"
-    }
-   ]
+   "end": 2.46,
+   "prob": 0.934,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "para",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "store",
-   "start": 2.48,
-   "end": 3.32,
-   "prob": 0.922,
-   "ref_us": "stˈɔːɹ",
-   "ref_gb": "stˈɔː",
-   "actual": "almaθen",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "a"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "∅"
-    }
-   ]
+   "word": "almacenar",
+   "start": 2.46,
+   "end": 3.46,
+   "prob": 0.993,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "almacenar",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "documentation",
-   "start": 3.32,
-   "end": 3.78,
-   "prob": 0.885,
-   "ref_us": "dˌɑːkjuːməntˈeɪʃən",
-   "ref_gb": "dˌɒkjuːməntˈeɪʃən",
-   "actual": "narðokom",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "LOT",
-     "ref": "ɑː",
-     "actual": "a"
-    },
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "∅"
-    }
-   ]
+   "word": "documentación",
+   "start": 3.46,
+   "end": 4.26,
+   "prob": 0.986,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "documentación,",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "to",
+   "word": "para",
    "start": 4.56,
    "end": 4.58,
-   "prob": 0.599,
-   "ref_us": "tˈuː",
-   "ref_gb": "tˈuː",
-   "actual": "r",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "∅"
-    }
-   ]
+   "prob": 0.399,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "para",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "store",
+   "word": "almacenar",
    "start": 4.58,
-   "end": 4.96,
-   "prob": 0.993,
-   "ref_us": "stˈɔːɹ",
-   "ref_gb": "stˈɔː",
-   "actual": "amaθenaː",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "e"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "∅"
-    }
-   ]
+   "end": 5.12,
+   "prob": 0.991,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "almacenar",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
    "word": "video",
-   "start": 4.96,
-   "end": 5.42,
-   "prob": 0.726,
-   "ref_us": "vˈɪdɪoʊ",
-   "ref_gb": "vˈɪdɪəʊ",
-   "actual": "aːrbi",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "aː"
-    }
-   ]
+   "start": 5.12,
+   "end": 5.44,
+   "prob": 0.558,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "video,",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
    "word": "audio",
    "start": 5.78,
-   "end": 5.96,
-   "prob": 0.992,
-   "ref_us": "ˈɔːdɪˌoʊ",
-   "ref_gb": "ˈɔːdɪˌəʊ",
-   "actual": "ðj",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "THOUGHT",
-     "ref": "ɔː",
-     "actual": "∅"
-    },
-    {
-     "kind": "vowel",
-     "key": "GOAT",
-     "ref": "oʊ",
-     "actual": "j"
-    }
-   ]
+   "end": 5.98,
+   "prob": 0.986,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "audio,",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "images",
-   "start": 6.14,
-   "end": 6.48,
-   "prob": 0.943,
-   "ref_us": "ˈɪmɪdʒᵻz",
-   "ref_gb": "ˈɪmɪdʒɪz",
-   "actual": "maxin",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "∅"
-    }
-   ]
+   "word": "imágenes",
+   "start": 6.16,
+   "end": 6.46,
+   "prob": 0.916,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "imágenes,",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
    "word": "backup",
    "start": 6.82,
-   "end": 7.0,
-   "prob": 0.715,
-   "ref_us": "bˈækʌp",
-   "ref_gb": "bˈækʌp",
-   "actual": "bak",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "a"
-    }
-   ]
+   "end": 7.06,
+   "prob": 0.841,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "backup",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "or",
-   "start": 7.0,
+   "word": "o",
+   "start": 7.06,
    "end": 7.54,
-   "prob": 0.312,
-   "ref_us": "ˈɔːɹ",
-   "ref_gb": "ˈɔː",
-   "actual": "kabo",
-   "slots": []
+   "prob": 0.466,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "o",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "even",
+   "word": "incluso",
    "start": 7.54,
-   "end": 7.9,
-   "prob": 0.957,
-   "ref_us": "ˈiːvən",
-   "ref_gb": "ˈiːvən",
-   "actual": "iŋklus",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FLEECE",
-     "ref": "iː",
-     "actual": "i"
-    }
-   ]
+   "end": 7.88,
+   "prob": 0.927,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "incluso",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "to",
-   "start": 7.9,
-   "end": 8.14,
-   "prob": 0.865,
-   "ref_us": "tˈuː",
-   "ref_gb": "tˈuː",
-   "actual": "upara",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "a"
-    }
-   ]
+   "word": "para",
+   "start": 7.88,
+   "end": 8.12,
+   "prob": 0.979,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "para",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "store",
-   "start": 8.14,
-   "end": 8.46,
-   "prob": 0.995,
-   "ref_us": "stˈɔːɹ",
-   "ref_gb": "stˈɔː",
-   "actual": "amaθen",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "e"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "∅"
-    }
-   ]
+   "word": "almacenar",
+   "start": 8.12,
+   "end": 8.58,
+   "prob": 0.991,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "almacenar",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "data",
-   "start": 8.46,
-   "end": 8.84,
-   "prob": 0.954,
-   "ref_us": "dˈeɪɾə",
-   "ref_gb": "dˈeɪtɐ",
-   "actual": "arðða",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "ð"
-    },
-    {
-     "kind": "feature",
-     "key": "T_BETWEEN_VOWELS",
-     "ref": "ɾ",
-     "actual": "ð"
-    }
-   ]
+   "word": "datos",
+   "start": 8.58,
+   "end": 9.04,
+   "prob": 0.997,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "datos",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "for",
-   "start": 8.84,
-   "end": 9.9,
-   "prob": 0.862,
-   "ref_us": "fˈɔːɹ",
-   "ref_gb": "fˈɔː",
-   "actual": "tospara",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "o"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "ɹ"
-    }
-   ]
+   "word": "para",
+   "start": 9.04,
+   "end": 9.92,
+   "prob": 0.857,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "para",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "analytics",
-   "start": 9.9,
-   "end": 10.38,
-   "prob": 0.894,
-   "ref_us": "ˌænɐlˈɪɾɪks",
-   "ref_gb": "ˌænɐlˈɪtɪks",
-   "actual": "aanalit",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "aa"
-    },
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "i"
-    },
-    {
-     "kind": "feature",
-     "key": "T_BETWEEN_VOWELS",
-     "ref": "ɾ",
-     "actual": "t"
-    }
-   ]
+   "word": "analítica",
+   "start": 9.92,
+   "end": 10.56,
+   "prob": 0.976,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "analítica,",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "for",
+   "word": "para",
    "start": 10.78,
    "end": 10.8,
-   "prob": 0.815,
-   "ref_us": "fˈɔːɹ",
-   "ref_gb": "fˈɔː",
-   "actual": "raː",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "aː"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "∅"
-    }
-   ]
+   "prob": 0.905,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "para",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "entornos",
+   "start": 10.8,
+   "end": 11.5,
+   "prob": 0.975,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "entornos",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "de",
+   "start": 11.5,
+   "end": 11.64,
+   "prob": 0.993,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
    "word": "big",
-   "start": 10.8,
-   "end": 11.76,
-   "prob": 0.669,
-   "ref_us": "bˈɪɡ",
-   "ref_gb": "bˈɪɡ",
-   "actual": "aːentornosteβi",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "e"
-    }
-   ]
-  },
-  {
-   "word": "data",
-   "start": 11.76,
-   "end": 12.26,
-   "prob": 0.897,
-   "ref_us": "dˈeɪɾə",
-   "ref_gb": "dˈeɪtɐ",
-   "actual": "kdeta",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "e"
-    },
-    {
-     "kind": "feature",
-     "key": "T_BETWEEN_VOWELS",
-     "ref": "ɾ",
-     "actual": "t"
-    }
-   ]
-  },
-  {
-   "word": "environments",
-   "start": 12.26,
-   "end": 12.26,
-   "prob": 0.648,
-   "ref_us": "ɛnvˈaɪɹənmənts",
-   "ref_gb": "ɛnvˈaɪɹənmənts",
+   "start": 11.64,
+   "end": 11.82,
+   "prob": 0.607,
+   "ref_us": "",
+   "ref_gb": "",
    "actual": "",
-   "slots": []
-  },
-  {
-   "word": "such",
-   "start": 12.26,
-   "end": 12.58,
-   "prob": 0.316,
-   "ref_us": "sˈʌtʃ",
-   "ref_gb": "sˈʌtʃ",
-   "actual": "kom",
-   "slots": []
-  },
-  {
-   "word": "as",
-   "start": 12.58,
-   "end": 12.78,
-   "prob": 0.994,
-   "ref_us": "ˈæz",
-   "ref_gb": "ˈæz",
-   "actual": "moː",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "oː"
-    }
-   ]
+   "slots": [],
+   "speaker": null,
+   "display": "Big",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
    "word": "data",
-   "start": 12.78,
-   "end": 13.64,
-   "prob": 0.656,
-   "ref_us": "dˈeɪɾə",
-   "ref_gb": "dˈeɪtɐ",
-   "actual": "dedaɪ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "e"
-    },
-    {
-     "kind": "feature",
-     "key": "T_BETWEEN_VOWELS",
-     "ref": "ɾ",
-     "actual": "d"
-    }
-   ]
+   "start": 11.82,
+   "end": 12.16,
+   "prob": 0.903,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "Data",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "como",
+   "start": 12.16,
+   "end": 12.62,
+   "prob": 0.754,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "como",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "data",
+   "start": 12.62,
+   "end": 13.6,
+   "prob": 0.898,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "Data",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
    "word": "lake",
-   "start": 13.64,
-   "end": 13.96,
-   "prob": 0.955,
-   "ref_us": "lˈeɪk",
-   "ref_gb": "lˈeɪk",
-   "actual": "taleː",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "eː"
-    }
-   ]
+   "start": 13.6,
+   "end": 14.0,
+   "prob": 0.959,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "Lake",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "or",
-   "start": 13.96,
-   "end": 14.64,
-   "prob": 0.704,
-   "ref_us": "ˈɔːɹ",
-   "ref_gb": "ˈɔː",
-   "actual": "ko",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "o"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "∅"
-    }
-   ]
+   "word": "o",
+   "start": 14.0,
+   "end": 14.62,
+   "prob": 0.848,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "o",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "for",
-   "start": 14.64,
-   "end": 15.06,
-   "prob": 0.481,
-   "ref_us": "fˈɔːɹ",
-   "ref_gb": "fˈɔː",
-   "actual": "paraː",
-   "slots": []
+   "word": "para",
+   "start": 14.62,
+   "end": 15.04,
+   "prob": 0.984,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "para",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
    "word": "machine",
-   "start": 15.06,
+   "start": 15.04,
    "end": 15.52,
-   "prob": 0.791,
-   "ref_us": "məʃˈiːn",
-   "ref_gb": "məʃˈiːn",
-   "actual": "maci",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FLEECE",
-     "ref": "iː",
-     "actual": "i"
-    }
-   ]
+   "prob": 0.869,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "Machine",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
    "word": "learning",
    "start": 15.52,
-   "end": 15.98,
-   "prob": 0.979,
-   "ref_us": "lˈɜːnɪŋ",
-   "ref_gb": "lˈɜːnɪŋ",
-   "actual": "nlerni",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NURSE",
-     "ref": "ɜː",
-     "actual": "e"
-    },
-    {
-     "kind": "feature",
-     "key": "ING",
-     "ref": "ŋ",
-     "actual": "∅"
-    }
-   ]
+   "end": 15.92,
+   "prob": 0.987,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "Learning",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "or",
-   "start": 15.98,
-   "end": 16.32,
-   "prob": 0.898,
-   "ref_us": "ˈɔːɹ",
-   "ref_gb": "ˈɔː",
-   "actual": "n",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "∅"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "∅"
-    }
-   ]
+   "word": "o",
+   "start": 15.92,
+   "end": 16.28,
+   "prob": 0.96,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "o",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "inteligencia",
+   "start": 16.28,
+   "end": 16.88,
+   "prob": 0.873,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "Inteligencia",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
    "word": "artificial",
-   "start": 16.32,
-   "end": 16.48,
-   "prob": 0.785,
-   "ref_us": "ˌɑːɹɾɪfˈɪʃəl",
-   "ref_gb": "ˌɑːtɪfˈɪʃəl",
-   "actual": "in",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "START",
-     "ref": "ɑː",
-     "actual": "i"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "∅"
-    },
-    {
-     "kind": "feature",
-     "key": "T_BETWEEN_VOWELS",
-     "ref": "ɾ",
-     "actual": "n"
-    },
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "∅"
-    },
-    {
-     "kind": "feature",
-     "key": "L_AFTER_VOWEL",
-     "ref": "l",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "intelligence",
-   "start": 16.48,
-   "end": 17.18,
-   "prob": 0.997,
-   "ref_us": "ɪntˈɛlɪdʒəns",
-   "ref_gb": "ɪntˈɛlɪdʒəns",
-   "actual": "ntelixaθjertvi",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "e"
-    }
-   ]
-  },
-  {
-   "word": "then",
-   "start": 17.66,
-   "end": 17.76,
-   "prob": 0.163,
-   "ref_us": "ðˈɛn",
-   "ref_gb": "ðˈɛn",
-   "actual": "o",
-   "slots": []
-  },
-  {
-   "word": "it",
-   "start": 17.76,
-   "end": 18.46,
-   "prob": 0.89,
-   "ref_us": "ˈɪt",
-   "ref_gb": "ˈɪt",
-   "actual": "ssi",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "i"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "is",
-   "start": 18.46,
-   "end": 18.46,
-   "prob": 0.401,
-   "ref_us": "ˈɪz",
-   "ref_gb": "ˈɪz",
-   "actual": "i",
-   "slots": []
-  },
-  {
-   "word": "absolutely",
-   "start": 18.46,
-   "end": 19.08,
-   "prob": 0.64,
-   "ref_us": "ˌæbsəlˈuːtli",
-   "ref_gb": "ˌæbsəlˈuːtlɪ",
-   "actual": "idveːapsuda",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "eːa"
-    },
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "u"
-    }
-   ]
-  },
-  {
-   "word": "useful",
-   "start": 19.08,
-   "end": 19.08,
-   "prob": 0.587,
-   "ref_us": "jˈuːsfəl",
-   "ref_gb": "jˈuːsfəl",
-   "actual": "da",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "a"
-    },
-    {
-     "kind": "feature",
-     "key": "L_AFTER_VOWEL",
-     "ref": "l",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "for",
-   "start": 19.08,
-   "end": 19.4,
-   "prob": 0.968,
-   "ref_us": "fˈɔːɹ",
-   "ref_gb": "fˈɔː",
-   "actual": "daedpara",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "a"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "ɹ"
-    }
-   ]
-  },
-  {
-   "word": "any",
-   "start": 19.4,
-   "end": 19.68,
-   "prob": 0.986,
-   "ref_us": "ˈɛni",
-   "ref_gb": "ˈɛnɪ",
-   "actual": "akwalk",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "a"
-    }
-   ]
-  },
-  {
-   "word": "type",
-   "start": 19.68,
-   "end": 19.94,
-   "prob": 0.684,
-   "ref_us": "tˈaɪp",
-   "ref_gb": "tˈaɪp",
-   "actual": "ertip",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "PRICE",
-     "ref": "aɪ",
-     "actual": "i"
-    }
-   ]
-  },
-  {
-   "word": "of",
-   "start": 19.94,
-   "end": 20.06,
-   "prob": 0.995,
-   "ref_us": "ˈʌv",
-   "ref_gb": "ˈɒv",
-   "actual": "por",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "o"
-    }
-   ]
-  },
-  {
-   "word": "organization",
-   "start": 20.06,
-   "end": 20.3,
-   "prob": 0.853,
-   "ref_us": "ˌɔːɹɡɐnᵻzˈeɪʃən",
-   "ref_gb": "ˌɔːɡɐnaɪzˈeɪʃən",
-   "actual": "rvaneh",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "∅"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "ɹ"
-    },
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "e"
-    }
-   ]
-  },
-  {
-   "word": "or",
-   "start": 20.3,
-   "end": 20.66,
-   "prob": 0.519,
-   "ref_us": "ˈɔːɹ",
-   "ref_gb": "ˈɔː",
-   "actual": "hesjanik",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "a"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "any",
-   "start": 20.66,
-   "end": 20.86,
-   "prob": 0.915,
-   "ref_us": "ˈɛni",
-   "ref_gb": "ˈɛnɪ",
-   "actual": "kolke",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "o"
-    }
-   ]
-  },
-  {
-   "word": "type",
-   "start": 20.86,
-   "end": 21.18,
-   "prob": 0.732,
-   "ref_us": "tˈaɪp",
-   "ref_gb": "tˈaɪp",
-   "actual": "erti",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "PRICE",
-     "ref": "aɪ",
-     "actual": "i"
-    }
-   ]
-  },
-  {
-   "word": "of",
-   "start": 21.18,
-   "end": 21.7,
-   "prob": 0.991,
-   "ref_us": "ˈʌv",
-   "ref_gb": "ˈɒv",
-   "actual": "ptipoe",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "o"
-    }
-   ]
-  },
-  {
-   "word": "company",
-   "start": 21.7,
-   "end": 21.96,
+   "start": 16.88,
+   "end": 17.38,
    "prob": 0.882,
-   "ref_us": "kˈʌmpəni",
-   "ref_gb": "kˈʌmpənɪ",
-   "actual": "epre",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "e"
-    }
-   ]
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "Artificial",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "jeff",
-   "start": 22.4,
-   "end": 22.92,
-   "prob": 0.122,
-   "ref_us": "dʒˈɛf",
-   "ref_gb": "dʒˈɛf",
-   "actual": "θe",
-   "slots": []
+   "word": "pues",
+   "start": 17.38,
+   "end": 17.74,
+   "prob": 0.555,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "pues",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "in",
-   "start": 23.2,
-   "end": 23.28,
-   "prob": 0.578,
-   "ref_us": "ˈɪn",
-   "ref_gb": "ˈɪn",
-   "actual": "em",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "e"
-    }
-   ]
+   "word": "sirve",
+   "start": 17.74,
+   "end": 18.64,
+   "prob": 0.98,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "sirve",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "a",
-   "start": 23.28,
-   "end": 23.44,
-   "prob": 0.233,
-   "ref_us": "ˈeɪ",
-   "ref_gb": "ˈeɪ",
-   "actual": "mpɾos",
-   "slots": []
-  },
-  {
-   "word": "project",
-   "start": 23.44,
-   "end": 23.56,
-   "prob": 0.433,
-   "ref_us": "pɹˈɑːdʒɛkt",
-   "ref_gb": "pɹˈɒdʒɛkt",
-   "actual": "sek",
-   "slots": []
-  },
-  {
-   "word": "from",
-   "start": 23.56,
-   "end": 23.78,
-   "prob": 0.37,
-   "ref_us": "fɹˈʌm",
-   "ref_gb": "fɹˈɒm",
-   "actual": "ktoðe",
-   "slots": []
-  },
-  {
-   "word": "codegoaberto",
-   "start": 23.78,
-   "end": 24.44,
-   "prob": 0.656,
-   "ref_us": "kˌoʊdɡoʊˈæbɚtˌoʊ",
-   "ref_gb": "kˌəʊdɡəʊˈæbətˌəʊ",
-   "actual": "koðeɣoaβeɾto",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOAT",
-     "ref": "oʊ",
-     "actual": "o"
-    },
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "a"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɚ",
-     "actual": "∅"
-    },
-    {
-     "kind": "vowel",
-     "key": "GOAT",
-     "ref": "oʊ",
-     "actual": "o"
-    }
-   ]
-  },
-  {
-   "word": "how",
-   "start": 24.64,
-   "end": 24.92,
-   "prob": 0.612,
-   "ref_us": "hˈaʊ",
-   "ref_gb": "hˈaʊ",
-   "actual": "deke",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "MOUTH",
-     "ref": "aʊ",
-     "actual": "e"
-    }
-   ]
-  },
-  {
-   "word": "can",
-   "start": 24.92,
-   "end": 25.2,
-   "prob": 0.76,
-   "ref_us": "kˈæn",
-   "ref_gb": "kˈæn",
-   "actual": "foɾm",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "o"
-    }
-   ]
-  },
-  {
-   "word": "you",
-   "start": 25.2,
-   "end": 25.52,
-   "prob": 0.756,
-   "ref_us": "jˈuː",
-   "ref_gb": "jˈuː",
-   "actual": "maao",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "o"
-    }
-   ]
-  },
-  {
-   "word": "use",
-   "start": 25.52,
-   "end": 25.98,
-   "prob": 0.833,
-   "ref_us": "jˈuːs",
-   "ref_gb": "jˈuːs",
-   "actual": "poðeŋus",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "u"
-    }
-   ]
-  },
-  {
-   "word": "companies",
-   "start": 25.98,
-   "end": 26.5,
-   "prob": 0.697,
-   "ref_us": "kˈʌmpəniz",
-   "ref_gb": "kˈʌmpənɪz",
-   "actual": "aɾasempɾe",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "e"
-    }
-   ]
-  },
-  {
-   "word": "to",
-   "start": 26.5,
-   "end": 26.92,
-   "prob": 0.958,
-   "ref_us": "tˈuː",
-   "ref_gb": "tˈuː",
-   "actual": "saspaɾa",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "a"
-    }
-   ]
-  },
-  {
-   "word": "share",
-   "start": 26.92,
-   "end": 27.14,
-   "prob": 0.638,
-   "ref_us": "ʃˈɛɹ",
-   "ref_gb": "ʃˈeə",
-   "actual": "asjila",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "SQUARE",
-     "ref": "ɛ",
-     "actual": "i"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "business",
-   "start": 27.14,
-   "end": 27.5,
-   "prob": 0.525,
-   "ref_us": "bˈɪznəs",
-   "ref_gb": "bˈɪznəs",
-   "actual": "aɾneɣo",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "a"
-    }
-   ]
-  },
-  {
-   "word": "with",
-   "start": 27.5,
-   "end": 27.74,
-   "prob": 0.97,
-   "ref_us": "wˈɪð",
-   "ref_gb": "wˈɪð",
-   "actual": "θjoko",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "o"
-    },
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "k"
-    }
-   ]
-  },
-  {
-   "word": "him",
-   "start": 27.74,
-   "end": 28.0,
-   "prob": 0.855,
-   "ref_us": "hˈɪm",
-   "ref_gb": "hˈɪm",
-   "actual": "ŋael",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "ae"
-    }
-   ]
-  },
-  {
-   "word": "jeff",
-   "start": 28.0,
-   "end": 29.1,
-   "prob": 0.01,
-   "ref_us": "dʒˈɛf",
-   "ref_gb": "dʒˈɛf",
-   "actual": "eeθe",
-   "slots": []
-  },
-  {
-   "word": "is",
-   "start": 29.1,
-   "end": 29.22,
-   "prob": 0.869,
-   "ref_us": "ˈɪz",
-   "ref_gb": "ˈɪz",
-   "actual": "fes",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "e"
-    }
-   ]
-  },
-  {
-   "word": "a",
-   "start": 29.22,
-   "end": 29.36,
-   "prob": 0.78,
-   "ref_us": "ˈeɪ",
-   "ref_gb": "ˈeɪ",
-   "actual": "sump",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "u"
-    }
-   ]
-  },
-  {
-   "word": "community",
-   "start": 29.36,
-   "end": 30.8,
-   "prob": 0.842,
-   "ref_us": "kəmjˈuːnᵻɾi",
-   "ref_gb": "kəmjˈuːnɪtɪ",
-   "actual": "pɾoito",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "o"
-    },
-    {
-     "kind": "feature",
-     "key": "T_BETWEEN_VOWELS",
-     "ref": "ɾ",
-     "actual": "t"
-    }
-   ]
-  },
-  {
-   "word": "open",
-   "start": 30.8,
-   "end": 31.38,
-   "prob": 0.767,
-   "ref_us": "ˈoʊpən",
-   "ref_gb": "ˈəʊpən",
-   "actual": "dekumuniape",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOAT",
-     "ref": "oʊ",
-     "actual": "u"
-    }
-   ]
-  },
-  {
-   "word": "source",
-   "start": 31.38,
-   "end": 31.72,
-   "prob": 0.526,
-   "ref_us": "sˈɔːɹs",
-   "ref_gb": "sˈɔːs",
-   "actual": "ensu",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "e"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "project",
-   "start": 31.72,
-   "end": 31.82,
+   "word": "absolutamente",
+   "start": 18.64,
+   "end": 19.14,
    "prob": 0.936,
-   "ref_us": "pɹˈɑːdʒɛkt",
-   "ref_gb": "pɹˈɒdʒɛkt",
-   "actual": "ɾs",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "LOT",
-     "ref": "ɑː",
-     "actual": "∅"
-    }
-   ]
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "absolutamente",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "which",
-   "start": 32.0,
-   "end": 32.42,
-   "prob": 0.642,
-   "ref_us": "wˈɪtʃ",
-   "ref_gb": "wˈɪtʃ",
-   "actual": "nokolokwa",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "a"
-    }
-   ]
+   "word": "para",
+   "start": 19.14,
+   "end": 19.4,
+   "prob": 0.993,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "para",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "has",
-   "start": 32.42,
-   "end": 32.9,
-   "prob": 0.215,
-   "ref_us": "hˈæz",
-   "ref_gb": "hˈæz",
-   "actual": "alpoɾðe",
-   "slots": []
+   "word": "cualquier",
+   "start": 19.4,
+   "end": 19.66,
+   "prob": 0.999,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "cualquier",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "been",
-   "start": 32.9,
-   "end": 33.12,
-   "prob": 0.674,
-   "ref_us": "bˈɪn",
-   "ref_gb": "bˈiːn",
-   "actual": "eθmiθ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "i"
-    }
-   ]
+   "word": "tipo",
+   "start": 19.66,
+   "end": 19.94,
+   "prob": 0.998,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "tipo",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "open",
-   "start": 33.12,
-   "end": 33.76,
-   "prob": 0.329,
-   "ref_us": "ˈoʊpən",
-   "ref_gb": "ˈəʊpən",
-   "actual": "θjoneskojoaβjeɾ",
-   "slots": []
+   "word": "de",
+   "start": 19.94,
+   "end": 20.1,
+   "prob": 0.996,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "since",
-   "start": 33.76,
-   "end": 34.34,
-   "prob": 0.526,
-   "ref_us": "sˈɪns",
-   "ref_gb": "sˈɪns",
-   "actual": "ɾtonodes",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "o"
-    }
-   ]
+   "word": "organización",
+   "start": 20.1,
+   "end": 20.5,
+   "prob": 0.922,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "organización",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "the",
-   "start": 34.34,
-   "end": 34.82,
-   "prob": 0.699,
-   "ref_us": "ðˈə",
-   "ref_gb": "ðˈə",
-   "actual": "sðesðelpɾ",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "ð"
-    }
-   ]
+   "word": "y",
+   "start": 20.5,
+   "end": 20.66,
+   "prob": 0.838,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "y",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "beginning",
-   "start": 34.82,
-   "end": 35.04,
-   "prob": 0.734,
-   "ref_us": "bɪɡˈɪnɪŋ",
-   "ref_gb": "bɪɡˈɪnɪŋ",
-   "actual": "ɾiθipj",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "i"
-    },
-    {
-     "kind": "feature",
-     "key": "ING",
-     "ref": "ŋ",
-     "actual": "∅"
-    }
-   ]
+   "word": "cualquier",
+   "start": 20.66,
+   "end": 20.82,
+   "prob": 0.982,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "cualquier",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "since",
-   "start": 35.14,
-   "end": 35.26,
-   "prob": 0.57,
-   "ref_us": "sˈɪns",
-   "ref_gb": "sˈɪns",
-   "actual": "sðe",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "e"
-    }
-   ]
+   "word": "tipo",
+   "start": 20.82,
+   "end": 21.26,
+   "prob": 0.995,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "tipo",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "it",
-   "start": 35.26,
-   "end": 35.5,
-   "prob": 0.169,
-   "ref_us": "ˈɪt",
-   "ref_gb": "ˈɪt",
-   "actual": "ksekɾ",
-   "slots": []
+   "word": "de",
+   "start": 21.26,
+   "end": 21.68,
+   "prob": 0.86,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "was",
-   "start": 35.5,
-   "end": 35.5,
-   "prob": 0.597,
-   "ref_us": "wˈʌz",
-   "ref_gb": "wˈɒz",
-   "actual": "ɾ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "∅"
-    }
-   ]
+   "word": "empresa",
+   "start": 21.68,
+   "end": 21.98,
+   "prob": 0.99,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "empresa.",
+   "sentence": 0,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "created",
-   "start": 35.5,
-   "end": 35.58,
-   "prob": 0.355,
-   "ref_us": "kɹiːˈeɪɾᵻd",
-   "ref_gb": "kɹiːˈeɪtɪd",
-   "actual": "ɾe",
-   "slots": []
+   "word": "ceph",
+   "start": 22.64,
+   "end": 23.14,
+   "prob": 0.459,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "Ceph",
+   "sentence": 1,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "in",
-   "start": 35.58,
-   "end": 35.92,
+   "word": "en",
+   "start": 23.14,
+   "end": 23.24,
+   "prob": 0.449,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "en",
+   "sentence": 1,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "proyecto",
+   "start": 23.24,
+   "end": 23.54,
+   "prob": 0.591,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "proyecto",
+   "sentence": 1,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "de",
+   "start": 23.54,
+   "end": 23.8,
+   "prob": 0.994,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 1,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "código",
+   "start": 23.8,
+   "end": 23.98,
+   "prob": 0.874,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "código",
+   "sentence": 1,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "abierto",
+   "start": 23.98,
+   "end": 24.4,
    "prob": 0.495,
-   "ref_us": "ˈɪn",
-   "ref_gb": "ˈɪn",
-   "actual": "βai",
-   "slots": []
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "abierto.",
+   "sentence": 1,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "and",
-   "start": 36.82,
+   "word": "de",
+   "start": 24.74,
+   "end": 24.82,
+   "prob": 0.747,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "¿De",
+   "sentence": 2,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "qué",
+   "start": 24.82,
+   "end": 24.92,
+   "prob": 0.919,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "qué",
+   "sentence": 2,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "forma",
+   "start": 24.92,
+   "end": 25.18,
+   "prob": 0.998,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "forma",
+   "sentence": 2,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "o",
+   "start": 25.18,
+   "end": 25.5,
+   "prob": 0.483,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "o",
+   "sentence": 2,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "pueden",
+   "start": 25.5,
+   "end": 25.78,
+   "prob": 0.902,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "pueden",
+   "sentence": 2,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "usar",
+   "start": 25.78,
+   "end": 26.02,
+   "prob": 0.988,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "usar",
+   "sentence": 2,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "las",
+   "start": 26.02,
+   "end": 26.2,
+   "prob": 0.928,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "las",
+   "sentence": 2,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "empresas",
+   "start": 26.2,
+   "end": 26.54,
+   "prob": 0.997,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "empresas",
+   "sentence": 2,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "para",
+   "start": 26.54,
+   "end": 26.92,
+   "prob": 0.996,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "para",
+   "sentence": 2,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "así",
+   "start": 26.92,
+   "end": 27.1,
+   "prob": 0.035,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "así",
+   "sentence": 2,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "dar",
+   "start": 27.1,
+   "end": 27.24,
+   "prob": 0.425,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "dar",
+   "sentence": 2,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "negocio",
+   "start": 27.24,
+   "end": 27.58,
+   "prob": 0.938,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "negocio",
+   "sentence": 2,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "con",
+   "start": 27.58,
+   "end": 27.76,
+   "prob": 0.965,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "con",
+   "sentence": 2,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "él",
+   "start": 27.76,
+   "end": 28.0,
+   "prob": 0.857,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "él?",
+   "sentence": 2,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "ceph",
+   "start": 28.74,
+   "end": 29.18,
+   "prob": 0.362,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "Ceph",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "es",
+   "start": 29.18,
+   "end": 29.2,
+   "prob": 0.235,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "es",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "un",
+   "start": 29.2,
+   "end": 29.34,
+   "prob": 0.995,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "un",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "proyecto",
+   "start": 29.34,
+   "end": 29.62,
+   "prob": 0.992,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "proyecto",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "de",
+   "start": 29.62,
+   "end": 30.92,
+   "prob": 0.955,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "comunidad",
+   "start": 30.92,
+   "end": 31.2,
+   "prob": 0.683,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "comunidad",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "opensource",
+   "start": 31.2,
+   "end": 31.76,
+   "prob": 0.451,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "OpenSource",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "con",
+   "start": 31.76,
+   "end": 32.18,
+   "prob": 0.208,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "con",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "lo",
+   "start": 32.18,
+   "end": 32.26,
+   "prob": 0.941,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "lo",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "cual",
+   "start": 32.26,
+   "end": 32.48,
+   "prob": 0.968,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "cual",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "por",
+   "start": 32.48,
+   "end": 32.82,
+   "prob": 0.932,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "por",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "definición",
+   "start": 32.82,
+   "end": 33.22,
+   "prob": 0.95,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "definición",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "es",
+   "start": 33.22,
+   "end": 33.4,
+   "prob": 0.639,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "es",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "código",
+   "start": 33.4,
+   "end": 33.5,
+   "prob": 0.945,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "código",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "abierto",
+   "start": 33.5,
+   "end": 33.86,
+   "prob": 0.996,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "abierto",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "desde",
+   "start": 33.86,
+   "end": 34.34,
+   "prob": 0.743,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "desde",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "el",
+   "start": 34.34,
+   "end": 34.78,
+   "prob": 0.978,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "el",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "principio",
+   "start": 34.78,
+   "end": 35.04,
+   "prob": 0.993,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "principio,",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "es",
+   "start": 35.16,
+   "end": 35.2,
+   "prob": 0.661,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "es",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "de",
+   "start": 35.2,
+   "end": 35.28,
+   "prob": 0.603,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "que",
+   "start": 35.28,
+   "end": 35.34,
+   "prob": 0.972,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "que",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "se",
+   "start": 35.34,
+   "end": 35.42,
+   "prob": 0.965,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "se",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "creó",
+   "start": 35.42,
+   "end": 35.66,
+   "prob": 0.954,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "creó",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "ahí",
+   "start": 35.66,
+   "end": 35.86,
+   "prob": 0.414,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "ahí",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "por",
+   "start": 35.86,
+   "end": 36.22,
+   "prob": 0.781,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "por",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "el",
+   "start": 36.22,
+   "end": 36.34,
+   "prob": 0.988,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "el",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "año",
+   "start": 36.34,
+   "end": 36.46,
+   "prob": 0.959,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "año",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "2004",
+   "start": 36.46,
+   "end": 37.12,
+   "prob": 0.988,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "2004",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "y",
+   "start": 37.12,
    "end": 37.42,
-   "prob": 0.486,
-   "ref_us": "ˈænd",
-   "ref_gb": "ˈænd",
-   "actual": "milkwatɾoji",
-   "slots": []
+   "prob": 0.827,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "y",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "started",
+   "word": "empezó",
    "start": 37.42,
-   "end": 37.74,
-   "prob": 0.357,
-   "ref_us": "stˈɑːɹɾᵻd",
-   "ref_gb": "stˈɑːtɪd",
-   "actual": "impeθo",
-   "slots": []
+   "end": 37.86,
+   "prob": 0.991,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "empezó",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "the",
-   "start": 37.74,
-   "end": 38.7,
-   "prob": 0.442,
-   "ref_us": "ðˈə",
-   "ref_gb": "ðˈə",
-   "actual": "oβele",
-   "slots": []
+   "word": "el",
+   "start": 37.86,
+   "end": 38.12,
+   "prob": 0.988,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "el",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "company",
-   "start": 38.7,
-   "end": 39.08,
-   "prob": 0.549,
-   "ref_us": "kˈʌmpəni",
-   "ref_gb": "kˈʌmpənɪ",
-   "actual": "elsopo",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "o"
-    }
-   ]
+   "word": "soporte",
+   "start": 38.12,
+   "end": 39.14,
+   "prob": 0.755,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "soporte",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "support",
-   "start": 39.08,
-   "end": 39.08,
-   "prob": 0.465,
-   "ref_us": "səpˈɔːɹt",
-   "ref_gb": "səpˈɔːt",
-   "actual": "o",
-   "slots": []
+   "word": "empresarial",
+   "start": 39.14,
+   "end": 39.64,
+   "prob": 0.945,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "empresarial",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "in",
-   "start": 39.08,
-   "end": 39.74,
-   "prob": 0.83,
-   "ref_us": "ˈɪn",
-   "ref_gb": "ˈɪn",
-   "actual": "oɾtempɾesaɾjana",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "e"
-    }
-   ]
+   "word": "en",
+   "start": 39.64,
+   "end": 39.82,
+   "prob": 0.731,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "en",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "at",
-   "start": 40.34,
-   "end": 40.78,
-   "prob": 0.002,
-   "ref_us": "ˈæt",
-   "ref_gb": "ˈæt",
-   "actual": "aisa",
-   "slots": []
+   "word": "el",
+   "start": 39.82,
+   "end": 39.82,
+   "prob": 0.774,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "el",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "codegoaberto",
-   "start": 40.78,
-   "end": 41.56,
-   "prob": 0.271,
-   "ref_us": "kˌoʊdɡoʊˈæbɚtˌoʊ",
-   "ref_gb": "kˌəʊdɡəʊˈæbətˌəʊ",
-   "actual": "eskoðeβoβeɾto",
-   "slots": []
+   "word": "año",
+   "start": 39.82,
+   "end": 39.92,
+   "prob": 0.992,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "año",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "and",
-   "start": 41.56,
+   "word": "2006",
+   "start": 39.92,
+   "end": 40.44,
+   "prob": 0.99,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "2006,",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "es",
+   "start": 40.84,
+   "end": 41.0,
+   "prob": 0.84,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "es",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "código",
+   "start": 41.0,
+   "end": 41.18,
+   "prob": 0.964,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "código",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "abierto",
+   "start": 41.18,
+   "end": 41.5,
+   "prob": 0.999,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "abierto",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "y",
+   "start": 41.5,
    "end": 41.64,
-   "prob": 0.492,
-   "ref_us": "ˈænd",
-   "ref_gb": "ˈænd",
-   "actual": "oje",
-   "slots": []
+   "prob": 0.941,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "y",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "this",
+   "word": "está",
    "start": 41.64,
-   "end": 41.8,
-   "prob": 0.233,
-   "ref_us": "ðˈɪs",
-   "ref_gb": "ðˈɪs",
-   "actual": "esta",
-   "slots": []
+   "end": 41.82,
+   "prob": 0.617,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "está",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "exhibition",
-   "start": 41.8,
-   "end": 42.16,
-   "prob": 0.32,
-   "ref_us": "ɛksɪbˈɪʃən",
-   "ref_gb": "ɛksɪbˈɪʃən",
-   "actual": "aispusθ",
-   "slots": []
+   "word": "a",
+   "start": 41.82,
+   "end": 41.9,
+   "prob": 0.639,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "a",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "of",
-   "start": 42.16,
+   "word": "disposición",
+   "start": 41.9,
+   "end": 42.26,
+   "prob": 0.984,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "disposición",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "de",
+   "start": 42.26,
    "end": 42.38,
-   "prob": 0.631,
-   "ref_us": "ˈʌv",
-   "ref_gb": "ˈɒv",
-   "actual": "θjonde",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "o"
-    }
-   ]
+   "prob": 0.977,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "all",
+   "word": "todo",
    "start": 42.38,
-   "end": 42.52,
-   "prob": 0.509,
-   "ref_us": "ˈɔːl",
-   "ref_gb": "ˈɔːl",
-   "actual": "tol",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "THOUGHT",
-     "ref": "ɔː",
-     "actual": "o"
-    },
-    {
-     "kind": "feature",
-     "key": "L_AFTER_VOWEL",
-     "ref": "l",
-     "actual": "l"
-    }
-   ]
+   "end": 42.5,
+   "prob": 0.995,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "todo",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "the",
-   "start": 42.52,
-   "end": 42.62,
-   "prob": 0.757,
-   "ref_us": "ðˈə",
-   "ref_gb": "ðˈə",
-   "actual": "lm",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "l"
-    }
-   ]
+   "word": "el",
+   "start": 42.5,
+   "end": 42.6,
+   "prob": 0.997,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "el",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "world",
-   "start": 42.62,
-   "end": 42.84,
-   "prob": 0.871,
-   "ref_us": "wˈɜːld",
-   "ref_gb": "wˈɜːld",
-   "actual": "mundo",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NURSE",
-     "ref": "ɜː",
-     "actual": "u"
-    },
-    {
-     "kind": "feature",
-     "key": "L_AFTER_VOWEL",
-     "ref": "l",
-     "actual": "n"
-    }
-   ]
+   "word": "mundo",
+   "start": 42.6,
+   "end": 42.82,
+   "prob": 0.999,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "mundo.",
+   "sentence": 3,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "then",
-   "start": 42.84,
+   "word": "después",
+   "start": 43.02,
    "end": 43.26,
-   "prob": 0.05,
-   "ref_us": "ðˈɛn",
-   "ref_gb": "ðˈɛn",
-   "actual": "noðespu",
-   "slots": []
+   "prob": 0.978,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "Después",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "there",
+   "word": "ha",
    "start": 43.26,
    "end": 43.46,
-   "prob": 0.496,
-   "ref_us": "ðˈɛɹ",
-   "ref_gb": "ðˈeə",
-   "actual": "usaβ",
-   "slots": []
+   "prob": 0.831,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "ha",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "have",
+   "word": "habido",
    "start": 43.46,
-   "end": 43.46,
-   "prob": 0.567,
-   "ref_us": "hˈæv",
-   "ref_gb": "hˈæv",
-   "actual": "β",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "∅"
-    }
-   ]
+   "end": 43.6,
+   "prob": 0.998,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "habido",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "been",
-   "start": 43.46,
-   "end": 43.66,
-   "prob": 0.99,
-   "ref_us": "bˈɪn",
-   "ref_gb": "bˈiːn",
-   "actual": "βiðo",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "i"
-    }
-   ]
+   "word": "diferentes",
+   "start": 43.6,
+   "end": 44.4,
+   "prob": 0.993,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "diferentes",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "different",
-   "start": 43.66,
-   "end": 44.46,
-   "prob": 0.43,
-   "ref_us": "dˈɪfɹənt",
-   "ref_gb": "dˈɪfɹənt",
-   "actual": "difɾent",
-   "slots": []
+   "word": "compañías",
+   "start": 44.4,
+   "end": 45.32,
+   "prob": 0.996,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "compañías",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "companies",
-   "start": 44.46,
-   "end": 45.14,
-   "prob": 0.983,
-   "ref_us": "kˈʌmpəniz",
-   "ref_gb": "kˈʌmpənɪz",
-   "actual": "eðeskompaɲi",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "o"
-    }
-   ]
-  },
-  {
-   "word": "and",
-   "start": 45.14,
+   "word": "y",
+   "start": 45.32,
    "end": 45.54,
-   "prob": 0.636,
-   "ref_us": "ˈænd",
-   "ref_gb": "ˈænd",
-   "actual": "iasi",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "ia"
-    }
-   ]
-  },
-  {
-   "word": "red",
-   "start": 45.54,
-   "end": 45.8,
-   "prob": 0.872,
-   "ref_us": "ɹˈɛd",
-   "ref_gb": "ɹˈɛd",
-   "actual": "iɾkatx",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "a"
-    }
-   ]
-  },
-  {
-   "word": "hat",
-   "start": 45.8,
-   "end": 45.88,
-   "prob": 0.404,
-   "ref_us": "hˈæt",
-   "ref_gb": "hˈæt",
-   "actual": "xa",
-   "slots": []
-  },
-  {
-   "word": "is",
-   "start": 45.88,
-   "end": 46.06,
-   "prob": 0.762,
-   "ref_us": "ˈɪz",
-   "ref_gb": "ˈɪz",
-   "actual": "tes",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "e"
-    }
-   ]
-  },
-  {
-   "word": "one",
-   "start": 46.06,
-   "end": 46.2,
-   "prob": 0.933,
-   "ref_us": "wˈʌn",
-   "ref_gb": "wˈɒn",
-   "actual": "ma",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "a"
-    }
-   ]
-  },
-  {
-   "word": "of",
-   "start": 46.2,
-   "end": 46.3,
-   "prob": 0.951,
-   "ref_us": "ˈʌv",
-   "ref_gb": "ˈɒv",
-   "actual": "e",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "e"
-    }
-   ]
-  },
-  {
-   "word": "them",
-   "start": 46.3,
-   "end": 46.5,
    "prob": 0.949,
-   "ref_us": "ðˈɛm",
-   "ref_gb": "ðˈɛm",
-   "actual": "ja",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "j"
-    },
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "a"
-    }
-   ]
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "y",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "which",
-   "start": 46.68,
+   "word": "redhat",
+   "start": 45.54,
+   "end": 45.9,
+   "prob": 0.694,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "RedHat",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "es",
+   "start": 45.9,
+   "end": 46.04,
+   "prob": 0.971,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "es",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "una",
+   "start": 46.04,
+   "end": 46.18,
+   "prob": 0.994,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "una",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "de",
+   "start": 46.18,
+   "end": 46.28,
+   "prob": 0.996,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "ellas",
+   "start": 46.28,
+   "end": 46.52,
+   "prob": 0.998,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "ellas,",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "que",
+   "start": 46.76,
    "end": 46.84,
-   "prob": 0.381,
-   "ref_us": "wˈɪtʃ",
-   "ref_gb": "wˈɪtʃ",
-   "actual": "ke",
-   "slots": []
+   "prob": 0.823,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "que",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "we",
+   "word": "lo",
    "start": 46.84,
    "end": 47.04,
-   "prob": 0.422,
-   "ref_us": "wˈiː",
-   "ref_gb": "wˈiː",
-   "actual": "elo",
-   "slots": []
+   "prob": 0.961,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "lo",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "do",
+   "word": "que",
    "start": 47.04,
-   "end": 47.3,
-   "prob": 0.646,
-   "ref_us": "dˈuː",
-   "ref_gb": "dˈuː",
-   "actual": "kaθe",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "a"
-    }
-   ]
+   "end": 47.12,
+   "prob": 0.998,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "que",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "is",
-   "start": 47.3,
-   "end": 47.9,
-   "prob": 0.922,
-   "ref_us": "ˈɪz",
-   "ref_gb": "ˈɪz",
-   "actual": "moses",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "e"
-    }
-   ]
+   "word": "hacemos",
+   "start": 47.12,
+   "end": 47.32,
+   "prob": 0.997,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "hacemos",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "package",
-   "start": 47.9,
-   "end": 49.46,
-   "prob": 0.848,
-   "ref_us": "pˈækɪdʒ",
-   "ref_gb": "pˈækɪdʒ",
-   "actual": "maka",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "a"
-    }
-   ]
-  },
-  {
-   "word": "that",
-   "start": 49.46,
-   "end": 50.36,
-   "prob": 0.805,
-   "ref_us": "ðˈæt",
-   "ref_gb": "ðˈæt",
-   "actual": "katiθares",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "k"
-    },
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "a"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "t"
-    }
-   ]
-  },
-  {
-   "word": "product",
-   "start": 50.36,
-   "end": 50.7,
+   "word": "es",
+   "start": 47.32,
+   "end": 47.78,
    "prob": 0.996,
-   "ref_us": "pɹˈɑːdʌkt",
-   "ref_gb": "pɹˈɒdʌkt",
-   "actual": "epleu",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "LOT",
-     "ref": "ɑː",
-     "actual": "e"
-    }
-   ]
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "es",
+   "sentence": 4,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "as",
-   "start": 50.7,
-   "end": 51.78,
-   "prob": 0.46,
-   "ref_us": "ˈæz",
-   "ref_gb": "ˈæz",
-   "actual": "toekom",
-   "slots": []
+   "word": "paquetizar",
+   "start": 49.5,
+   "end": 49.94,
+   "prob": 0.959,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "paquetizar",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "red",
-   "start": 51.78,
-   "end": 52.14,
-   "prob": 0.898,
-   "ref_us": "ɹˈɛd",
-   "ref_gb": "ɹˈɛd",
-   "actual": "morret",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "e"
-    }
-   ]
+   "word": "ese",
+   "start": 49.94,
+   "end": 50.38,
+   "prob": 0.972,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "ese",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "hat",
-   "start": 52.14,
-   "end": 52.32,
-   "prob": 0.845,
-   "ref_us": "hˈæt",
-   "ref_gb": "hˈæt",
-   "actual": "txat",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "a"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "t"
-    }
-   ]
+   "word": "producto",
+   "start": 50.38,
+   "end": 50.78,
+   "prob": 0.997,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "producto",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "chef",
-   "start": 52.32,
-   "end": 52.5,
-   "prob": 0.143,
-   "ref_us": "ʃˈɛf",
-   "ref_gb": "ʃˈɛf",
-   "actual": "ttsef",
-   "slots": []
+   "word": "como",
+   "start": 50.78,
+   "end": 51.8,
+   "prob": 0.86,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "como",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "redhat",
+   "start": 51.8,
+   "end": 52.3,
+   "prob": 0.966,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "RedHat",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "ceph",
+   "start": 52.3,
+   "end": 52.56,
+   "prob": 0.851,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "Ceph",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
    "word": "storage",
-   "start": 52.5,
-   "end": 52.9,
-   "prob": 0.152,
-   "ref_us": "stˈɔːɹɪdʒ",
-   "ref_gb": "stˈɔːɹɪdʒ",
-   "actual": "festoɾa",
-   "slots": []
+   "start": 52.56,
+   "end": 52.86,
+   "prob": 0.107,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "Storage",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "in",
-   "start": 52.9,
+   "word": "en",
+   "start": 52.86,
    "end": 53.06,
-   "prob": 0.647,
-   "ref_us": "ˈɪn",
-   "ref_gb": "ˈɪn",
-   "actual": "tʲen",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "e"
-    }
-   ]
+   "prob": 0.812,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "en",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "our",
+   "word": "nuestro",
    "start": 53.06,
-   "end": 53.28,
-   "prob": 0.986,
-   "ref_us": "ˈaʊɚ",
-   "ref_gb": "ˈaʊɐ",
-   "actual": "nmest",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "MOUTH",
-     "ref": "aʊ",
-     "actual": "e"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɚ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "case",
-   "start": 53.28,
-   "end": 53.54,
+   "end": 53.22,
    "prob": 0.995,
-   "ref_us": "kˈeɪs",
-   "ref_gb": "kˈeɪs",
-   "actual": "tɾuka",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "a"
-    }
-   ]
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "nuestro",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "what",
-   "start": 53.84,
+   "word": "caso",
+   "start": 53.22,
+   "end": 53.58,
+   "prob": 0.999,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "caso,",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "lo",
+   "start": 53.8,
    "end": 53.88,
-   "prob": 0.742,
-   "ref_us": "wˈʌt",
-   "ref_gb": "wˈɒt",
-   "actual": "o",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "o"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "∅"
-    }
-   ]
+   "prob": 0.783,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "lo",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "we",
+   "word": "que",
    "start": 53.88,
    "end": 53.96,
-   "prob": 0.986,
-   "ref_us": "wˈiː",
-   "ref_gb": "wˈiː",
-   "actual": "oka",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FLEECE",
-     "ref": "iː",
-     "actual": "a"
-    }
-   ]
+   "prob": 0.998,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "que",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "do",
+   "word": "hacemos",
    "start": 53.96,
    "end": 54.14,
-   "prob": 0.985,
-   "ref_us": "dˈuː",
-   "ref_gb": "dˈuː",
-   "actual": "aθem",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "e"
-    }
-   ]
+   "prob": 0.993,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "hacemos",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "is",
+   "word": "es",
    "start": 54.14,
-   "end": 54.52,
-   "prob": 0.987,
-   "ref_us": "ˈɪz",
-   "ref_gb": "ˈɪz",
-   "actual": "moses",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "e"
-    }
-   ]
+   "end": 54.48,
+   "prob": 0.997,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "es",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "test",
-   "start": 54.52,
-   "end": 55.3,
-   "prob": 0.265,
-   "ref_us": "tˈɛst",
-   "ref_gb": "tˈɛst",
-   "actual": "poɾoβa",
-   "slots": []
+   "word": "probarlo",
+   "start": 54.48,
+   "end": 55.48,
+   "prob": 0.548,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "probarlo",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "it",
-   "start": 55.3,
-   "end": 55.52,
-   "prob": 0.983,
-   "ref_us": "ˈɪt",
-   "ref_gb": "ˈɪt",
-   "actual": "aɾlo",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "a"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "ɾ"
-    }
-   ]
+   "word": "adecuadamente",
+   "start": 55.48,
+   "end": 56.0,
+   "prob": 0.985,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "adecuadamente",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "properly",
-   "start": 55.52,
-   "end": 55.9,
-   "prob": 0.479,
-   "ref_us": "pɹˈɑːpɚli",
-   "ref_gb": "pɹˈɒpəlɪ",
-   "actual": "oðeɣwaðam",
-   "slots": []
+   "word": "y",
+   "start": 56.0,
+   "end": 56.4,
+   "prob": 0.896,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "y",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "and",
-   "start": 55.9,
-   "end": 56.42,
-   "prob": 0.963,
-   "ref_us": "ˈænd",
-   "ref_gb": "ˈænd",
-   "actual": "mente",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "e"
-    }
-   ]
+   "word": "proporcionar",
+   "start": 56.4,
+   "end": 56.94,
+   "prob": 0.764,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "proporcionar",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "provide",
-   "start": 56.42,
-   "end": 56.66,
-   "prob": 0.913,
-   "ref_us": "pɹəvˈaɪd",
-   "ref_gb": "pɹəvˈaɪd",
-   "actual": "pɾpɾo",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "PRICE",
-     "ref": "aɪ",
-     "actual": "o"
-    }
-   ]
+   "word": "un",
+   "start": 56.94,
+   "end": 57.12,
+   "prob": 0.957,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "un",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "support",
-   "start": 56.66,
-   "end": 57.44,
-   "prob": 0.575,
-   "ref_us": "səpˈɔːɹt",
-   "ref_gb": "səpˈɔːt",
-   "actual": "oθjonalunsopo",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NORTH",
-     "ref": "ɔː",
-     "actual": "o"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "∅"
-    }
-   ]
+   "word": "soporte",
+   "start": 57.12,
+   "end": 57.66,
+   "prob": 0.993,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "soporte,",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "a",
+   "word": "una",
    "start": 58.28,
    "end": 58.48,
-   "prob": 0.499,
-   "ref_us": "ˈeɪ",
-   "ref_gb": "ˈeɪ",
-   "actual": "uno",
-   "slots": []
+   "prob": 0.645,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "una",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "database",
+   "word": "base",
    "start": 58.48,
-   "end": 58.8,
-   "prob": 0.445,
-   "ref_us": "dˈeɪɾəbˌeɪs",
-   "ref_gb": "dˈeɪtəbˌeɪs",
-   "actual": "oβase",
-   "slots": []
+   "end": 58.64,
+   "prob": 0.985,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "base",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "of",
-   "start": 58.8,
+   "word": "de",
+   "start": 58.64,
+   "end": 58.76,
+   "prob": 0.831,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "datos",
+   "start": 58.76,
+   "end": 58.9,
+   "prob": 0.987,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "datos",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "de",
+   "start": 58.9,
    "end": 59.04,
-   "prob": 0.954,
-   "ref_us": "ˈʌv",
-   "ref_gb": "ˈɒv",
-   "actual": "tosðe",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "o"
-    }
-   ]
+   "prob": 0.97,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "knowledge",
+   "word": "conocimiento",
    "start": 59.04,
-   "end": 59.4,
-   "prob": 0.988,
-   "ref_us": "nˈɑːlɪdʒ",
-   "ref_gb": "nˈɒlɪdʒ",
-   "actual": "konoθimj",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "LOT",
-     "ref": "ɑː",
-     "actual": "o"
-    }
-   ]
+   "end": 59.7,
+   "prob": 0.993,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "conocimiento",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "and",
-   "start": 59.4,
+   "word": "y",
+   "start": 59.7,
    "end": 60.08,
-   "prob": 0.726,
-   "ref_us": "ˈænd",
-   "ref_gb": "ˈænd",
-   "actual": "jentoi",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "e"
-    }
-   ]
+   "prob": 0.717,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "y",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "ensure",
+   "word": "asegurarnos",
    "start": 60.08,
-   "end": 60.34,
-   "prob": 0.442,
-   "ref_us": "ɛnʃˈʊɹ",
-   "ref_gb": "ɪnʃˈɔː",
-   "actual": "aseɣu",
-   "slots": []
+   "end": 60.56,
+   "prob": 0.988,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "asegurarnos",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "that",
-   "start": 60.34,
-   "end": 60.88,
-   "prob": 0.911,
-   "ref_us": "ðˈæt",
-   "ref_gb": "ðˈæt",
-   "actual": "ɣuɾaɾnosðek",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "ð"
-    },
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "e"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "k"
-    }
-   ]
+   "word": "de",
+   "start": 60.56,
+   "end": 60.82,
+   "prob": 0.841,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "all",
-   "start": 60.88,
+   "word": "que",
+   "start": 60.82,
+   "end": 60.96,
+   "prob": 0.994,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "que",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "toda",
+   "start": 60.96,
    "end": 61.28,
-   "prob": 0.935,
-   "ref_us": "ˈɔːl",
-   "ref_gb": "ˈɔːl",
-   "actual": "ketwa",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "THOUGHT",
-     "ref": "ɔː",
-     "actual": "e"
-    },
-    {
-     "kind": "feature",
-     "key": "L_AFTER_VOWEL",
-     "ref": "l",
-     "actual": "a"
-    }
-   ]
+   "prob": 0.968,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "toda",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "the",
+   "word": "la",
    "start": 61.28,
    "end": 61.42,
-   "prob": 0.909,
-   "ref_us": "ðˈə",
-   "ref_gb": "ðˈə",
-   "actual": "ala",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "l"
-    }
-   ]
+   "prob": 0.997,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "la",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "functionality",
+   "word": "funcionalidad",
    "start": 61.42,
-   "end": 61.86,
-   "prob": 0.941,
-   "ref_us": "fˌʌŋkʃənˈælᵻɾi",
-   "ref_gb": "fˌʌŋkʃənˈælɪtɪ",
-   "actual": "funθinolʎj",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "u"
-    },
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "o"
-    },
-    {
-     "kind": "feature",
-     "key": "T_BETWEEN_VOWELS",
-     "ref": "ɾ",
-     "actual": "ʎ"
-    }
-   ]
+   "end": 61.94,
+   "prob": 0.99,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "funcionalidad",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "that",
-   "start": 61.86,
+   "word": "que",
+   "start": 61.94,
    "end": 62.08,
-   "prob": 0.884,
-   "ref_us": "ðˈæt",
-   "ref_gb": "ðˈæt",
-   "actual": "jake",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "j"
-    },
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "a"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "k"
-    }
-   ]
+   "prob": 0.959,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "que",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "the",
+   "word": "viene",
    "start": 62.08,
-   "end": 62.22,
-   "prob": 0.482,
-   "ref_us": "ðˈə",
-   "ref_gb": "ðˈə",
-   "actual": "eβji",
-   "slots": []
-  },
-  {
-   "word": "product",
-   "start": 62.22,
-   "end": 63.02,
-   "prob": 0.992,
-   "ref_us": "pɹˈɑːdʌkt",
-   "ref_gb": "pɹˈɒdʌkt",
-   "actual": "inteɣnalpɾolu",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "LOT",
-     "ref": "ɑː",
-     "actual": "a"
-    }
-   ]
-  },
-  {
-   "word": "is",
-   "start": 63.02,
-   "end": 63.08,
-   "prob": 0.244,
-   "ref_us": "ˈɪz",
-   "ref_gb": "ˈɪz",
-   "actual": "t",
-   "slots": []
-  },
-  {
-   "word": "integrated",
-   "start": 63.08,
-   "end": 63.08,
-   "prob": 0.437,
-   "ref_us": "ˈɪntᵻɡɹˌeɪɾᵻd",
-   "ref_gb": "ˈɪntɪɡɹˌeɪtɪd",
-   "actual": "t",
-   "slots": []
-  },
-  {
-   "word": "has",
-   "start": 63.08,
-   "end": 63.64,
-   "prob": 0.855,
-   "ref_us": "hˈæz",
-   "ref_gb": "hˈæz",
-   "actual": "totjene",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "e"
-    }
-   ]
-  },
-  {
-   "word": "a",
-   "start": 63.64,
-   "end": 63.8,
-   "prob": 0.444,
-   "ref_us": "ˈeɪ",
-   "ref_gb": "ˈeɪ",
-   "actual": "eu",
-   "slots": []
-  },
-  {
-   "word": "business",
-   "start": 63.8,
-   "end": 64.4,
-   "prob": 0.539,
-   "ref_us": "bˈɪznəs",
-   "ref_gb": "bˈɪznəs",
-   "actual": "niβelempɾes",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "i"
-    }
-   ]
-  },
-  {
-   "word": "level",
-   "start": 64.4,
-   "end": 64.62,
-   "prob": 0.956,
-   "ref_us": "lˈɛvəl",
-   "ref_gb": "lˈɛvəl",
-   "actual": "aɾj",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "a"
-    },
-    {
-     "kind": "feature",
-     "key": "L_AFTER_VOWEL",
-     "ref": "l",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "and",
-   "start": 64.62,
-   "end": 65.12,
-   "prob": 0.912,
-   "ref_us": "ˈænd",
-   "ref_gb": "ˈænd",
-   "actual": "ali",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "a"
-    }
-   ]
-  },
-  {
-   "word": "the",
-   "start": 65.12,
-   "end": 65.44,
-   "prob": 0.939,
-   "ref_us": "ðˈə",
-   "ref_gb": "ðˈə",
-   "actual": "elp",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "storage",
-   "start": 65.44,
-   "end": 67.06,
-   "prob": 0.086,
-   "ref_us": "stˈɔːɹɪdʒ",
-   "ref_gb": "stˈɔːɹɪdʒ",
-   "actual": "pɾotolsistamalmaθ",
-   "slots": []
-  },
-  {
-   "word": "system",
-   "start": 67.06,
-   "end": 67.38,
-   "prob": 0.973,
-   "ref_us": "sˈɪstəm",
-   "ref_gb": "sˈɪstəm",
-   "actual": "θɾament",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "will",
-   "start": 67.38,
-   "end": 67.7,
-   "prob": 0.631,
-   "ref_us": "wˈɪl",
-   "ref_gb": "wˈɪl",
-   "actual": "oβa",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "β"
-    },
-    {
-     "kind": "feature",
-     "key": "L_AFTER_VOWEL",
-     "ref": "l",
-     "actual": "a"
-    }
-   ]
-  },
-  {
-   "word": "be",
-   "start": 67.7,
-   "end": 68.0,
-   "prob": 0.995,
-   "ref_us": "bˈiː",
-   "ref_gb": "bˈiː",
-   "actual": "asta",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FLEECE",
-     "ref": "iː",
-     "actual": "a"
-    }
-   ]
-  },
-  {
-   "word": "raised",
-   "start": 68.0,
-   "end": 68.82,
-   "prob": 0.348,
-   "ref_us": "ɹˈeɪzd",
-   "ref_gb": "ɹˈeɪzd",
-   "actual": "ɾleβant",
-   "slots": []
-  },
-  {
-   "word": "and",
-   "start": 68.82,
-   "end": 69.16,
-   "prob": 0.974,
-   "ref_us": "ˈænd",
-   "ref_gb": "ˈænd",
-   "actual": "taðoi",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "a"
-    }
-   ]
-  },
-  {
-   "word": "available",
-   "start": 69.16,
-   "end": 69.66,
-   "prob": 0.981,
-   "ref_us": "ɐvˈeɪləbəl",
-   "ref_gb": "ɐvˈeɪləbəl",
-   "actual": "ðisponiβ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "i"
-    },
-    {
-     "kind": "feature",
-     "key": "L_AFTER_VOWEL",
-     "ref": "l",
-     "actual": "i"
-    }
-   ]
-  },
-  {
-   "word": "hours",
-   "start": 71.0,
-   "end": 71.62,
-   "prob": 0.778,
-   "ref_us": "ˈaʊɚz",
-   "ref_gb": "ˈaʊəz",
-   "actual": "atɾooɾa",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "MOUTH",
-     "ref": "aʊ",
-     "actual": "a"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɚ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "days",
-   "start": 71.98,
-   "end": 72.18,
+   "end": 62.2,
    "prob": 0.996,
-   "ref_us": "dˈeɪz",
-   "ref_gb": "dˈeɪz",
-   "actual": "teja",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "e"
-    }
-   ]
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "viene",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
    "word": "a",
-   "start": 72.18,
-   "end": 72.34,
-   "prob": 0.933,
-   "ref_us": "ˈeɪ",
-   "ref_gb": "ˈeɪ",
-   "actual": "sel",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "e"
-    }
-   ]
+   "start": 62.2,
+   "end": 62.48,
+   "prob": 0.762,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "a",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "week",
-   "start": 72.34,
-   "end": 72.64,
+   "word": "integrar",
+   "start": 62.48,
+   "end": 62.6,
+   "prob": 0.936,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "integrar",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "el",
+   "start": 62.6,
+   "end": 62.74,
+   "prob": 0.912,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "el",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "producto",
+   "start": 62.74,
+   "end": 62.94,
+   "prob": 0.994,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "producto",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "tiene",
+   "start": 62.94,
+   "end": 63.62,
+   "prob": 0.949,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "tiene",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "un",
+   "start": 63.62,
+   "end": 63.82,
+   "prob": 0.992,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "un",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "nivel",
+   "start": 63.82,
+   "end": 64.0,
    "prob": 0.998,
-   "ref_us": "wˈiːk",
-   "ref_gb": "wˈiːk",
-   "actual": "lasema",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FLEECE",
-     "ref": "iː",
-     "actual": "e"
-    }
-   ]
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "nivel",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "so",
-   "start": 72.64,
-   "end": 73.22,
-   "prob": 0.178,
-   "ref_us": "sˈoʊ",
-   "ref_gb": "sˈəʊ",
-   "actual": "anokolokwa",
-   "slots": []
+   "word": "empresarial",
+   "start": 64.0,
+   "end": 64.72,
+   "prob": 0.998,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "empresarial",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "in",
-   "start": 73.48,
+   "word": "y",
+   "start": 64.72,
+   "end": 65.16,
+   "prob": 0.919,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "y",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "el",
+   "start": 65.16,
+   "end": 65.44,
+   "prob": 0.979,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "el",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "producto",
+   "start": 65.44,
+   "end": 65.68,
+   "prob": 0.434,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "producto",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "o",
+   "start": 65.68,
+   "end": 66.46,
+   "prob": 0.18,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "o",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "el",
+   "start": 66.46,
+   "end": 66.54,
+   "prob": 0.886,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "el",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "sistema",
+   "start": 66.54,
+   "end": 66.8,
+   "prob": 0.994,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "sistema",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "de",
+   "start": 66.8,
+   "end": 66.94,
+   "prob": 0.399,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "almacenamiento",
+   "start": 66.94,
+   "end": 67.34,
+   "prob": 0.987,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "almacenamiento",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "va",
+   "start": 67.34,
+   "end": 67.76,
+   "prob": 0.975,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "va",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "a",
+   "start": 67.76,
+   "end": 67.88,
+   "prob": 0.965,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "a",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "estar",
+   "start": 67.88,
+   "end": 68.12,
+   "prob": 0.997,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "estar",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "levantado",
+   "start": 68.12,
+   "end": 69.0,
+   "prob": 0.993,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "levantado",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "y",
+   "start": 69.0,
+   "end": 69.16,
+   "prob": 0.957,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "y",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "disponible",
+   "start": 69.16,
+   "end": 69.78,
+   "prob": 0.998,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "disponible",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "24",
+   "start": 69.78,
+   "end": 70.92,
+   "prob": 0.929,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "24",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "horas",
+   "start": 70.92,
+   "end": 71.62,
+   "prob": 0.972,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "horas,",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "7",
+   "start": 71.84,
+   "end": 71.98,
+   "prob": 0.912,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "7",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "días",
+   "start": 71.98,
+   "end": 72.2,
+   "prob": 0.977,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "días",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "a",
+   "start": 72.2,
+   "end": 72.32,
+   "prob": 0.881,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "a",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "la",
+   "start": 72.32,
+   "end": 72.4,
+   "prob": 0.995,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "la",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "semana",
+   "start": 72.4,
+   "end": 72.64,
+   "prob": 0.993,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "semana.",
+   "sentence": 5,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "con",
+   "start": 72.92,
+   "end": 73.02,
+   "prob": 0.664,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "Con",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "lo",
+   "start": 73.02,
+   "end": 73.08,
+   "prob": 0.987,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "lo",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "cual",
+   "start": 73.08,
+   "end": 73.38,
+   "prob": 0.98,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "cual",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "en",
+   "start": 73.38,
    "end": 73.92,
-   "prob": 0.508,
-   "ref_us": "ˈɪn",
-   "ref_gb": "ˈɪn",
-   "actual": "een",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "ee"
-    }
-   ]
+   "prob": 0.471,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "en",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "this",
+   "word": "este",
    "start": 73.92,
-   "end": 74.1,
-   "prob": 0.873,
-   "ref_us": "ðˈɪs",
-   "ref_gb": "ðˈɪs",
-   "actual": "neste",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "n"
-    },
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "e"
-    }
-   ]
+   "end": 74.12,
+   "prob": 0.977,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "este",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "sense",
-   "start": 74.1,
+   "word": "sentido",
+   "start": 74.12,
    "end": 74.5,
-   "prob": 0.747,
-   "ref_us": "sˈɛns",
-   "ref_gb": "sˈɛns",
-   "actual": "esentiðo",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "DRESS",
-     "ref": "ɛ",
-     "actual": "e"
-    }
-   ]
+   "prob": 0.998,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "sentido",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "what",
-   "start": 74.84,
+   "word": "lo",
+   "start": 74.5,
    "end": 75.4,
-   "prob": 0.741,
-   "ref_us": "wˈʌt",
-   "ref_gb": "wˈɒt",
-   "actual": "lo",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "o"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "∅"
-    }
-   ]
+   "prob": 0.796,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "lo",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "we",
+   "word": "que",
    "start": 75.4,
    "end": 75.48,
-   "prob": 0.971,
-   "ref_us": "wˈiː",
-   "ref_gb": "wˈiː",
-   "actual": "k",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FLEECE",
-     "ref": "iː",
-     "actual": "∅"
-    }
-   ]
+   "prob": 0.998,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "que",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "do",
+   "word": "hacemos",
    "start": 75.48,
    "end": 75.66,
-   "prob": 0.847,
-   "ref_us": "dˈuː",
-   "ref_gb": "dˈuː",
-   "actual": "aθemo",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "o"
-    }
-   ]
+   "prob": 0.997,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "hacemos",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "is",
+   "word": "es",
    "start": 75.66,
    "end": 75.84,
-   "prob": 0.963,
-   "ref_us": "ˈɪz",
-   "ref_gb": "ˈɪz",
-   "actual": "moses",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "e"
-    }
-   ]
+   "prob": 0.995,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "es",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "provide",
+   "word": "proporcionar",
    "start": 75.84,
-   "end": 76.14,
-   "prob": 0.552,
-   "ref_us": "pɹəvˈaɪd",
-   "ref_gb": "pɹəvˈaɪd",
-   "actual": "pɾopoɾ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "PRICE",
-     "ref": "aɪ",
-     "actual": "o"
-    }
-   ]
+   "end": 76.38,
+   "prob": 0.989,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "proporcionar",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "this",
-   "start": 76.14,
-   "end": 76.56,
-   "prob": 0.776,
-   "ref_us": "ðˈɪs",
-   "ref_gb": "ðˈɪs",
-   "actual": "θjenaeste",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "θ"
-    },
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "ae"
-    }
-   ]
+   "word": "este",
+   "start": 76.38,
+   "end": 76.54,
+   "prob": 0.981,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "este",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "type",
-   "start": 76.56,
-   "end": 76.84,
-   "prob": 0.496,
-   "ref_us": "tˈaɪp",
-   "ref_gb": "tˈaɪp",
-   "actual": "etipo",
-   "slots": []
+   "word": "tipo",
+   "start": 76.54,
+   "end": 76.88,
+   "prob": 0.997,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "tipo",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "of",
-   "start": 76.84,
-   "end": 77.64,
-   "prob": 0.992,
-   "ref_us": "ˈʌv",
-   "ref_gb": "ˈɒv",
-   "actual": "estetipoe",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "o"
-    }
-   ]
+   "word": "de",
+   "start": 76.88,
+   "end": 77.3,
+   "prob": 0.631,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "service",
-   "start": 77.64,
-   "end": 78.02,
-   "prob": 0.825,
-   "ref_us": "sˈɜːvɪs",
-   "ref_gb": "sˈɜːvɪs",
-   "actual": "eseɾβiθ",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NURSE",
-     "ref": "ɜː",
-     "actual": "e"
-    }
-   ]
+   "word": "servicio",
+   "start": 77.3,
+   "end": 78.14,
+   "prob": 0.977,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "servicio",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "along",
-   "start": 78.02,
-   "end": 79.04,
-   "prob": 0.353,
-   "ref_us": "ɐlˈɔŋ",
-   "ref_gb": "ɐlˈɒŋ",
-   "actual": "joxxu",
-   "slots": []
+   "word": "junto",
+   "start": 78.14,
+   "end": 79.08,
+   "prob": 0.906,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "junto",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "with",
-   "start": 79.04,
+   "word": "con",
+   "start": 79.08,
    "end": 79.4,
    "prob": 0.997,
-   "ref_us": "wˈɪð",
-   "ref_gb": "wˈɪð",
-   "actual": "ntokon",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "o"
-    },
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "n"
-    }
-   ]
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "con",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "our",
+   "word": "nuestros",
    "start": 79.4,
-   "end": 79.66,
-   "prob": 0.926,
-   "ref_us": "ˈaʊɚ",
-   "ref_gb": "ˈaʊɐ",
-   "actual": "nost",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "MOUTH",
-     "ref": "aʊ",
-     "actual": "o"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɚ",
-     "actual": "∅"
-    }
-   ]
+   "end": 79.64,
+   "prob": 0.984,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "nuestros",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "consulting",
-   "start": 79.66,
-   "end": 80.44,
-   "prob": 0.395,
-   "ref_us": "kənsˈʌltɪŋ",
-   "ref_gb": "kənsˈʌltɪŋ",
-   "actual": "tɾrossaɾβi",
-   "slots": []
+   "word": "servicios",
+   "start": 79.64,
+   "end": 80.54,
+   "prob": 0.996,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "servicios",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "services",
-   "start": 80.44,
-   "end": 81.12,
-   "prob": 0.934,
-   "ref_us": "sˈɜːvɪsᵻz",
-   "ref_gb": "sˈɜːvɪsɪz",
-   "actual": "θjostekonsulto",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NURSE",
-     "ref": "ɜː",
-     "actual": "e"
-    }
-   ]
+   "word": "de",
+   "start": 80.54,
+   "end": 80.74,
+   "prob": 0.998,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "to",
-   "start": 81.12,
+   "word": "consultoría",
+   "start": 80.74,
+   "end": 81.26,
+   "prob": 0.94,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "consultoría",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "para",
+   "start": 81.26,
    "end": 81.42,
-   "prob": 0.805,
-   "ref_us": "tˈuː",
-   "ref_gb": "tˈuː",
-   "actual": "ɾjapaɾa",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "a"
-    }
-   ]
+   "prob": 0.969,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "para",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "assemble",
+   "word": "montar",
    "start": 81.42,
-   "end": 81.7,
-   "prob": 0.106,
-   "ref_us": "ɐsˈɛmbəl",
-   "ref_gb": "ɐsˈɛmbəl",
-   "actual": "ɾamunt",
-   "slots": []
+   "end": 81.8,
+   "prob": 0.987,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "montar",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "these",
-   "start": 81.7,
-   "end": 81.98,
-   "prob": 0.736,
-   "ref_us": "ðˈiːz",
-   "ref_gb": "ðˈiːz",
-   "actual": "taɾest",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "ɾ"
-    },
-    {
-     "kind": "vowel",
-     "key": "FLEECE",
-     "ref": "iː",
-     "actual": "e"
-    }
-   ]
+   "word": "este",
+   "start": 81.8,
+   "end": 82.0,
+   "prob": 0.976,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "este",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "types",
-   "start": 81.98,
+   "word": "tipo",
+   "start": 82.0,
    "end": 82.24,
-   "prob": 0.579,
-   "ref_us": "tˈaɪps",
-   "ref_gb": "tˈaɪps",
-   "actual": "tetipo",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "PRICE",
-     "ref": "aɪ",
-     "actual": "i"
-    }
-   ]
+   "prob": 0.999,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "tipo",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "of",
+   "word": "de",
    "start": 82.24,
    "end": 82.32,
-   "prob": 0.996,
-   "ref_us": "ˈʌv",
-   "ref_gb": "ˈɒv",
-   "actual": "oes",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "oe"
-    }
-   ]
+   "prob": 0.994,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "solutions",
+   "word": "soluciones",
    "start": 82.32,
-   "end": 82.7,
-   "prob": 0.996,
-   "ref_us": "səlˈuːʃənz",
-   "ref_gb": "səlˈuːʃənz",
-   "actual": "sluθjo",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "u"
-    }
-   ]
+   "end": 82.78,
+   "prob": 0.963,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "soluciones",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "and",
-   "start": 82.7,
+   "word": "y",
+   "start": 82.78,
    "end": 83.08,
-   "prob": 0.788,
-   "ref_us": "ˈænd",
-   "ref_gb": "ˈænd",
-   "actual": "nesja",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "∅"
-    }
-   ]
+   "prob": 0.666,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "y",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "ensure",
+   "word": "asegurarnos",
    "start": 83.08,
-   "end": 83.36,
-   "prob": 0.355,
-   "ref_us": "ɛnʃˈʊɹ",
-   "ref_gb": "ɪnʃˈɔː",
-   "actual": "aseuɾa",
-   "slots": []
-  },
-  {
-   "word": "that",
-   "start": 83.36,
-   "end": 83.74,
-   "prob": 0.855,
-   "ref_us": "ðˈæt",
-   "ref_gb": "ðˈæt",
-   "actual": "ɾaɾnosðe",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "ɾ"
-    },
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "a"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "n"
-    }
-   ]
-  },
-  {
-   "word": "they",
-   "start": 83.74,
-   "end": 83.78,
-   "prob": 0.576,
-   "ref_us": "ðˈeɪ",
-   "ref_gb": "ðˈeɪ",
-   "actual": "k",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "k"
-    },
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "are",
-   "start": 83.78,
-   "end": 83.94,
-   "prob": 0.516,
-   "ref_us": "ˈɑːɹ",
-   "ref_gb": "ˈɑː",
-   "actual": "keðen",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "START",
-     "ref": "ɑː",
-     "actual": "e"
-    },
-    {
-     "kind": "feature",
-     "key": "R_AFTER_VOWEL",
-     "ref": "ɹ",
-     "actual": "∅"
-    }
-   ]
-  },
-  {
-   "word": "in",
-   "start": 83.94,
-   "end": 83.94,
-   "prob": 0.294,
-   "ref_us": "ˈɪn",
-   "ref_gb": "ˈɪn",
+   "end": 83.54,
+   "prob": 0.992,
+   "ref_us": "",
+   "ref_gb": "",
    "actual": "",
-   "slots": []
+   "slots": [],
+   "speaker": null,
+   "display": "asegurarnos",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "the",
-   "start": 83.94,
-   "end": 84.02,
-   "prob": 0.955,
-   "ref_us": "ðˈə",
-   "ref_gb": "ðˈə",
-   "actual": "es",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "ð",
-     "actual": "∅"
-    }
-   ]
+   "word": "de",
+   "start": 83.54,
+   "end": 83.76,
+   "prob": 0.848,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "right",
-   "start": 84.02,
-   "end": 84.1,
-   "prob": 0.572,
-   "ref_us": "ɹˈaɪt",
-   "ref_gb": "ɹˈaɪt",
-   "actual": "se",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "PRICE",
-     "ref": "aɪ",
-     "actual": "e"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "∅"
-    }
-   ]
+   "word": "que",
+   "start": 83.76,
+   "end": 83.8,
+   "prob": 0.92,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "que",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "service",
-   "start": 84.1,
-   "end": 84.66,
-   "prob": 0.86,
-   "ref_us": "sˈɜːvɪs",
-   "ref_gb": "sˈɜːvɪs",
-   "actual": "eɾβiθjoekwa",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "NURSE",
-     "ref": "ɜː",
-     "actual": "i"
-    }
-   ]
+   "word": "den",
+   "start": 83.8,
+   "end": 83.92,
+   "prob": 0.363,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "den",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "what",
-   "start": 85.66,
-   "end": 85.94,
-   "prob": 0.797,
-   "ref_us": "wˈʌt",
-   "ref_gb": "wˈɒt",
-   "actual": "ke",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "STRUT",
-     "ref": "ʌ",
-     "actual": "e"
-    },
-    {
-     "kind": "feature",
-     "key": "FINAL_T",
-     "ref": "t",
-     "actual": "∅"
-    }
-   ]
+   "word": "el",
+   "start": 83.92,
+   "end": 84.04,
+   "prob": 0.952,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "el",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "do",
-   "start": 85.94,
-   "end": 85.98,
-   "prob": 0.398,
-   "ref_us": "dˈuː",
-   "ref_gb": "dˈuː",
-   "actual": "ʎ",
-   "slots": []
+   "word": "servicio",
+   "start": 84.04,
+   "end": 84.28,
+   "prob": 0.997,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "servicio",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "you",
-   "start": 85.98,
+   "word": "adecuado",
+   "start": 84.28,
+   "end": 84.78,
+   "prob": 0.961,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "adecuado.",
+   "sentence": 6,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "qué",
+   "start": 85.64,
+   "end": 85.92,
+   "prob": 0.816,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "¿Qué",
+   "sentence": 7,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "lle",
+   "start": 85.92,
    "end": 86.02,
-   "prob": 0.864,
-   "ref_us": "jˈuː",
-   "ref_gb": "jˈuː",
-   "actual": "e",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "GOOSE",
-     "ref": "uː",
-     "actual": "e"
-    }
-   ]
-  },
-  {
-   "word": "think",
-   "start": 86.02,
-   "end": 86.22,
-   "prob": 0.946,
-   "ref_us": "θˈɪŋk",
-   "ref_gb": "θˈɪŋk",
-   "actual": "epaɾi",
-   "slots": [
-    {
-     "kind": "feature",
-     "key": "TH",
-     "ref": "θ",
-     "actual": "p"
-    },
-    {
-     "kind": "vowel",
-     "key": "KIT",
-     "ref": "ɪ",
-     "actual": "a"
-    }
-   ]
-  },
-  {
-   "word": "about",
-   "start": 86.22,
-   "end": 86.48,
-   "prob": 0.308,
-   "ref_us": "ɐbˈaʊt",
-   "ref_gb": "ɐbˈaʊt",
-   "actual": "ifθiva",
-   "slots": []
-  },
-  {
-   "word": "today's",
-   "start": 86.48,
-   "end": 87.42,
-   "prob": 0.516,
-   "ref_us": "tədˈeɪz",
-   "ref_gb": "tədˈeɪz",
-   "actual": "tʃornaðaðjoʃi",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "o"
-    }
-   ]
-  },
-  {
-   "word": "day",
-   "start": 87.42,
-   "end": 87.42,
-   "prob": 0.054,
-   "ref_us": "dˈeɪ",
-   "ref_gb": "dˈeɪ",
+   "prob": 0.475,
+   "ref_us": "",
+   "ref_gb": "",
    "actual": "",
-   "slots": []
+   "slots": [],
+   "speaker": null,
+   "display": "lle",
+   "sentence": 7,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "the",
-   "start": 87.42,
-   "end": 88.02,
-   "prob": 0.398,
-   "ref_us": "ðˈə",
-   "ref_gb": "ðˈə",
-   "actual": "la",
-   "slots": []
+   "word": "parece",
+   "start": 86.02,
+   "end": 86.34,
+   "prob": 0.319,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "parece",
+   "sentence": 7,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "day",
-   "start": 88.02,
-   "end": 88.26,
-   "prob": 0.821,
-   "ref_us": "dˈeɪ",
-   "ref_gb": "dˈeɪ",
-   "actual": "xorn",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FACE",
-     "ref": "eɪ",
-     "actual": "o"
-    }
-   ]
+   "word": "o",
+   "start": 86.34,
+   "end": 86.48,
+   "prob": 0.362,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "o",
+   "sentence": 7,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "is",
-   "start": 88.26,
-   "end": 88.76,
-   "prob": 0.31,
-   "ref_us": "ˈɪz",
-   "ref_gb": "ˈɪz",
-   "actual": "aðak",
-   "slots": []
+   "word": "a",
+   "start": 86.48,
+   "end": 86.52,
+   "prob": 0.399,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "a",
+   "sentence": 7,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "as",
-   "start": 88.76,
+   "word": "jornada",
+   "start": 86.52,
+   "end": 86.88,
+   "prob": 0.654,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "jornada",
+   "sentence": 7,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "de",
+   "start": 86.88,
+   "end": 87.04,
+   "prob": 0.991,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "de",
+   "sentence": 7,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "oche",
+   "start": 87.04,
+   "end": 87.24,
+   "prob": 0.438,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "oche?",
+   "sentence": 7,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "la",
+   "start": 87.86,
+   "end": 88.0,
+   "prob": 0.762,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "La",
+   "sentence": 8,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "jornada",
+   "start": 88.0,
+   "end": 88.58,
+   "prob": 0.999,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "jornada",
+   "sentence": 8,
+   "letters": null,
+   "phones": null
+  },
+  {
+   "word": "como",
+   "start": 88.58,
    "end": 88.86,
-   "prob": 0.758,
-   "ref_us": "ˈæz",
-   "ref_gb": "ˈæz",
-   "actual": "komu",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "TRAP",
-     "ref": "æ",
-     "actual": "o"
-    }
-   ]
+   "prob": 0.494,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "como",
+   "sentence": 8,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "always",
+   "word": "siempre",
    "start": 88.86,
-   "end": 89.14,
-   "prob": 0.894,
-   "ref_us": "ˈɔːlweɪz",
-   "ref_gb": "ˈɔːlweɪz",
-   "actual": "musip",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "THOUGHT",
-     "ref": "ɔː",
-     "actual": "u"
-    },
-    {
-     "kind": "feature",
-     "key": "L_AFTER_VOWEL",
-     "ref": "l",
-     "actual": "∅"
-    }
-   ]
+   "end": 89.16,
+   "prob": 0.98,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "siempre",
+   "sentence": 8,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "very",
-   "start": 89.32,
+   "word": "muy",
+   "start": 89.16,
    "end": 89.42,
-   "prob": 0.629,
-   "ref_us": "vˈɛɹi",
-   "ref_gb": "vˈɛɹɪ",
-   "actual": "mu",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "SQUARE",
-     "ref": "ɛ",
-     "actual": "∅"
-    }
-   ]
+   "prob": 0.586,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "muy",
+   "sentence": 8,
+   "letters": null,
+   "phones": null
   },
   {
-   "word": "good",
+   "word": "bien",
    "start": 89.42,
-   "end": 89.66,
-   "prob": 0.859,
-   "ref_us": "ɡˈʊd",
-   "ref_gb": "ɡˈʊd",
-   "actual": "βe",
-   "slots": [
-    {
-     "kind": "vowel",
-     "key": "FOOT",
-     "ref": "ʊ",
-     "actual": "e"
-    }
-   ]
+   "end": 89.98,
+   "prob": 0.712,
+   "ref_us": "",
+   "ref_gb": "",
+   "actual": "",
+   "slots": [],
+   "speaker": null,
+   "display": "bien...",
+   "sentence": 8,
+   "letters": null,
+   "phones": null
   }
  ],
  "source": {
@@ -3715,5 +3672,23 @@
   "license": "CC BY-SA 4.0",
   "why": "Wikimedia Commons: found by 'Bletchley Park'",
   "audio_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Mancom%C3%BAn_Podcast_%28IA_Mancomun_Podcast%29.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
- }
+ },
+ "speakers": [
+  {
+   "id": null,
+   "seconds": 90.0,
+   "words": 244,
+   "accent": null,
+   "accent_scores": [],
+   "accents": [],
+   "accent_evidence": [],
+   "excluded": "not English (es): accents are only classified in English"
+  }
+ ],
+ "speaker_turns": [],
+ "diarizer": null,
+ "searched_as": "Posh British (RP)",
+ "language": "es",
+ "language_prob": 0.823,
+ "timing": null
 }

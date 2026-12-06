@@ -1,0 +1,73 @@
+{
+ "baselines": [
+  {
+   "label": "Received Pronunciation",
+   "kind": "measured",
+   "source": "Speech Accent Archive, 10 speakers born in england",
+   "speakers": 10,
+   "tokens": 865
+  },
+  {
+   "label": "General American",
+   "kind": "measured",
+   "source": "reference recordings from accent sites",
+   "speakers": 6,
+   "tokens": 523
+  },
+  {
+   "label": "Received Pronunciation (RP)",
+   "kind": "measured",
+   "source": "reference recordings from accent sites",
+   "speakers": 6,
+   "tokens": 534
+  },
+  {
+   "label": "Southern US",
+   "kind": "measured",
+   "source": "reference recordings from accent sites",
+   "speakers": 6,
+   "tokens": 522
+  },
+  {
+   "label": "New York City",
+   "kind": "measured",
+   "source": "reference recordings from accent sites",
+   "speakers": 6,
+   "tokens": 524
+  },
+  {
+   "label": "Boston",
+   "kind": "measured",
+   "source": "reference recordings from accent sites",
+   "speakers": 6,
+   "tokens": 524
+  },
+  {
+   "label": "Philadelphia / Delaware County (Delco)",
+   "kind": "measured",
+   "source": "reference recordings from accent sites",
+   "speakers": 4,
+   "tokens": 352
+  }
+ ],
+ "accents": {
+  "Received Pronunciation": [
+   {
+    "sample_id": "c20b4beb43",
+    "speaker": "S1",
+    "score": 0.58,
+    "confidence": "fair",
+    "seconds": 49.6,
+    "searched_as": "Posh British (RP)"
+   },
+   {
+    "sample_id": "4d4d8ada0b",
+    "speaker": "S1",
+    "score": 0.528,
+    "confidence": "fair",
+    "seconds": 40.1,
+    "searched_as": "Posh British (RP)"
+   }
+  ]
+ }
+}

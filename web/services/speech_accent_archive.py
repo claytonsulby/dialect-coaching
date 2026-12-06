@@ -52,7 +52,9 @@ class LanguageLinkParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]):
         if tag == "a":
             href = dict(attrs).get("href", "")
-            if href and "browse_language.php?function=find&language=" in href:
+            # 2025 site (static): /language/<name>/ ; old PHP site: browse_language.php?function=find
+            if href and ("/language/" in href.rstrip("/") + "/" and href.rstrip("/").split("/language")[-1].strip("/")
+                         or "browse_language.php?function=find&language=" in href):
                 self._in_link = True
                 self._current_href = href
                 self._current_text = ""
@@ -78,8 +80,9 @@ class SpeakerLinkParser(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]):
         if tag == "a":
             href = dict(attrs).get("href", "")
-            if href and "browse_language.php?function=detail&speakerid=" in href:
-                self.speaker_links.append(href)
+            if href and ("/samples/" in href or "browse_language.php?function=detail&speakerid=" in href):
+                if href not in self.speaker_links:
+                    self.speaker_links.append(href)
 
 
 class SpeakerDetailParser(HTMLParser):
@@ -105,6 +108,9 @@ class SpeakerDetailParser(HTMLParser):
                 if not src.startswith("http"):
                     src = BASE_URL + "/" + src.lstrip("/")
                 self.audio_url = src
+        if tag in ("td", "th"):
+            self._in_cell = True
+            self._cell = ""
         if tag == "ul":
             self._in_ul += 1
         if tag == "li" and self._in_ul > 0:
@@ -114,8 +120,13 @@ class SpeakerDetailParser(HTMLParser):
     def handle_data(self, data: str):
         if self._in_li:
             self._li_text += data
+        if getattr(self, "_in_cell", False):
+            self._cell += data
 
     def handle_endtag(self, tag: str):
+        if tag in ("td", "th") and getattr(self, "_in_cell", False):
+            self._in_cell = False
+            self._cells = getattr(self, "_cells", []) + [self._cell.strip()]
         if tag == "li" and self._in_li:
             self._in_li = False
             self._li_texts.append(self._li_text.strip())
@@ -125,6 +136,21 @@ class SpeakerDetailParser(HTMLParser):
     def get_demographics(self) -> dict[str, str]:
         """Extract demographics from the collected list items."""
         result: dict[str, str] = {}
+        # 2025 site: a "Biographical data" table of (data point, value) cells
+        cells = getattr(self, "_cells", [])
+        pairs = [f"{cells[i]}: {cells[i + 1]}" for i in range(len(cells) - 1)
+                 if cells[i].lower() in ("birth place", "native language", "age, sex", "other language(s)")]
+        for text in pairs:
+            key, _, value = text.partition(":")
+            key, value = key.strip().lower(), value.strip()
+            if key == "birth place":
+                result["birthplace"] = value
+                result["birth_country"] = value.split(",")[-1].strip()
+            elif key == "native language":
+                result["native_language"] = value
+            elif key == "age, sex":
+                age, _, sex = value.partition(",")
+                result["age"], result["sex"] = age.strip(), sex.strip()
         for text in self._li_texts:
             lower = text.lower()
             if ":" in text:
@@ -154,10 +180,20 @@ class SpeakerDetailParser(HTMLParser):
 
 def _get_language_list() -> list[tuple[str, str]]:
     """Return list of (relative_url, language_name) from the browse page."""
-    html = _fetch(f"{BASE_URL}/browse_language.php")
+    try:
+        html = _fetch(f"{BASE_URL}/language/")  # the site moved to static pages in 2025
+    except Exception:
+        html = _fetch(f"{BASE_URL}/browse_language.php")
     parser = LanguageLinkParser()
     parser.feed(html)
-    return parser.language_links
+    out, seen = [], set()
+    for href, text in parser.language_links:
+        if "/language/" in href:  # 2025 site: the link text is "View all"; the name is in the URL
+            text = href.rstrip("/").split("/language/")[-1].replace("-", " ")
+        if href not in seen:
+            seen.add(href)
+            out.append((href, text))
+    return out
 
 
 def _get_speakers_for_language(language_url: str) -> list[str]:
@@ -170,6 +206,20 @@ def _get_speakers_for_language(language_url: str) -> list[str]:
     parser = SpeakerLinkParser()
     parser.feed(html)
     return parser.speaker_links
+
+
+def _list_samples(language_url: str) -> list[tuple[str, str]]:
+    """(sample URL, listing summary like 'female, philadelphia, pennsylvania, usa')
+    from a language page, so callers can filter by birthplace without fetching
+    every sample page."""
+    import re as _re
+    url = language_url if language_url.startswith("http") else f"{BASE_URL}/{language_url.lstrip('/')}"
+    html = _fetch(url)
+    out = []
+    for href, text in _re.findall(r'href="([^"]*/samples/[^"]+)"[^>]*>(.*?)</a>', html, _re.S):
+        summary = _re.sub(r"\s+", " ", _re.sub(r"<b>.*?</b>", "", text)).strip()
+        out.append((href, summary))
+    return out
 
 
 def _get_speaker_detail(detail_url: str) -> dict:
@@ -187,6 +237,8 @@ def _get_speaker_detail(detail_url: str) -> dict:
     speaker_id = ""
     if "speakerid=" in detail_url:
         speaker_id = detail_url.split("speakerid=")[-1].split("&")[0]
+    elif "/samples/" in detail_url:
+        speaker_id = detail_url.rstrip("/").split("/samples/")[-1]
 
     return {
         "speaker_id": speaker_id,
