@@ -69,7 +69,7 @@ textarea.note-in{width:100%;max-width:900px;min-height:64px;border:1px solid var
 .who i{width:14px;height:14px;border-radius:50%;background:var(--spc);flex:none}
 a.who:hover{background:color-mix(in srgb,var(--spc) 26%,transparent)}
 .who.lg{height:30px;font-size:15px;padding:0 14px 0 6px;gap:8px}.who.lg i{width:18px;height:18px}
-.sref{display:inline-block;font:600 10.5px/1 var(--mono);padding:3px 6px;border-radius:4px;background:var(--sref-bg);color:var(--sref-fg);text-decoration:none;vertical-align:middle;margin-left:4px;white-space:nowrap}
+.sref{display:inline-block;font:600 10.5px/1 var(--mono);padding:3px 6px;border-radius:4px;background:var(--sref-bg);color:var(--sref-fg);text-decoration:none;vertical-align:middle;margin-left:6px;white-space:nowrap}
 .sref:hover{background:var(--sref-fg);color:var(--bg)}
 .ref{vertical-align:middle!important;margin-left:6px!important;padding:3px 6px!important}
 .sn{font:600 12px var(--mono);color:var(--sref-fg);margin-right:8px}
@@ -115,6 +115,9 @@ a.who:hover{background:color-mix(in srgb,var(--spc) 26%,transparent)}
 .srcitem:last-child{border-bottom:0}
 .srcitem.flash{background:var(--hl);box-shadow:inset 3px 0 0 var(--b)}
 .srcitem .n{font:600 12px var(--mono);color:var(--ref-fg);padding-top:2px}
+.spt{display:flex;align-items:center;gap:8px;min-width:0;min-height:26px;font-weight:500}.spt .ref{margin-left:0!important;flex:none}.spt .wsp{flex:none}.stt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mfg);font-size:13px}
+.cl.snrow{grid-template-columns:2.6em minmax(0,1fr) auto;align-items:start}.cl.snrow>.n{font:600 12px var(--mono);color:var(--sref-fg);padding-top:3px}.cl.snrow>.r{align-self:center}
+@media (max-width:720px){.cl.snrow{grid-template-columns:2.6em minmax(0,1fr)}.cl.snrow>.r{grid-column:2}}
 .srcitem a.u{overflow-wrap:anywhere;color:var(--mfg);font-size:12.5px}
 iframe.rep{width:100%;height:calc(100vh - 150px);min-height:600px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
 .quote{font-size:19px;line-height:1.7;max-width:70ch;border-left:4px solid var(--hc);padding:4px 0 4px 16px}
@@ -366,8 +369,8 @@ const spAccSummary = c => { const n = {}; (c.speakers || []).forEach(x => { cons
 // ---------- pages
 const sampleRow = c => {
   const t = bestTarget(c), arch = isArch(c);
-  return `<div class="cl${arch ? ' hidden-c' : ''}" data-open="sample-${esc(c.id)}" data-ctx="clip" data-id="${esc(c.id)}" tabindex="0">
-    <div>${editMode ? `<input class="ttl" data-etitle="${esc(c.id)}" value="${esc(titleOf(c))}" aria-label="Sample title">` : `<div class="t"><span class="sn">S${sampleN(c)}</span>${esc(titleOf(c))}${ref(c)}</div>`}
+  return `<div class="cl snrow${arch ? ' hidden-c' : ''}" data-open="sample-${esc(c.id)}" data-ctx="clip" data-id="${esc(c.id)}" tabindex="0"><span class="n">S${sampleN(c)}</span>
+    <div>${editMode ? `<input class="ttl" data-etitle="${esc(c.id)}" value="${esc(titleOf(c))}" aria-label="Sample title">` : `<div class="t">${esc(titleOf(c))}${ref(c)}</div>`}
       <div class="m">${accChip(c)}${refChip(c)}${ssChip(c)}${langChip(c.language)}${spAccSummary(c)}${multi(c) ? `<span>${c.speakers.length} speakers</span>` : ''}<span class="mono">${fmt(c.duration)}</span>${edits[c.id]?.note ? `<span>${esc(edits[c.id].note.slice(0, 80))}</span>` : ''}</div></div>
     <div class="r">${editMode ? `<button class="btn ghost sm icon" type="button" data-ctxbtn="clip" data-id="${esc(c.id)}" aria-label="Actions">${I('more')}</button>` : ''}</div></div>`;
 };
@@ -449,7 +452,7 @@ const pageClip = r => {
   const c = clipById(r.id); if (!c) return pageMissing();
   const e = edits[c.id] || {}, t = bestTarget(c);
   const head = `${crumbs([['Samples', 'samples'], [titleOf(c)]])}
-  <div class="hdr"><div class="spread">${editMode ? `<input class="title" data-etitle="${esc(c.id)}" value="${esc(titleOf(c))}" aria-label="Sample title">` : `<h1 class="title"><span class="sn" style="font-size:.6em">S${sampleN(c)}</span>${esc(titleOf(c))}${ref(c)}</h1>`}${editBtn()}</div>
+  <div class="hdr"><div class="spread">${editMode ? `<input class="title" data-etitle="${esc(c.id)}" value="${esc(titleOf(c))}" aria-label="Sample title">` : `<h1 class="title">${esc(titleOf(c))}${sref(c)}${ref(c)}</h1>`}${editBtn()}</div>
   <div class="row">${accChip(c)}${refChip(c)}${ssChip(c)}${langChip(c.language)}${multi(c) ? `<span class="badge">${c.speakers.length} speakers</span>` : ''}<span class="badge mono">${fmt(c.duration)}</span></div>
   ${editMode ? `<textarea class="note-in" data-enote="${esc(c.id)}" placeholder="Notes on this clip">${esc(e.note || '')}</textarea>` : e.note ? `<p class="note">${esc(e.note)}</p>` : ''}</div>
   <nav class="subnav"><a href="#sample-${esc(c.id)}" ${r.tab === 'transcript' ? 'aria-current="page"' : ''}>Transcript <span class="ct">${c.words.length} words</span></a></nav>`;
@@ -520,7 +523,7 @@ const srcItem = (sx, r) => !sx ? '' : `<div class="srcitem${r && r.n === sx.n ? 
     ${editMode ? `<div class="form" style="margin-bottom:6px"><label>Title<input data-srcf="title" data-sid="${esc(sx.id)}" value="${esc(sx.title || '')}"></label><label>Link<input data-srcf="url" data-sid="${esc(sx.id)}" value="${esc(sx.url || '')}"></label><label>Rights<input data-srcf="license" data-sid="${esc(sx.id)}" value="${esc(sx.license || '')}"></label><label>Note<input data-srcf="why" data-sid="${esc(sx.id)}" value="${esc(sx.why || '')}"></label><div class="row"><button class="btn sm" type="button" data-srcdel="${esc(sx.id)}">${I('trash')}Delete source</button></div></div>`
     : `<div style="font-weight:500">${esc(sx.title || 'Untitled')}</div><div class="small">${esc(sx.why || '')}${sx.license ? ' · ' + esc(sx.license) : ''}</div>
     ${safeUrl(sx.url) ? `<a class="u" href="${esc(safeUrl(sx.url))}" target="_blank" rel="noopener">${esc(sx.url)} ${I('ext')}</a>` : ''}`}
-    <div class="row" style="margin-top:6px">${srcTags(sx)}${(sx.clips || []).map(id => { const c = clipById(id); return c && !isDel(c) ? `<a class="badge" href="#sample-${esc(id)}"><span class="sn" style="margin-right:2px">S${sampleN(c)}</span>${esc(titleOf(c).slice(0, 48))}, ${fmt(c.duration)}</a>` : ''; }).join('')}</div></div></div>`;
+    <div class="row" style="margin-top:6px">${srcTags(sx)}${(sx.clips || []).map(id => { const c = clipById(id); return c && !isDel(c) ? `<span class="wsp"><a class="badge" href="#sample-${esc(id)}">${esc(titleOf(c).slice(0, 48))}, ${fmt(c.duration)}</a>${sref(c)}</span>` : ''; }).join('')}</div></div></div>`;
 const pageSources = r => `${crumbs([['Sources']])}<div class="spread"><div><h1 class="title">Sources</h1><p class="desc">Where every sample came from.</p></div><div class="row"><button class="btn" type="button" data-add="source">${I('plus')}Add source</button>${editBtn()}</div></div>
   ${view.add === 'source' ? `<section class="panel"><div class="panel-h"><h3>Add a source</h3><button class="btn ghost sm" type="button" data-add="">Cancel</button></div><div class="panel-b form"><label>Title<input id="nsrcTitle" placeholder="Programme, archive or channel"></label><label>Link<input id="nsrcUrl" type="url" placeholder="https://…"></label><label>Rights<input id="nsrcLic" placeholder="e.g. Podcast, all rights reserved"></label><label>Note<input id="nsrcWhy" placeholder="Why it is useful"></label><div class="row"><button class="btn primary" type="button" data-addsave="source">Add source</button></div></div></section>` : ''}
   <div class="panel">${allSources().map(sx => srcItem(sx, r)).join('')}</div>`;
@@ -569,7 +572,7 @@ const renderAccTx = a => {
   const t = view.tx, g = view.ag || 'sample';
   const all = speakersOf(a.label).filter(z => !view.ast.length || view.ast.includes(stOf(z.c.id + ':' + z.x.id))).sort((p, q) => (q.x.accent.score || 0) - (p.x.accent.score || 0));
   const sentsOf = (c, x, k = t.set) => c.sentences.map((s, i) => ({...s, k: i})).filter(s => s.sp === x.id && (!k || c.words.slice(s.a, s.b + 1).some(w => w.sets.includes(k))));
-  const link = c => `<span class="sn">S${sampleN(c)}</span><a href="#sample-${esc(c.id)}">${esc(titleOf(c))}</a>${ref(c)}`;
+  const link = c => `<a href="#sample-${esc(c.id)}">${esc(titleOf(c))}</a>${sref(c)}${ref(c)}`;
   const whoA = (c, x) => `${who(c, x.id)}${spAccChip(x, c)}${confChip(x)}${statusChip(c.id + ':' + x.id)}`;
   const pb = (attr, label) => `<button class="btn ghost sm icon" type="button" ${attr} aria-label="${esc(label)}">${I('play')}</button>`;
   try {
@@ -616,7 +619,7 @@ const allSpeakers = () => L.clips.filter(c => !isDel(c)).flatMap(c => (c.speaker
 const spRange = (c, x) => Array.isArray(x.sample) && x.sample.length === 2 ? x.sample : (s => s ? [s.s, s.e] : null)(c.sentences.find(s => s.sp === x.id));
 const spHearBtn = (c, x) => { const r = spRange(c, x); return r ? cpBtn(c.audio, r[0], r[1], 'Hear', 'Hear ' + spText(c, x.id)) : ''; };
 const SPSORT = [['sample', 'Sample'], ['accent', 'Accent'], ['words', 'Most words']];
-const speakerRow = ({c, x}) => `<div class="cl" data-open="speaker/${esc(c.id)}/${esc(x.id)}" tabindex="0"><div><div class="t">${who(c, x.id)}<span class="small" style="margin-left:8px">${esc(titleOf(c))}${ref(c)}</span></div>
+const speakerRow = ({c, x}) => `<div class="cl" data-open="speaker/${esc(c.id)}/${esc(x.id)}" tabindex="0"><div><div class="spt">${who(c, x.id)}<span class="stt">${esc(titleOf(c))}</span>${ref(c)}</div>
     <div class="m">${spAccChip(x, c)}${langChip(x.language)}<span>${x.words || 0} words</span><span class="mono">${fmt(x.seconds || 0)}</span></div></div><div class="r">${spHearBtn(c, x)}</div></div>`;
 const pageSpeakers = () => {
   const v = view.spk, q = v.q.trim().toLowerCase(), all = allSpeakers();
@@ -636,7 +639,7 @@ const pageSpeaker = r => {
   const ss = c.sentences.map((s, k) => ({...s, k})).filter(s => s.sp === x.id), mine = saved.filter(y => y.clip === c.id && y.speaker === x.id), others = (c.speakers || []).filter(y => y.id !== x.id);
   return `${crumbs([['Speakers', 'speakers'], [`${spText(c, x.id)} in S${sampleN(c)}`]])}
   <div class="hdr"><div class="spread">${editMode ? `<input class="title" data-ename="${esc(c.id)}" data-sp="${esc(x.id)}" value="${esc(spName(c, x.id))}" aria-label="Speaker name">` : `<h1 class="title">${who(c, x.id, {lg: true})}</h1>`}${editBtn()}</div>
-  <div class="row">${spAccChip(x, c)}${langChip(x.language)}<a class="badge" href="#sample-${esc(c.id)}">From <span class="sn" style="margin:0 2px 0 4px">S${sampleN(c)}</span>${esc(titleOf(c).slice(0, 60))}</a>${ref(c)}<span class="badge">${x.words || 0} words</span><span class="badge mono">${fmt(x.seconds || 0)}</span></div>
+  <div class="row">${spAccChip(x, c)}${langChip(x.language)}<span class="wsp"><a class="badge" href="#sample-${esc(c.id)}">From ${esc(titleOf(c).slice(0, 60))}</a>${sref(c)}${ref(c)}</span><span class="badge">${x.words || 0} words</span><span class="badge mono">${fmt(x.seconds || 0)}</span></div>
   ${others.length ? `<div class="row small">Also in this sample: ${others.map(y => who(c, y.id, {sample: false})).join('')}</div>` : ''}</div>
   <div class="toolbar"><button class="btn sm" type="button" data-sphear="${esc(x.id)}">${I('play')}Hear</button><span class="small">Select words to hear them or save a clip.</span><span class="grow"></span><label class="switch"><input type="checkbox" id="ipaT" ${ipaOn() ? 'checked' : ''}>Sounds heard (IPA)</label></div>
   <div id="tx" class="${ipaOn() ? 'ipa-on' : ''}"><div class="tx">${flow(c, ss) || '<p class="small">No words from this speaker.</p>'}</div></div>
