@@ -252,7 +252,10 @@ def classify_all(samples: list, work: Path, log=print) -> dict:
             uniq.append(t)
     ref_names = {t["accent"] for t in uniq if t.get("reference")}
     # an older baseline built from the same site would leak into the check
-    stored = [b for b in stored if not (b.name in ref_names and b.source.startswith("Speech Accent Archive"))]
+    # (and once references exist, older site-built baselines are superseded:
+    # "Received Pronunciation" next to "Received Pronunciation (RP)" split RP's score)
+    stored = [b for b in stored if not ((ref_names and b.source.startswith("Speech Accent Archive"))
+                                        or b.name in ref_names and b.source.startswith("Speech Accent Archive"))]
     by_id = {a.clip_id: a for a, _ in samples}
     if uniq:
         log(f"[accent] {sum(not t.get('reference') for t in uniq)} coach-tagged and "
