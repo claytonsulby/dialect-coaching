@@ -231,14 +231,13 @@ def classify_all(samples: list, work: Path, log=print) -> dict:
             for sp in a.speakers:
                 sp["language"] = langs.get(sp["id"])
     stored = load_baselines(work / "baselines.json")
-    # the coach's own corrections and "right" verdicts are the most trusted tags
     from dialect_coaching.accents import add_into, apply_corrections, baselines_from_tags, rename_accent
     from dialect_coaching.references import is_reference, reference_accent
-    tags = []
+    # The coach's accent tags are her labels for the app, never training data
+    # (user, 2026-12-06): apply her speaker fixes and names, drop the tags.
     if corrections:
-        tags += apply_corrections([a for a, _ in samples], corrections)
-    if (work / "tags.json").exists():
-        tags += json.loads((work / "tags.json").read_text())
+        apply_corrections([a for a, _ in samples], corrections)
+    tags = []
     # reference samples (labelled by an accent site) are tagged speakers too
     refs = [a for a, _ in samples if is_reference(a)]
     for r in refs:
@@ -258,15 +257,13 @@ def classify_all(samples: list, work: Path, log=print) -> dict:
                                         or b.name in ref_names and b.source.startswith("Speech Accent Archive"))]
     by_id = {a.clip_id: a for a, _ in samples}
     if uniq:
-        log(f"[accent] {sum(not t.get('reference') for t in uniq)} coach-tagged and "
-            f"{sum(bool(t.get('reference')) for t in uniq)} reference speakers in baselines")
+        log(f"[accent] {len(uniq)} reference speakers in baselines")
 
     def build(leave_out: str | None = None):
         import copy
         by_name = {b.name: b for b in copy.deepcopy(stored)}
         use = [t for t in uniq if t["sample_id"] != leave_out]
-        for src, ts in (("tagged by the coach", [t for t in use if not t.get("reference")]),
-                        ("reference recordings from accent sites", [t for t in use if t.get("reference")])):
+        for src, ts in (("reference recordings from accent sites", use),):
             for tb in baselines_from_tags(ts, by_id, src):
                 by_name[tb.name] = add_into(by_name[tb.name], tb) if tb.name in by_name else tb
         measured = rename_baselines(list(by_name.values()), renames)

@@ -149,10 +149,10 @@ def baseline(
     name: Annotated[str, typer.Option("--name", help="Accent name, ideally a seed profile name, e.g. 'Received Pronunciation'")],
     work: Annotated[Path, typer.Option("--work", "-w")] = Path("data/trial"),
     saa_birthplace: Annotated[Optional[str], typer.Option("--saa-birthplace", help="Regex on Speech Accent Archive birthplace")] = None,
-    tags: Annotated[Optional[Path], typer.Option("--tags", help="JSON [{sample_id, speaker, accent}] of confirmed speakers")] = None,
     limit: Annotated[int, typer.Option()] = 8,
 ):
-    """Build a measured accent baseline from trusted, tagged speech and add it to work/baselines.json."""
+    """Build a measured accent baseline from an accent site's labelled speakers
+    and add it to work/baselines.json. (The coach's own tags are never used.)"""
     import json as _json
     from dialect_coaching.accents import (baseline_from_speech_accent_archive, baselines_from_tags,
                                           load_baselines, save_baselines)
@@ -163,10 +163,6 @@ def baseline(
     if saa_birthplace:
         new.append(baseline_from_speech_accent_archive(name, saa_birthplace, work, limit,
                                                        log=lambda m: console.print(f"[dim]{m}[/dim]")))
-    if tags:
-        an = {p.stem: ClipAnalysis.load(p) for p in (work / "analysis").glob("*.json")}
-        t = [x for x in _json.loads(tags.read_text()) if x.get("accent") == name or not name]
-        new += baselines_from_tags(t, an, f"tagged by the coach ({tags.name})")
     for b in new:
         have[b.name] = b
         console.print(f"{b.name}: {b.speakers} speakers, {b.tokens} sounds ({b.source})")
