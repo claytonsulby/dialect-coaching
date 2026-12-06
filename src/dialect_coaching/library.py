@@ -352,7 +352,7 @@ def synth_files(work: Path, out: Path, reqs: list[dict] | None = None) -> dict:
 
 
 def build(work: str | Path, out: str | Path, config: dict | None = None, title: str | None = None,
-          report: str | Path | None = None) -> Path:
+          report: str | Path | None = None, synth: bool = False) -> Path:
     """report: a finished report.html to include as the app's Report page
     (default: <work>/report.html when it exists)."""
     work, out = Path(work), Path(out)
@@ -483,9 +483,12 @@ def build(work: str | Path, out: str | Path, config: dict | None = None, title: 
     if embed_report(rep, out / "report.html", work / "comparison.json"):
         data["report"] = {"file": "report.html", "title": config.get("title") or "Accent report"}
     data.pop("baselines", None)
-    data["synth"] = synth_files(work, out, synth_requests(work, data, searched_profile))
-    if data["synth"]:
-        data["synth_accents"] = json.loads((work / "synth" / "index.json").read_text()).get("_accents") or {}
+    # the computer voice is off in the app (the coach, 2026-12-06: not ready); synth_requests,
+    # synth_files and `dialect-coaching synth` stay in the pipeline for later
+    if synth:
+        data["synth"] = synth_files(work, out, synth_requests(work, data, searched_profile))
+        if data["synth"]:
+            data["synth_accents"] = json.loads((work / "synth" / "index.json").read_text()).get("_accents") or {}
     (out / "library.json").write_text(json.dumps(data, ensure_ascii=False))
     (out / "index.html").write_text(inline_ui(TEMPLATE.read_text()))
     return out

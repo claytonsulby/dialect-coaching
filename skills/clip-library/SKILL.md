@@ -107,16 +107,13 @@ These live in the page's database (shared docs, readable by Claude):
   built-in source k: `{title, url, note, accents, deleted}`.
 - doc `settings/app`: `{keep, skip, speed, ipa, group}`.
 
-### Compare page and the computer voice
+### Computer voice (off in the app)
 
-`#compare` replaces the Report tab (the written report stays at `#report`).
-Columns are accents (each can be narrowed to one speaker), each followed by a
-computer-voice column; rows are sounds, words or sentences, worked out in the
-browser from each word's `v` ([set, heard] pairs). Deep link:
-`#compare?a=Label1|Label2&sp=Label=<sample>:<speaker>&rows=words&q=water`.
-Every build writes `WORKDIR/synth_requests.json`; on the Mac run
-`dialect-coaching synth -w WORKDIR` (MCP `synth_accents`), then rebuild:
-the clips are packed into a few sprite files (`synth/s<n>.mp3`, 60 clips each, 0.3 s apart; needs ffmpeg) and each cell plays its own range. An artifact holds at most 512 files, so never publish one file per clip.
+The coach asked (2026-12-06) to take computer voices out of the app until they are
+ready: `build()` no longer packs `synth/` unless called with `synth=True`, and the page
+has no voice columns or device-voice fallback. `synth_requests`, `synth_files` and
+`dialect-coaching synth` stay in the pipeline for later (sprites, 60 clips each,
+because an artifact holds at most 512 files).
 
 ### Sending corrections to the pipeline
 
@@ -137,14 +134,12 @@ above to save there.
 ## Compares (built by hand or by Claude)
 
 Compare is a list of saved tables in the db collection `compares`:
-`{id, name, cols: [{t, v}], rows: [{t, v}], at}`. Columns: `accent` (label; its
-speakers, or samples tagged with it when none), `voice` (computer voice of an accent
-label), `speaker` (`<sample_id>:<speaker id>`), `sample` (sample id). Rows: `word`
-(lower-case word), `sound` (lexical-set key, e.g. `BATH`), `text` (a phrase, matched
-word for word in the column's transcripts), `clip` (saved clip id). Nothing is
-generated programmatically: the coach (or Claude, with db_write) picks every row and
-column. Computer-voice cells play the Mac-rendered clip when there is one, else the
-device's own voice (speechSynthesis, en-GB or en-US) right away. To render the rest,
-export the collection to `WORKDIR/compares.json` (clip rows: add `text`) before the
-build; `synth_requests` adds every voice column x word/phrase/clip row.
-
+`{id, name, cols: [{t, v}], rows: [{t, v, picks}], at}`. Columns: `accent` (label:
+speakers whose accent is it, plus speakers with no accent in samples tagged with it, so
+two accent columns never share a speaker), `speaker` (`<sample_id>:<speaker id>`),
+`sample` (sample id). Rows: `word`, `sound` (lexical-set key), `text` (phrase), `clip`
+(v = row name). `picks` maps a column key (`<t>:<v>`) to what plays in that cell:
+`[{c: sample id, a, b: word indexes}]` or `[{k: saved clip id}]` (sound rows: up to 3).
+Nothing is picked automatically: an empty cell shows "Pick…". Rows are made on their
+own page (`#compare/<id>/row/new`, `#compare/<id>/row/<n>`) with autocomplete from words
+and phrases really said in the library, and an Everyone switch per column.
